@@ -110,6 +110,10 @@ func _on_gui_input(event: InputEvent) -> void:
 				tw.tween_property(self, "scale", Vector2.ONE, GameConfig.BUTTON_PRESS_DURATION)
 				ability_pressed.emit()
 	elif event is InputEventScreenTouch:
+		# Fare taklidi açıkken aynı dokunuş yukarıdaki fare dalından da gelir; iki kez tetiklenmesin
+		if Input.emulate_mouse_from_touch:
+			accept_event()
+			return
 		var touch: InputEventScreenTouch = event as InputEventScreenTouch
 		if touch.pressed:
 			accept_event()

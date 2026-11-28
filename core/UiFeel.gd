@@ -10,11 +10,24 @@ const META_SKIP: String = "no_press_feel"
 
 
 static func attach(btn: BaseButton) -> void:
-	if btn == null or btn.has_meta(META_DONE) or btn.has_meta(META_SKIP):
+	if btn == null or btn.has_meta(META_DONE):
 		return
 	btn.set_meta(META_DONE, true)
+	# Çift basış düzeltmesi basma hissi kapalı butonlara da uygulanır
+	btn.gui_input.connect(_on_gui_input.bind(btn))
+	if btn.has_meta(META_SKIP):
+		return
 	btn.button_down.connect(_on_down.bind(btn))
 	btn.button_up.connect(_on_up.bind(btn))
+
+
+## Godot 4.7'de buton dokunuşu (ScreenTouch) kendisi de işliyor; motor aynı dokunuştan fare tıklaması da
+## üretince (emulate_mouse_from_touch) her dokunuş İKİ basış oluyordu: Açık/Kapalı ayarları açılıp
+## hemen geri kapanıyor, satın alma gibi işler iki kez çalışabiliyordu (2026-11-29). Fare taklidi açıkken
+## dokunuşu burada tüketiriz; basış yalnızca taklit fare olayından bir kez gelir.
+static func _on_gui_input(event: InputEvent, btn: BaseButton) -> void:
+	if Input.emulate_mouse_from_touch and (event is InputEventScreenTouch or event is InputEventScreenDrag):
+		btn.accept_event()
 
 
 static func _on_down(btn: BaseButton) -> void:
