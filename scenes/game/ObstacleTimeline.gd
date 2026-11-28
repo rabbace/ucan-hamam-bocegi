@@ -200,13 +200,21 @@ func _generate_slippers(rng: RandomNumberGenerator) -> void:
 		if lv > 1 and (idx - int(lv_cfg["start_pairs"])) < GameConfig.LEVEL_BREATH_PAIRS:
 			gap_size += GameConfig.LEVEL_BREATH_GAP_BONUS
 
-		var min_y: float = GameConfig.GAP_MIN_Y
-		var max_y: float = GameConfig.GAP_MAX_Y
+		# Açıklık HUD'un altına ya da tezgâha gömülmesin: kenarlar sabit çizgiler arasında kalır.
+		var min_y: float = GameConfig.GAP_TOP_EDGE_MIN + gap_size * 0.5
+		var max_y: float = GameConfig.GAP_BOTTOM_EDGE_MAX - gap_size * 0.5
 		if idx > 0:
-			min_y = maxf(GameConfig.GAP_MIN_Y, prev_y - GameConfig.GAP_MAX_DELTA_Y)
-			max_y = minf(GameConfig.GAP_MAX_Y, prev_y + GameConfig.GAP_MAX_DELTA_Y)
+			# İki çift arası süreye göre: yukarı tırmanma (y azalır) düşmekten daha kısıtlı.
+			var pair_sec: float = GameConfig.OBSTACLE_SPACING / maxf(float(lv_cfg["speed"]), 1.0)
+			var up: float = minf(GameConfig.GAP_MAX_DELTA_Y, GameConfig.GAP_CLIMB_PX_PER_SEC * pair_sec)
+			var down: float = minf(GameConfig.GAP_MAX_DELTA_Y, GameConfig.GAP_DROP_PX_PER_SEC * pair_sec)
+			min_y = maxf(min_y, prev_y - up)
+			max_y = minf(max_y, prev_y + down)
+			if min_y > max_y:
+				min_y = max_y
 
-		var gap_y: float = rng.randf_range(min_y, max_y)
+		# İki rastgelenin ortalaması: ortaya yakın aralıklar daha sık, kenarlara dizilme seyrek.
+		var gap_y: float = (rng.randf_range(min_y, max_y) + rng.randf_range(min_y, max_y)) * 0.5
 		var has_spray: bool = false
 		var surprise_type: String = ""
 		var surprise_chance: float = float(lv_cfg["surprise_chance"])
@@ -363,8 +371,8 @@ func _schedule_boss(t_want: float, lv: int, prev_y: float) -> void:
 		return
 	var hole_y: float = prev_y
 	for i: int in range(GameConfig.EVENT_FOG_WALLS):
-		var lo: float = maxf(GameConfig.GAP_MIN_Y, hole_y - GameConfig.EVENT_FOG_MAX_DELTA_Y)
-		var hi: float = minf(GameConfig.GAP_MAX_Y, hole_y + GameConfig.EVENT_FOG_MAX_DELTA_Y)
+		var lo: float = maxf(GameConfig.GAP_TOP_EDGE_MIN + GameConfig.EVENT_FOG_HOLE * 0.5, hole_y - GameConfig.EVENT_FOG_MAX_DELTA_Y)
+		var hi: float = minf(GameConfig.GAP_BOTTOM_EDGE_MAX - GameConfig.EVENT_FOG_HOLE * 0.5, hole_y + GameConfig.EVENT_FOG_MAX_DELTA_Y)
 		hole_y = _fog_rng.randf_range(lo, hi)
 		var hit_t: float = t0 + GameConfig.EVENT_FOG_FIRST_SEC + travel + float(i) * GameConfig.EVENT_FOG_SPACING_SEC
 		fog_walls.append({

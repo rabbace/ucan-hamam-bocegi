@@ -16,6 +16,9 @@ var timeline: ObstacleTimeline = ObstacleTimeline.new()
 var match_difficulty: String = GameConfig.DIFFICULTY_NORMAL
 ## Bu maçta kaç kez dirildi
 var revives_used: int = 0
+## "Tekrar Dene" ile gelinmişse geri sayım kısa olur (ölümden yeni oyuna ~1 sn); sahne yeniden yüklenince okunur.
+static var _quick_restart: bool = false
+var ad_revives_used: int = 0
 var match_active: bool = false
 var match_ended: bool = false
 var match_time: float = 0.0
@@ -343,9 +346,14 @@ func _clear_node_array(arr: Array) -> void:
 func _run_countdown() -> void:
 	hud.show_match_skill_summary(NetworkManager.selected_char_id)
 	var steps: Array[String] = ["3", "2", "1", "UÇ!"]
+	var step_sec: float = GameConfig.COUNTDOWN_STEP_SEC
+	if _quick_restart and not NetworkManager.is_multiplayer_match:
+		steps = ["1", "UÇ!"]
+		step_sec = GameConfig.QUICK_RESTART_STEP_SEC
+	_quick_restart = false
 	for step_text: String in steps:
 		hud.show_countdown(step_text)
-		await get_tree().create_timer(GameConfig.COUNTDOWN_STEP_SEC).timeout
+		await get_tree().create_timer(step_sec).timeout
 	if match_ended:
 		return
 	hud.hide_countdown()
@@ -678,15 +686,30 @@ func _can_offer_revive() -> bool:
 		return false
 	if revives_used >= GameConfig.REVIVE_MAX_PER_RUN or score < GameConfig.REVIVE_MIN_SCORE:
 		return false
-	return Monetization.kirinti >= GameConfig.REVIVE_COST_KIRINTI or Monetization.is_rewarded_ad_available()
+	# 2. dirilme yalnız rekora yaklaşmışken: "rekoru kırmama az kaldı" anı
+	if revives_used >= 1:
+		var best: int = hud._load_best_score() if hud != null else 0
+		if best <= 0 or float(score) < float(best) * GameConfig.REVIVE_SECOND_BEST_RATIO:
+			return false
+	return Monetization.kirinti >= _revive_cost() or _revive_ad_allowed()
+
+
+## Bu dirilmenin kırıntı fiyatı: ilki ucuz, ikincisi pahalı.
+func _revive_cost() -> int:
+	return GameConfig.REVIVE_COST_KIRINTI if revives_used == 0 else GameConfig.REVIVE_COST_SECOND_KIRINTI
+
+
+func _revive_ad_allowed() -> bool:
+	return ad_revives_used < GameConfig.REVIVE_AD_MAX_PER_RUN and Monetization.is_rewarded_ad_available()
 
 
 ## Teklif penceresini açar; ödeme başarılıysa diriltir ve true döner.
 func _ask_and_revive() -> bool:
-	hud.show_revive_offer(GameConfig.REVIVE_COST_KIRINTI, Monetization.kirinti >= GameConfig.REVIVE_COST_KIRINTI, Monetization.is_rewarded_ad_available())
+	var cost: int = _revive_cost()
+	hud.show_revive_offer(cost, Monetization.kirinti >= cost, _revive_ad_allowed())
 	var choice: String = await hud.revive_chosen
 	if choice == "kirinti":
-		if not Monetization.spend_kirinti(GameConfig.REVIVE_COST_KIRINTI):
+		if not Monetization.spend_kirinti(cost):
 			return false
 	elif choice == "reklam":
 		var result: Array = [null]
@@ -696,6 +719,7 @@ func _ask_and_revive() -> bool:
 		if not bool(result[0]):
 			hud.show_toast("Reklam yüklenemedi, dirilme olmadı.")
 			return false
+		ad_revives_used += 1
 	else:
 		return false
 	_revive_local_player()
@@ -1206,6 +1230,7 @@ func _on_winner_announced(winner_id: int, is_draw: bool) -> void:
 
 
 func _on_retry_requested() -> void:
+	_quick_restart = true
 	NetworkManager.prepare_single_player_seed()
 	get_tree().reload_current_scene()
 
@@ -1351,6 +1376,7 @@ func _announce_muhtar_toppled(winner_id: int) -> void:
 
 func _on_same_course_requested() -> void:
 	Monetization.quest_event("same_course")
+	_quick_restart = true
 	NetworkManager.prepare_single_player_seed(timeline.seed_value)
 	get_tree().reload_current_scene()
 

@@ -111,6 +111,13 @@ const GAP_SHRINK_PER_SEC: float = 0.45
 const GAP_MIN_Y: float = 230.0
 const GAP_MAX_Y: float = 820.0
 const GAP_MAX_DELTA_Y: float = 380.0
+## Aralığın üst kenarı bu çizginin altında kalır (üstte skor/isim/duraklat HUD'u ve çentik var;
+## açıklık HUD'un altına girince oyuncu yolu göremiyordu). Alt kenar da bu çizginin üstünde kalır.
+const GAP_TOP_EDGE_MIN: float = 215.0
+const GAP_BOTTOM_EDGE_MAX: float = 1010.0
+## Ardışık aralıklar arası dikey fark iki çift arasındaki süreye bağlı: yukarı tırmanmak düşmekten zor.
+const GAP_CLIMB_PX_PER_SEC: float = 260.0
+const GAP_DROP_PX_PER_SEC: float = 420.0
 const SPAWN_AHEAD_PX: float = 200.0
 const DESPAWN_BEHIND_PX: float = 200.0
 
@@ -134,6 +141,8 @@ const BG_PARALLAX_RATIO: float = 0.3
 
 # Geri sayım ve ölüm efektleri
 const COUNTDOWN_STEP_SEC: float = 0.6
+## Tekrar Dene sonrası kısa geri sayım adımı ("1", "UÇ!")
+const QUICK_RESTART_STEP_SEC: float = 0.45
 ## Duraklatmadan "Devam Et" sonrası geri sayım (kaçtan, adım süresi)
 const RESUME_COUNTDOWN_FROM: int = 3
 const RESUME_COUNTDOWN_STEP_SEC: float = 0.6
@@ -234,7 +243,12 @@ const AGUCUK_COOLDOWN_SEC: float = 10.0
 const FUZE_INIS_COOLDOWN_SEC: float = 5.0
 
 const REVIVE_COST_KIRINTI: int = 100
-const REVIVE_MAX_PER_RUN: int = 1
+## 2. dirilme daha pahalı ve yalnız rekora yaklaşmışken (skor >= rekorun bu oranı) teklif edilir.
+## Reklamla dirilme maçta en fazla REVIVE_AD_MAX_PER_RUN kez (2026-11-29).
+const REVIVE_COST_SECOND_KIRINTI: int = 250
+const REVIVE_SECOND_BEST_RATIO: float = 0.8
+const REVIVE_AD_MAX_PER_RUN: int = 1
+const REVIVE_MAX_PER_RUN: int = 2
 const REVIVE_MIN_SCORE: int = 5
 ## Ölümden sonra teklif penceresi bu kadar bekleyip açılır; cevap verilmezse bu kadar sonra kapanır
 const REVIVE_OFFER_DELAY: float = 0.9
@@ -276,14 +290,18 @@ const SPEED_TRANSITION_SEC: float = 2.0
 const LEVEL_BREATH_PAIRS: int = 2
 const LEVEL_BREATH_GAP_BONUS: float = 30.0
 
+## 2026-11-29: Flappy Bird'e yakın tempo. Eskiden 1. seviye 360 px aralık (+40 ısınma) ile çok kolaydı ve
+## en dar aralığa ~3 dakikada iniliyordu; artık 240 px ~60. sn, en dar (~232 px) ~85. sn (5 tohumla ölçüldü).
 const LEVELS: Array[Dictionary] = [
-	{"level": 1, "name": "Mutfak Turu", "start_pairs": 0, "speed": 230.0, "gap": 360.0, "bob_amp": 0.0, "surprise_chance": 0.0, "missiles": 0},
-	{"level": 2, "name": "Salon Paniği", "start_pairs": 10, "speed": 260.0, "gap": 335.0, "bob_amp": 10.0, "surprise_chance": 0.08, "missiles": 0},
-	{"level": 3, "name": "Anne Uyandı", "start_pairs": 22, "speed": 295.0, "gap": 315.0, "bob_amp": 20.0, "surprise_chance": 0.14, "missiles": 5},
-	{"level": 4, "name": "Komşular Toplandı", "start_pairs": 36, "speed": 330.0, "gap": 295.0, "bob_amp": 30.0, "surprise_chance": 0.20, "missiles": 6},
-	{"level": 5, "name": "Belediye İlaçlıyor", "start_pairs": 52, "speed": 370.0, "gap": 275.0, "bob_amp": 45.0, "surprise_chance": 0.26, "missiles": 7},
-	{"level": 6, "name": "Efsane Böcek", "start_pairs": 72, "speed": 410.0, "gap": 260.0, "bob_amp": 55.0, "surprise_chance": 0.32, "missiles": 8},
+	{"level": 1, "name": "Mutfak Turu", "start_pairs": 0, "speed": 260.0, "gap": 300.0, "bob_amp": 0.0, "surprise_chance": 0.0, "missiles": 0},
+	{"level": 2, "name": "Salon Paniği", "start_pairs": 7, "speed": 290.0, "gap": 280.0, "bob_amp": 10.0, "surprise_chance": 0.08, "missiles": 0},
+	{"level": 3, "name": "Anne Uyandı", "start_pairs": 15, "speed": 325.0, "gap": 265.0, "bob_amp": 20.0, "surprise_chance": 0.14, "missiles": 5},
+	{"level": 4, "name": "Komşular Toplandı", "start_pairs": 25, "speed": 360.0, "gap": 250.0, "bob_amp": 30.0, "surprise_chance": 0.20, "missiles": 6},
+	{"level": 5, "name": "Belediye İlaçlıyor", "start_pairs": 36, "speed": 395.0, "gap": 240.0, "bob_amp": 40.0, "surprise_chance": 0.26, "missiles": 7},
+	{"level": 6, "name": "Efsane Böcek", "start_pairs": 50, "speed": 430.0, "gap": 232.0, "bob_amp": 50.0, "surprise_chance": 0.32, "missiles": 8},
 ]
+## 6. seviyeden sonra her bu kadar çiftte bir seviye
+const LEVEL_EXTRA_EVERY_PAIRS: int = 20
 
 ## Zorluk (yalnızca Tek Başına; Günün Mutfağı ve çok oyunculu her zaman Normal).
 ## speed: kaydırma hızı, gap: terlik aralığı, bob: terlik salınımı, surprise: sürpriz engel olasılığı,
@@ -320,7 +338,7 @@ static func get_level_config_for(level_num: int, difficulty: String) -> Dictiona
 	return out
 
 
-const WARMUP_PAIR_COUNT: int = 5
+const WARMUP_PAIR_COUNT: int = 3
 const WARMUP_GAP_BONUS: float = 40.0
 const SOPALI_GAP_MIN: float = 240.0
 const SURPRISE_MIN_NORMAL_BETWEEN: int = 3
@@ -346,6 +364,10 @@ const ARGO_DEMO_SOUND: String = "res://assets/sounds/ortak/kufur_10.ogg"
 const CENSOR_MAP: Dictionary = {
 	"oçuz": "o***",
 }
+
+## Seviye atlama şeridi ekranda bu kadar kalır (eskiden 2 sn, oyunu örtüyordu) ve yarı saydamdır
+const LEVEL_BANNER_SEC: float = 1.1
+const LEVEL_BANNER_ALPHA: float = 0.86
 
 const LEVEL_SUBTITLES: Array[String] = [
 	"Terlikler bilendi.",
@@ -502,13 +524,14 @@ static func get_level_config(level_num: int) -> Dictionary:
 	if lv <= LEVELS.size():
 		return LEVELS[lv - 1]
 	var extra: int = lv - LEVELS.size()
+	var last: Dictionary = LEVELS[LEVELS.size() - 1]
 	return {
 		"level": lv,
 		"name": "Efsane Böcek +%d" % extra,
-		"start_pairs": 72 + extra * 20,
-		"speed": minf(410.0 + float(extra) * 15.0, 520.0),
-		"gap": maxf(260.0 - float(extra) * 5.0, 235.0),
-		"bob_amp": minf(55.0 + float(extra) * 5.0, 80.0),
+		"start_pairs": int(last["start_pairs"]) + extra * LEVEL_EXTRA_EVERY_PAIRS,
+		"speed": minf(float(last["speed"]) + float(extra) * 15.0, 520.0),
+		"gap": maxf(float(last["gap"]) - float(extra) * 2.0, DIFFICULTY_GAP_FLOOR),
+		"bob_amp": minf(float(last["bob_amp"]) + float(extra) * 5.0, 80.0),
 		"surprise_chance": minf(0.32 + float(extra) * 0.03, 0.50),
 		"missiles": 9,
 	}
@@ -522,8 +545,9 @@ static func level_for_passed_pairs(passed_pairs: int) -> int:
 			lv = int(LEVELS[i]["level"])
 		else:
 			return lv
-	if passed_pairs >= 92:
-		lv = 7 + int((passed_pairs - 92) / 20)
+	var after: int = int(LEVELS[LEVELS.size() - 1]["start_pairs"]) + LEVEL_EXTRA_EVERY_PAIRS
+	if passed_pairs >= after:
+		lv = LEVELS.size() + 1 + int((passed_pairs - after) / LEVEL_EXTRA_EVERY_PAIRS)
 	return lv
 
 

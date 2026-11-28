@@ -967,8 +967,7 @@ static func share_room_link() -> String:
 	var link: String = "%s/oda.html?k=%s" % [GameConfig.SHARE_SITE_URL, NetworkManager.room_code]
 	var msg: String = "Mutfakta yer açtım! Uçan Hamam Böceği odama gel. Oda kodu: %s  %s" % [NetworkManager.room_code, link]
 	Monetization.quest_event("invite")
-	if Engine.has_singleton("GodotShare"):
-		Engine.get_singleton("GodotShare").call("shareText", "Oda Daveti", "Uçan Hamam Böceği", msg)
+	if ShareHelper.share_text(msg):
 		return ""
 	DisplayServer.clipboard_set(msg)
 	return "Davet yazısı panoda, yapıştır gönder."
@@ -1137,8 +1136,7 @@ static func share_identity() -> String:
 	if not Mahalle.has_account():
 		return "Kimliğin bağlanınca verilecek."
 	var txt: String = Mahalle.share_text()
-	if Engine.has_singleton("GodotShare"):
-		Engine.get_singleton("GodotShare").call("shareText", "Arkadaş olalım", "Uçan Hamam Böceği", txt)
+	if ShareHelper.share_text(txt):
 		return ""
 	DisplayServer.clipboard_set(txt)
 	return "Davet yazısı panoda, yapıştır gönder."

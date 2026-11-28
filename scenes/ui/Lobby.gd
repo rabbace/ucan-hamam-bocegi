@@ -463,9 +463,7 @@ func _on_invite_pressed() -> void:
 	if NetworkManager.is_dedicated_mode and not NetworkManager.room_code.is_empty():
 		var link: String = "%s/oda.html?k=%s" % [GameConfig.SHARE_SITE_URL, NetworkManager.room_code]
 		msg = "Mutfakta yer açtım! Uçan Hamam Böceği odama gel. Oda kodu: %s  %s" % [NetworkManager.room_code, link]
-	if Engine.has_singleton("GodotShare"):
-		Engine.get_singleton("GodotShare").call("shareText", "Oda Daveti", "Uçan Hamam Böceği", msg)
-	else:
+	if not ShareHelper.share_text(msg):
 		DisplayServer.clipboard_set(msg)
 		status_label.text = "Davet yazısı panoda, yapıştır gönder."
 

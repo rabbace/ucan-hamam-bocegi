@@ -1604,9 +1604,10 @@ func show_level_up_banner(level_num: int, level_name: String) -> void:
 	_level_banner.visible = true
 	_level_banner.modulate.a = 0.0
 
+	# Kısa ve yarı saydam: oyun akarken böceği ve engelleri uzun süre örtmesin
 	var tw: Tween = create_tween()
-	tw.tween_property(_level_banner, "modulate:a", 1.0, HUD_ANIM_SEC)
-	tw.tween_interval(2.0)
+	tw.tween_property(_level_banner, "modulate:a", GameConfig.LEVEL_BANNER_ALPHA, HUD_ANIM_SEC)
+	tw.tween_interval(GameConfig.LEVEL_BANNER_SEC)
 	tw.tween_property(_level_banner, "modulate:a", 0.0, 0.25)
 	tw.tween_callback(func() -> void:
 		_level_banner.visible = false
@@ -2564,10 +2565,7 @@ func share_current_screen(share_text: String, btn: Button = null) -> void:
 	var img: Image = get_viewport().get_texture().get_image()
 	if img != null:
 		img.save_png("user://paylas.png")
-	if Engine.has_singleton("GodotShare"):
-		var abs_path: String = ProjectSettings.globalize_path("user://paylas.png")
-		Engine.get_singleton("GodotShare").call("sharePic", abs_path, "Skor Paylaş", "Uçan Hamam Böceği", share_text)
-	else:
+	if not ShareHelper.share_image("user://paylas.png", share_text):
 		DisplayServer.clipboard_set(share_text)
 		if btn != null:
 			btn.text = "Panoya kopyalandı"
@@ -2772,10 +2770,7 @@ func share_portrait_card(char_id: String, expression: String, line: String, stat
 		share_current_screen(share_text, btn)
 		return
 	img.save_png("user://paylas.png")
-	if Engine.has_singleton("GodotShare"):
-		var abs_path: String = ProjectSettings.globalize_path("user://paylas.png")
-		Engine.get_singleton("GodotShare").call("sharePic", abs_path, "Skor Paylaş", "Uçan Hamam Böceği", share_text)
-	else:
+	if not ShareHelper.share_image("user://paylas.png", share_text):
 		DisplayServer.clipboard_set(share_text)
 		if btn != null:
 			btn.text = "Panoya kopyalandı"
@@ -2882,7 +2877,7 @@ func open_death_card_preview() -> void:
 		var line: String = _death_line
 		if line.is_empty() or NetworkManager.is_multiplayer_match:
 			line = str(CharacterData.get_random_death_entry(str(data.get("char_id", "klasik")))["text"])
-		data["line"] = line
+		data["line"] = GameConfig.censor(line)
 		var maker: DeathComicCard = DeathComicCard.new()
 		add_child(maker)
 		_death_card_img = await maker.render(data)
@@ -2904,13 +2899,10 @@ func open_death_card_preview() -> void:
 func _share_death_card(btn: Button) -> void:
 	if _death_card_img == null:
 		return
-	if not FileAccess.file_exists(GameConfig.DEATH_CARD_PATH):
-		_death_card_img.save_png(GameConfig.DEATH_CARD_PATH)
+	# Her seferinde yazılır: eskiden dosya varsa yazılmıyor, önceki maçın karesi paylaşılıyordu
+	_death_card_img.save_png(GameConfig.DEATH_CARD_PATH)
 	var txt: String = GameConfig.SHARE_TEXT_DEATH_CARD.replace("{link}", GameConfig.SHARE_SITE_URL)
-	if Engine.has_singleton("GodotShare"):
-		var abs_path: String = ProjectSettings.globalize_path(GameConfig.DEATH_CARD_PATH)
-		Engine.get_singleton("GodotShare").call("sharePic", abs_path, "Ölüm Karesi", "Uçan Hamam Böceği", txt)
-	else:
+	if not ShareHelper.share_image(GameConfig.DEATH_CARD_PATH, txt):
 		DisplayServer.clipboard_set(txt)
 		if btn != null:
 			btn.text = "Panoya kopyalandı"
