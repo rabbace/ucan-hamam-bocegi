@@ -14,3 +14,6 @@ ses_kaynak/*
 !ses_kaynak/kaynaklar.csv
 !ses_kaynak/EFEKT_ARAMA.md
 chatgpt_referans/
+
+# ElevenLabs uretim betikleri (API anahtari icerir)
+tum_sesleri_uret*.py*

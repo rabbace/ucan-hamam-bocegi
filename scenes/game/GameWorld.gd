@@ -1003,6 +1003,13 @@ func _on_quick_chat_received(sender_id: int, text: String) -> void:
 		var p: Area2D = players_by_id[sender_id] as Area2D
 		if is_instance_valid(p):
 			p.speech_bubble.show_text(text, 2.0)
+			_play_taunt_voice(str(p.char_id), text)
+
+
+## Karakterin kendi sataşma lafı seçildiyse sesini de çalar (chars/<id>/satasma).
+func _play_taunt_voice(char_id: String, text: String) -> void:
+	if text == str(CharacterData.get_character(char_id).get("taunt_line", "")):
+		AudioManager.play_character_voice(char_id, "satasma")
 
 
 func _on_ghost_slipper_spawned(thrower_id: int, y: float, launch_match_time: float) -> void:
@@ -1284,6 +1291,7 @@ func _update_bots() -> void:
 					var txt: String = GameConfig.QUICK_CHAT_LINES[li] if li < GameConfig.QUICK_CHAT_LINES.size() else str(CharacterData.get_character(p.char_id).get("taunt_line", ""))
 					if not txt.is_empty():
 						p.speech_bubble.show_text(txt, 2.0)
+						_play_taunt_voice(str(p.char_id), txt)
 				"ability":
 					p.bot_visual_ability(int(ev["value"]))
 				"sig":

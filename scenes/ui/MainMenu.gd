@@ -1988,9 +1988,11 @@ func _open_settings_modal() -> void:
 	_add_setting_row(body, "Titreşim", "Terlik yiyince telefon da sarsılsın",
 		func() -> Array: return _on_off(AudioManager.is_vibration_enabled),
 		func() -> void: AudioManager.set_vibration_enabled(not AudioManager.is_vibration_enabled))
-	_add_setting_row(body, "Argo sansürü", "Açıkken ağır laflar bip'lenir",
-		func() -> Array: return _on_off(AudioManager.is_censor_enabled),
-		func() -> void: AudioManager.set_censor_enabled(not AudioManager.is_censor_enabled))
+	_add_setting_row(body, "Argo modu", GameConfig.ARGO_MODE_SETTING_SUB,
+		func() -> Array: return _on_off(AudioManager.argo_mode),
+		func() -> void:
+			AudioManager.set_argo_mode(not AudioManager.argo_mode)
+			AudioManager.play_sfx(GameConfig.ARGO_DEMO_SOUND))
 	_add_setting_row(body, "Ölüm Karesi", "Ölünce 3 kareli çizgi roman. Telefon zorlanırsa kapat.",
 		func() -> Array: return _on_off(AudioManager.death_card_enabled),
 		func() -> void: AudioManager.set_death_card_enabled(not AudioManager.death_card_enabled))

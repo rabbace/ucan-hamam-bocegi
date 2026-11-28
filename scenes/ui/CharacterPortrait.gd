@@ -164,14 +164,15 @@ func _gui_input(event: InputEvent) -> void:
 		one_more_requested.emit()
 	else:
 		if expression == EXPR_ANGRY or expression == EXPR_FURIOUS:
-			say(CharacterData.get_random_lose_line(char_id), 2.0)
+			# Yazı ile ses aynı sinir_N klibinden (argo modu kapalıysa bip'li)
+			var lose: Dictionary = CharacterData.get_random_lose_entry(char_id)
+			say(str(lose["text"]), 2.0)
+			if not str(lose["clip"]).is_empty():
+				AudioManager.play_character_voice(char_id, str(lose["clip"]))
 		elif expression == EXPR_PROUD:
 			say(CharacterData.get_random_win_line(char_id), 2.0)
 		else:
 			say("Az kalmıştı…", 1.6)
-		var snd: String = "res://assets/sounds/chars/%s/sinir.ogg" % char_id
-		if ResourceLoader.exists(snd):
-			AudioManager.play_sfx(snd)
 
 
 # ---------------------------------------------------------------- kurulum

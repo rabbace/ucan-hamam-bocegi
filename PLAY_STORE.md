@@ -32,7 +32,7 @@ Mutfakta ışık yandı, terlikler havada! Uçan Hamam Böceği'nde ekrana dokun
 • Aynı Wi-Fi'deki arkadaşlarınla oda kur, botlarla yarış, son böcek sen ol.
 • Günlük görevler, seri ödülleri, böcek albümü ve elenme kartı: sinirlen, paylaş, rövanş iste.
 
-Not: Oyun hafif argo içeren mizah barındırır; Ayarlar'dan argo sansürünü açabilirsin.
+Not: Oyun küfürlü mahalle mizahı barındırır. Argo modu başta kapalıdır (küfürler bip'lenir); Ayarlar'dan açabilirsin.
 ```
 
 **Sürüm notu (kapalı test):**
@@ -47,14 +47,14 @@ Not: Oyun hafif argo içeren mizah barındırır; Ayarlar'dan argo sansürünü 
 | Gizlilik politikası | https://rabbace.github.io/ucan-hamam-bocegi/gizlilik.html |
 | Uygulama erişimi | Tüm işlevler özel erişim gerektirmez (giriş yok) |
 | Reklamlar | Hayır, reklam içermiyor |
-| Hedef kitle | 13–15, 16–17, 18+ (13 altını **seçme**; argo var) · Çocuklara hitap ediyor mu: Hayır |
+| Hedef kitle | 16–17, 18+ (13–15 ve altını **seçme**; ağır küfür var) · Çocuklara hitap ediyor mu: Hayır |
 | Kategori | Oyun → Arcade |
 | İletişim e-postası | aykutdiren2@gmail.com |
 | Haber uygulaması / COVID / devlet / finans / sağlık | Hayır |
 
 **İçerik derecelendirmesi (anket) — önerilen cevaplar:**
 - Şiddet: **Evet, çizgi film/fantastik** (terlikle böcek kovalama; kan yok, gerçekçi değil).
-- Küfür / kaba dil: **Evet, hafif** (argo şakalar; sansür ayarı var).
+- Küfür / kaba dil: **Evet, güçlü** (ağır küfür ve cinsel argo içeren sesli replikler). Argo modu varsayılan kapalı ve bip'liyor, ama derecelendirme uygulamada *bulunan* içeriğe göre verilir; ayar beyanı düşürmez.
 - Cinsellik, uyuşturucu, kumar: Hayır. (Repliklerde "sigara, içki, kumar" lafı ses dosyaları gelince eklenecek; o zaman anketi güncelle.)
 - Kullanıcılar etkileşim kurabilir mi: **Evet** (aynı Wi-Fi'de sesli sohbet ve hazır laflar).
 - Konum paylaşımı: Hayır. Dijital satın alma: Hayır (bu sürümde mağaza kapalı).

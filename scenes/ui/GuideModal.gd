@@ -23,6 +23,7 @@ const EVENT_ICON_SIZE: float = 64.0
 
 const PAGES: Array[Dictionary] = [
 	{"title": "Uç!", "body": "Ekrana dokun, böcek kanat çırpsın. İnsanların arasından geç. Tezgâha ya da tavana çarpma.", "kind": "fly"},
+	{"title": "Argo Modu", "body": "Mahalle ağzı küfürsüz olmaz ama Argo modu başta kapalı: küfürler bip'lenir, yazılar yıldızlanır. Sansürsüz dinlemek istersen aşağıdan ya da Ayarlar'dan aç.", "kind": "argo"},
 	{"title": "Kontroller", "body": "Dokun = uç, yukarı kaydır = Aktif 1, aşağı kaydır = küçül, iki parmak = güçlendirme! Alttaki alanda kaydırmayı dene.", "kind": "controls"},
 	{"title": "Ödü Kopan İnsan", "body": "Bir insanın ne kadar yakınından geçersen o kadar büyük çığlık atar ve o kadar çok puan alırsın. Art arda yakın geçişler kombo yapar.", "kind": "scare"},
 	{"title": "Seviyeler", "body": "Engel geçtikçe mahalle ayaklanır: hız artar, aralıklar daralır, yeni sürprizler gelir.", "kind": "levels"},
@@ -47,6 +48,7 @@ var _stage_t: float = 0.0
 var _sprite_a: TextureRect = null
 var _sprite_b: TextureRect = null
 var _events_box: VBoxContainer = null
+var _argo_btn: Button = null
 var _drag_start_x: float = 0.0
 var _dragging: bool = false
 
@@ -184,6 +186,18 @@ func _build_ui() -> void:
 		txt.text = "[b]%s[/b] %s" % [str(def["name"]), str(def["guide"])]
 		row.add_child(txt)
 
+	# Argo Modu sayfası: modu buradan da açıp kapatır, örnek repliği çalar
+	_argo_btn = Button.new()
+	_argo_btn.name = "ArgoToggle"
+	_argo_btn.visible = false
+	_argo_btn.custom_minimum_size = Vector2(0.0, FOOTER_BTN_HEIGHT)
+	_argo_btn.pressed.connect(func() -> void:
+		AudioManager.set_argo_mode(not AudioManager.argo_mode)
+		AudioManager.play_sfx(GameConfig.ARGO_DEMO_SOUND)
+		_refresh_argo_btn()
+	)
+	root_v.add_child(_argo_btn)
+
 	_dots_box = HBoxContainer.new()
 	_dots_box.alignment = BoxContainer.ALIGNMENT_CENTER
 	_dots_box.custom_minimum_size = Vector2(0.0, DOT_BIG)
@@ -268,6 +282,9 @@ func _refresh_page() -> void:
 	_events_box.visible = is_events
 	_body_lbl.visible = not is_events
 	_stage_panel.visible = not is_events
+	_argo_btn.visible = str(p["kind"]) == "argo"
+	if _argo_btn.visible:
+		_refresh_argo_btn()
 	_next_btn.text = "Başla!" if _page_idx >= PAGES.size() - 1 else "İleri"
 
 	_sprite_a.texture = AssetHelper.texture("res://assets/sprites/char_klasik.png", "char_klasik", GameConfig.PLAYER_SPRITE_SIZE)
@@ -276,6 +293,8 @@ func _refresh_page() -> void:
 		_sprite_b.texture = AssetHelper.texture(GameConfig.MISSILE_TEX_PATH, "missile", GameConfig.MISSILE_SIZE)
 	elif kind == "chars":
 		_sprite_b.texture = AssetHelper.texture("res://assets/sprites/char_duktur.png", "char_duktur", GameConfig.PLAYER_SPRITE_SIZE)
+	elif kind == "argo":
+		_sprite_b.texture = AssetHelper.texture("res://assets/sprites/char_dayi.png", "char_duktur", GameConfig.PLAYER_SPRITE_SIZE)
 	elif kind == "multi" or kind == "voice":
 		_sprite_b.texture = AssetHelper.texture("res://assets/sprites/char_halaybasi.png", "char_halaybasi", GameConfig.PLAYER_SPRITE_SIZE)
 	else:
@@ -295,6 +314,11 @@ func _refresh_page() -> void:
 		d_sb.set_corner_radius_all(8)
 		dot.add_theme_stylebox_override("panel", d_sb)
 		_dots_box.add_child(dot)
+
+
+func _refresh_argo_btn() -> void:
+	_argo_btn.text = "Argo modu: " + ("Açık" if AudioManager.argo_mode else "Kapalı")
+	ComicUiHelper.style_bitten_button(_argo_btn, GameConfig.COLOR_GREEN_GO if AudioManager.argo_mode else Color("#E6DACB"), AssetHelper.get_ui_font(), GameConfig.FS_BUTTON, 503)
 
 
 func _finish_guide() -> void:

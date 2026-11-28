@@ -225,12 +225,6 @@ const SAVE_PATH: String = "user://save.cfg"
 const KIRINTI_DAILY_BONUS: int = 25
 ## Dirilme (yalnızca Tek Başına; Günün Mutfağı ve çok oyunculuda yok): kırıntıyla ya da ödüllü reklamla,
 ## maç başına en fazla REVIVE_MAX_PER_RUN kez, skor en az REVIVE_MIN_SCORE ise teklif edilir.
-## Videodan alınan gerçek ses kayıtları: karakter ses tonu (voice_pitch) uygulanmaz, kendi sesiyle çalar.
-## chars/<id>/<klip> — yeni gerçek kayıt eklenince buraya yaz.
-const NATURAL_VOICE_CLIPS: Dictionary = {
-	"diva": ["dokun_4"],
-	"usta": ["dokun_1", "yetenek"],
-}
 
 ## Kıl payı geçişte "lülülü" en fazla bu aralıkla çalar (ses 1.5 sn); arada agucuk çalar.
 const LULULU_COOLDOWN_SEC: float = 4.0
@@ -343,16 +337,14 @@ const SHRINK_TWEEN_SEC: float = 0.15
 const SHRINK_UNGROW_INVULN: float = 0.3
 const DEATH_MUSIC_MAX: float = 6.0
 
+## Argo modu (varsayılan kapalı): kapalıyken küfürler bip'lenir, yazıları yıldızlanır.
+const ARGO_MODE_SETTING_SUB: String = "Kapalıyken küfürler bip'lenir, yazılar yıldızlanır"
+## Ayarlarda ve rehberde mod değişince çalınan örnek (bip'li sürümü var)
+const ARGO_DEMO_SOUND: String = "res://assets/sounds/ortak/kufur_10.ogg"
+
+## Kalıplarda (VoiceLines.CENSOR_PATTERNS) olmayan ek kelimeler; geri kalanı kalıplar baş harfi koruyarak yıldızlar.
 const CENSOR_MAP: Dictionary = {
-	"amk": "a**",
-	"piçiz": "p****",
-	"piç": "p**",
-	"gahpe": "g****",
-	"kahpe": "k****",
 	"oçuz": "o***",
-	"oç": "o*",
-	"göt": "g**",
-	"sik": "s**",
 }
 
 const LEVEL_SUBTITLES: Array[String] = [
@@ -752,7 +744,8 @@ static func time_for_distance(dist: float) -> float:
 	return t_max + (dist - accel_dist) / MAX_SPEED
 
 
-## Argo sansürü açıksa metindeki argo kelimeleri ilk harfi kalacak şekilde yıldızlar.
+## Argo modu kapalıysa metindeki küfürleri ilk harfi kalacak şekilde yıldızlar
+## (CENSOR_MAP + seslerde bip'lenen VoiceLines.CENSOR_PATTERNS).
 static func censor(text: String) -> String:
 	if not AudioManager.is_censor_enabled:
 		return text
@@ -762,7 +755,19 @@ static func censor(text: String) -> String:
 		var rx: RegEx = RegEx.new()
 		rx.compile("(?i)\\b" + word_key + "\\b")
 		out = rx.sub(out, rep, true)
-	return out
+	if _censor_rx == null:
+		_censor_rx = RegEx.new()
+		_censor_rx.compile("(?<!\\p{L})(?:" + "|".join(VoiceLines.CENSOR_PATTERNS) + ")(?!\\p{L})")
+	var res: String = ""
+	var last: int = 0
+	for m: RegExMatch in _censor_rx.search_all(out):
+		var word: String = m.get_string()
+		res += out.substr(last, m.get_start() - last) + word.left(1) + "*".repeat(word.length() - 1)
+		last = m.get_end()
+	return res + out.substr(last)
+
+
+static var _censor_rx: RegEx = null
 
 
 # Ağ güvenliği

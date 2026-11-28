@@ -772,6 +772,8 @@ func _execute_ability(slot: int = 1) -> void:
 		var tw: Tween = create_tween()
 		tw.tween_property(self, "scale", Vector2(target_scale, target_scale), GameConfig.SHRINK_TWEEN_SEC)
 		AudioManager.play_sfx("res://assets/sounds/kucul.ogg")
+		if is_local_player:
+			AudioManager.play_character_voice(char_id, "kucul") # chars/<id>/kucul.ogg yoksa sessiz
 		return
 
 	var sk1: Dictionary = CharacterData.get_skill(char_id, "aktif1")

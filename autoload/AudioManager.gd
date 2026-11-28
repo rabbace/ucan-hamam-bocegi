@@ -6,7 +6,10 @@ const SFX_POOL_SIZE: int = 8
 
 var is_muted: bool = false
 var is_vibration_enabled: bool = true
-var is_censor_enabled: bool = false
+## Argo modu: açıkken küfürler serbest; kapalıyken (varsayılan) sesler bip'li, yazılar yıldızlı.
+var argo_mode: bool = false
+## = not argo_mode (GameConfig.censor ve ses seçimi bunu okur)
+var is_censor_enabled: bool = true
 var guide_seen: bool = false
 var _seen_tips: Dictionary = {}
 var control_scheme: String = "swipe" # "swipe" | "buttons"
@@ -151,21 +154,21 @@ func get_mic_record() -> AudioEffectRecord:
 	return AudioServer.get_bus_effect(idx, 1) as AudioEffectRecord
 
 
-## 9.6: Karakter sesini Voice bus üzerinden karakterin pitch değeriyle çalar.
+## 9.6: Karakter sesini (chars/<id>/<klip>) Voice bus üzerinden çalar; argo modu kapalıysa bip'li sürüm.
 func play_character_voice(char_id: String, clip_name: String) -> void:
 	if is_muted or voice_volume <= 0.01:
 		return
 	var stream: AudioStream = null
 	for ext: String in [".ogg", ".wav"]:
 		var path: String = "res://assets/sounds/chars/%s/%s%s" % [char_id, clip_name, ext]
-		stream = _get_cached_sound(path)
+		stream = _get_cached_sound(voice_path(path))
 		if stream != null:
 			break
 	if stream == null:
 		return
+	# Karakter klasöründeki kayıtların hepsi karakterin kendi sesi (ElevenLabs ya da videodan): ton kaydırılmaz.
 	if _voice_pitch_fx != null:
-		var natural: bool = (GameConfig.NATURAL_VOICE_CLIPS.get(char_id, []) as Array).has(clip_name)
-		_voice_pitch_fx.pitch_scale = 1.0 if natural else CharacterData.get_voice_pitch(char_id)
+		_voice_pitch_fx.pitch_scale = 1.0
 	_voice_player.stream = stream
 	_voice_player.play()
 
@@ -177,7 +180,9 @@ func load_audio_settings() -> void:
 	if err == OK:
 		is_muted = bool(cfg.get_value("audio", "muted", false))
 		is_vibration_enabled = bool(cfg.get_value("audio", "vibration", true))
-		is_censor_enabled = bool(cfg.get_value("audio", "censor", false))
+		# Eski "censor" anahtarı bilerek okunmaz: herkes yeni varsayılanla (Argo modu kapalı) başlar.
+		argo_mode = bool(cfg.get_value("audio", "argo_mode", false))
+		is_censor_enabled = not argo_mode
 		guide_seen = bool(cfg.get_value("guide", "guide_seen", false))
 		_seen_tips = cfg.get_value("guide", "seen_tips", {}) as Dictionary
 		control_scheme = str(cfg.get_value("controls", "scheme", "swipe"))
@@ -228,13 +233,21 @@ func set_voice_volume(vol: float) -> void:
 	cfg.save(GameConfig.SETTINGS_PATH)
 
 
-## Argo sansürünü açıp kapatır ve kaydeder.
-func set_censor_enabled(enabled: bool) -> void:
-	is_censor_enabled = enabled
+## Argo modunu açıp kapatır ve kaydeder (kapalıyken küfürler bip'lenir).
+func set_argo_mode(enabled: bool) -> void:
+	argo_mode = enabled
+	is_censor_enabled = not enabled
 	var cfg: ConfigFile = ConfigFile.new()
 	cfg.load(GameConfig.SETTINGS_PATH)
-	cfg.set_value("audio", "censor", is_censor_enabled)
+	cfg.set_value("audio", "argo_mode", argo_mode)
 	cfg.save(GameConfig.SETTINGS_PATH)
+
+
+## Argo modu kapalıysa sesin bip'li sürümünü döner (yoksa kendisini).
+func voice_path(path: String) -> String:
+	if is_censor_enabled and VoiceLines.BIP.has(path):
+		return str(VoiceLines.BIP[path])
+	return path
 
 
 ## Rehberin görüldüğünü kaydeder.
@@ -447,11 +460,9 @@ func _apply_mute_state() -> void:
 	AudioServer.set_bus_mute(0, is_muted)
 
 
-## Karaktere göre elenme sesini çalar (8.8: kufur.ogg artık çalınmaz).
+## Karaktere göre elenme sesini çalar (CharacterData ölüm havuzundan).
 func play_death_sfx(char_id: String) -> void:
-	if char_id == "diva":
-		var idx: int = _rng.randi_range(1, 3)
-		play_sfx("res://assets/sounds/diva_kufur_%d.wav" % idx, 0.96, 1.05)
+	play_sfx(str(CharacterData.get_random_death_entry(char_id)["sound"]), 0.96, 1.05)
 
 
 ## 8.8: Ölüm müziğini çalar (yerel: tam 6 sn, uzak: ilk 2 sn -10 dB).
@@ -499,18 +510,14 @@ func stop_death_music() -> void:
 
 ## Karaktere göre kazanma sesini çalar (Diva için kadın sesi).
 func play_win_sfx(char_id: String) -> void:
-	if char_id == "diva":
-		var idx: int = _rng.randi_range(1, 2)
-		play_sfx("res://assets/sounds/diva_sevinc_%d.wav" % idx, 0.98, 1.04)
-	else:
-		play_sfx("res://assets/sounds/sevinc_argo.ogg", 0.98, 1.04)
+	play_sfx(str(CharacterData.get_random_win_entry(char_id)["sound"]), 0.98, 1.04)
 
 
 ## Efekt sesini havuzdan çalar (dosya yoksa sessizce geçer).
 func play_sfx(path: String, pitch_min: float = 1.0, pitch_max: float = 1.0) -> void:
 	if is_muted or path.is_empty():
 		return
-	var stream: AudioStream = _get_cached_sound(path)
+	var stream: AudioStream = _get_cached_sound(voice_path(path))
 	if stream == null:
 		return
 
@@ -541,35 +548,10 @@ func stop_music() -> void:
 
 
 func _get_cached_sound(path: String) -> AudioStream:
-	if path.ends_with("kufur.ogg"):
-		var death_pool: Array[String] = [
-			"res://assets/sounds/kufur_1.wav",
-			"res://assets/sounds/kufur_2.wav",
-			"res://assets/sounds/kufur_3.wav",
-			"res://assets/sounds/kufur_4.wav",
-			"res://assets/sounds/kufur_5.wav",
-			"res://assets/sounds/kufur_6.wav",
-			"res://assets/sounds/kufur_7.wav",
-			"res://assets/sounds/kufur_8.wav",
-			"res://assets/sounds/gahpe.wav",
-			"res://assets/sounds/duktur_yok_mu.ogg",
-		]
-		var pool_path: String = death_pool[_rng.randi_range(0, death_pool.size() - 1)]
-		var pool_stream: AudioStream = AssetHelper.sound(pool_path)
-		if pool_stream != null:
-			return pool_stream
-	if path.ends_with("sevinc_argo.ogg"):
-		var win_pool: Array[String] = [
-			"res://assets/sounds/sevinc_1.wav",
-			"res://assets/sounds/sevinc_2.wav",
-			"res://assets/sounds/sevinc_3.wav",
-			"res://assets/sounds/sevinc_4.wav",
-			"res://assets/sounds/makara_1.wav",
-			"res://assets/sounds/makara_2.wav",
-			"res://assets/sounds/ocuz_abi.ogg",
-		]
-		var pool_path: String = win_pool[_rng.randi_range(0, win_pool.size() - 1)]
-		var pool_stream: AudioStream = AssetHelper.sound(pool_path)
+	# Eski genel yollar: ölüm/kazanma havuzundan rastgele (argo modu kapalıysa bip'li)
+	if path.ends_with("kufur.ogg") or path.ends_with("sevinc_argo.ogg"):
+		var entry: Dictionary = CharacterData.get_random_death_entry("klasik") if path.ends_with("kufur.ogg") else CharacterData.get_random_win_entry("klasik")
+		var pool_stream: AudioStream = AssetHelper.sound(voice_path(str(entry["sound"])))
 		if pool_stream != null:
 			return pool_stream
 	if path.ends_with("kufur.ogg") and AssetHelper.sound(path) == null and AssetHelper.sound(path.replace(".ogg", ".wav")) == null:
