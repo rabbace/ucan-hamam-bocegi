@@ -259,15 +259,39 @@ const REVIVE_INVULN_SEC: float = 3.0
 const REVIVE_BEHIND_PX: float = 60.0
 const KIRINTI_RANK_BONUS: Array[int] = [30, 20, 12, 6, 3]
 const SKIN_COST: int = 600
-const PRODUCT_IDS: Array[String] = ["paket_bocekler", "kirinti_kesesi_kucuk", "kirinti_kesesi_buyuk", "reklamsiz"]
+## Google Play ürün kimlikleri (Play Console > Para kazanma > Uygulama içi ürünler'de AYNI kimliklerle açılmalı).
+## Gerçek parayla yalnızca Kırıntı kesesi ve Reklamsız satılır; böcek ve kostüm her zaman Kırıntıyla alınır.
+const PRODUCT_IDS: Array[String] = ["kirinti_kesesi_kucuk", "kirinti_kesesi_orta", "kirinti_kesesi_buyuk", "reklamsiz"]
+## Tekrar alınabilen (tüketilen) ürünler ve verdikleri Kırıntı
+const CONSUMABLE_KIRINTI: Dictionary = {"kirinti_kesesi_kucuk": 1500, "kirinti_kesesi_orta": 4000, "kirinti_kesesi_buyuk": 10000}
+## Pazar'daki paket satırları: kimlik, başlık, alt yazı
+const STORE_PACKS: Array[Array] = [
+	["kirinti_kesesi_kucuk", "Küçük Kırıntı Kesesi", "+1.500 Kırıntı · 3 kostüm eder"],
+	["kirinti_kesesi_orta", "Orta Kırıntı Kesesi", "+4.000 Kırıntı · bir böcek ve fazlası"],
+	["kirinti_kesesi_buyuk", "Büyük Kırıntı Kesesi", "+10.000 Kırıntı · en avantajlısı"],
+	["reklamsiz", "Reklamsız", "Maç arası reklamlar kalkar (ödüllü reklamlar isteğe bağlı kalır)"],
+]
+const STORE_RECONNECT_SEC: float = 20.0
 const SHARE_SITE_URL: String = "https://aykut.github.io/hamam-bocegi"
 const ANDROID_PACKAGE_NAME: String = "com.aykut.ucanhamambocegi"
 const SHARE_TEXT_KING: String = "Mahallenin Kralı oldum! {n} kişiyi sandalyeye çıkardım. Sıra sende: {link}"
 const SHARE_TEXT_SOLO: String = "Uçan Hamam Böceği'nde {skor} puan yaptım! Sen kaç geçersin? {link}"
-# Yayından önce gerçek AdMob kimlikleriyle doldur (şu an Google test kimlikleri)
+# --- AdMob ---
+# Gerçek kimlikler AdMob panelinden alınıp BURAYA yazılır. App ID ayrıca project.godot'taki
+# admob/general/android/app_id ayarına da yazılmalı (manifest oradan üretilir).
+# Gerçek birim kimliği boşken yayın sürümünde reklam yüklenmez (ödüllü butonlar gizlenir);
+# debug sürümde her zaman Google test kimlikleri kullanılır (kendi reklamına tıklamak hesabı kapattırır).
 const ADMOB_APP_ID: String = "ca-app-pub-3940256099942544~3347511713"
-const REWARDED_ID: String = "ca-app-pub-3940256099942544/5224354917"
-const INTERSTITIAL_ID: String = "ca-app-pub-3940256099942544/1033173712"
+const REWARDED_ID: String = ""
+const INTERSTITIAL_ID: String = ""
+const TEST_REWARDED_ID: String = "ca-app-pub-3940256099942544/5224354917"
+const TEST_INTERSTITIAL_ID: String = "ca-app-pub-3940256099942544/1033173712"
+## Reklam içerik sınırı (13+ kitle): G, PG, T, MA
+const AD_MAX_CONTENT_RATING: String = "T"
+## Ödüllü reklam henüz yüklenmemişse butona basınca en fazla bu kadar beklenir
+const AD_LOAD_WAIT_SEC: float = 6.0
+## Yükleme başarısızsa yeniden deneme aralığı
+const AD_RETRY_SEC: float = 30.0
 
 const BANNED_NAME_WORDS: Array[String] = ["admin", "server", "mod", "amk", "sik", "göt", "piç"]
 const NET_MAX_CLIENTS: int = 4

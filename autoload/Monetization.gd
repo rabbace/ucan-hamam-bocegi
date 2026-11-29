@@ -5,6 +5,7 @@ extends Node
 signal kirinti_changed(new_amount: int)
 signal purchase_completed(product_id: String, ok: bool, msg: String)
 signal rewarded_ad_finished(success: bool)
+signal store_prices_updated
 
 var kirinti: int = 0
 var unlocked_chars: Array[String] = ["klasik", "diva", "duktur", "halaybasi"]
@@ -26,11 +27,31 @@ const SAVE_PASS: String = "ucan-hamam-bocegi-kirinti-v1"
 var _match_trial_char: String = ""
 ## Görülen en ileri tarih: saat geri alınınca günlük ödül/görev yeniden verilmez.
 var max_seen_date: String = ""
+## Verilmiş Google Play alım jetonları (aynı kese iki kez verilmesin)
+var store_granted_tokens: Array[String] = []
+## Geçiş reklamı sırası geldi; maçtan çıkarken (menü / tekrar dene) gösterilir
+var interstitial_due: bool = false
+
+var _ads: AdService = null
+var _store: StoreService = null
 
 
 func _ready() -> void:
 	load_save()
 	claim_daily_bonus()
+	_ads = AdService.new()
+	_ads.name = "AdService"
+	add_child(_ads)
+	_store = StoreService.new()
+	_store.name = "StoreService"
+	add_child(_store)
+	_store.purchase_finished.connect(func(pid: String, ok: bool, msg: String) -> void:
+		purchase_completed.emit(pid, ok, msg))
+	_store.prices_updated.connect(func() -> void: store_prices_updated.emit())
+	# Eklentiler yalnızca Android'de var; masaüstünde ikisi de hiçbir şey yapmaz
+	if not ad_free_platform():
+		_ads.start()
+	_store.start()
 
 
 ## Şifreli kaydı açar; yoksa eski düz metin kaydı okuyup şifreliye taşır.
@@ -77,6 +98,11 @@ func load_save() -> void:
 	last_daily_date = str(cfg.get_value("eco", "last_daily_date", ""))
 	total_matches = int(cfg.get_value("eco", "total_matches", 0))
 	matches_since_interstitial = int(cfg.get_value("eco", "matches_since_interstitial", 0))
+	store_granted_tokens.clear()
+	var tok: Variant = cfg.get_value("store", "granted_tokens", [])
+	if tok is Array:
+		for t_v: Variant in (tok as Array):
+			store_granted_tokens.append(str(t_v))
 	max_seen_date = str(cfg.get_value("eco", "max_seen_date", last_daily_date))
 	costume_parts = int(cfg.get_value("eco", "costume_parts", 0))
 
@@ -95,6 +121,7 @@ func save_data() -> void:
 	cfg.set_value("eco", "matches_since_interstitial", matches_since_interstitial)
 	cfg.set_value("eco", "max_seen_date", max_seen_date)
 	cfg.set_value("eco", "costume_parts", costume_parts)
+	cfg.set_value("store", "granted_tokens", store_granted_tokens)
 	_save_cfg(cfg)
 
 
@@ -187,10 +214,14 @@ func unlock_skin_with_kirinti(skin_key: String) -> bool:
 	return true
 
 
-## Sahte servisler yalnızca geliştirme sürümünde (editör / debug dışa aktarım) çalışır.
+## Sahte servisler yalnızca geliştirme sürümünde ve gerçek eklenti YOKKEN çalışır (masaüstü editör).
 ## Yayın sürümünde gerçek eklenti yoksa ödül ya da satın alma VERİLMEZ.
-func uses_fake_services() -> bool:
-	return OS.is_debug_build()
+func uses_fake_ads() -> bool:
+	return OS.is_debug_build() and not AdService.plugin_present()
+
+
+func uses_fake_store() -> bool:
+	return OS.is_debug_build() and not StoreService.plugin_present()
 
 
 ## Reklamın hiç gösterilmediği platformlar: Steam / masaüstü yayın sürümü.
@@ -202,67 +233,110 @@ func ad_free_platform() -> bool:
 func is_rewarded_ad_available() -> bool:
 	if ad_free_platform():
 		return false
-	return has_real_admob() or uses_fake_services()
+	if AdService.rewarded_configured():
+		return _ads != null and _ads.initialized
+	return uses_fake_ads()
 
 
 ## Mağaza (uygulama içi satın alma) bu platformda kullanılabilir mi?
 func is_store_available() -> bool:
-	return has_real_billing() or uses_fake_services()
+	return StoreService.plugin_present() or uses_fake_store()
 
 
-## Sahte veya gerçek ödüllü reklam akışı (otomatik açılmaz, sadece kullanıcı basınca).
+## Google Play'den gelen fiyat ("₺49,99"); bilinmiyorsa boş.
+func get_product_price(product_id: String) -> String:
+	return _store.price_of(product_id) if _store != null else ""
+
+
+## Ödüllü reklam (otomatik açılmaz, sadece kullanıcı basınca). on_done(ödül_kazanıldı).
 func show_rewarded_ad(on_done: Callable) -> void:
-	if not is_rewarded_ad_available() or not uses_fake_services():
-		# Gerçek reklam eklentisi bağlanana kadar yayın sürümünde ödül verilmez.
-		rewarded_ad_finished.emit(false)
+	var finish: Callable = func(ok: bool) -> void:
+		rewarded_ad_finished.emit(ok)
 		if on_done.is_valid():
-			on_done.call(false)
+			on_done.call(ok)
+	if not is_rewarded_ad_available():
+		finish.call(false)
+		return
+	if AdService.rewarded_configured():
+		_ads.show_rewarded(finish)
 		return
 	# Geliştirme sürümü sahte servis: kısa bekleme sonrası ödül verir
 	await get_tree().create_timer(1.2).timeout
-	rewarded_ad_finished.emit(true)
-	if on_done.is_valid():
-		on_done.call(true)
+	finish.call(true)
 
 
-## Geçiş reklamı kuralı: ilk 2 maçta yok, reklamsız alındıysa yok, en fazla 3 maçta bir.
+## Maç bitti: geçiş reklamı kuralı. İlk 2 maçta yok, Reklamsız alındıysa yok, en fazla 3 maçta bir.
+## Sırası gelirse interstitial_due açılır; reklam maçtan ÇIKARKEN gösterilir (show_interstitial_if_due).
 func record_match_end_and_check_interstitial() -> bool:
 	total_matches += 1
 	matches_since_interstitial += 1
-	if ad_free or total_matches <= 2 or matches_since_interstitial < 3:
+	if ad_free or ad_free_platform() or total_matches <= 2 or matches_since_interstitial < 3:
 		save_data()
 		return false
 	matches_since_interstitial = 0
+	interstitial_due = true
 	save_data()
 	return true
 
 
-## Sahte veya gerçek mağaza satın alma akışı.
+## Sırası gelmiş geçiş reklamını gösterir; sonra (ya da reklam yoksa hemen) then çağrılır.
+func show_interstitial_if_due(then: Callable) -> void:
+	if not interstitial_due or ad_free or _ads == null or not _ads.interstitial_ready():
+		then.call()
+		return
+	interstitial_due = false
+	_ads.show_interstitial(then)
+
+
+## AB/İngiltere'de oyuncu reklam onayını Ayarlar'dan değiştirebilmeli.
+func privacy_options_required() -> bool:
+	return _ads != null and _ads.privacy_options_required()
+
+
+func show_privacy_options() -> void:
+	if _ads != null:
+		_ads.show_privacy_options()
+
+
+func store_token_granted(token: String) -> bool:
+	return store_granted_tokens.has(token)
+
+
+## Ürünü verir (gerçek mağaza ya da sahte). Dönüş: oyuncuya gösterilecek mesaj.
+func grant_store_product(product_id: String, token: String = "") -> String:
+	var already: bool = not token.is_empty() and store_granted_tokens.has(token)
+	if not token.is_empty() and not already:
+		store_granted_tokens.append(token)
+	var msg: String = ""
+	if GameConfig.CONSUMABLE_KIRINTI.has(product_id):
+		var amt: int = int(GameConfig.CONSUMABLE_KIRINTI[product_id])
+		if not already:
+			kirinti += amt
+			kirinti_changed.emit(kirinti)
+		msg = "+%d Kırıntı eklendi!" % amt
+	elif product_id == "reklamsiz":
+		ad_free = true
+		interstitial_due = false
+		msg = "Geçiş reklamları kaldırıldı!"
+	save_data()
+	return msg
+
+
+## Satın alma: gerçek Google Play ya da (yalnız geliştirmede) sahte kasa.
 func purchase_product(product_id: String) -> void:
-	if not uses_fake_services():
-		# Gerçek mağaza eklentisi (Play Billing / StoreKit / Steam) bağlanana kadar satış kapalı.
+	if StoreService.plugin_present():
+		_store.purchase(product_id)
+		return
+	if not uses_fake_store():
 		purchase_completed.emit(product_id, false, "Mağaza şu an kapalı, birazdan tekrar dene.")
 		return
-	match product_id:
-		"paket_bocekler":
-			for cid: String in CharacterData.ALL_ORDER:
-				if not unlocked_chars.has(cid):
-					unlocked_chars.append(cid)
-			save_data()
-			purchase_completed.emit(product_id, true, "Tüm böcekler açıldı!")
-		"kirinti_kesesi_kucuk":
-			add_kirinti(1500)
-			purchase_completed.emit(product_id, true, "+1500 Kırıntı eklendi!")
-		"kirinti_kesesi_buyuk":
-			add_kirinti(5000)
-			purchase_completed.emit(product_id, true, "+5000 Kırıntı eklendi!")
-		"reklamsiz":
-			ad_free = true
-			save_data()
-			purchase_completed.emit(product_id, true, "Geçiş reklamları kaldırıldı!")
+	purchase_completed.emit(product_id, true, grant_store_product(product_id))
 
 
 func restore_purchases() -> void:
+	if StoreService.plugin_present():
+		_store.restore()
+		return
 	save_data()
 	purchase_completed.emit("restore", true, "Satın alımlar kontrol edildi.")
 
@@ -737,16 +811,6 @@ func has_unfinished_quests() -> bool:
 		if int(q["progress"]) < int(q["goal"]):
 			return true
 	return false
-
-
-# --- Gerçek Android eklenti köprüleri ---
-
-func has_real_admob() -> bool:
-	return Engine.has_singleton("PoingGodotAdMob")
-
-
-func has_real_billing() -> bool:
-	return Engine.has_singleton("GodotGooglePlayBilling")
 
 
 # ---------------------------------------------------------------------------

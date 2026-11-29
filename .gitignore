@@ -17,3 +17,7 @@ chatgpt_referans/
 
 # ElevenLabs uretim betikleri (API anahtari icerir)
 tum_sesleri_uret*.py*
+
+# AdMob iOS ikilileri (iOS dışa aktarımı yok; headless açılışta eklenti kendisi indirir)
+addons/admob/ios/bin/
+addons/admob/downloads/

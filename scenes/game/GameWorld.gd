@@ -759,6 +759,7 @@ func _finish_single_death(cause: String) -> void:
 		"level": current_level,
 	})
 	Monetization.consume_trial()
+	Monetization.record_match_end_and_check_interstitial()
 	var suffix: String = GameConfig.EVENT_GUEST_DEATH_SUFFIX if events_dir.is_guest_active() else ""
 	await get_tree().create_timer(GameConfig.DEATH_PANEL_DELAY).timeout
 	hud.show_death_panel(score, NetworkManager.selected_char_id, cause, earned, suffix)
@@ -1192,6 +1193,9 @@ func _on_results_ready(results: Array) -> void:
 		"level": current_level if _local_survive_sec < 0.0 else 0,
 	})
 	Monetization.consume_trial()
+	# Geçiş reklamı yalnızca bot maçlarında (ağ maçında rövanş oylaması bozulmasın)
+	if NetworkManager.is_offline_bots:
+		Monetization.record_match_end_and_check_interstitial()
 	_record_stats_once()
 	_announce_muhtar_toppled(_winner_from_results(results))
 	hud.show_results_ranking(results, local_uid, NetworkManager.is_room_owner())
@@ -1230,9 +1234,11 @@ func _on_winner_announced(winner_id: int, is_draw: bool) -> void:
 
 
 func _on_retry_requested() -> void:
-	_quick_restart = true
-	NetworkManager.prepare_single_player_seed()
-	get_tree().reload_current_scene()
+	Monetization.show_interstitial_if_due(func() -> void:
+		_quick_restart = true
+		NetworkManager.prepare_single_player_seed()
+		get_tree().reload_current_scene()
+	)
 
 
 ## Ağ yerel oyuncuyu ölü saydı (ör. uzun süre arka planda kaldı): yerelde de öldür.
@@ -1254,7 +1260,9 @@ func _on_menu_requested() -> void:
 	if NetworkManager.is_offline_bots:
 		NetworkManager.leave_game()
 	Monetization.end_match_character()
-	get_tree().change_scene_to_file("res://scenes/ui/MainMenu.tscn")
+	Monetization.show_interstitial_if_due(func() -> void:
+		get_tree().change_scene_to_file("res://scenes/ui/MainMenu.tscn")
+	)
 
 
 ## O8: Tek oyunculuda uygulama arka plana gidince / pencere odağı kaybolunca otomatik duraklat.
@@ -1376,9 +1384,11 @@ func _announce_muhtar_toppled(winner_id: int) -> void:
 
 func _on_same_course_requested() -> void:
 	Monetization.quest_event("same_course")
-	_quick_restart = true
-	NetworkManager.prepare_single_player_seed(timeline.seed_value)
-	get_tree().reload_current_scene()
+	Monetization.show_interstitial_if_due(func() -> void:
+		_quick_restart = true
+		NetworkManager.prepare_single_player_seed(timeline.seed_value)
+		get_tree().reload_current_scene()
+	)
 
 
 ## Yerel oyuncunun Y konumunu 0.1 sn aralıkla kaydeder (yalnızca tek oyunculu).

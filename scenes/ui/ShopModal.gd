@@ -43,6 +43,10 @@ func _ready() -> void:
 	_build_ui()
 	Monetization.kirinti_changed.connect(_on_kirinti_changed)
 	Monetization.purchase_completed.connect(_on_purchase_completed)
+	Monetization.store_prices_updated.connect(func() -> void:
+		if _tab == "paketler":
+			_refresh_list()
+	)
 	get_viewport().size_changed.connect(_relayout)
 	_relayout()
 	_refresh_tabs()
@@ -123,15 +127,7 @@ func _build_ui() -> void:
 		t_btn.text = str(t_pair[1])
 		t_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		t_btn.custom_minimum_size = Vector2(0.0, TAB_HEIGHT)
-		t_btn.pressed.connect(func() -> void:
-			if _tab == t_id:
-				return
-			_tab = t_id
-			_refresh_tabs()
-			_refresh_list()
-			if _list_scroll != null:
-				_list_scroll.scroll_vertical = 0
-		)
+		t_btn.pressed.connect(_open_tab.bind(t_id))
 		tabs_h.add_child(t_btn)
 		_tab_buttons[t_id] = t_btn
 
@@ -220,6 +216,16 @@ static func _fmt_num(val: int) -> String:
 		if cnt % 3 == 0 and i > 0:
 			out = "." + out
 	return ("-" if val < 0 else "") + out
+
+
+func _open_tab(t_id: String) -> void:
+	if _tab == t_id:
+		return
+	_tab = t_id
+	_refresh_tabs()
+	_refresh_list()
+	if _list_scroll != null:
+		_list_scroll.scroll_vertical = 0
 
 
 func _refresh_tabs() -> void:
@@ -325,7 +331,13 @@ func _add_buy_button(box: HBoxContainer, price: int, on_buy: Callable) -> Button
 		b.modulate = Color(1.0, 1.0, 1.0, 0.55)
 	b.pressed.connect(func() -> void:
 		if Monetization.kirinti < price:
-			_show_status("Kırıntın yetmedi, biraz daha uç bakalım. (%s eksik)" % _fmt_num(price - Monetization.kirinti), true)
+			var missing: int = price - Monetization.kirinti
+			if Monetization.is_store_available():
+				# Kırıntı bitti: doğrudan keselere götür
+				_open_tab("paketler")
+				_show_status("%s Kırıntı eksik. Bir kese al, hemen aç." % _fmt_num(missing), true)
+			else:
+				_show_status("Kırıntın yetmedi, biraz daha uç bakalım. (%s eksik)" % _fmt_num(missing), true)
 			return
 		on_buy.call()
 	)
@@ -439,12 +451,7 @@ func _build_pack_rows() -> void:
 		var parts_off: Dictionary = _make_row(COLOR_ROW, null, "Kasa şimdilik kapalı", "Paketler yakında burada olacak. O zamana kadar kırıntılar uçarak toplanıyor.")
 		(parts_off["buttons"] as Control).visible = false
 		return
-	var packs: Array[Array] = [
-		["paket_bocekler", "Böcek Paketi", "Yeni böceklerin hepsi bir arada"],
-		["kirinti_kesesi_kucuk", "Küçük Kırıntı Kesesi", "+1.500 Kırıntı"],
-		["kirinti_kesesi_buyuk", "Büyük Kırıntı Kesesi", "+5.000 Kırıntı"],
-		["reklamsiz", "Reklamsız", "Maç arası reklamlar kalkar"],
-	]
+	var packs: Array[Array] = GameConfig.STORE_PACKS
 	for pk: Array in packs:
 		var p_id: String = str(pk[0])
 		var parts: Dictionary = _make_row(COLOR_ROW, null, str(pk[1]), str(pk[2]))
@@ -454,7 +461,8 @@ func _build_pack_rows() -> void:
 			var ob: Button = _add_row_button(box, "Alındı", GameConfig.COLOR_SAGE)
 			ob.disabled = true
 		else:
-			var btn: Button = _add_row_button(box, "Satın Al", GameConfig.COLOR_GREEN_GO)
+			var price_txt: String = Monetization.get_product_price(p_id)
+			var btn: Button = _add_row_button(box, price_txt if not price_txt.is_empty() else "Satın Al", GameConfig.COLOR_GREEN_GO, BUY_BTN_MIN_W)
 			btn.pressed.connect(func() -> void:
 				_show_status("Kasaya gidiyoruz...")
 				Monetization.purchase_product(p_id)

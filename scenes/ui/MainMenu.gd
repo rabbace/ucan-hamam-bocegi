@@ -2041,6 +2041,13 @@ func _open_settings_modal() -> void:
 			func() -> Array: return ["Aç", true],
 			func() -> void: FriendsUi.open_account(self))
 
+	# AB/İngiltere: reklam onayı sonradan değiştirilebilmeli (UMP)
+	if Monetization.privacy_options_required():
+		_section_label(body, "Gizlilik")
+		_add_setting_row(body, "Reklam gizlilik seçenekleri", "Kişiselleştirilmiş reklam onayını değiştir",
+			func() -> Array: return ["Aç", true],
+			func() -> void: Monetization.show_privacy_options())
+
 	_section_label(body, "Mekan")
 	_build_theme_grid(body)
 
