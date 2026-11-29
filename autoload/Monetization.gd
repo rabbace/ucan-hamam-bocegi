@@ -362,8 +362,15 @@ func get_daily_quests() -> Array[Dictionary]:
 			"progress": int(t.get("progress", 0)),
 			"claimed": bool(t.get("claimed", false)),
 			"char": str(t.get("char", "")),
+			"mode": str(GameConfig.get_daily_task_def(tid).get("mode", "sum")),
 		})
 	return out
+
+
+## Yeni görevlere kalan süre (yerel gece yarısına), saniye.
+func seconds_to_new_quests() -> int:
+	var t: Dictionary = Time.get_time_dict_from_system()
+	return maxi(86400 - (int(t["hour"]) * 3600 + int(t["minute"]) * 60 + int(t["second"])), 0)
 
 
 ## Oyunun bildirdiği görev olayı. YALNIZCA yerel insan oyuncu için çağrılır (botlar ilerletmez).
@@ -482,11 +489,11 @@ func reroll_quest(q_id: String) -> bool:
 	var social_n: int = 0
 	for t: Dictionary in quest_tasks:
 		cur_ids.append(str(t["id"]))
+		var od: Dictionary = GameConfig.get_daily_task_def(str(t["id"]))
+		# Değiştirilen görevin ailesi de yasak: "korkut" yerine yine "korkut" gelmesin
+		other_events.append(GameConfig.daily_task_family(str(od.get("event", ""))))
 		if str(t["id"]) == q_id:
 			continue
-		var od: Dictionary = GameConfig.get_daily_task_def(str(t["id"]))
-		var oev: String = str(od.get("event", ""))
-		other_events.append("play" if oev == "play_char" else oev)
 		if str(od.get("group", "")) == "mp":
 			mp_n += 1
 		elif str(od.get("group", "")) == "social":
@@ -494,8 +501,7 @@ func reroll_quest(q_id: String) -> bool:
 	var candidates: Array[Dictionary] = GameConfig.pick_daily_tasks(quest_date, GameConfig.DAILY_TASKS.size(), cur_ids)
 	for c: Dictionary in candidates:
 		var cd: Dictionary = GameConfig.get_daily_task_def(str(c["id"]))
-		var cev: String = str(cd.get("event", ""))
-		if other_events.has("play" if cev == "play_char" else cev):
+		if other_events.has(GameConfig.daily_task_family(str(cd.get("event", "")))):
 			continue
 		var grp: String = str(cd.get("group", ""))
 		if grp == "mp" and mp_n >= GameConfig.DAILY_TASK_MAX_MP:

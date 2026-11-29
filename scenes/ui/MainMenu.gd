@@ -27,12 +27,15 @@ const POP_SEC: float = 0.24
 const INPUT_BG: Color = Color("#FFFBF4")
 const PANEL_SOFT_BG: Color = Color("#FFF6EA")
 const QUEST_BTN_W: float = 176.0
+const QUEST_CLAIMED_ALPHA: float = 0.6
 const STREAK_CARD_ICON: float = 64.0
 const STREAK_PARTY_ICON: float = 180.0
 const ID_BTN_W: float = 108.0
 const ID_BTN_H: float = 48.0
 const OFFLINE_ALPHA: float = 0.5
 const THEME_THUMB_H: float = 172.0
+## OYNA penceresindeki yatay mekan şeridi
+const THEME_STRIP_ITEM: Vector2 = Vector2(128.0, 124.0)
 const LAST_MODE_TAG: Color = Color("#F2C96B")
 const CARD_SIZE: Vector2 = Vector2(150.0, 172.0)   # CharacterCard küçük boyu
 
@@ -966,8 +969,16 @@ func _build_quests_page(page: Control) -> void:
 	var body: VBoxContainer = _page_shell(page, "GÖREVLER")
 	body.add_child(_build_streak_card())
 	_section_label(body, "Bugünün görevleri")
-	_hint_label(body, "Herkes bugün aynı 3 görevi alır. Arkadaşınla yarış!")
-	for q: Dictionary in Monetization.get_daily_quests():
+	var left: int = Monetization.seconds_to_new_quests()
+	_hint_label(body, "Herkes bugün aynı 3 görevi alır. Yeni görevler %d sa %d dk sonra." % [left / 3600, (left % 3600) / 60])
+	# Alınabilir olanlar üstte, sürenler ortada, alınmışlar en altta
+	var rows: Array[Dictionary] = Monetization.get_daily_quests()
+	var order: Callable = func(q: Dictionary) -> int:
+		if bool(q["claimed"]):
+			return 2
+		return 0 if int(q["progress"]) >= int(q["goal"]) else 1
+	rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(order.call(a)) < int(order.call(b)))
+	for q: Dictionary in rows:
 		body.add_child(_build_quest_row(q))
 	body.add_child(_build_surprise_box())
 
@@ -1325,6 +1336,7 @@ func _build_menu_links(body: VBoxContainer, root: Control) -> void:
 	body.add_child(grid)
 	var items: Array[Array] = [
 		["settings", "gear", "Ayarlar", _open_settings_modal],
+		["theme", "home", "Mekan", _open_theme_modal],
 		["album", "album", "Albüm", _open_album],
 		["guide", "guide", "Nasıl Oynanır", _open_guide],
 		["credits", "credits", "Emeği Geçenler", _open_credits],
@@ -1386,6 +1398,7 @@ func _open_mode_sheet() -> void:
 	var body: VBoxContainer = m["body"] as VBoxContainer
 	var last: String = last_mode()
 
+	_build_theme_strip(body)
 	var solo_card: PanelContainer = _mode_card(root, "solo", "Tek Başına", "Mutfak senin, terlikler senin. Hemen uç.", last == "solo" or last == "daily", _on_solo_pressed)
 	var daily: Button = _modal_button("Günün Mutfağı · bugün herkes aynı parkurda", GameConfig.COLOR_DUST_BLUE, 56.0, GameConfig.FS_SMALL)
 	daily.name = "Mode_daily"
@@ -2046,48 +2059,97 @@ func _build_theme_grid(parent: Control) -> void:
 	_bg_thumbs.clear()
 
 	for theme: Dictionary in GameConfig.BG_THEMES:
-		var tid: String = str(theme["id"])
-		var item: Button = Button.new()
-		item.name = "Theme_%s" % tid
-		item.focus_mode = Control.FOCUS_NONE
-		item.custom_minimum_size = Vector2(0.0, THEME_THUMB_H)
+		var item: Button = _make_theme_item(theme, THEME_THUMB_H)
 		item.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		grid.add_child(item)
-
-		var v: VBoxContainer = VBoxContainer.new()
-		v.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		v.offset_left = 6.0
-		v.offset_top = 6.0
-		v.offset_right = -6.0
-		v.offset_bottom = -4.0
-		v.add_theme_constant_override("separation", 2)
-		item.add_child(v)
-
-		var tex: TextureRect = TextureRect.new()
-		tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		tex.texture = AssetHelper.texture(str(theme["path"]), str(theme["kind"]), GameConfig.BG_SIZE)
-		tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		tex.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		v.add_child(tex)
-
-		var lbl: Label = Label.new()
-		lbl.text = str(theme["name"])
-		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		lbl.custom_minimum_size = Vector2(0.0, 48.0)
-		ComicUiHelper.style_label(lbl, GameConfig.FS_TINY, GameConfig.COLOR_DARK_TEXT, false)
-		v.add_child(lbl)
-
-		item.pressed.connect(func() -> void:
-			NetworkManager.save_selected_bg(tid)
-			_refresh_theme_grid()
-		)
-		_bg_thumbs[tid] = item
 	_refresh_theme_grid()
+
+
+## OYNA penceresi için yatay kaydırılan mekan şeridi (tek dokunuşla seçilir).
+func _build_theme_strip(parent: Control) -> void:
+	var head: Label = _section_label(parent, "Mekan: %s" % str(GameConfig.get_bg_theme(NetworkManager.selected_bg_id)["name"]))
+	head.name = "ThemeStripTitle"
+	var scroll: ScrollContainer = ScrollContainer.new()
+	scroll.name = "ThemeStrip"
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.custom_minimum_size = Vector2(0.0, THEME_STRIP_ITEM.y)
+	parent.add_child(scroll)
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override("separation", GameConfig.SP_XS)
+	scroll.add_child(row)
+	_bg_thumbs.clear()
+	var sel_item: Button = null
+	for theme: Dictionary in GameConfig.BG_THEMES:
+		var item: Button = _make_theme_item(theme, THEME_STRIP_ITEM.y, head)
+		item.custom_minimum_size.x = THEME_STRIP_ITEM.x
+		row.add_child(item)
+		if str(theme["id"]) == NetworkManager.selected_bg_id:
+			sel_item = item
+	ComicUiHelper.enable_touch_scroll(scroll)
+	_refresh_theme_grid()
+	# Seçili mekan görünür olsun
+	if sel_item != null:
+		var target: Button = sel_item
+		scroll.ready.connect(func() -> void:
+			await get_tree().process_frame
+			if is_instance_valid(target) and is_instance_valid(scroll):
+				scroll.ensure_control_visible(target)
+		, CONNECT_ONE_SHOT)
+
+
+## Tek mekan kutusu: küçük resim + ad. title_lbl verilirse seçimde "Mekan: ..." güncellenir.
+func _make_theme_item(theme: Dictionary, thumb_h: float, title_lbl: Label = null) -> Button:
+	var tid: String = str(theme["id"])
+	var item: Button = Button.new()
+	item.name = "Theme_%s" % tid
+	item.focus_mode = Control.FOCUS_NONE
+	item.custom_minimum_size = Vector2(0.0, thumb_h)
+
+	var v: VBoxContainer = VBoxContainer.new()
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	v.offset_left = 6.0
+	v.offset_top = 6.0
+	v.offset_right = -6.0
+	v.offset_bottom = -4.0
+	v.add_theme_constant_override("separation", 2)
+	item.add_child(v)
+
+	var tex: TextureRect = TextureRect.new()
+	tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tex.texture = AssetHelper.texture(str(theme["path"]), str(theme["kind"]), GameConfig.BG_SIZE)
+	tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	tex.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	v.add_child(tex)
+
+	var lbl: Label = Label.new()
+	lbl.text = str(theme["name"])
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	lbl.custom_minimum_size = Vector2(0.0, 48.0)
+	ComicUiHelper.style_label(lbl, GameConfig.FS_TINY, GameConfig.COLOR_DARK_TEXT, false)
+	v.add_child(lbl)
+
+	item.pressed.connect(func() -> void:
+		NetworkManager.save_selected_bg(tid)
+		_refresh_theme_grid()
+		if title_lbl != null and is_instance_valid(title_lbl):
+			title_lbl.text = "Mekan: %s" % str(theme["name"])
+	)
+	_bg_thumbs[tid] = item
+	return item
+
+
+## MENÜ'den doğrudan mekan seçimi.
+func _open_theme_modal() -> void:
+	var m: Dictionary = ComicUiHelper.build_modal(self, "MEKAN SEÇ", GameConfig.COLOR_CREAM, 0.0, true)
+	(m["root"] as Control).name = "ModalTheme"
+	_build_theme_grid(m["body"] as VBoxContainer)
+	_add_close_button(m, "Tamam")
 
 
 func _refresh_theme_grid() -> void:
@@ -2293,6 +2355,8 @@ func _build_quest_row(q: Dictionary) -> PanelContainer:
 	var card: PanelContainer = PanelContainer.new()
 	card.name = "Quest_%s" % q_id
 	ComicUiHelper.style_bitten_panel(card, PANEL_SOFT_BG, 750, GameConfig.SP_M)
+	if claimed:
+		card.modulate = Color(1.0, 1.0, 1.0, QUEST_CLAIMED_ALPHA)
 
 	var row: HBoxContainer = HBoxContainer.new()
 	row.add_theme_constant_override("separation", GameConfig.SP_M)
@@ -2336,7 +2400,14 @@ func _build_quest_row(q: Dictionary) -> PanelContainer:
 	bar_row.add_child(count_lbl)
 
 	var reward_lbl: Label = Label.new()
-	reward_lbl.text = "Ödül: %d Kırıntı" % int(q["reward"])
+	reward_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if claimed:
+		reward_lbl.text = "Ödül alındı: %d Kırıntı. Yarın yeni görev." % int(q["reward"])
+	elif str(q.get("mode", "sum")) == "match" and not done:
+		# Bu görevler maçlar arasında toplanmaz: çubuk en iyi maçı gösterir
+		reward_lbl.text = "En iyi maçın sayılır · Ödül: %d Kırıntı" % int(q["reward"])
+	else:
+		reward_lbl.text = "Ödül: %d Kırıntı" % int(q["reward"])
 	ComicUiHelper.style_label(reward_lbl, GameConfig.FS_SMALL, GameConfig.COLOR_BROWN, false)
 	info.add_child(reward_lbl)
 

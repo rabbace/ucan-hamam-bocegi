@@ -565,3 +565,10 @@ Her büyük adımdan sonra geriye dönülebilmesi için `#` ile numaralandırıl
 - **Hızlı yeniden başlama:** Tekrar Dene / Aynı Parkur sonrası geri sayım "1, UÇ!" (0,45 sn adım, ~0,9 sn).
 - **Paylaş:** Projede hiç olmayan "GodotShare" eklentisi bekleniyordu, telefonda Paylaş yalnız yazıyı panoya kopyalıyordu. `core/ShareHelper.gd`: eklentisiz, Godot `AndroidRuntime` + `JavaClassWrapper` ile androidx `ShareCompat` paylaş penceresi; resim Godot'un hazır FileProvider'ından (`<paket>.fileprovider/filesRoot/`). Skor kartı, Ölüm Karesi, oda daveti ve arkadaş daveti buna bağlandı; açılamazsa eskisi gibi panoya kopyalar. **Telefonda denenmedi.**
 - **Ölüm Karesi:** Kart her seferinde yeniden kaydedilir (eskiden dosya varsa önceki maçın karesi paylaşılıyordu); kart balonundaki replik Argo modu kapalıyken sansürlenir.
+
+## #56 — Görev tutarlılığı, kolay mekan seçimi, kompakt Terlik At
+- **Tarih:** 2026-11-29
+- **Dosyalar:** `data/GameConfig.gd`, `autoload/Monetization.gd`, `scenes/ui/MainMenu.gd`, `scenes/ui/Hud.gd`
+- **Görevler:** Kayıt/okuma, gün değişimi ve alma mantığı test edildi, doğru. Tutarsız görünen yerler düzeltildi: `DAILY_TASK_EVENT_FAMILY` (yakın kaçış + kombo, maç + karakterle maç tek aile) ile aynı gün benzer iki görev çıkmaz; "Değiştir (reklam)" artık değiştirilen görevin ailesinden görev vermez (84 denemede 0 hata). Görev sayfası: alınabilirler üstte, alınmışlar soluk ve en altta ("Ödül alındı… Yarın yeni görev."), başlıkta yeni görevlere kalan süre, "Bir maçta…" görevlerinde "En iyi maçın sayılır" notu.
+- **Mekan:** OYNA penceresinin en üstünde yatay kaydırılan mekan şeridi (tek dokunuş, seçili olan görünür kaydırılır, başlık "Mekan: …"). MENÜ'ye "Mekan" kısayolu. Ayarlar'daki ızgara yerinde.
+- **Terlik At (izleyici):** Boydan boya kırmızı şerit yerine sağ kenarda soluk ince ray + 84 px yuvarlak düğme. Dokun = o hizaya atar; sürükle = düğme kayar, ekran boyunca nişan çizgisi, bırakınca atar. Çift olay (dokunuş + fare taklidi) tek atış.

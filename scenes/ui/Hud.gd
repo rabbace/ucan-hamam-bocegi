@@ -85,6 +85,10 @@ const TARGET_PANEL_MAX_W: float = 600.0
 const RESULTS_ROW_H: float = 108.0
 const AUNT_PANEL_SIZE: Vector2 = Vector2(310.0, 110.0)
 const GHOST_STRIP_W: float = 88.0
+## Hayalet terlik: ince ray üstünde kayan yuvarlak düğme (dokun = o hizaya at, sürükle-bırak = nişan)
+const GHOST_KNOB_SIZE: float = 84.0
+const GHOST_RAIL_W: float = 6.0
+const GHOST_AIM_H: float = 3.0
 const HUD_ANIM_SEC: float = 0.2
 const HUD_PANEL_BG: Color = Color(0.965, 0.937, 0.894, 0.84)   # yarı saydam krem
 const HUD_BAR_BG: Color = Color(0.141, 0.086, 0.055, 0.70)     # çubuk koyu zemini
@@ -159,6 +163,11 @@ var _aunt_panel: PanelContainer = null
 var _ghost_strip: Panel = null
 var _ghost_cd_remaining: float = 0.0
 var _ghost_label: Label = null
+var _ghost_knob: Panel = null
+var _ghost_rail: ColorRect = null
+var _ghost_aim: ColorRect = null
+var _ghost_knob_ratio: float = 0.5
+var _ghost_dragging: bool = false
 var _awards_label: Label = null
 
 var _death_dim: ColorRect = null
@@ -1069,29 +1078,46 @@ func _build_overlays() -> void:
 	_aunt_panel.add_child(ap_lbl)
 	add_child(_aunt_panel)
 
+	# Hayalet terlik: görünen kısım küçük bir düğme; dokunma alanı sağ kenar boyunca ince bir ray
 	_ghost_strip = Panel.new()
 	_ghost_strip.visible = false
 	_ghost_strip.mouse_filter = Control.MOUSE_FILTER_STOP
+	_ghost_strip.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	_ghost_strip.gui_input.connect(_on_ghost_strip_input)
+	_ghost_rail = ColorRect.new()
+	_ghost_rail.color = Color(GameConfig.COLOR_CREAM, 0.28)
+	_ghost_rail.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_ghost_strip.add_child(_ghost_rail)
+	_ghost_knob = Panel.new()
+	_ghost_knob.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_ghost_knob.size = Vector2(GHOST_KNOB_SIZE, GHOST_KNOB_SIZE)
 	var gs_sb: StyleBoxFlat = StyleBoxFlat.new()
-	gs_sb.bg_color = Color(0.85, 0.38, 0.35, 0.55)
+	gs_sb.bg_color = Color(0.85, 0.38, 0.35, 0.92)
 	gs_sb.border_color = GameConfig.COLOR_INK
 	gs_sb.set_border_width_all(3)
-	gs_sb.set_corner_radius_all(18)
-	_ghost_strip.add_theme_stylebox_override("panel", gs_sb)
-	_ghost_strip.gui_input.connect(_on_ghost_strip_input)
+	gs_sb.set_corner_radius_all(int(GHOST_KNOB_SIZE * 0.5))
+	_ghost_knob.add_theme_stylebox_override("panel", gs_sb)
+	_ghost_strip.add_child(_ghost_knob)
 	_ghost_label = Label.new()
-	_ghost_label.text = "Terlik\nAt!"
+	_ghost_label.text = "Terlik
+At!"
 	_ghost_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_ghost_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_ghost_label.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_ghost_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ghost_label.add_theme_font_override("font", AssetHelper.get_title_font())
-	_ghost_label.add_theme_font_size_override("font_size", GameConfig.FS_SMALL)
+	_ghost_label.add_theme_font_size_override("font_size", GameConfig.FS_TINY)
+	_ghost_label.add_theme_constant_override("line_spacing", -6)
 	_ghost_label.add_theme_color_override("font_color", GameConfig.COLOR_CREAM)
 	_ghost_label.add_theme_color_override("font_outline_color", GameConfig.COLOR_INK)
 	_ghost_label.add_theme_constant_override("outline_size", 5)
-	_ghost_strip.add_child(_ghost_label)
+	_ghost_knob.add_child(_ghost_label)
 	add_child(_ghost_strip)
+	_ghost_aim = ColorRect.new()
+	_ghost_aim.visible = false
+	_ghost_aim.color = Color(GameConfig.COLOR_CREAM, 0.45)
+	_ghost_aim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_ghost_aim)
 
 	_awards_label = Label.new()
 	_awards_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1293,6 +1319,9 @@ func _relayout_hud() -> void:
 	var ghost_top: float = _notice_stack.position.y + 60.0
 	_ghost_strip.position = Vector2(right_x - GHOST_STRIP_W, ghost_top)
 	_ghost_strip.size = Vector2(GHOST_STRIP_W, maxf(200.0, strip_top - GameConfig.SP_L - ghost_top))
+	_ghost_rail.size = Vector2(GHOST_RAIL_W, _ghost_strip.size.y)
+	_ghost_rail.position = Vector2((GHOST_STRIP_W - GHOST_RAIL_W) * 0.5, 0.0)
+	_place_ghost_knob()
 
 	if _target_panel.visible:
 		_layout_target_picker()
@@ -1848,16 +1877,54 @@ func show_aunt_popup() -> void:
 
 
 func _on_ghost_strip_input(event: InputEvent) -> void:
-	if _ghost_cd_remaining > 0.0:
+	# Dokunmatikte fare taklidi de gelebilir: bırakmada yalnızca ilk olay atar (_ghost_dragging söner)
+	var local_y: float = -1.0
+	var is_press: bool = false
+	var is_release: bool = false
+	if event is InputEventMouseButton and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+		local_y = (event as InputEventMouseButton).position.y
+		is_press = event.pressed
+		is_release = not event.pressed
+	elif event is InputEventScreenTouch:
+		local_y = (event as InputEventScreenTouch).position.y
+		is_press = event.pressed
+		is_release = not event.pressed
+	elif event is InputEventMouseMotion and _ghost_dragging:
+		local_y = (event as InputEventMouseMotion).position.y
+	elif event is InputEventScreenDrag and _ghost_dragging:
+		local_y = (event as InputEventScreenDrag).position.y
+	if local_y < 0.0 and not is_release:
 		return
-	var pressed_pos_y: float = -1.0
-	if event is InputEventMouseButton and event.pressed:
-		pressed_pos_y = _ghost_strip.position.y + (event as InputEventMouseButton).position.y
-	elif event is InputEventScreenTouch and event.pressed:
-		pressed_pos_y = _ghost_strip.position.y + (event as InputEventScreenTouch).position.y
-	if pressed_pos_y > 0.0:
-		_ghost_cd_remaining = GameConfig.GHOST_SLIPPER_COOLDOWN
-		ghost_slipper_requested.emit(pressed_pos_y)
+	if is_press:
+		_ghost_dragging = true
+	if _ghost_dragging and local_y >= 0.0:
+		_set_ghost_knob_y(local_y)
+	if is_release and _ghost_dragging:
+		_ghost_dragging = false
+		_ghost_aim.visible = false
+		if _ghost_cd_remaining <= 0.0:
+			_ghost_cd_remaining = GameConfig.GHOST_SLIPPER_COOLDOWN
+			_ghost_label.text = "Bekle
+%ds" % ceili(_ghost_cd_remaining)
+			ghost_slipper_requested.emit(_ghost_strip.position.y + _ghost_knob.position.y + GHOST_KNOB_SIZE * 0.5)
+
+
+## Düğmeyi raydaki dokunma yüksekliğine taşır (merkezi parmakta) ve nişan çizgisini gösterir.
+func _set_ghost_knob_y(local_y: float) -> void:
+	var span: float = maxf(_ghost_strip.size.y - GHOST_KNOB_SIZE, 1.0)
+	_ghost_knob_ratio = clampf((local_y - GHOST_KNOB_SIZE * 0.5) / span, 0.0, 1.0)
+	_place_ghost_knob()
+	_ghost_aim.visible = _ghost_dragging
+
+
+func _place_ghost_knob() -> void:
+	if _ghost_knob == null:
+		return
+	var span: float = maxf(_ghost_strip.size.y - GHOST_KNOB_SIZE, 0.0)
+	_ghost_knob.position = Vector2((GHOST_STRIP_W - GHOST_KNOB_SIZE) * 0.5, span * _ghost_knob_ratio)
+	var cy: float = _ghost_strip.position.y + _ghost_knob.position.y + GHOST_KNOB_SIZE * 0.5
+	_ghost_aim.size = Vector2(maxf(_ghost_strip.position.x, 0.0), GHOST_AIM_H)
+	_ghost_aim.position = Vector2(0.0, cy - GHOST_AIM_H * 0.5)
 
 
 ## Maç sonu ödül kartlarını WinnerPanel içinde gösterir.
@@ -2275,6 +2342,8 @@ func show_results_ranking(results: Array, local_pid: int, _is_host: bool) -> voi
 	_close_target_picker()
 	if _ghost_strip != null:
 		_ghost_strip.visible = false
+		_ghost_aim.visible = false
+		_ghost_dragging = false
 	if _victory_banner != null and is_instance_valid(_victory_banner):
 		_victory_banner.queue_free()
 	if _finish_lap_btn != null and is_instance_valid(_finish_lap_btn):

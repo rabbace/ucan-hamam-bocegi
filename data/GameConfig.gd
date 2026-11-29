@@ -1013,6 +1013,8 @@ const DAILY_TASK_MAX_MP: int = 1
 const DAILY_TASK_MAX_SOCIAL: int = 1
 ## Günde 1 ödüllü reklamla görev değiştirme
 const DAILY_TASK_REROLLS_PER_DAY: int = 1
+## Oyuncuya "aynı görev" gibi görünen olaylar tek aile sayılır: bir günde ve değiştirmede ikisi birlikte çıkmaz
+const DAILY_TASK_EVENT_FAMILY: Dictionary = {"play_char": "play", "combo": "close"}
 ## HUD görev bildirimi en sık bu aralıkla yenilenir (tamamlanma hemen gösterilir)
 const QUEST_NOTICE_MIN_GAP_SEC: float = 2.0
 const QUEST_NOTICE_LIFE_SEC: float = 2.2
@@ -1083,6 +1085,11 @@ static func daily_task_seed(date_str: String) -> int:
 	return digits * DAILY_TASK_SEED_MUL + DAILY_TASK_SEED_ADD
 
 
+## Görev olayının ailesi (ör. yakın kaçış ve kombo aynı aile).
+static func daily_task_family(event: String) -> String:
+	return str(DAILY_TASK_EVENT_FAMILY.get(event, event))
+
+
 static func get_daily_task_def(task_id: String) -> Dictionary:
 	for d: Dictionary in DAILY_TASKS:
 		if str(d["id"]) == task_id:
@@ -1120,9 +1127,7 @@ static func pick_daily_tasks(date_str: String, count: int = DAILY_TASK_COUNT, ex
 		var tid: String = str(d["id"])
 		if exclude.has(tid):
 			continue
-		var ev: String = str(d["event"])
-		if ev == "play_char":
-			ev = "play"
+		var ev: String = daily_task_family(str(d["event"]))
 		if used_events.has(ev):
 			continue
 		var grp: String = str(d.get("group", ""))
