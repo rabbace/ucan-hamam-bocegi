@@ -5,6 +5,11 @@ extends Control
 ## Görünür alanda ortalanır; mini sahne panel genişliğine göre ölçeklenir.
 
 signal closed
+## "Tanıtım turunu tekrar oynat" düğmesine basıldı (rehber kapanır)
+signal tour_requested
+
+## true: altta tanıtım turunu yeniden başlatan düğme görünür (eklemeden önce ayarlanır)
+var show_tour_button: bool = false
 
 const STAGE_BASE: Vector2 = Vector2(540.0, 220.0)
 const SPRITE_SIZE: float = 96.0
@@ -230,6 +235,18 @@ func _build_ui() -> void:
 			_refresh_page()
 	)
 	btn_h.add_child(_next_btn)
+
+	if show_tour_button:
+		var tour_btn: Button = Button.new()
+		tour_btn.name = "TourReplay"
+		tour_btn.text = "Tanıtım turunu tekrar oynat"
+		tour_btn.custom_minimum_size = Vector2(0.0, FOOTER_BTN_HEIGHT * 0.85)
+		ComicUiHelper.style_bitten_button(tour_btn, GameConfig.COLOR_DUST_BLUE, font, GameConfig.FS_SMALL, 504)
+		tour_btn.pressed.connect(func() -> void:
+			tour_requested.emit()
+			_finish_guide()
+		)
+		root_v.add_child(tour_btn)
 
 
 func _relayout() -> void:

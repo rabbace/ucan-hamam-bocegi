@@ -70,6 +70,10 @@ var _local_survive_sec: float = -1.0
 var events_dir: EventDirector = null
 ## Faz 13A: sesli sohbet (yalnızca çok oyunculu, internetsiz bot maçında yok)
 var voice_chat: VoiceChat = null
+## İlk oyun eğitimi (yalnızca Tek Başına / Günün Mutfağı)
+var tutorial: GameTutorial = null
+## Eğitimin ilk adımı: geri sayım bitti, oyuncunun ilk dokunuşu bekleniyor
+var _waiting_first_flap: bool = false
 
 var _shake_remaining: float = 0.0
 var _shake_rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -125,6 +129,12 @@ func _ready() -> void:
 	events_dir.z_index = 15
 	add_child(events_dir)
 	move_child(events_dir, players_layer.get_index() + 1)
+
+	tutorial = GameTutorial.new()
+	tutorial.name = "GameTutorial"
+	tutorial.world = self
+	add_child(tutorial)
+	tutorial.skipped.connect(_on_tutorial_skipped)
 
 	hud.retry_requested.connect(_on_retry_requested)
 	hud.menu_requested.connect(_on_menu_requested)
@@ -195,6 +205,9 @@ func _start_new_run() -> void:
 	timeline.generate(world_seed, NetworkManager.is_multiplayer_match)
 	if events_dir != null:
 		events_dir.reset()
+	if tutorial != null:
+		tutorial.clear()
+	_waiting_first_flap = false
 	match_active = false
 	match_ended = false
 	match_time = 0.0
@@ -358,6 +371,35 @@ func _run_countdown() -> void:
 		return
 	hud.hide_countdown()
 	hud.hide_match_skill_summary()
+	# İlk oyun: dünya durur, oyuncu ilk kez dokununca uçuş başlar
+	if tutorial != null and tutorial.needs_flap_step() and local_player != null:
+		_waiting_first_flap = true
+		tutorial.begin_flap_wait()
+		return
+	_begin_flight()
+
+
+## Eğitim: oyuncu ilk kez dokundu.
+func _on_tutorial_flap() -> void:
+	if not _waiting_first_flap:
+		return
+	_waiting_first_flap = false
+	tutorial.flap_done()
+	_begin_flight()
+	if local_player != null and is_instance_valid(local_player):
+		local_player.flap()
+
+
+## Eğitim: "Eğitimi geç" ile dokunmadan başlanır.
+func _on_tutorial_skipped() -> void:
+	if not _waiting_first_flap:
+		return
+	_waiting_first_flap = false
+	_begin_flight()
+
+
+## Geri sayım (ya da eğitimin ilk dokunuşu) sonrası maçı başlatır.
+func _begin_flight() -> void:
 	hud.set_ability_visible(true)
 	match_active = true
 	if _death_recorder != null and local_player != null:
@@ -406,6 +448,8 @@ func _process(delta: float) -> void:
 	_update_ghost_slippers(delta)
 	_update_bots()
 	_update_previous_run(delta)
+	if tutorial != null:
+		tutorial.tick(delta)
 
 
 func _relayout_for_viewport() -> void:
@@ -421,6 +465,11 @@ func _relayout_for_viewport() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	# Eğitimin ilk adımı: düğmelere değmeyen ilk dokunuş uçuşu başlatır ve kanat çırpar
+	if _waiting_first_flap and event.is_action_pressed("flap"):
+		get_viewport().set_input_as_handled()
+		_on_tutorial_flap()
+		return
 	if GameConfig.DEBUG and event is InputEventKey and event.pressed and not event.echo:
 		var kev: InputEventKey = event as InputEventKey
 		if kev.keycode == KEY_F9:
@@ -557,6 +606,8 @@ func _update_dark_phase() -> void:
 		_tween_dark_modulate(GameConfig.DARK_MODULATE_COLOR)
 		hud.show_phase_banner(GameConfig.DARK_BANNER_TEXT)
 		AudioManager.play_sfx("res://assets/sounds/aydinlat.ogg")
+		if tutorial != null:
+			tutorial.on_dark_phase()
 		if local_player != null:
 			local_player.set_dark_light(true)
 	elif _is_dark_phase and match_time >= end_t:
@@ -658,6 +709,8 @@ func _on_local_player_died(cause: String) -> void:
 		_record_stats_once()
 	combo_count = 0
 	_local_survive_sec = match_time
+	if tutorial != null:
+		tutorial.clear()
 	# Faz 11.3: son kare siyah-beyaz efektten ÖNCE alınır
 	if _death_recorder != null:
 		_death_recorder.capture_death()
@@ -832,7 +885,8 @@ func _update_active_powerups(current_dist: float, delta: float) -> void:
 					local_player.speech_bubble.show_text(str(sig_def.get("quote", "")), 1.6)
 					hud.show_first_time_tip("tip_signature", "İmza ödülün çıktı! Her böceğin kendine özel bir ödülü var.")
 				hud.add_powerup(item_id)
-				hud.show_first_time_tip("tip_powerup", "Güçlendirme aldın! Alttaki yuvarlak tepsiden dokun.")
+				if tutorial == null or not tutorial.on_powerup():
+					hud.show_first_time_tip("tip_powerup", "Güçlendirme aldın! Alttaki yuvarlak tepsiden dokun.")
 				AudioManager.play_sfx("res://assets/sounds/kutu_al.ogg")
 				box.queue_free()
 				continue

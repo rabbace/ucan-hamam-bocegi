@@ -67,7 +67,160 @@ func _run_smoke_test() -> void:
 		await get_tree().process_frame
 	print("Duman testi bitti: GameWorld 8 sn hatasız çalıştı.")
 	await _feature_checks(world)
+	if is_instance_valid(world):
+		world.queue_free()
+		await get_tree().process_frame
+	await _tour_checks(packed)
 	get_tree().quit(0)
+
+
+## #58: tanıtım turu (CoachMarks), menü turu ve ilk oyun eğitimi
+func _tour_checks(game_packed: PackedScene) -> void:
+	var keys: Array[String] = GameConfig.tour_reset_keys()
+	if not keys.has(GameConfig.TOUR_MENU_KEY) or not keys.has(GameConfig.TUT_FLAP_KEY) or not keys.has("event_annem"):
+		push_error("Tur sıfırlama anahtarları eksik")
+
+	# CoachMarks: hedef bulunur, balon ekranda ve hedefle çakışmaz, bulunamayan hedef atlanır
+	var holder: Control = Control.new()
+	holder.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	get_tree().root.add_child(holder)
+	var vis: Rect2 = Rect2(Vector2.ZERO, holder.get_viewport().get_visible_rect().size)
+	var btn: Button = Button.new()
+	btn.position = Vector2(100.0, vis.size.y - 300.0)
+	btn.size = Vector2(200.0, 80.0)
+	holder.add_child(btn)
+	var cm: CoachMarks = CoachMarks.new()
+	get_tree().root.add_child(cm)
+	var results: Array[bool] = []
+	cm.finished.connect(func(c: bool) -> void: results.append(c))
+	var steps: Array[Dictionary] = [
+		{"target": func() -> Control: return btn, "title": "Bir", "text": "Hedefli adım"},
+		{"target": func() -> Control: return null, "title": "İki", "text": "Hedefi olmayan adım atlanmalı"},
+		{"title": "Üç", "text": "Hedefsiz ortada duran adım"},
+	]
+	cm.start(steps)
+	for i: int in range(30):
+		await get_tree().process_frame
+	var br: Rect2 = cm.bubble_rect()
+	if cm.current_index() != 0 or not cm.current_hole().intersects(btn.get_global_rect()):
+		push_error("Spot ışığı hedefi bulamadı")
+	if not vis.grow(1.0).encloses(br) or br.intersects(btn.get_global_rect()) or br.end.y > btn.position.y:
+		push_error("Tur balonu ekrandan taşıyor ya da hedefin üstüne biniyor: %s" % str(br))
+	cm.advance()
+	await get_tree().create_timer(GameConfig.COACH_TARGET_WAIT_SEC + 0.4).timeout
+	if cm.current_index() != 2:
+		push_error("Hedefi bulunamayan tur adımı atlanmadı (adım %d)" % cm.current_index())
+	cm.advance()
+	await get_tree().process_frame
+	if results != [true]:
+		push_error("Tur bitiş sinyali hatalı: %s" % str(results))
+	holder.queue_free()
+	await get_tree().create_timer(GameConfig.COACH_FADE_SEC + 0.1).timeout
+
+	# Menü turu: 8 adımın hepsi gerçek düğümü bulur, sonunda mod penceresi kapalı ve Ana Sayfa'dayız
+	var menu: Control = (load(GameConfig.MENU_SCENE_PATH) as PackedScene).instantiate() as Control
+	menu.set("tour_persist", false)
+	get_tree().root.add_child(menu)
+	for i: int in range(10):
+		await get_tree().process_frame
+	# Ayarlar'da satır var; tur Rehber'deki düğmeyle başlatılır
+	menu.call("_open_settings_modal")
+	await get_tree().process_frame
+	var st_modal: Node = menu.find_child("ModalSettings", true, false)
+	if st_modal == null or not _has_text(st_modal, "Tanıtım turunu tekrar oynat"):
+		push_error("Ayarlar'da 'Tanıtım turunu tekrar oynat' yok")
+	if st_modal != null:
+		st_modal.queue_free()
+	menu.call("_open_guide")
+	await get_tree().process_frame
+	var replay_btn: Button = menu.find_child("TourReplay", true, false) as Button
+	if replay_btn == null:
+		push_error("Rehberde tur düğmesi yok")
+		menu.call("start_tour")
+	else:
+		replay_btn.pressed.emit()
+	await get_tree().process_frame
+	var tour: CoachMarks = menu.get("_tour") as CoachMarks
+	if tour == null:
+		push_error("Menü turu başlamadı")
+	else:
+		var found: int = 0
+		var total: int = tour.step_count()
+		for s: int in range(total):
+			await get_tree().create_timer(0.45).timeout
+			if not is_instance_valid(tour) or tour.current_index() != s:
+				push_error("Menü turu %d. adımda kaydı" % (s + 1))
+				break
+			if tour.current_hole().size.x > 0.0:
+				found += 1
+			else:
+				push_error("Menü turu %d. adımın hedefi bulunamadı" % (s + 1))
+			tour.advance()
+		await get_tree().create_timer(0.4).timeout
+		if bool(menu.call("is_tour_running")) or str(menu.call("current_tab")) != "home":
+			push_error("Menü turu düzgün bitmedi")
+		var sheet: Node = menu.find_child("ModalPlay", true, false)
+		if sheet != null and not sheet.has_meta("_closing"):
+			push_error("Tur bitince mod penceresi açık kaldı")
+		print("Menü turu: %d / %d adımın hedefi bulundu." % [found, total])
+	menu.queue_free()
+	await get_tree().process_frame
+
+	# İlk oyun eğitimi: geri sayımdan sonra dokunma beklenir, kaplama dokunuşu oyuna geçirir
+	GameTutorial.force_enable = true
+	GameTutorial.test_mode = true
+	NetworkManager.is_multiplayer_match = false
+	var gw: GameWorld = game_packed.instantiate() as GameWorld
+	get_tree().root.add_child(gw)
+	await get_tree().create_timer(GameConfig.COUNTDOWN_STEP_SEC * 4.0 + 0.8).timeout
+	if not bool(gw.get("_waiting_first_flap")) or gw.match_active:
+		push_error("Eğitim: ilk dokunuş beklenmiyor")
+	if gw.tutorial.active_hint_key() != GameConfig.TUT_FLAP_KEY:
+		push_error("Eğitim: 'Ekrana dokun' balonu yok")
+	var hint: Node = gw.find_child("CoachHint", true, false)
+	if hint == null or (hint.get_node("CoachRoot") as Control).mouse_filter != Control.MOUSE_FILTER_IGNORE:
+		push_error("Eğitim kaplaması dokunuşu kesiyor")
+	# Ekranın ortasına sol tık: kaplamadan geçip uçuşu başlatmalı
+	var press: InputEventMouseButton = InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.pressed = true
+	press.position = vis.get_center()
+	press.global_position = vis.get_center()
+	Input.parse_input_event(press)
+	var release: InputEventMouseButton = press.duplicate() as InputEventMouseButton
+	release.pressed = false
+	Input.parse_input_event(release)
+	for i: int in range(6):
+		await get_tree().process_frame
+	if not gw.match_active or bool(gw.get("_waiting_first_flap")):
+		push_error("Eğitim: dokunuş uçuşu başlatmadı")
+	# Solak / sağlak: yetenek düğmesi hedefi doğru yarıda
+	var hud_node: CanvasLayer = gw.hud
+	var prev_left: bool = AudioManager.left_handed
+	for lefty: bool in [true, false]:
+		AudioManager.left_handed = lefty
+		hud_node.call("_relayout_hud")
+		var ab: Control = hud_node.call("tutorial_target", "ability") as Control
+		if ab == null or (ab.get_global_rect().get_center().x < vis.size.x * 0.5) != lefty:
+			push_error("Eğitim hedefi el ayarına uymuyor (solak=%s)" % str(lefty))
+	AudioManager.left_handed = prev_left
+	hud_node.call("_relayout_hud")
+	# Ani olay ve güçlendirme ipuçları bir kez çıkar
+	if not gw.tutorial.on_event("annem") or gw.tutorial.active_hint_key() != "event_annem":
+		push_error("Eğitim: ani olay açıklaması çıkmadı")
+	if not gw.tutorial.on_powerup() or gw.tutorial.on_powerup():
+		push_error("Eğitim: güçlendirme ipucu bir kez çıkmalı")
+	# Çok oyunculuda eğitim yok
+	NetworkManager.is_multiplayer_match = true
+	if GameTutorial.enabled_for_match():
+		push_error("Eğitim çok oyunculu maçta açık")
+	NetworkManager.is_multiplayer_match = false
+	gw.queue_free()
+	GameTutorial.force_enable = false
+	GameTutorial.test_mode = false
+	await get_tree().process_frame
+	print("Tanıtım turu kontrolleri bitti.")
 
 
 ## Faz 10 özelliklerini doğrudan çağırarak çalışma zamanı hatası olup olmadığını dener.
@@ -331,7 +484,9 @@ func _faz11c_checks(world: Node) -> void:
 		var prev_start: float = -1.0
 		for w: Dictionary in a.fog_walls:
 			var hy: float = float(w["hole_y"])
-			if hy < GameConfig.GAP_MIN_Y - 0.01 or hy > GameConfig.GAP_MAX_Y + 0.01:
+			var hole_lo: float = GameConfig.GAP_TOP_EDGE_MIN + GameConfig.EVENT_FOG_HOLE * 0.5
+			var hole_hi: float = GameConfig.GAP_BOTTOM_EDGE_MAX - GameConfig.EVENT_FOG_HOLE * 0.5
+			if hy < hole_lo - 0.01 or hy > hole_hi + 0.01:
 				push_error("Sis deliği ekran dışında: %.1f" % hy)
 			if float(w["event_start"]) == prev_start and absf(hy - prev_hole) > GameConfig.EVENT_FOG_MAX_DELTA_Y + 0.01:
 				push_error("Sis delikleri arası fazla dik")

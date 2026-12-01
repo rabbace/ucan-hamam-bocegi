@@ -446,6 +446,26 @@ func set_ability_visible(vis: bool) -> void:
 		_ability2_btn.visible = vis
 
 
+## İlk oyun eğitiminin hedeflediği düğme: "ability", "shrink", "tray", "pause".
+## Solak modunda da gerçek düğümü döndürdüğü için spot ışığı doğru yere düşer.
+func tutorial_target(id: String) -> Control:
+	match id:
+		"ability":
+			return ability_button
+		"shrink":
+			return _ability2_btn
+		"tray":
+			return _powerup_tray
+		"pause":
+			return _pause_btn
+	return null
+
+
+## Ölüm/sonuç paneli açık mı (eğitim ipuçları bu sırada gösterilmez).
+func is_end_panel_open() -> bool:
+	return death_panel.visible or winner_panel.visible or _revive_overlay != null
+
+
 ## Yetenek bekleme göstergesini günceller.
 func update_ability_cooldown(remaining: float, total: float) -> void:
 	ability_button.set_cooldown(remaining, total)

@@ -110,7 +110,11 @@ func _start_event(ev: Dictionary) -> void:
 	var seen_key: String = "event_" + eid
 	if not AudioManager.has_seen_tip(seen_key):
 		AudioManager.mark_tip_seen(seen_key)
-		world.hud.show_event_banner(str(def["name"]).to_upper(), str(def["intro"]), 3.2)
+		# Tek başına: açıklamayı eğitim balonu verir, şerit kısa kalır
+		if world.tutorial != null and world.tutorial.on_event(eid):
+			world.hud.show_event_banner(str(def["name"]).to_upper(), "", 1.6)
+		else:
+			world.hud.show_event_banner(str(def["name"]).to_upper(), str(def["intro"]), 3.2)
 	else:
 		world.hud.show_event_banner(str(def["name"]).to_upper(), "", 1.6)
 	AudioManager.play_sfx(str(GameConfig.EVENT_SFX.get(eid, "")))

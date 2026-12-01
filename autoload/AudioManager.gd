@@ -273,6 +273,16 @@ func mark_tip_seen(key: String) -> void:
 	cfg.save(GameConfig.SETTINGS_PATH)
 
 
+## Verilen ipucu anahtarlarını "görülmedi" yapar (tanıtım turunu yeniden oynatmak için).
+func reset_tips(keys: Array[String]) -> void:
+	for k: String in keys:
+		_seen_tips.erase(k)
+	var cfg: ConfigFile = ConfigFile.new()
+	cfg.load(GameConfig.SETTINGS_PATH)
+	cfg.set_value("guide", "seen_tips", _seen_tips)
+	cfg.save(GameConfig.SETTINGS_PATH)
+
+
 ## Sesi açıp kapatır ve ayarlara kaydeder.
 func set_muted(muted: bool) -> void:
 	is_muted = muted

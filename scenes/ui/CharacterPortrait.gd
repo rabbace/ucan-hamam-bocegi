@@ -92,6 +92,11 @@ func pop_in() -> void:
 	tw.tween_property(self, "scale", Vector2.ONE, 0.13)
 
 
+## Balonsuz konuşma: yalnızca ağız kıpırdar (tanıtım balonunda konuşan böcek).
+func talk(duration: float) -> void:
+	_talk_t = maxf(duration, 0.0)
+
+
 ## Portrenin üstünde konuşma balonu gösterir ve ağzı konuşturur.
 func say(text: String, duration: float = 2.4) -> void:
 	if _bubble == null:

@@ -1869,3 +1869,55 @@ const STORE_CAPTIONS: Array[String] = [
 	"Sesli sohbetle mahalle toplantısı",
 	"Her gün yeni görevler",
 ]
+
+## Etkileşimli tanıtım turu (CoachMarks) ve ilk oyun eğitimi
+const COACH_LAYER: int = 60                     # tur katmanı her şeyin üstünde
+const COACH_DIM_COLOR: Color = Color(0.10, 0.06, 0.04)
+const COACH_DIM_ALPHA: float = 0.62             # menü turu karartması
+const COACH_GAME_DIM_ALPHA: float = 0.40        # ilk uçuş adımı karartması
+const COACH_HINT_DIM_ALPHA: float = 0.0         # oyun sırasındaki ipuçları karartmaz
+const COACH_HOLE_PAD: float = 12.0              # hedefin çevresindeki boşluk payı
+const COACH_HOLE_RADIUS: float = 28.0
+const COACH_HOLE_SOFT: float = 20.0             # boşluk kenarı yumuşaklığı
+const COACH_RING_W: float = 5.0
+const COACH_PULSE_PX: float = 7.0               # boşluğun nabız genliği
+const COACH_PULSE_SPEED: float = 4.2
+const COACH_SLIDE_SPEED: float = 10.0           # spot ışığı kayma hızı (üstel yumuşatma)
+const COACH_FADE_SEC: float = 0.22
+const COACH_BUBBLE_MAX_W: float = 560.0
+const COACH_BUBBLE_GAP: float = 30.0            # balon ile hedef arası (kuyruk burada)
+const COACH_TAIL_W: float = 34.0
+const COACH_TAIL_INSET: float = 36.0            # kuyruk balon köşesine bu kadar yaklaşabilir
+const COACH_PORTRAIT: float = 104.0
+const COACH_PORTRAIT_GAME: float = 76.0
+const COACH_BTN_H: float = 60.0
+const COACH_POP_SCALE: float = 0.9
+const COACH_TARGET_WAIT_SEC: float = 0.9        # hedef bulunamazsa adım bu süre sonra atlanır
+const COACH_GAME_BOTTOM_PAD: float = 150.0      # hedefsiz oyun ipucu alt şeridin üstünde durur
+const TOUR_START_DELAY_SEC: float = 0.8
+const TOUR_MENU_KEY: String = "tour_menu"
+const TUT_FLAP_KEY: String = "tut_flap"
+const TUT_GAP_KEY: String = "tut_gap"
+const TUT_ABILITY_KEY: String = "tut_ability"
+const TUT_SHRINK_KEY: String = "tut_shrink"
+const TUT_POWERUP_KEY: String = "tip_powerup"
+const TUT_DARK_KEY: String = "tut_dark"
+const TUT_KEYS: Array[String] = ["tut_flap", "tut_gap", "tut_ability", "tut_shrink", "tip_powerup", "tut_dark"]
+const TUT_HINT_SEC: float = 4.5                 # oyun ipucu ekranda en fazla bu kadar
+const TUT_EVENT_HINT_SEC: float = 3.6
+const TUT_HINT_GAP_SEC: float = 1.2             # iki ipucu arası en az bekleme
+const TUT_GAP_SHOW_X_RATIO: float = 0.95        # ilk terlik ekranın bu oranına girince ipucu
+const TUT_ABILITY_AFTER_PAIRS: int = 2
+const TUT_SHRINK_AFTER_PAIRS: int = 4
+const COACH_PLAYER_BOX: float = 130.0           # ilk uçuş adımında böceğin çevresindeki boşluk
+## Kök düğümde bu meta varsa tur ve eğitim kendiliğinden açılmaz (mağaza görüntüsü aracı)
+const NO_TUTORIAL_META: String = "no_tutorial"
+
+
+## Tanıtım turunu yeniden oynatırken sıfırlanan tüm ipucu anahtarları (menü + oyun + ani olaylar).
+static func tour_reset_keys() -> Array[String]:
+	var keys: Array[String] = [TOUR_MENU_KEY]
+	keys.append_array(TUT_KEYS)
+	for eid: String in EVENT_ORDER:
+		keys.append("event_" + eid)
+	return keys

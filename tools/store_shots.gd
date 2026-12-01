@@ -22,6 +22,8 @@ func _ready() -> void:
 		push_error("StoreShots pencereli çalıştırılmalı (başsız modda çizim yapılmaz).")
 		get_tree().quit(1)
 		return
+	# Tanıtım turu ve ilk oyun eğitimi görüntülere girmesin
+	get_tree().root.set_meta(GameConfig.NO_TUTORIAL_META, true)
 	# Bu düğüm sahne değişince silinmesin: güncel sahne yerine boş bir düğüm konur
 	var holder: Node = Node.new()
 	holder.name = "StoreShotsHolder"
