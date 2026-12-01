@@ -91,6 +91,11 @@ var rooms_list: VBoxContainer = null
 var ip_input: LineEdit = null
 var join_status_label: Label = null
 
+## Tanıtım turu (ilk açılışta bir kez; Ayarlar ve Rehber'den yeniden)
+var _tour: CoachMarks = null
+## false: tur bitince "görüldü" kaydedilmez (CI ve ekran görüntüsü)
+var tour_persist: bool = true
+
 
 ## Faz 11.4: seri ikonu: kanat çırpan küçük böcek (alev yerine).
 class StreakBugIcon extends Control:
@@ -397,9 +402,18 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_relayout)
 	_relayout()
 
-	if not AudioManager.guide_seen:
-		var gm_auto: GuideModal = GuideModal.new()
-		add_child(gm_auto)
+	# İlk açılış: önce tanıtım turu, bitince seri kutlaması (rehber turun son adımından açılır)
+	var link_pending: bool = GameConfig.ONLINE_ENABLED and not Mahalle.pending_link_id.is_empty()
+	if not AudioManager.has_seen_tip(GameConfig.TOUR_MENU_KEY) and not link_pending and tour_auto_allowed():
+		var tm: Timer = Timer.new()
+		tm.one_shot = true
+		tm.wait_time = GameConfig.TOUR_START_DELAY_SEC
+		tm.timeout.connect(func() -> void:
+			tm.queue_free()
+			start_tour()
+		)
+		add_child(tm)
+		tm.start()
 	else:
 		_check_streak_celebration()
 	# Faz 12.3: paylaşım bağlantısıyla açıldıysa "İstek gönderilsin mi?"
@@ -1236,7 +1250,122 @@ func _open_album() -> void:
 
 func _open_guide() -> void:
 	var gm: GuideModal = GuideModal.new()
+	gm.show_tour_button = true
+	gm.tour_requested.connect(replay_tour)
 	add_child(gm)
+
+
+# ---------------------------------------------------------------------------
+# Tanıtım turu
+# ---------------------------------------------------------------------------
+
+## Başsız çalışmada (CI, sunucu) tur kendiliğinden açılmaz.
+static func tour_auto_allowed() -> bool:
+	return DisplayServer.get_name() != "headless" and not GameTutorial.suppressed()
+
+
+func is_tour_running() -> bool:
+	return _tour != null and is_instance_valid(_tour) and _tour.is_running()
+
+
+## Menü turunu başlatır: açık pencereler kapanır, Ana Sayfa'ya dönülür.
+func start_tour() -> void:
+	if not is_inside_tree() or is_tour_running():
+		return
+	_close_open_modals()
+	_switch_tab("home")
+	_tour = CoachMarks.new()
+	_tour.name = "CoachTour"
+	add_child(_tour)
+	_tour.finished.connect(_on_tour_finished)
+	_tour.start(_tour_steps())
+
+
+## Rehber/Ayarlar: menü turu ve ilk oyun ipuçları sıfırlanır, tur yeniden başlar.
+func replay_tour() -> void:
+	if tour_persist:
+		AudioManager.reset_tips(GameConfig.tour_reset_keys())
+	start_tour()
+
+
+func _tour_steps() -> Array[Dictionary]:
+	var cid: String = NetworkManager.selected_char_id
+	var steps: Array[Dictionary] = [
+		{"target": func() -> Control: return _play_btn, "on_enter": _tour_prepare.bind("home"), "char": cid,
+			"title": "OYNA!",
+			"text": "Dokununca oyun türünü seçersin. Basılı tutarsan son oynadığın mod hemen başlar."},
+		{"target": _tour_find.bind("Card_solo"), "on_enter": _tour_prepare.bind("play"), "char": cid,
+			"title": "Tek Başına ve zorluk",
+			"text": "Kolay, Normal ya da Zor seç. Günün Mutfağı'nda bugün herkes aynı parkurda uçar."},
+		{"target": _tour_find.bind("ThemeStrip"), "on_enter": _tour_prepare.bind("play"), "char": cid,
+			"title": "Mekan",
+			"text": "Mutfak mı, pavyon mu, banyo mu? Nerede uçacağını buradan seç."},
+		{"target": _tour_nav.bind("bugs"), "on_enter": _tour_prepare.bind("home"), "char": cid,
+			"title": "Böceklerin",
+			"text": "Uçacağın böceği buradan seç. Her böceğin yetenekleri farklı."},
+		{"target": _tour_find.bind("SkillsButton"), "on_enter": _tour_prepare.bind("bugs"), "char": cid,
+			"title": "Yetenekler",
+			"text": "Bir pasif, iki aktif yetenek. Ne işe yaradıklarını burada oku, oyunda düğmeyle kullan."},
+		{"target": _tour_nav.bind("shop"), "on_enter": _tour_prepare.bind("home"), "char": cid,
+			"title": "Pazar",
+			"text": "Topladığın Kırıntılarla yeni böcek ve kostüm al."},
+		{"target": _tour_nav.bind("quests"), "on_enter": _tour_prepare.bind("home"), "char": cid,
+			"title": "Görevler",
+			"text": "Her gün 3 görev ve seri ödülü var. Her gün bir maç at, serin büyüsün."},
+		{"target": func() -> Control: return _gear_btn, "on_enter": _tour_prepare.bind("home"), "char": cid,
+			"title": "Ayarlar ve Rehber",
+			"text": "Ayarlar (ses, solak modu, kontroller), Albüm ve Nasıl Oynanır burada. Bu turu Ayarlar'dan yeniden izleyebilirsin.",
+			"extra_text": "Rehberi Aç", "extra_cb": _open_guide},
+	]
+	return steps
+
+
+## Adımın sahnesini hazırlar: "home" Ana Sayfa, "play" mod penceresi açık, "bugs" Böcekler sekmesi.
+func _tour_prepare(state: String) -> void:
+	var sheet: Control = _tour_find("ModalPlay")
+	if state == "play":
+		if sheet == null:
+			_open_mode_sheet()
+		return
+	if sheet != null:
+		ComicUiHelper.close_modal(sheet)
+	_switch_tab("bugs" if state == "bugs" else "home")
+
+
+## Adla düğüm arar; kapanmakta olan pencereler sayılmaz.
+func _tour_find(node_name: String) -> Control:
+	var n: Node = find_child(node_name, true, false)
+	if n == null or not (n is Control):
+		return null
+	var p: Node = n
+	while p != null and p != self:
+		if p.has_meta("_closing"):
+			return null
+		p = p.get_parent()
+	return n as Control
+
+
+func _tour_nav(tab: String) -> Control:
+	return _nav_buttons.get(tab, null) as Control
+
+
+func _close_open_modals() -> void:
+	for c: Node in get_children():
+		if c is Control and (c.name.begins_with("Modal") or c is GuideModal or c is ShopModal or c is SkillsModal):
+			if c.name.begins_with("Modal"):
+				ComicUiHelper.close_modal(c as Control)
+			else:
+				c.queue_free()
+
+
+func _on_tour_finished(_completed: bool) -> void:
+	_tour = null
+	if tour_persist:
+		AudioManager.mark_tip_seen(GameConfig.TOUR_MENU_KEY)
+		if not AudioManager.guide_seen:
+			AudioManager.mark_guide_seen()
+	_tour_prepare("home")
+	_check_streak_celebration()
 
 
 func _open_credits() -> void:
@@ -2054,6 +2183,14 @@ func _open_settings_modal() -> void:
 	_section_label(body, "Kontroller")
 	_build_controls_section(body)
 
+	_section_label(body, "Yardım")
+	var settings_root: Control = m["root"] as Control
+	_add_setting_row(body, "Tanıtım turunu tekrar oynat", "Menü turu ve ilk oyun ipuçları baştan gösterilir",
+		func() -> Array: return ["Oynat", true],
+		func() -> void:
+			ComicUiHelper.close_modal(settings_root)
+			replay_tour())
+
 	_add_close_button(m, "Tamam")
 
 
@@ -2577,6 +2714,9 @@ func _check_streak_celebration() -> void:
 ## yoksa oyundan çıkar.
 func _notification(what: int) -> void:
 	if what != NOTIFICATION_WM_GO_BACK_REQUEST:
+		return
+	if is_tour_running():
+		_tour.finish(false)
 		return
 	for i: int in range(get_child_count() - 1, -1, -1):
 		var c: Node = get_child(i)
