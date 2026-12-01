@@ -71,6 +71,7 @@ func _run_smoke_test() -> void:
 		world.queue_free()
 		await get_tree().process_frame
 	await _tour_checks(packed)
+	_data_translation_checks()
 	get_tree().quit(0)
 
 
@@ -1340,3 +1341,73 @@ func _support_checks() -> void:
 	if GameConfig.FS_TINY != GameConfig.FS_BASE_TINY or GameConfig.FS_HERO != GameConfig.FS_BASE_HERO:
 		push_error("Normal yazı ölçeği taban değerlere dönmedi")
 	GameConfig.apply_font_scale(keep)
+
+
+## #61: oyun verisi İngilizce çevirisi (translations/data_en.po) ve İngilizce argo süzgeci
+func _data_translation_checks() -> void:
+	var po_path: String = "res://translations/data_en.po"
+	# Önbelleği atla: proje ayarından yüklenen örneği kaldırmayalım
+	var po: Translation = ResourceLoader.load(po_path, "", ResourceLoader.CACHE_MODE_IGNORE) as Translation
+	if po == null:
+		push_error("data_en.po yüklenemedi")
+		return
+	var fmt: RegEx = RegEx.new()
+	fmt.compile("%(?:\\d+\\$)?[-+0]?\\d*(?:\\.\\d+)?[sdifcxXov]")
+	var brace: RegEx = RegEx.new()
+	brace.compile("\\{[a-z]+\\}")
+	var count: int = 0
+	for id: String in po.get_message_list():
+		if id.is_empty():
+			continue
+		count += 1
+		var en: String = String(po.get_message(id))
+		if en.strip_edges().is_empty():
+			push_error("data_en.po boş çeviri: " + id)
+			continue
+		if fmt.search_all(id).size() != fmt.search_all(en).size():
+			push_error("data_en.po biçim belirteci sayısı farklı: " + id)
+		for m: RegExMatch in brace.search_all(en):
+			if not id.contains(m.get_string()):
+				push_error("data_en.po kaynakta olmayan yer tutucu %s: %s" % [m.get_string(), id])
+	if count < 700:
+		push_error("data_en.po çok az girdi: %d" % count)
+	var old_locale: String = TranslationServer.get_locale()
+	TranslationServer.add_translation(po)
+	TranslationServer.set_locale("en")
+	var expect: Dictionary = {
+		GameConfig.translated(str(CharacterData.get_character("diva")["display_name"])): "Diva Bug",
+		GameConfig.translated(str(GameConfig.get_event_def("annem")["name"])): "Mom's Home!",
+		GameConfig.translated(str(GameConfig.POWERUP_DEFS["turbo"]["name"])): "Turbo Wings",
+		str(GameConfig.get_level_config(8)["name"]): "Legendary Bug +2",
+		GameConfig.level_hint_text(4): "Appears at level 4",
+		GameConfig.daily_task_text("karakter_mac", 2, "duktur"): "Play 2 runs as Doctor Bug",
+		GameConfig.last_seen_text(1000, 1000 + 7200): "Last seen: 2 h ago",
+	}
+	for got: String in expect.keys():
+		if got != str(expect[got]):
+			push_error("İngilizce veri çevirisi hatalı: '%s' (beklenen '%s')" % [got, str(expect[got])])
+	var cause: String = GameConfig.get_random_death_cause_line("tavan", "Ali")
+	if not cause.begins_with("Ali ") or not (cause.contains("lamp") or cause.contains("chandelier")):
+		push_error("Ölüm sebebi çevrilmedi: " + cause)
+	var lose_tr: Array = CharacterData.LOSE_LINES["klasik"] as Array
+	var lose_en: String = CharacterData.get_random_lose_line("klasik")
+	if lose_tr.has(lose_en) or lose_en.is_empty():
+		push_error("Sinirli portre repliği çevrilmedi: " + lose_en)
+	# İngilizce süzgeç: küfür yıldızlanır, "am"/"sick" gibi sıradan kelimeler dokunulmaz
+	var en_cases: Dictionary = {
+		"Holy shit, you bastard!": "Holy s***, you b******!",
+		"Piss off, smartass.": "P*** off, s*******.",
+		"I am sick of this hell.": "I am sick of this h***.",
+		"Hello, classic assistant.": "Hello, classic assistant.",
+	}
+	for src: String in en_cases.keys():
+		var got_en: String = GameConfig.censor_for(src, "en")
+		if got_en != str(en_cases[src]):
+			push_error("İngilizce argo süzgeci hatalı: '%s' -> '%s'" % [src, got_en])
+	if GameConfig.censor_for("Hassiktir, amına koyim!", "tr") != "H********, a**** k****!":
+		push_error("Türkçe argo süzgeci bozuldu: " + GameConfig.censor_for("Hassiktir, amına koyim!", "tr"))
+	TranslationServer.set_locale(old_locale)
+	TranslationServer.remove_translation(po)
+	if GameConfig.translated("Klasik Böcek") != "Klasik Böcek" and not old_locale.begins_with("en"):
+		push_error("Dil geri alınamadı")
+	print("Veri çevirisi kontrolleri bitti: %d girdi." % count)

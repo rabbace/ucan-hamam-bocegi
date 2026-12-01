@@ -84,14 +84,14 @@ EASY TO LEARN, HARD TO PUT DOWN
 • Easy, Normal, Hard: pick your challenge. Hard mode pays more crumbs.
 
 13 FUNNY BUGS, 13 UNIQUE ABILITIES
-• The Diva, the Doctor, the Dance Leader, the Office Bug, the Mechanic, the Realtor, the Tea House Uncle, the Silly One and more.
+• Diva Bug, Doctor Bug, Dance Leader Bug, Office Bug, Master Mechanic, Realtor Bug, Tea House Uncle, Silly Bug and more.
 • Every bug has a passive skill, an active skill and a shrink move: raise a shield, hover in mid-air, rip out an obstacle, squeeze through the gap.
 • Every bug has its own lines and voice: loud, cheeky neighbourhood humour.
 
 SURPRISE EVENTS THAT SHAKE UP THE RUN
 • Mom's Home, Power Cut, Guests Are Coming, Bug Spray Day: everything changes in the middle of a run.
 • Missiles, swinging slippers, flying in the dark and surprise power-ups: Ice Cream, Turbo Wings, Spare Leg, Hourglass.
-• 8 places: Kitchen, Bathroom, Tea House, Night Street, City Bus, Car Repair Shop, Village Wedding and more.
+• 8 places: Kitchen, Night Club, Bathroom, Night Street, Tea House, City Bus, Car Repair Shop and Village Wedding.
 
 PLAY WITH FRIENDS
 • Create a room with friends on the same Wi-Fi, race on the same course, the last bug flying wins.
@@ -111,7 +111,7 @@ Note: The game contains rude, slang-heavy humour. Slang mode is off by default (
 We read every message: Settings → Support → Send feedback.
 ```
 
-> İngilizce böcek adları oyun içi çevirideki adlarla aynı olmalı; dil desteği bitince bu listeyi `translations/` dosyasıyla karşılaştır.
+> İngilizce böcek, olay, güçlendirme ve mekan adları `translations/data_en.po` ile aynıdır (gecmis #61). Adlar değişirse ikisini birlikte güncelle.
 
 **Sürüm notu (bu güncelleme):**
 ```

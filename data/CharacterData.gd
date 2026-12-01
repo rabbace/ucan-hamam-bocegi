@@ -344,15 +344,21 @@ static func _shared_entries(prefixes: Array[String]) -> Array[Dictionary]:
 
 
 ## Argo modu kapalıyken bip'li sürümü olmayan küfürlü kaydı havuzdan çıkarır.
+## Ses Türkçe olduğu için kontrol her dilde Türkçe metin ve Türkçe kalıplarla yapılır.
 static func _censor_filter(pool: Array[Dictionary]) -> Array[Dictionary]:
 	if not AudioManager.is_censor_enabled:
 		return pool
 	var out: Array[Dictionary] = []
 	for e: Dictionary in pool:
 		var txt: String = str(e["text"])
-		if GameConfig.censor(txt) == txt or VoiceLines.BIP.has(str(e["sound"])):
+		if GameConfig.censor_for(txt, "tr") == txt or VoiceLines.BIP.has(str(e["sound"])):
 			out.append(e)
 	return out
+
+
+## Seçilen kaydın kopyası; yazı etkin dile çevrilmiş altyazıdır (ses Türkçe kalır).
+static func _localized(e: Dictionary) -> Dictionary:
+	return {"text": GameConfig.translated(str(e["text"])), "sound": str(e.get("sound", "")), "clip": str(e.get("clip", ""))}
 
 
 static func _pick(own_in: Array[Dictionary], shared_in: Array[Dictionary], fallback_text: String) -> Dictionary:
@@ -364,8 +370,8 @@ static func _pick(own_in: Array[Dictionary], shared_in: Array[Dictionary], fallb
 	if own.is_empty() or (not shared.is_empty() and rng.randf() >= OWN_LINE_CHANCE):
 		pool = shared
 	if pool.is_empty():
-		return {"text": fallback_text, "sound": "", "clip": ""}
-	return pool[rng.randi_range(0, pool.size() - 1)]
+		return {"text": GameConfig.translated(fallback_text), "sound": "", "clip": ""}
+	return _localized(pool[rng.randi_range(0, pool.size() - 1)])
 
 
 ## Elenmede ekrandaki yazı ile birebir eşleşen replik + ses çiftini döner.
@@ -398,7 +404,7 @@ static func get_random_lose_entry(char_id: String) -> Dictionary:
 		var pool: Array = LOSE_LINES.get(char_id, LOSE_LINES["klasik"]) as Array
 		var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 		rng.randomize()
-		return {"text": str(pool[rng.randi_range(0, pool.size() - 1)]), "sound": "", "clip": ""}
+		return {"text": GameConfig.translated(str(pool[rng.randi_range(0, pool.size() - 1)])), "sound": "", "clip": ""}
 	return _pick(own, [], "Az kalmıştı…")
 
 
