@@ -16,17 +16,17 @@ static func game_version() -> String:
 ## E-posta gövdesi: cihaz bilgisi + oyuncunun dolduracağı boş satırlar.
 static func feedback_body() -> String:
 	var lines: PackedStringArray = PackedStringArray([
-		"Ne oldu?",
+		L10n.t("Ne oldu?"),
 		"",
 		"",
-		"Ne bekliyordun?",
+		L10n.t("Ne bekliyordun?"),
 		"",
 		"",
 		"-----",
-		"Sürüm: %s" % game_version(),
-		"Cihaz: %s" % OS.get_model_name(),
-		"Sistem: %s %s" % [OS.get_name(), OS.get_version()],
-		"Dil: %s" % OS.get_locale(),
+		L10n.t("Sürüm: %s") % game_version(),
+		L10n.t("Cihaz: %s") % OS.get_model_name(),
+		L10n.t("Sistem: %s %s") % [OS.get_name(), OS.get_version()],
+		L10n.t("Dil: %s") % OS.get_locale(),
 	])
 	return "\n".join(lines)
 
@@ -34,7 +34,7 @@ static func feedback_body() -> String:
 static func feedback_mailto() -> String:
 	return "mailto:%s?subject=%s&body=%s" % [
 		GameConfig.FEEDBACK_EMAIL,
-		GameConfig.FEEDBACK_SUBJECT.uri_encode(),
+		L10n.t(GameConfig.FEEDBACK_SUBJECT).uri_encode(),
 		feedback_body().uri_encode(),
 	]
 

@@ -65,7 +65,7 @@ func _ready() -> void:
 	var bg_theme: Dictionary = GameConfig.get_bg_theme(NetworkManager.selected_bg_id)
 	bg_rect.texture = AssetHelper.texture(str(bg_theme["path"]), str(bg_theme["kind"]), GameConfig.BG_SIZE)
 
-	ip_label.text = "Yerel IP: %s (Port %d)" % [LanDiscovery.get_local_ipv4(), GameConfig.NET_PORT]
+	ip_label.text = tr("Yerel IP: %s (Port %d)") % [LanDiscovery.get_local_ipv4(), GameConfig.NET_PORT]
 	NetworkManager.players_updated.connect(_refresh_players)
 
 	start_button.pressed.connect(_on_start_pressed)
@@ -107,8 +107,8 @@ func _selectable_chars() -> Array[String]:
 
 func _short_name(cid: String) -> String:
 	if SHORT_NAMES.has(cid):
-		return str(SHORT_NAMES[cid])
-	var n: String = str(CharacterData.get_character(cid)["display_name"])
+		return tr(str(SHORT_NAMES[cid]), "short_name")
+	var n: String = tr(str(CharacterData.get_character(cid)["display_name"]))
 	return n.replace(" Böceği", "").replace(" Böcek", "")
 
 
@@ -122,7 +122,7 @@ func _build_char_buttons() -> void:
 		var cdata: Dictionary = CharacterData.get_character(cid)
 		var btn: Button = Button.new()
 		btn.custom_minimum_size = CHIP_SIZE
-		btn.tooltip_text = str(cdata["display_name"])
+		btn.tooltip_text = tr(str(cdata["display_name"]))
 
 		var v: VBoxContainer = VBoxContainer.new()
 		v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -222,15 +222,15 @@ func _refresh_players() -> void:
 		players_box.add_child(card)
 		if NetworkManager.is_bot_id(pid):
 			# Botlar oturum tablosunda gri ve "BOT" etiketli görünür
-			var skill_name: String = str(GameConfig.BOT_SKILL_NAMES.get(str(pdata.get("bot_skill", "")), ""))
-			card.setup(str(pdata["char_id"]), "BOT · %s · %s · Puan: %d" % [str(pdata["name"]), skill_name, int(pdata.get("total_points", 0))])
+			var skill_name: String = tr(str(GameConfig.BOT_SKILL_NAMES.get(str(pdata.get("bot_skill", "")), "")))
+			card.setup(str(pdata["char_id"]), tr("BOT · %s · %s · Puan: %d") % [str(pdata["name"]), skill_name, int(pdata.get("total_points", 0))])
 			card.set_selected(false)
 			card.modulate = Color(0.72, 0.72, 0.72, 0.9)
 			continue
-		var prefix: String = "[Oda sahibi] " if pid == NetworkManager._owner_peer_id() else ""
+		var prefix: String = tr("[Oda sahibi] ") if pid == NetworkManager._owner_peer_id() else ""
 		var pts: int = int(pdata.get("total_points", 0))
 		var wins: int = int(pdata.get("wins", 0))
-		var extra: String = "%s%s · Puan: %d · Birincilik: %d" % [prefix, str(pdata["name"]), pts, wins]
+		var extra: String = tr("%s%s · Puan: %d · Birincilik: %d") % [prefix, str(pdata["name"]), pts, wins]
 		# Faz 12.1: gerçek oyuncunun Böcek Kimliği (botlarda yok)
 		var p_uid: String = str(pdata.get("uid", ""))
 		if not p_uid.is_empty():
@@ -274,13 +274,13 @@ func _refresh_players() -> void:
 	start_button.disabled = NetworkManager.players.size() < min_players
 	start_button.text = "Oyunu Başlat" if not start_button.disabled else "Bir kişi daha lazım"
 	if NetworkManager.is_dedicated_mode and not NetworkManager.room_code.is_empty():
-		status_label.text = "Oda Kodu: %s · Oyuncular: %d / %d" % [NetworkManager.room_code, NetworkManager.players.size(), GameConfig.NET_MAX_CLIENTS + 1]
+		status_label.text = tr("Oda Kodu: %s · Oyuncular: %d / %d") % [NetworkManager.room_code, NetworkManager.players.size(), GameConfig.NET_MAX_CLIENTS + 1]
 	else:
-		status_label.text = "Oyuncular: %d / %d" % [NetworkManager.players.size(), GameConfig.NET_MAX_CLIENTS + 1]
+		status_label.text = tr("Oyuncular: %d / %d") % [NetworkManager.players.size(), GameConfig.NET_MAX_CLIENTS + 1]
 	if NetworkManager.voice_sharing_allowed() and not NetworkManager.room_voices_enabled:
-		status_label.text += " · Özel sesler kapalı"
+		status_label.text += tr(" · Özel sesler kapalı")
 	if NetworkManager.is_dedicated_mode and not NetworkManager.is_public_room and not is_host:
-		status_label.text += " · %s" % str(GameConfig.ROOM_PRIVACY_NAMES.get(NetworkManager.room_privacy, ""))
+		status_label.text += " · %s" % tr(str(GameConfig.ROOM_PRIVACY_NAMES.get(NetworkManager.room_privacy, "")))
 
 
 ## Oda sahibi (Özel Oda / LAN): özel sesleri aç-kapat. Hızlı Oyun'da hiç görünmez.
@@ -291,7 +291,7 @@ func _refresh_voice_row(is_host: bool) -> void:
 	if not _voice_btn.visible:
 		return
 	var on: bool = NetworkManager.room_voices_enabled
-	_voice_btn.text = "Özel sesler: %s" % ("Açık" if on else "Kapalı")
+	_voice_btn.text = tr("Özel sesler: %s") % (tr("Açık") if on else tr("Kapalı"))
 	ComicUiHelper.style_bitten_button(_voice_btn, GameConfig.COLOR_GREEN_GO if on else Color("#E6DACB"), AssetHelper.get_ui_font(), GameConfig.FS_SMALL, 333)
 
 
@@ -379,7 +379,7 @@ func _refresh_bot_row(is_host: bool) -> void:
 	var n_bots: int = NetworkManager.bot_ids().size()
 	_bot_add_btn.disabled = n_bots >= GameConfig.BOT_MAX or NetworkManager.players.size() >= GameConfig.NET_MAX_CLIENTS + 1
 	_bot_remove_btn.disabled = n_bots == 0
-	_bot_skill_btn.text = "Seviye: %s" % str(GameConfig.BOT_SKILL_NAMES.get(NetworkManager.room_bot_skill, ""))
+	_bot_skill_btn.text = tr("Seviye: %s") % tr(str(GameConfig.BOT_SKILL_NAMES.get(NetworkManager.room_bot_skill, "")))
 
 
 func _build_bot_row() -> void:
@@ -462,7 +462,7 @@ func _on_invite_pressed() -> void:
 	var msg: String = "Aynı Wi-Fi'ye bağlan, 'Arkadaşlarla' ekranında odamı göreceksin."
 	if NetworkManager.is_dedicated_mode and not NetworkManager.room_code.is_empty():
 		var link: String = "%s/oda.html?k=%s" % [GameConfig.SHARE_SITE_URL, NetworkManager.room_code]
-		msg = "Mutfakta yer açtım! Uçan Hamam Böceği odama gel. Oda kodu: %s  %s" % [NetworkManager.room_code, link]
+		msg = tr("Mutfakta yer açtım! Uçan Hamam Böceği odama gel. Oda kodu: %s  %s") % [NetworkManager.room_code, link]
 	if not ShareHelper.share_text(msg):
 		DisplayServer.clipboard_set(msg)
 		status_label.text = "Davet yazısı panoda, yapıştır gönder."

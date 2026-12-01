@@ -12,6 +12,9 @@ extends Control
 
 const LINE_1: String = "UÇAN"
 const LINE_2: String = "HAMAM BÖCEĞİ"
+## İngilizcede görsel (Türkçe yazılı) yerine kodla çizilen "FLYING / COCKROACH"
+const LINE_1_EN: String = "FLYING"
+const LINE_2_EN: String = "COCKROACH"
 const FILL: Color = Color("#F6EFE4")
 const OUTLINE: Color = Color("#5B3A26")
 const SHADOW: Color = Color(0.141, 0.086, 0.055, 0.28)
@@ -26,7 +29,7 @@ var _float_y: float = 0.0
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if ResourceLoader.exists(GameConfig.LOGO_TEXTURE_PATH):
+	if not L10n.is_english() and ResourceLoader.exists(GameConfig.LOGO_TEXTURE_PATH):
 		_tex = load(GameConfig.LOGO_TEXTURE_PATH) as Texture2D
 	set_process(animated or floating)
 
@@ -81,7 +84,8 @@ func _draw() -> void:
 func _draw_code_logo(r: Rect2) -> void:
 	var font: Font = AssetHelper.get_title_font()
 	var idx: int = 0
-	var rows: Array[Array] = [[LINE_1, 0.36, 0.30], [LINE_2, 0.82, 0.42]]
+	var en: bool = L10n.is_english()
+	var rows: Array[Array] = [[LINE_1_EN if en else LINE_1, 0.36, 0.30], [LINE_2_EN if en else LINE_2, 0.82, 0.42]]
 	for row: Array in rows:
 		var text: String = str(row[0])
 		var fs: int = int(r.size.y * float(row[2]))

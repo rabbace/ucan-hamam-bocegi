@@ -91,7 +91,7 @@ static func open_report_modal(parent: Node, pid: int) -> Control:
 	root.name = "ModalReport"
 	root.process_mode = Node.PROCESS_MODE_ALWAYS
 	var body: VBoxContainer = m["body"] as VBoxContainer
-	body.add_child(_hint("%s neden bildiriliyor? Oyuncu adı, oda kodu ve sebep iletilir; ses kaydı gönderilmez." % p_name))
+	body.add_child(_hint(L10n.t("%s neden bildiriliyor? Oyuncu adı, oda kodu ve sebep iletilir; ses kaydı gönderilmez.") % p_name))
 	var result_lbl: Label = _hint("")
 	result_lbl.visible = false
 	var font: Font = AssetHelper.get_ui_font()

@@ -98,12 +98,12 @@ func setup(p_char_id: String, extra_line: String = "") -> void:
 	)
 	name_label.text = str(data["display_name"])
 
-	var desc: String = str(data["ability_name"]) + ": " + str(data["ability_text"])
-	var passive: String = str(data["passive_text"])
+	var desc: String = tr(str(data["ability_name"])) + ": " + tr(str(data["ability_text"]))
+	var passive: String = tr(str(data["passive_text"]))
 	if not passive.is_empty():
 		desc = passive + "\n" + desc
 	if not extra_line.is_empty():
-		desc += "\n" + extra_line
+		desc += "\n" + tr(extra_line)
 	desc_label.text = desc
 	_apply_style()
 

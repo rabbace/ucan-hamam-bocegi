@@ -338,11 +338,11 @@ static func build_settings_section(body: VBoxContainer, host: Node) -> void:
 	body.add_child(_slider(GameConfig.VOICE_CHAT_VAD_MIN, GameConfig.VOICE_CHAT_VAD_MAX, 0.01, AudioManager.vc_vad_threshold,
 		func(v: float) -> void: AudioManager.set_vc_vad_threshold(v)))
 
-	var vol_lbl: Label = _hint("Sesli sohbet ses seviyesi: %%%d" % int(roundf(AudioManager.vc_volume * 100.0)), GameConfig.FS_SMALL, GameConfig.COLOR_DARK_TEXT)
+	var vol_lbl: Label = _hint(L10n.t("Sesli sohbet ses seviyesi: %%%d") % int(roundf(AudioManager.vc_volume * 100.0)), GameConfig.FS_SMALL, GameConfig.COLOR_DARK_TEXT)
 	body.add_child(vol_lbl)
 	body.add_child(_slider(0.0, 1.0, 0.05, AudioManager.vc_volume, func(v: float) -> void:
 		AudioManager.set_vc_volume(v)
-		vol_lbl.text = "Sesli sohbet ses seviyesi: %%%d" % int(roundf(v * 100.0))
+		vol_lbl.text = L10n.t("Sesli sohbet ses seviyesi: %%%d") % int(roundf(v * 100.0))
 	))
 	_row(body, "Yankı önleme", "Kulaklıksız oynarken açık kalsın. Kulaklık takıyorsan kapatabilirsin.",
 		func() -> Array: return ["Açık" if AudioManager.vc_echo_gate else "Kapalı", AudioManager.vc_echo_gate],
@@ -377,11 +377,11 @@ static func open_peer_modal(parent: Node, pid: int) -> Control:
 				return ["Susturuldu" if muted else "Açık", not muted],
 			func() -> void: NetworkManager.toggle_mute_peer(pid)
 		)
-		var vol_lbl: Label = _hint("Bu kişinin sesi: %%%d" % int(roundf(NetworkManager.get_voice_peer_volume(pid) * 100.0)), GameConfig.FS_SMALL, GameConfig.COLOR_DARK_TEXT)
+		var vol_lbl: Label = _hint(L10n.t("Bu kişinin sesi: %%%d") % int(roundf(NetworkManager.get_voice_peer_volume(pid) * 100.0)), GameConfig.FS_SMALL, GameConfig.COLOR_DARK_TEXT)
 		body.add_child(vol_lbl)
 		var sl: HSlider = _slider(0.0, 1.0, 0.05, NetworkManager.get_voice_peer_volume(pid), func(v: float) -> void:
 			NetworkManager.set_voice_peer_volume(pid, v)
-			vol_lbl.text = "Bu kişinin sesi: %%%d" % int(roundf(v * 100.0))
+			vol_lbl.text = L10n.t("Bu kişinin sesi: %%%d") % int(roundf(v * 100.0))
 		)
 		sl.name = "PeerVolumeSlider"
 		body.add_child(sl)
@@ -492,8 +492,8 @@ static func build_lobby_box(vc: VoiceChat, btn_h: float) -> VBoxContainer:
 		var active: bool = NetworkManager.room_voice_chat_enabled
 		var forced: bool = active and NetworkManager.room_bug_voice_forced
 		owner_row.visible = is_owner and not NetworkManager.in_match
-		chat_btn.text = "Sesli Sohbet: %s" % ("Açık" if active else "Kapalı")
-		bug_btn.text = "Herkes Böcek Sesiyle: %s" % ("Açık" if NetworkManager.room_bug_voice_forced else "Kapalı")
+		chat_btn.text = L10n.t("Sesli Sohbet: %s") % (L10n.t("Açık") if active else L10n.t("Kapalı"))
+		bug_btn.text = L10n.t("Herkes Böcek Sesiyle: %s") % (L10n.t("Açık") if NetworkManager.room_bug_voice_forced else L10n.t("Kapalı"))
 		ComicUiHelper.style_bitten_button(chat_btn, GameConfig.COLOR_GREEN_GO if active else COLOR_OFF, font, GameConfig.FS_SMALL, 882)
 		ComicUiHelper.style_bitten_button(bug_btn, GameConfig.COLOR_GOLD if NetworkManager.room_bug_voice_forced else COLOR_OFF, font, GameConfig.FS_SMALL, 883)
 		bug_btn.disabled = not active
@@ -517,7 +517,7 @@ static func build_lobby_box(vc: VoiceChat, btn_h: float) -> VBoxContainer:
 		else:
 			txt = "Konuşunca mikrofon açılır."
 		if forced:
-			txt = "Herkes böcek sesiyle! " + txt
+			txt = L10n.t("Herkes böcek sesiyle! ") + txt
 		status.text = txt
 	box.set_meta("refresh", refresh)
 	if vc != null:

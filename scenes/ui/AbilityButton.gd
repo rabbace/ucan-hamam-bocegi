@@ -77,13 +77,13 @@ func _refresh_label() -> void:
 		title_label.text = "%d" % int(ceilf(cooldown_remaining))
 		title_label.add_theme_font_size_override("font_size", GameConfig.FS_H2)
 	else:
-		title_label.text = default_label_text
+		title_label.text = tr(default_label_text)
 		# Etiket dairenin içine sığsın: gerekirse yazı boyutu biraz küçülür (ekran kenarından taşmasın).
 		var fs: int = GameConfig.FS_TINY
 		var lbl_font: Font = title_label.get_theme_font("font")
 		var max_w: float = maxf(size.x - 14.0, 40.0)
 		while fs > LABEL_MIN_FS and lbl_font != null \
-				and lbl_font.get_string_size(default_label_text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > max_w:
+				and lbl_font.get_string_size(title_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > max_w:
 			fs -= 1
 		title_label.add_theme_font_size_override("font_size", fs)
 	# İkon varsa etiket alt yarıda, yoksa ortada

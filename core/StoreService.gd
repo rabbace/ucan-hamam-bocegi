@@ -171,4 +171,4 @@ static func _error_text(code: int) -> String:
 			return "Bu cihazda Google Play ödemesi kullanılamıyor."
 		BillingClient.BillingResponseCode.ITEM_UNAVAILABLE:
 			return "Bu paket şu an satışta değil."
-	return "Satın alma tamamlanamadı (%d). Para çekilmediyse tekrar deneyebilirsin." % code
+	return L10n.t("Satın alma tamamlanamadı (%d). Para çekilmediyse tekrar deneyebilirsin.") % code

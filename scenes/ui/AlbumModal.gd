@@ -89,7 +89,7 @@ static func open(parent: Control) -> Control:
 
 	var opened: int = Monetization.album_open_count()
 	body.add_child(_label("Bir komşunun yanından kıl payı geç, kartı açılsın!", GameConfig.FS_SMALL, GameConfig.COLOR_BROWN, false))
-	body.add_child(_label("%d / %d komşu  ·  1 Bronz · 10 Gümüş · 50 Altın" % [opened, GameConfig.PEOPLE.size()], GameConfig.FS_SMALL, GameConfig.COLOR_INK, true))
+	body.add_child(_label(L10n.t("%d / %d komşu  ·  1 Bronz · 10 Gümüş · 50 Altın") % [opened, GameConfig.PEOPLE.size()], GameConfig.FS_SMALL, GameConfig.COLOR_INK, true))
 
 	var grid: GridContainer = GridContainer.new()
 	grid.name = "AlbumGrid"
@@ -132,10 +132,10 @@ static func _build_card(root: Control, type_id: String) -> PanelContainer:
 	v.add_child(art)
 	if locked:
 		v.add_child(_label("???", GameConfig.FS_TINY, GameConfig.COLOR_INK, true))
-		v.add_child(_label(GameConfig.level_hint_text(int(p["level"])), GameConfig.FS_TINY, GameConfig.COLOR_BROWN, false))
+		v.add_child(_label(L10n.t(GameConfig.level_hint_text(int(p["level"]))), GameConfig.FS_TINY, GameConfig.COLOR_BROWN, false))
 	else:
 		v.add_child(_label(str(p["name"]), GameConfig.FS_TINY, GameConfig.COLOR_INK, true))
-		v.add_child(_label("%s · %d" % [GameConfig.ALBUM_TIER_NAMES[tier - 1], cnt], GameConfig.FS_TINY, GameConfig.COLOR_BROWN, false))
+		v.add_child(_label("%s · %d" % [L10n.t(GameConfig.ALBUM_TIER_NAMES[tier - 1]), cnt], GameConfig.FS_TINY, GameConfig.COLOR_BROWN, false))
 	card.gui_input.connect(func(ev: InputEvent) -> void:
 		if ev is InputEventMouseButton and (ev as InputEventMouseButton).pressed and (ev as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
 			open_detail(root.get_parent() as Control, type_id)
@@ -155,9 +155,9 @@ static func _build_rewards() -> PanelContainer:
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	v.add_child(head)
 	var rows: Array[Array] = [
-		[1, "bronz", "Hepsi Bronz", "%d Kırıntı" % GameConfig.ALBUM_BRONZE_REWARD],
-		[2, "gumus", "Hepsi Gümüş", "Özel kostüm"],
-		[3, "altin", "Hepsi Altın", "\"%s\" unvanı" % GameConfig.title_text(GameConfig.ALBUM_GOLD_TITLE_ID)],
+		[1, "bronz", L10n.t("Hepsi Bronz"), L10n.t("%d Kırıntı") % GameConfig.ALBUM_BRONZE_REWARD],
+		[2, "gumus", L10n.t("Hepsi Gümüş"), L10n.t("Özel kostüm")],
+		[3, "altin", L10n.t("Hepsi Altın"), L10n.t("\"%s\" unvanı") % GameConfig.title_text(GameConfig.ALBUM_GOLD_TITLE_ID)],
 	]
 	for row: Array in rows:
 		var tier: int = int(row[0])
@@ -194,7 +194,7 @@ static func open_detail(parent: Control, type_id: String) -> Control:
 	var cnt: int = Monetization.album_count(type_id)
 	var tier: int = GameConfig.album_tier_for(cnt)
 	var locked: bool = tier <= 0
-	var m: Dictionary = ComicUiHelper.build_modal(parent, "???" if locked else str(p["name"]).to_upper(), _tier_bg(tier).lerp(GameConfig.COLOR_CREAM, 0.55), 0.0, true)
+	var m: Dictionary = ComicUiHelper.build_modal(parent, "???" if locked else L10n.t(str(p["name"])).to_upper(), _tier_bg(tier).lerp(GameConfig.COLOR_CREAM, 0.55), 0.0, true)
 	var root: Control = m["root"] as Control
 	root.name = "ModalAlbumCard"
 	root.z_index = 96
@@ -204,15 +204,15 @@ static func open_detail(parent: Control, type_id: String) -> Control:
 	body.add_child(frame)
 	frame.add_child(PersonArt.new(type_id, locked, GameConfig.ALBUM_DETAIL_ART_H))
 	if locked:
-		body.add_child(_label(GameConfig.level_hint_text(int(p["level"])), GameConfig.FS_BODY, GameConfig.COLOR_INK, true))
+		body.add_child(_label(L10n.t(GameConfig.level_hint_text(int(p["level"]))), GameConfig.FS_BODY, GameConfig.COLOR_INK, true))
 		body.add_child(_label("Bu komşunun yanından kıl payı geçince kartı açılır.", GameConfig.FS_SMALL, GameConfig.COLOR_BROWN, false))
 	else:
-		body.add_child(_label("%s kart" % GameConfig.ALBUM_TIER_NAMES[tier - 1], GameConfig.FS_BODY, GameConfig.COLOR_BROWN, true))
-		body.add_child(_label("\"%s\"" % str(p["desc"]), GameConfig.FS_BODY, GameConfig.COLOR_INK, false))
+		body.add_child(_label(L10n.t("%s kart") % L10n.t(GameConfig.ALBUM_TIER_NAMES[tier - 1]), GameConfig.FS_BODY, GameConfig.COLOR_BROWN, true))
+		body.add_child(_label("\"%s\"" % L10n.t(str(p["desc"])), GameConfig.FS_BODY, GameConfig.COLOR_INK, false))
 		var next_txt: String = ""
 		if tier < GameConfig.ALBUM_TIER_COUNTS.size():
-			next_txt = "  ·  %s karta %d kaldı" % [GameConfig.ALBUM_TIER_NAMES[tier], GameConfig.ALBUM_TIER_COUNTS[tier] - cnt]
-		body.add_child(_label("%d kez korkuttun%s" % [cnt, next_txt], GameConfig.FS_SMALL, GameConfig.COLOR_BROWN, false))
+			next_txt = L10n.t("  ·  %s karta %d kaldı") % [L10n.t(GameConfig.ALBUM_TIER_NAMES[tier]), GameConfig.ALBUM_TIER_COUNTS[tier] - cnt]
+		body.add_child(_label(L10n.t("%d kez korkuttun%s") % [cnt, next_txt], GameConfig.FS_SMALL, GameConfig.COLOR_BROWN, false))
 		var pitch: float = float(p.get("pitch", 1.0))
 		var scream_btn: Button = Button.new()
 		scream_btn.text = "Çığlığını dinle"

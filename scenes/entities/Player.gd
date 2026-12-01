@@ -112,6 +112,8 @@ func _ready() -> void:
 	_name_base_x = name_label.position.x
 	# İsim etiketleri tüm böceklerin üstünde çizilsin (yerel böcek etiketleri örtmesin)
 	name_label.z_as_relative = false
+	# Oyuncu adı çevrilmez ("Pazar" adlı oyuncu "Market" görünmesin)
+	name_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	name_label.z_index = GameConfig.NAME_LABEL_Z
 	collision_layer = GameConfig.LAYER_PLAYER
 	collision_mask = GameConfig.LAYER_SLIPPER | GameConfig.LAYER_MISSILE

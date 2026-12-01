@@ -33,7 +33,7 @@ func _ready() -> void:
 func show_text(text: String, duration: float) -> void:
 	_hide_token += 1
 	var my_token: int = _hide_token
-	label.text = GameConfig.censor(text)
+	label.text = GameConfig.censor(tr(text))
 	panel.reset_size()
 	visible = true
 	scale = Vector2.ZERO

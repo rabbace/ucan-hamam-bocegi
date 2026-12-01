@@ -129,7 +129,7 @@ func build_into(root: Node, data: Dictionary) -> void:
 	portrait.position = Vector2(24.0, (r3.size.y - PORTRAIT_SIDE) * 0.5)
 	c3.add_child(portrait)
 	portrait.setup(cid, CharacterPortrait.EXPR_ANGRY)
-	_add_speech_bubble(c3, GameConfig.censor(str(data.get("line", "Ayy terlik!"))), r3.size)
+	_add_speech_bubble(c3, GameConfig.censor(tr(str(data.get("line", "Ayy terlik!")))), r3.size)
 	_add_border(root, r3)
 
 	# Alt şerit: logo, skor, bağlantı
@@ -310,7 +310,7 @@ func _add_strip(root: Node, r: Rect2, score_val: int) -> void:
 	logo.size = Vector2(logo_w, r.size.y)
 	root.add_child(logo)
 	var score_lbl: Label = Label.new()
-	score_lbl.text = "%d kişiyi korkuttu" % score_val
+	score_lbl.text = tr("%d kişiyi korkuttu") % score_val
 	score_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	score_lbl.position = Vector2(r.position.x + logo_w, r.position.y + 6.0)
 	score_lbl.size = Vector2(r.size.x - logo_w, r.size.y * 0.55)

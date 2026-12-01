@@ -404,18 +404,17 @@ func _ready() -> void:
 
 	# İlk açılış: önce tanıtım turu, bitince seri kutlaması (rehber turun son adımından açılır)
 	var link_pending: bool = GameConfig.ONLINE_ENABLED and not Mahalle.pending_link_id.is_empty()
-	if not AudioManager.has_seen_tip(GameConfig.TOUR_MENU_KEY) and not link_pending and tour_auto_allowed():
-		var tm: Timer = Timer.new()
-		tm.one_shot = true
-		tm.wait_time = GameConfig.TOUR_START_DELAY_SEC
-		tm.timeout.connect(func() -> void:
-			tm.queue_free()
-			start_tour()
+	if AudioManager.needs_language_choice() and tour_auto_allowed():
+		# Intro atlandıysa dil burada sorulur; dil değişirse menü yeniden kurulur, tur ondan sonra
+		var before: String = L10n.current()
+		LanguagePicker.open(self, func(lang: String) -> void:
+			if lang != before:
+				get_tree().reload_current_scene()
+			else:
+				_start_first_run_flow(link_pending)
 		)
-		add_child(tm)
-		tm.start()
 	else:
-		_check_streak_celebration()
+		_start_first_run_flow(link_pending)
 	# Faz 12.3: paylaşım bağlantısıyla açıldıysa "İstek gönderilsin mi?"
 	if GameConfig.ONLINE_ENABLED and not Mahalle.pending_link_id.is_empty():
 		var link_id: String = Mahalle.pending_link_id
@@ -537,7 +536,7 @@ func _build_top_bar(font: Font) -> void:
 	_crumb_btn.name = "CrumbPill"
 	ComicUiHelper.style_bitten_button(_crumb_btn, GameConfig.COLOR_CREAM, font, GameConfig.FS_BODY, 121)
 	_crumb_label = _crumb_btn.get_node("Box/Label") as Label
-	_crumb_btn.tooltip_text = "Kırıntı bakiyen"
+	_crumb_btn.tooltip_text = tr("Kırıntı bakiyen")
 	_crumb_btn.pressed.connect(_open_shop)
 	_top_bar.add_child(_crumb_btn)
 
@@ -545,7 +544,7 @@ func _build_top_bar(font: Font) -> void:
 	_streak_btn = Button.new()
 	_streak_btn.name = "StreakPill"
 	_streak_btn.focus_mode = Control.FOCUS_NONE
-	_streak_btn.tooltip_text = "Seri: her gün 1 maç oyna"
+	_streak_btn.tooltip_text = tr("Seri: her gün 1 maç oyna")
 	var sbox: HBoxContainer = HBoxContainer.new()
 	sbox.name = "Box"
 	sbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -596,7 +595,7 @@ func _build_home_page(page: Control) -> void:
 
 	_gear_btn = Button.new()
 	_gear_btn.name = "GearButton"
-	_gear_btn.tooltip_text = "Ayarlar ve daha fazlası"
+	_gear_btn.tooltip_text = tr("Ayarlar ve daha fazlası")
 	_gear_btn.focus_mode = Control.FOCUS_NONE
 	ComicUiHelper.style_bitten_button(_gear_btn, GameConfig.COLOR_CREAM, AssetHelper.get_ui_font(), GameConfig.FS_SMALL, 124)
 	var gi: MenuIcon = MenuIcon.new("gear", GameConfig.MENU_GEAR_SIZE * 0.62, 3.5)
@@ -990,7 +989,7 @@ func _build_quests_page(page: Control) -> void:
 	body.add_child(_build_streak_card())
 	_section_label(body, "Bugünün görevleri")
 	var left: int = Monetization.seconds_to_new_quests()
-	_hint_label(body, "Herkes bugün aynı 3 görevi alır. Yeni görevler %d sa %d dk sonra." % [left / 3600, (left % 3600) / 60])
+	_hint_label(body, tr("Herkes bugün aynı 3 görevi alır. Yeni görevler %d sa %d dk sonra.") % [left / 3600, (left % 3600) / 60])
 	# Alınabilir olanlar üstte, sürenler ortada, alınmışlar en altta
 	var rows: Array[Dictionary] = Monetization.get_daily_quests()
 	var order: Callable = func(q: Dictionary) -> int:
@@ -1240,7 +1239,7 @@ func _refresh_identity() -> void:
 	if _profile_id != null:
 		_profile_id.text = Mahalle.formatted_id() if has_id else "Kimlik çevrimiçi ilk girişte"
 	if _id_label != null and is_instance_valid(_id_label):
-		_id_label.text = "Böcek Kimliğin: %s" % Mahalle.formatted_id() if has_id else "Böcek Kimliğin çevrimiçi ilk girişte verilir"
+		_id_label.text = tr("Böcek Kimliğin: %s") % Mahalle.formatted_id() if has_id else tr("Böcek Kimliğin çevrimiçi ilk girişte verilir")
 		_id_copy_btn.visible = has_id
 		_id_share_btn.visible = has_id
 	if _friends_nav != null:
@@ -1259,6 +1258,22 @@ func _open_guide() -> void:
 	gm.show_tour_button = true
 	gm.tour_requested.connect(replay_tour)
 	add_child(gm)
+
+
+## İlk açılış: önce tanıtım turu, bitince seri kutlaması (rehber turun son adımından açılır).
+func _start_first_run_flow(link_pending: bool) -> void:
+	if not AudioManager.has_seen_tip(GameConfig.TOUR_MENU_KEY) and not link_pending and tour_auto_allowed():
+		var tm: Timer = Timer.new()
+		tm.one_shot = true
+		tm.wait_time = GameConfig.TOUR_START_DELAY_SEC
+		tm.timeout.connect(func() -> void:
+			tm.queue_free()
+			start_tour()
+		)
+		add_child(tm)
+		tm.start()
+	else:
+		_check_streak_celebration()
 
 
 # ---------------------------------------------------------------------------
@@ -1398,7 +1413,7 @@ func _open_profile_sheet() -> void:
 	hv.add_theme_constant_override("separation", 4)
 	head.add_child(hv)
 	var nl: Label = Label.new()
-	nl.text = "Böcek adın (en fazla %d harf)" % GameConfig.MAX_NAME_LENGTH
+	nl.text = tr("Böcek adın (en fazla %d harf)") % GameConfig.MAX_NAME_LENGTH
 	nl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	ComicUiHelper.style_label(nl, GameConfig.FS_SMALL, GameConfig.COLOR_BROWN, false)
 	hv.add_child(nl)
@@ -1430,7 +1445,7 @@ func _open_profile_sheet() -> void:
 	ComicUiHelper.style_bitten_button(_id_copy_btn, GameConfig.COLOR_SAGE, font, GameConfig.FS_TINY, 131)
 	_id_copy_btn.pressed.connect(func() -> void:
 		DisplayServer.clipboard_set(Mahalle.formatted_id())
-		_show_notice("Kimliğin panoda: %s" % Mahalle.formatted_id())
+		_show_notice(tr("Kimliğin panoda: %s") % Mahalle.formatted_id())
 	)
 	id_row.add_child(_id_copy_btn)
 	_id_share_btn = Button.new()
@@ -1522,7 +1537,7 @@ func _remember_mode(mode: String) -> void:
 
 func _refresh_play_sub() -> void:
 	if _play_sub != null:
-		_play_sub.text = "Basılı tut: %s" % str(MODE_NAMES[last_mode()])
+		_play_sub.text = tr("Basılı tut: %s") % tr(str(MODE_NAMES[last_mode()]))
 
 
 func _open_mode_sheet() -> void:
@@ -1746,7 +1761,7 @@ func _on_host_pressed() -> void:
 	if NetworkManager.host_game():
 		get_tree().change_scene_to_file("res://scenes/ui/Lobby.tscn")
 	else:
-		_show_notice("Oda açılamadı. Port %d başka bir şeyle meşgul olabilir." % GameConfig.NET_PORT)
+		_show_notice(tr("Oda açılamadı. Port %d başka bir şeyle meşgul olabilir.") % GameConfig.NET_PORT)
 
 
 func _section_label(parent: Control, text: String) -> Label:
@@ -1931,7 +1946,7 @@ func _on_manual_connect_pressed() -> void:
 
 func _connect_to_ip(ip: String) -> void:
 	if join_status_label != null and is_instance_valid(join_status_label):
-		join_status_label.text = "%s adresine bağlanılıyor..." % ip
+		join_status_label.text = tr("%s adresine bağlanılıyor...") % ip
 	NetworkManager.join_game(ip)
 
 
@@ -1956,9 +1971,9 @@ func _on_rooms_updated(rooms: Array[Dictionary]) -> void:
 		var r_count: int = int(room.get("players", 1))
 		var r_match: bool = bool(room.get("in_match", false))
 		var r_ver_ok: bool = bool(room.get("version_ok", true))
-		var suffix: String = "  - maçta" if r_match else ""
+		var suffix: String = tr("  - maçta") if r_match else ""
 		if not r_ver_ok:
-			suffix = "  - farklı sürüm"
+			suffix = tr("  - farklı sürüm")
 		var btn: Button = _modal_button("%s  (%d/5)%s" % [r_host, r_count, suffix], GameConfig.COLOR_SAGE, 64.0, GameConfig.FS_BODY)
 		btn.disabled = r_match or not r_ver_ok
 		btn.pressed.connect(func() -> void:
@@ -1990,7 +2005,7 @@ func _open_online_modal() -> void:
 	var body: VBoxContainer = m["body"] as VBoxContainer
 
 	var status_lbl: Label = Label.new()
-	status_lbl.text = "Sunucu: %s" % NetworkManager.server_host
+	status_lbl.text = tr("Sunucu: %s") % NetworkManager.server_host
 	status_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	status_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	ComicUiHelper.style_label(status_lbl, GameConfig.FS_SMALL, GameConfig.COLOR_BROWN, false)
@@ -2058,7 +2073,7 @@ func _open_online_modal() -> void:
 			status_lbl.text = "Adres boş kalmasın, bir şey yaz."
 			return
 		NetworkManager.save_server_host(new_h)
-		status_lbl.text = "Kaydedildi. Sunucu: %s" % NetworkManager.server_host
+		status_lbl.text = tr("Kaydedildi. Sunucu: %s") % NetworkManager.server_host
 	save_btn.pressed.connect(save_host)
 	host_in.text_submitted.connect(func(_t: String) -> void:
 		save_host.call()
@@ -2074,7 +2089,7 @@ func _room_result_cb(status_lbl: Label) -> Callable:
 		if not is_instance_valid(status_lbl):
 			return
 		if bool(res.get("ok", false)):
-			status_lbl.text = "Odaya giriliyor (%s)..." % str(res.get("code", ""))
+			status_lbl.text = tr("Odaya giriliyor (%s)...") % str(res.get("code", ""))
 		else:
 			status_lbl.text = str(res.get("reason", "Bağlantı reddedildi."))
 
@@ -2129,6 +2144,11 @@ func _open_settings_modal() -> void:
 	(m["root"] as Control).name = "ModalSettings"
 	var body: VBoxContainer = m["body"] as VBoxContainer
 
+	# Dil: satır adı iki dilde de aynı; değişince menü yeniden kurulur (tr() ile kurulan yazılar yenilensin)
+	_add_setting_row(body, "Dil / Language", "",
+		func() -> Array: return [L10n.display_name(L10n.current()), true],
+		func() -> void: _cycle_language(), 180.0)
+
 	_section_label(body, "Ses ve his")
 	_add_setting_row(body, "Ses", "Müzik, çığlık, terlik şaklaması",
 		func() -> Array: return _on_off(not AudioManager.is_muted),
@@ -2163,7 +2183,7 @@ func _open_settings_modal() -> void:
 	for slot: String in GameConfig.VOICE_SLOTS:
 		if VoiceClip.has_slot(slot):
 			filled += 1
-	_add_setting_row(body, "Kendi sesini kaydet", "Laf atma, sataşma ve zafer için 2 sn'lik sesin (%d / 3 dolu)" % filled,
+	_add_setting_row(body, tr("Kendi sesini kaydet"), tr("Laf atma, sataşma ve zafer için 2 sn'lik sesin (%d / 3 dolu)") % filled,
 		func() -> Array: return ["Aç", true],
 		func() -> void: VoiceRecorderModal.open(self))
 	_add_setting_row(body, "Arkadaşların özel seslerini çal", "Yalnızca Özel Oda ve LAN'da. Hızlı Oyun'da hiç çalmaz." if GameConfig.ONLINE_ENABLED else "Aynı Wi-Fi'deki odalarda arkadaşlarının kaydettiği sesler çalar.",
@@ -2177,7 +2197,7 @@ func _open_settings_modal() -> void:
 	# Faz 12.1: kimlik, kurtarma kodu, geri yükleme
 	if GameConfig.ONLINE_ENABLED:
 		_section_label(body, "Hesabım")
-		_add_setting_row(body, "Böcek Kimliği", Mahalle.formatted_id() + " · Kurtarma Kodu, Kimliğimi Geri Yükle" if Mahalle.has_account() else "Kurtarma Kodu, Kimliğimi Geri Yükle",
+		_add_setting_row(body, tr("Böcek Kimliği"), Mahalle.formatted_id() + tr(" · Kurtarma Kodu, Kimliğimi Geri Yükle") if Mahalle.has_account() else tr("Kurtarma Kodu, Kimliğimi Geri Yükle"),
 			func() -> Array: return ["Aç", true],
 			func() -> void: FriendsUi.open_account(self))
 
@@ -2221,9 +2241,16 @@ func _cycle_font_scale() -> void:
 	get_tree().reload_current_scene()
 
 
+## Türkçe ↔ English. Yazı boyutundaki gibi menü yeniden kurulur ve Ayarlar yeniden açılır.
+func _cycle_language() -> void:
+	AudioManager.set_language(L10n.next_language(L10n.current()))
+	get_tree().root.set_meta("reopen_settings", true)
+	get_tree().reload_current_scene()
+
+
 func _send_feedback() -> void:
 	if not SupportHelper.open_feedback_email():
-		_show_notice("E-posta uygulaması açılamadı. Adres: " + GameConfig.FEEDBACK_EMAIL)
+		_show_notice(tr("E-posta uygulaması açılamadı. Adres: ") + GameConfig.FEEDBACK_EMAIL)
 
 
 ## Rekor kırılan maçtan sonra ana menüde bir kez (en fazla RATE_PROMPT_MAX_SHOWS) "Oyunu sevdin mi?"
@@ -2283,7 +2310,7 @@ func _build_theme_grid(parent: Control) -> void:
 
 ## OYNA penceresi için yatay kaydırılan mekan şeridi (tek dokunuşla seçilir).
 func _build_theme_strip(parent: Control) -> void:
-	var head: Label = _section_label(parent, "Mekan: %s" % str(GameConfig.get_bg_theme(NetworkManager.selected_bg_id)["name"]))
+	var head: Label = _section_label(parent, tr("Mekan: %s") % tr(str(GameConfig.get_bg_theme(NetworkManager.selected_bg_id)["name"])))
 	head.name = "ThemeStripTitle"
 	var scroll: ScrollContainer = ScrollContainer.new()
 	scroll.name = "ThemeStrip"
@@ -2354,7 +2381,7 @@ func _make_theme_item(theme: Dictionary, thumb_h: float, title_lbl: Label = null
 		NetworkManager.save_selected_bg(tid)
 		_refresh_theme_grid()
 		if title_lbl != null and is_instance_valid(title_lbl):
-			title_lbl.text = "Mekan: %s" % str(theme["name"])
+			title_lbl.text = tr("Mekan: %s") % tr(str(theme["name"]))
 	)
 	_bg_thumbs[tid] = item
 	return item
@@ -2403,7 +2430,7 @@ func _build_controls_section(parent: Control) -> void:
 		func() -> void: AudioManager.save_control_settings(AudioManager.control_scheme, AudioManager.left_handed, AudioManager.button_scale, not AudioManager.assist_mode))
 
 	var scale_lbl: Label = Label.new()
-	scale_lbl.text = "Buton boyutu: %%%d" % int(roundf(AudioManager.button_scale * 100.0))
+	scale_lbl.text = tr("Buton boyutu: %%%d") % int(roundf(AudioManager.button_scale * 100.0))
 	ComicUiHelper.style_label(scale_lbl, GameConfig.FS_BODY, GameConfig.COLOR_DARK_TEXT, false)
 	parent.add_child(scale_lbl)
 
@@ -2427,7 +2454,7 @@ func _build_controls_section(parent: Control) -> void:
 	slider.add_theme_stylebox_override("grabber_area_highlight", fill)
 	slider.value_changed.connect(func(val: float) -> void:
 		AudioManager.save_control_settings(AudioManager.control_scheme, AudioManager.left_handed, val, AudioManager.assist_mode)
-		scale_lbl.text = "Buton boyutu: %%%d" % int(roundf(val * 100.0))
+		scale_lbl.text = tr("Buton boyutu: %%%d") % int(roundf(val * 100.0))
 	)
 	parent.add_child(slider)
 
@@ -2463,12 +2490,12 @@ func _build_streak_card() -> PanelContainer:
 	head.add_child(hv)
 	var streak: int = Monetization.get_streak()
 	var title: Label = Label.new()
-	title.text = "Seri: %d gün" % streak
+	title.text = tr("Seri: %d gün") % streak
 	ComicUiHelper.style_label(title, GameConfig.FS_H2, GameConfig.COLOR_INK, true)
 	hv.add_child(title)
 	var sub: Label = Label.new()
 	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	sub.text = "Her gün 1 maç oyna, seri büyüsün. En iyi: %d gün" % maxi(Monetization.streak_best, streak)
+	sub.text = tr("Her gün 1 maç oyna, seri büyüsün. En iyi: %d gün") % maxi(Monetization.streak_best, streak)
 	ComicUiHelper.style_label(sub, GameConfig.FS_TINY, GameConfig.COLOR_BROWN, false)
 	hv.add_child(sub)
 
@@ -2490,7 +2517,7 @@ func _build_streak_card() -> PanelContainer:
 
 	if Monetization.can_claim_streak_reward():
 		var amt: int = GameConfig.STREAK_REWARDS[today_idx]
-		var claim: Button = _modal_button("Bugünün ödülünü al: %s" % (("+%d Kırıntı" % amt) if amt > 0 else "Kostüm parçası"), GameConfig.COLOR_GREEN_GO, 60.0, GameConfig.FS_BODY)
+		var claim: Button = _modal_button(tr("Bugünün ödülünü al: %s") % ((tr("+%d Kırıntı") % amt) if amt > 0 else tr("Kostüm parçası")), GameConfig.COLOR_GREEN_GO, 60.0, GameConfig.FS_BODY)
 		claim.pressed.connect(func() -> void:
 			var got: Dictionary = Monetization.claim_streak_reward()
 			if not got.is_empty():
@@ -2512,7 +2539,7 @@ func _build_streak_card() -> PanelContainer:
 		var risk: Label = Label.new()
 		risk.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		risk.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		risk.text = "Dün uçmadın! %d günlük serin tehlikede." % Monetization.streak_count
+		risk.text = tr("Dün uçmadın! %d günlük serin tehlikede.") % Monetization.streak_count
 		ComicUiHelper.style_label(risk, GameConfig.FS_SMALL, GameConfig.COLOR_WARN_RED, true)
 		v.add_child(risk)
 		if Monetization.can_save_streak():
@@ -2618,12 +2645,12 @@ func _build_quest_row(q: Dictionary) -> PanelContainer:
 	var reward_lbl: Label = Label.new()
 	reward_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	if claimed:
-		reward_lbl.text = "Ödül alındı: %d Kırıntı. Yarın yeni görev." % int(q["reward"])
+		reward_lbl.text = tr("Ödül alındı: %d Kırıntı. Yarın yeni görev.") % int(q["reward"])
 	elif str(q.get("mode", "sum")) == "match" and not done:
 		# Bu görevler maçlar arasında toplanmaz: çubuk en iyi maçı gösterir
-		reward_lbl.text = "En iyi maçın sayılır · Ödül: %d Kırıntı" % int(q["reward"])
+		reward_lbl.text = tr("En iyi maçın sayılır · Ödül: %d Kırıntı") % int(q["reward"])
 	else:
-		reward_lbl.text = "Ödül: %d Kırıntı" % int(q["reward"])
+		reward_lbl.text = tr("Ödül: %d Kırıntı") % int(q["reward"])
 	ComicUiHelper.style_label(reward_lbl, GameConfig.FS_SMALL, GameConfig.COLOR_BROWN, false)
 	info.add_child(reward_lbl)
 
@@ -2693,13 +2720,13 @@ func _build_surprise_box() -> PanelContainer:
 	ComicUiHelper.style_label(t, GameConfig.FS_H2, GameConfig.COLOR_INK, true)
 	v.add_child(t)
 	var d: Label = Label.new()
-	d.text = GameConfig.DAILY_SURPRISE_TEXT + ". Satın alınamaz, yalnızca görevle açılır."
+	d.text = tr(GameConfig.DAILY_SURPRISE_TEXT) + tr(". Satın alınamaz, yalnızca görevle açılır.")
 	d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	d.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	ComicUiHelper.style_label(d, GameConfig.FS_TINY, GameConfig.COLOR_BROWN, false)
 	v.add_child(d)
 	var parts: Label = Label.new()
-	parts.text = "Kostüm parçası: %d / %d" % [Monetization.costume_parts, GameConfig.COSTUME_PARTS_PER_SKIN]
+	parts.text = tr("Kostüm parçası: %d / %d") % [Monetization.costume_parts, GameConfig.COSTUME_PARTS_PER_SKIN]
 	parts.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	ComicUiHelper.style_label(parts, GameConfig.FS_SMALL, GameConfig.COLOR_DARK_TEXT, false)
 	v.add_child(parts)
@@ -2715,7 +2742,7 @@ func _build_surprise_box() -> PanelContainer:
 		open_b.pressed.connect(func() -> void:
 			var got: Dictionary = Monetization.claim_surprise()
 			if not got.is_empty():
-				_show_notice("Günün Sürprizi: %s" % str(got.get("text", "")))
+				_show_notice(tr("Günün Sürprizi: %s") % str(got.get("text", "")))
 			_update_crumbs(true)
 			_refresh_quest_badge()
 			_open_quests_modal()
@@ -2745,7 +2772,7 @@ func _check_streak_celebration() -> void:
 	if m_val <= 0:
 		return
 	Monetization.mark_streak_milestone(m_val)
-	var m: Dictionary = ComicUiHelper.build_modal(self, "SERİ %d!" % m_val, Color("#FBEFC4"), 0.0, true)
+	var m: Dictionary = ComicUiHelper.build_modal(self, tr("SERİ %d!") % m_val, Color("#FBEFC4"), 0.0, true)
 	(m["root"] as Control).name = "ModalStreakParty"
 	var body: VBoxContainer = m["body"] as VBoxContainer
 	var center: CenterContainer = CenterContainer.new()

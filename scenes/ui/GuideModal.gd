@@ -188,7 +188,7 @@ func _build_ui() -> void:
 		txt.add_theme_font_size_override("normal_font_size", GameConfig.FS_SMALL)
 		txt.add_theme_font_size_override("bold_font_size", GameConfig.FS_SMALL)
 		txt.add_theme_color_override("default_color", GameConfig.COLOR_DARK_TEXT)
-		txt.text = "[b]%s[/b] %s" % [str(def["name"]), str(def["guide"])]
+		txt.text = "[b]%s[/b] %s" % [tr(str(def["name"])), tr(str(def["guide"]))]
 		row.add_child(txt)
 
 	# Argo Modu sayfası: modu buradan da açıp kapatır, örnek repliği çalar
@@ -334,7 +334,7 @@ func _refresh_page() -> void:
 
 
 func _refresh_argo_btn() -> void:
-	_argo_btn.text = "Argo modu: " + ("Açık" if AudioManager.argo_mode else "Kapalı")
+	_argo_btn.text = tr("Argo modu: ") + (tr("Açık") if AudioManager.argo_mode else tr("Kapalı"))
 	ComicUiHelper.style_bitten_button(_argo_btn, GameConfig.COLOR_GREEN_GO if AudioManager.argo_mode else Color("#E6DACB"), AssetHelper.get_ui_font(), GameConfig.FS_BUTTON, 503)
 
 

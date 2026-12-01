@@ -245,9 +245,9 @@ func _refresh() -> void:
 	var draft: bool = _drafts.has(_slot)
 	var secs: float = float(samples.size()) / float(GameConfig.VOICE_STORE_RATE)
 	if draft:
-		_status_lbl.text = "Yeni kayıt: %.1f sn. Beğendiysen Kaydet'e bas." % secs
+		_status_lbl.text = tr("Yeni kayıt: %.1f sn. Beğendiysen Kaydet'e bas.") % secs
 	elif saved:
-		_status_lbl.text = "Kayıtlı: %.1f sn." % secs
+		_status_lbl.text = tr("Kayıtlı: %.1f sn.") % secs
 	else:
 		_status_lbl.text = "Bu yuva boş."
 	_wave.live = false
@@ -415,7 +415,7 @@ func _process(delta: float) -> void:
 	_wave.bars = _live
 	_wave.progress = _rec_time / GameConfig.VOICE_MAX_SEC
 	_wave.queue_redraw()
-	_mic_lbl.text = "Kaydediyor %.1f / %.1f" % [minf(_rec_time, GameConfig.VOICE_MAX_SEC), GameConfig.VOICE_MAX_SEC]
+	_mic_lbl.text = tr("Kaydediyor %.1f / %.1f") % [minf(_rec_time, GameConfig.VOICE_MAX_SEC), GameConfig.VOICE_MAX_SEC]
 	if _rec_time >= GameConfig.VOICE_MAX_SEC:
 		_stop_recording()
 
@@ -440,12 +440,12 @@ func _save_current() -> void:
 		return
 	var err: Error = VoiceClip.save_slot(_slot, _drafts[_slot] as PackedFloat32Array)
 	if err != OK:
-		_show_msg("Kaydedilemedi (hata %d)." % err)
+		_show_msg(tr("Kaydedilemedi (hata %d).") % err)
 		return
 	_drafts.erase(_slot)
 	NetworkManager.invalidate_own_voices()
 	_refresh()
-	_show_msg("Kaydedildi! %s yuvası hazır." % str(GameConfig.VOICE_SLOT_NAMES[_slot]), false)
+	_show_msg(tr("Kaydedildi! %s yuvası hazır.") % tr(str(GameConfig.VOICE_SLOT_NAMES[_slot])), false)
 
 
 func _delete_current() -> void:

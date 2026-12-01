@@ -249,7 +249,7 @@ func set_score(value: int) -> void:
 ## Çok oyunculu modda hayatta kalan sayacını günceller.
 func set_alive_count(alive: int, total: int) -> void:
 	_alive_pill.visible = NetworkManager.is_multiplayer_match
-	alive_label.text = "Hayatta: %d / %d" % [alive, total]
+	alive_label.text = tr("Hayatta: %d / %d") % [alive, total]
 	_alive_pill.offset_left = _alive_pill.offset_right - _alive_pill.get_combined_minimum_size().x
 
 
@@ -270,7 +270,7 @@ func show_winner_panel(title_text: String, scared_count: int, is_host: bool) -> 
 	spectator_label.visible = false
 	ability_button.visible = false
 	winner_title.text = title_text
-	winner_summary.text = "Bugün %d kişiyi sandalyeye çıkardın!" % scared_count
+	winner_summary.text = tr("Bugün %d kişiyi sandalyeye çıkardın!") % scared_count
 	wait_label.visible = not is_host
 	replay_button.visible = false
 	lobby_button.visible = false
@@ -287,12 +287,12 @@ func show_winner_panel(title_text: String, scared_count: int, is_host: bool) -> 
 ## Debug modunda mevcut seed bilgisini gösterir.
 func set_seed_text(seed_val: int) -> void:
 	seed_label.visible = GameConfig.DEBUG
-	seed_label.text = "Seed: %d" % seed_val
+	seed_label.text = tr("Seed: %d") % seed_val
 
 
 ## Oynanan oyuncu ve karakter adını sol üst blokta gösterir.
 func set_character_badge(player_name: String, char_name: String) -> void:
-	char_badge_label.text = "%s (%s)" % [player_name, char_name]
+	char_badge_label.text = "%s (%s)" % [player_name, tr(char_name)]
 
 
 ## Füze evresi başlangıç yazısını pop animasyonuyla gösterir.
@@ -383,16 +383,16 @@ func show_death_panel(final_score: int, char_id: String = "klasik", death_cause:
 	var cause_line: String = ""
 	if not death_cause.is_empty():
 		cause_line = "\n" + GameConfig.get_random_death_cause_line(death_cause, NetworkManager.local_player_name) + cause_suffix
-	final_score_label.text = ("Bugün %d kişiyi sandalyeye çıkardın!" % final_score) + cause_line
+	final_score_label.text = (tr("Bugün %d kişiyi sandalyeye çıkardın!") % final_score) + cause_line
 
 	# Rekor satırı (yeni rekorda vurgulu altın şerit)
 	if is_new_record and final_score > 0:
 		SupportHelper.note_new_record()
-		_record_label.text = "YENİ REKOR%s: %d! Mahalle seni konuşuyor!" % [_difficulty_tag(), best]
+		_record_label.text = tr("YENİ REKOR%s: %d! Mahalle seni konuşuyor!") % [_difficulty_tag(), best]
 		_record_label.add_theme_stylebox_override("normal", _pill_style(GameConfig.COLOR_GOLD, GameConfig.COLOR_INK))
 		_record_label.add_theme_color_override("font_color", GameConfig.COLOR_INK)
 	else:
-		_record_label.text = "Rekor%s: %d" % [_difficulty_tag(), best]
+		_record_label.text = tr("Rekor%s: %d") % [_difficulty_tag(), best]
 		_record_label.add_theme_stylebox_override("normal", _pill_style(Color(0.48, 0.36, 0.29, 0.12), Color(0.0, 0.0, 0.0, 0.0)))
 		_record_label.add_theme_color_override("font_color", GameConfig.COLOR_BROWN)
 
@@ -424,7 +424,7 @@ func show_death_panel(final_score: int, char_id: String = "klasik", death_cause:
 	if earned_kirinti > 0:
 		var target: float = float(earned_kirinti)
 		tw.tween_method(func(v: float) -> void:
-			_kirinti_label.text = "+%d Kırıntı" % int(roundf(v))
+			_kirinti_label.text = tr("+%d Kırıntı") % int(roundf(v))
 		, 0.0, target, KIRINTI_COUNT_SEC).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		tw.tween_callback(func() -> void:
 			_kirinti_label.pivot_offset = _kirinti_label.size * 0.5
@@ -531,7 +531,7 @@ func _process(delta: float) -> void:
 	if _ghost_cd_remaining > 0.0:
 		_ghost_cd_remaining = maxf(_ghost_cd_remaining - delta, 0.0)
 		if _ghost_label != null:
-			_ghost_label.text = "Bekle\n%ds" % ceili(_ghost_cd_remaining) if _ghost_cd_remaining > 0.0 else "Terlik\nAt!"
+			_ghost_label.text = tr("Bekle\n%ds") % ceili(_ghost_cd_remaining) if _ghost_cd_remaining > 0.0 else "Terlik\nAt!"
 	if _pending_taunt_slot >= 0:
 		_pending_taunt_timer -= delta
 		if _pending_taunt_timer <= 0.0:
@@ -1431,14 +1431,14 @@ func _quest_progress_text() -> String:
 		var goal: int = maxi(int(q.get("goal", 1)), 1)
 		var prog: int = int(q.get("progress", 0))
 		if prog >= goal:
-			return "Görev tamamlandı! Menüde ödülünü al."
+			return tr("Görev tamamlandı! Menüde ödülünü al.")
 		var ratio: float = float(prog) / float(goal)
 		if ratio > best_ratio:
 			best_ratio = ratio
 			best_q = q
 	if best_q.is_empty():
 		return ""
-	return "Görev: %s  %d/%d" % [str(best_q.get("title", "")), int(best_q.get("progress", 0)), int(best_q.get("goal", 1))]
+	return tr("Görev: %s  %d/%d") % [tr(str(best_q.get("title", ""))), int(best_q.get("progress", 0)), int(best_q.get("goal", 1))]
 
 
 # ---------------------------------------------------------------------------
@@ -1635,7 +1635,7 @@ func _refresh_tray_cooldown_visuals() -> void:
 
 ## Sol üst seviye rozetini ve ilerleme çubuğunu günceller.
 func set_level_progress(level_num: int, passed_pairs: int) -> void:
-	_level_badge.text = "Sv %d" % level_num
+	_level_badge.text = tr("Sv %d") % level_num
 	var cur_cfg: Dictionary = GameConfig.get_level_config(level_num)
 	var next_cfg: Dictionary = GameConfig.get_level_config(level_num + 1)
 	var start_p: int = int(cur_cfg["start_pairs"])
@@ -1647,11 +1647,11 @@ func set_level_progress(level_num: int, passed_pairs: int) -> void:
 
 ## Seviye atlama şeridini bildirim yığınında gösterir ve kenar parlaması oynatır.
 func show_level_up_banner(level_num: int, level_name: String) -> void:
-	_level_banner_title.text = "SEVİYE %d: %s!" % [level_num, level_name.to_upper()]
+	_level_banner_title.text = tr("SEVİYE %d: %s!") % [level_num, tr(level_name).to_upper()]
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.randomize()
 	var sub_idx: int = rng.randi_range(0, GameConfig.LEVEL_SUBTITLES.size() - 1)
-	_level_banner_sub.text = GameConfig.LEVEL_SUBTITLES[sub_idx]
+	_level_banner_sub.text = tr(GameConfig.LEVEL_SUBTITLES[sub_idx])
 	_level_banner.visible = true
 	_level_banner.modulate.a = 0.0
 
@@ -1681,7 +1681,7 @@ func _best_score_key() -> String:
 func _difficulty_tag() -> String:
 	if match_difficulty == GameConfig.DIFFICULTY_NORMAL:
 		return ""
-	return " (%s)" % str(GameConfig.get_difficulty(match_difficulty)["name"])
+	return " (%s)" % tr(str(GameConfig.get_difficulty(match_difficulty)["name"]))
 
 
 func _load_best_score() -> int:
@@ -1717,7 +1717,7 @@ func push_event_feed(text: String) -> void:
 		_event_feed_vbox.remove_child(oldest)
 		oldest.queue_free()
 	var lbl: Label = Label.new()
-	lbl.text = GameConfig.censor(text)
+	lbl.text = GameConfig.censor(tr(text))
 	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	lbl.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	lbl.add_theme_font_override("font", AssetHelper.get_ui_font())
@@ -1852,7 +1852,7 @@ func open_players_modal() -> void:
 
 ## Kurbanın ekranında sataşma uyarısı gösterir (bildirim yığınında).
 func show_taunt_warning(sender_name: String, item_name: String) -> void:
-	_taunt_warn_label.text = "%s SANA %s ATTI!" % [sender_name.to_upper(), item_name.to_upper()]
+	_taunt_warn_label.text = tr("%s SANA %s ATTI!") % [sender_name.to_upper(), tr(item_name).to_upper()]
 	_taunt_warn_label.visible = true
 	_taunt_warn_label.modulate.a = 1.0
 	AudioManager.play_sfx("res://assets/sounds/satasma_geldi.ogg")
@@ -1956,7 +1956,7 @@ func show_awards_summary(awards: Array) -> void:
 	var lines: Array[String] = []
 	for a: Variant in awards:
 		var d: Dictionary = a as Dictionary
-		lines.append("%s: %s" % [str(d.get("title", "")), str(d.get("name", ""))])
+		lines.append("%s: %s" % [tr(str(d.get("title", ""))), str(d.get("name", ""))])
 	_awards_label.text = "\n".join(lines)
 	_awards_label.visible = true
 	AudioManager.play_sfx("res://assets/sounds/odul.ogg")
@@ -2070,13 +2070,13 @@ func _restore_countdown_label() -> void:
 ## Dokunmatik cihazda kontrol şemasına göre, masaüstünde klavyeye göre yetenek ipucu.
 func _skill_key_hint(slot: String) -> String:
 	if slot == "pasif":
-		return "Pasif"
+		return tr("Pasif")
 	var is_touch: bool = DisplayServer.is_touchscreen_available() or OS.has_feature("mobile")
 	if not is_touch:
-		return "E / Sağ" if slot == "aktif1" else "Q / Küçül"
+		return tr("E / Sağ") if slot == "aktif1" else tr("Q / Küçül")
 	if AudioManager.control_scheme == "buttons":
-		return "Yetenek butonu" if slot == "aktif1" else "Küçül butonu"
-	return "Yukarı kaydır" if slot == "aktif1" else "Aşağı kaydır"
+		return tr("Yetenek butonu") if slot == "aktif1" else tr("Küçül butonu")
+	return tr("Yukarı kaydır") if slot == "aktif1" else tr("Aşağı kaydır")
 
 
 ## Maç başı geri sayım sırasında yetenek özet kartı gösterir.
@@ -2095,7 +2095,7 @@ func show_match_skill_summary(char_id: String) -> void:
 	_skill_summary_card.add_child(v)
 
 	var hdr: Label = Label.new()
-	hdr.text = "%s: Yeteneklerin" % str(cdata["display_name"])
+	hdr.text = tr("%s: Yeteneklerin") % tr(str(cdata["display_name"]))
 	hdr.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hdr.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	ComicUiHelper.style_label(hdr, GameConfig.FS_BODY, GameConfig.COLOR_WARN_RED, true)
@@ -2110,7 +2110,7 @@ func show_match_skill_summary(char_id: String) -> void:
 		row.add_theme_constant_override("separation", 0)
 		v.add_child(row)
 		var name_lbl: Label = Label.new()
-		name_lbl.text = "%s  ·  %s" % [str(sk.get("name", "")), _skill_key_hint(sl)]
+		name_lbl.text = "%s  ·  %s" % [tr(str(sk.get("name", ""))), _skill_key_hint(sl)]
 		name_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		ComicUiHelper.style_label(name_lbl, GameConfig.FS_SMALL, GameConfig.COLOR_INK, true)
 		row.add_child(name_lbl)
@@ -2189,7 +2189,7 @@ func show_revive_offer(cost: int, can_afford: bool, ad_available: bool) -> void:
 
 	var k_btn: Button = Button.new()
 	k_btn.name = "ReviveKirinti"
-	k_btn.text = ("Diril · %d Kırıntı" % cost) if can_afford else ("Kırıntın yetmiyor (%d / %d)" % [Monetization.kirinti, cost])
+	k_btn.text = (tr("Diril · %d Kırıntı") % cost) if can_afford else (tr("Kırıntın yetmiyor (%d / %d)") % [Monetization.kirinti, cost])
 	k_btn.disabled = not can_afford
 	k_btn.custom_minimum_size = Vector2(0.0, 68.0)
 	ComicUiHelper.style_bitten_button(k_btn, GameConfig.COLOR_GOLD if can_afford else GameConfig.COLOR_CREAM.darkened(0.08), AssetHelper.get_title_font(), GameConfig.FS_BUTTON, 621)
@@ -2249,7 +2249,7 @@ func show_toast(text: String) -> void:
 		return
 	var lbl: Label = _tip_banner.get_node_or_null("TipLabel") as Label
 	if lbl != null:
-		lbl.text = GameConfig.censor(text)
+		lbl.text = GameConfig.censor(tr(text))
 	_tip_banner.visible = true
 	_tip_banner.modulate.a = 0.0
 	var tw: Tween = create_tween()
@@ -2264,7 +2264,7 @@ func show_first_time_tip(tip_key: String, text: String) -> void:
 	AudioManager.mark_tip_seen(tip_key)
 	var lbl: Label = _tip_banner.get_node_or_null("TipLabel") as Label
 	if lbl != null:
-		lbl.text = GameConfig.censor(text)
+		lbl.text = GameConfig.censor(tr(text))
 	_tip_banner.visible = true
 	_tip_banner.modulate.a = 0.0
 	var tw: Tween = create_tween()
@@ -2332,7 +2332,7 @@ func show_victory_lap_banner(is_winner: bool, winner_name: String) -> void:
 	if is_winner:
 		lbl.text = "KAZANDIN! Zafer turu: bakalım daha ne kadar gidebilirsin"
 	else:
-		lbl.text = "%s kazandı! Zafer turu izleniyor..." % winner_name
+		lbl.text = tr("%s kazandı! Zafer turu izleniyor...") % winner_name
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	ComicUiHelper.style_label(lbl, GameConfig.FS_BODY, GameConfig.COLOR_INK, true)
@@ -2422,7 +2422,7 @@ func show_results_ranking(results: Array, local_pid: int, _is_host: bool) -> voi
 	# Faz 11.2: herkeste büyük RÖVANŞ! butonu + sayaç
 	_rematch_label = Label.new()
 	_rematch_label.name = "RematchLabel"
-	_rematch_label.text = "Rövanş: 0 / %d" % results.size()
+	_rematch_label.text = tr("Rövanş: 0 / %d") % results.size()
 	_rematch_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_rematch_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	ComicUiHelper.style_label(_rematch_label, GameConfig.FS_BODY, GameConfig.COLOR_INK, true)
@@ -2460,8 +2460,8 @@ func show_results_ranking(results: Array, local_pid: int, _is_host: bool) -> voi
 	ComicUiHelper.style_bitten_button(share_btn, GameConfig.COLOR_DUST_BLUE, font, GameConfig.FS_BODY, 643)
 	share_btn.pressed.connect(func() -> void:
 		var my_scare: int = int(my_row.get("score", 0))
-		var txt: String = GameConfig.SHARE_TEXT_KING.replace("{n}", str(my_scare)).replace("{link}", GameConfig.SHARE_SITE_URL)
-		share_portrait_card(my_cid, my_expr, my_line, "%d. oldum · %d kişiyi korkuttum" % [my_rank, my_scare], txt, share_btn)
+		var txt: String = tr(GameConfig.SHARE_TEXT_KING).replace("{n}", str(my_scare)).replace("{link}", GameConfig.SHARE_SITE_URL)
+		share_portrait_card(my_cid, my_expr, my_line, tr("%d. oldum · %d kişiyi korkuttum") % [my_rank, my_scare], txt, share_btn)
 	)
 	footer_h.add_child(share_btn)
 	if has_death_card():
@@ -2527,15 +2527,15 @@ func _on_rematch_pressed() -> void:
 func update_rematch(accepted: Array, total: int, state: int, seconds_left: float, local_pid: int, is_owner: bool) -> void:
 	if _rematch_label == null or not is_instance_valid(_rematch_label):
 		return
-	var txt: String = "Rövanş: %d / %d" % [accepted.size(), total]
+	var txt: String = tr("Rövanş: %d / %d") % [accepted.size(), total]
 	if state == GameConfig.REMATCH_STATE_STARTING:
-		txt += "  ·  Yeni maç başlıyor!"
+		txt += tr("  ·  Yeni maç başlıyor!")
 		if _rematch_btn != null and is_instance_valid(_rematch_btn):
 			_rematch_btn.disabled = true
 	elif state == GameConfig.REMATCH_STATE_TIMEOUT:
-		txt += "  ·  Herkes gelmedi"
+		txt += tr("  ·  Herkes gelmedi")
 	elif seconds_left > 0.0:
-		txt += "  ·  %d sn" % ceili(seconds_left)
+		txt += tr("  ·  %d sn") % ceili(seconds_left)
 	_rematch_label.text = txt
 	if accepted.has(local_pid) and not _rematch_pressed and _rematch_btn != null and is_instance_valid(_rematch_btn):
 		_rematch_pressed = true
@@ -2551,9 +2551,9 @@ func _build_result_row(row: Dictionary, local_pid: int, font: Font) -> PanelCont
 	var p_name: String = str(row.get("name", "Böcek"))
 	var row_is_bot: bool = bool(row.get("is_bot", false))
 	if row_is_bot:
-		p_name += " · BOT"
+		p_name += tr(" · BOT")
 	if bool(row.get("left", false)):
-		p_name += " (kaçtı)"
+		p_name += tr(" (kaçtı)")
 	var cid: String = str(row.get("char_id", "klasik"))
 	var cdata: Dictionary = CharacterData.get_character(cid)
 	var disp_t: float = float(row.get("display_time", 0.0))
@@ -2611,7 +2611,7 @@ func _build_result_row(row: Dictionary, local_pid: int, font: Font) -> PanelCont
 	h.add_child(info_v)
 
 	var name_lbl: Label = Label.new()
-	name_lbl.text = "%s  (+%d Puan)" % [p_name, pts]
+	name_lbl.text = tr("%s  (+%d Puan)") % [p_name, pts]
 	name_lbl.clip_text = true
 	name_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	name_lbl.add_theme_font_override("font", AssetHelper.get_title_font())
@@ -2620,7 +2620,7 @@ func _build_result_row(row: Dictionary, local_pid: int, font: Font) -> PanelCont
 	info_v.add_child(name_lbl)
 
 	var stats_lbl: Label = Label.new()
-	stats_lbl.text = "Süre: %02d:%02d  ·  Ödü Kopan: %d" % [mins, secs, scares]
+	stats_lbl.text = tr("Süre: %02d:%02d  ·  Ödü Kopan: %d") % [mins, secs, scares]
 	# Faz 12.1: gerçek oyuncunun kimliği; dokununca profil kartı (altında "Arkadaş Ekle")
 	var row_uid: String = "" if row_is_bot else str(row.get("uid", ""))
 	if not row_uid.is_empty():
@@ -2732,8 +2732,8 @@ func _ensure_death_share_button() -> void:
 	_death_share_btn.custom_minimum_size = Vector2(0.0, 60.0)
 	ComicUiHelper.style_bitten_button(_death_share_btn, GameConfig.COLOR_DUST_BLUE, font, GameConfig.FS_BUTTON, 644)
 	_death_share_btn.pressed.connect(func() -> void:
-		var txt: String = GameConfig.SHARE_TEXT_SOLO.replace("{skor}", str(_death_score)).replace("{link}", GameConfig.SHARE_SITE_URL)
-		share_portrait_card(_death_char_id, CharacterPortrait.EXPR_ANGRY, _death_line, "%d kişiyi sandalyeye çıkardım" % _death_score, txt, _death_share_btn)
+		var txt: String = tr(GameConfig.SHARE_TEXT_SOLO).replace("{skor}", str(_death_score)).replace("{link}", GameConfig.SHARE_SITE_URL)
+		share_portrait_card(_death_char_id, CharacterPortrait.EXPR_ANGRY, _death_line, tr("%d kişiyi sandalyeye çıkardım") % _death_score, txt, _death_share_btn)
 	)
 	var vbox: Node = menu_button.get_parent()
 	# Faz 11.3: Paylaş + Ölüm Karesi yan yana
@@ -2815,7 +2815,7 @@ func share_portrait_card(char_id: String, expression: String, line: String, stat
 	bubble.position = Vector2(110.0, 270.0)
 	bubble.custom_minimum_size = Vector2(860.0, 0.0)
 	var b_lbl: Label = Label.new()
-	b_lbl.text = GameConfig.censor(line)
+	b_lbl.text = GameConfig.censor(tr(line))
 	b_lbl.custom_minimum_size = Vector2(800.0, 0.0)
 	b_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -2841,7 +2841,7 @@ func share_portrait_card(char_id: String, expression: String, line: String, stat
 	vp.add_child(stat)
 
 	var cta: Label = Label.new()
-	cta.text = "Sıra sende!  " + GameConfig.SHARE_SITE_URL.replace("https://", "")
+	cta.text = tr("Sıra sende!  ") + GameConfig.SHARE_SITE_URL.replace("https://", "")
 	cta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	cta.position = Vector2(40.0, 1240.0)
 	cta.size = Vector2(1000.0, 60.0)
@@ -2968,7 +2968,7 @@ func open_death_card_preview() -> void:
 		var line: String = _death_line
 		if line.is_empty() or NetworkManager.is_multiplayer_match:
 			line = str(CharacterData.get_random_death_entry(str(data.get("char_id", "klasik")))["text"])
-		data["line"] = GameConfig.censor(line)
+		data["line"] = GameConfig.censor(tr(line))
 		var maker: DeathComicCard = DeathComicCard.new()
 		add_child(maker)
 		_death_card_img = await maker.render(data)
@@ -2992,7 +2992,7 @@ func _share_death_card(btn: Button) -> void:
 		return
 	# Her seferinde yazılır: eskiden dosya varsa yazılmıyor, önceki maçın karesi paylaşılıyordu
 	_death_card_img.save_png(GameConfig.DEATH_CARD_PATH)
-	var txt: String = GameConfig.SHARE_TEXT_DEATH_CARD.replace("{link}", GameConfig.SHARE_SITE_URL)
+	var txt: String = tr(GameConfig.SHARE_TEXT_DEATH_CARD).replace("{link}", GameConfig.SHARE_SITE_URL)
 	if not ShareHelper.share_image(GameConfig.DEATH_CARD_PATH, txt):
 		DisplayServer.clipboard_set(txt)
 		if btn != null:
@@ -3013,7 +3013,7 @@ func _on_quest_progressed(text: String, completed: bool) -> void:
 			_quest_notice.text = text
 		return
 	_quest_notice_last_ms = now
-	_quest_notice.text = (text + "  Tamam!") if completed else text
+	_quest_notice.text = (text + tr("  Tamam!")) if completed else text
 	_quest_notice.visible = true
 	_quest_notice.modulate.a = 1.0
 	if _quest_notice_tween != null and _quest_notice_tween.is_valid():

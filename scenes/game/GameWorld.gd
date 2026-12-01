@@ -573,7 +573,7 @@ func _update_active_slippers(current_dist: float) -> void:
 					AudioManager.play_sfx(close_sfx)
 					var combo_title: String = GameConfig.get_combo_title(combo_count)
 					if not combo_title.is_empty():
-						local_player.show_combo_title("x%d %s" % [combo_count, combo_title])
+						local_player.show_combo_title("x%d %s" % [combo_count, tr(combo_title)])
 					_record_album_scare(obs.type_for_side(side))
 				else:
 					combo_count = 0
@@ -1053,9 +1053,9 @@ func _on_taunt_applied(sender_id: int, target_id: int, item_id: String) -> void:
 			tp.apply_taunt_effect(item_id, sender_name)
 	var item_name: String = str(GameConfig.get_item_def(item_id).get("name", item_id))
 	if item_id == "ayna":
-		hud.push_event_feed("%s: Ayna kalkanı!" % sender_name)
+		hud.push_event_feed(tr("%s: Ayna kalkanı!") % sender_name)
 	else:
-		hud.push_event_feed("%s -> %s: %s" % [sender_name, target_name, item_name])
+		hud.push_event_feed("%s -> %s: %s" % [sender_name, target_name, tr(item_name)])
 
 	var my_id: int = multiplayer.get_unique_id() if multiplayer.multiplayer_peer != null else 1
 	if target_id != my_id or local_player == null or local_player.state != local_player.State.ACTIVE:
@@ -1157,7 +1157,7 @@ func _spawn_ghost_slipper_projectile(thrower_id: int, y: float) -> void:
 
 	var lbl: Label = Label.new()
 	var t_name: String = str(NetworkManager.players.get(thrower_id, {}).get("name", "Böcek"))
-	lbl.text = "%s'ten sevgilerle" % t_name
+	lbl.text = tr("%s'ten sevgilerle") % t_name
 	lbl.position = Vector2(-80.0, -44.0)
 	lbl.add_theme_font_override("font", AssetHelper.get_ui_font())
 	lbl.add_theme_font_size_override("font_size", 16)
@@ -1179,10 +1179,10 @@ func _on_network_player_eliminated(pid: int, cause: String) -> void:
 		var p: Area2D = players_by_id[pid] as Area2D
 		if is_instance_valid(p):
 			if not p.last_taunt_sender_name.is_empty():
-				line += " (Teşekkürler %s!)" % p.last_taunt_sender_name
+				line += tr(" (Teşekkürler %s!)") % p.last_taunt_sender_name
 				if pid == _crown_holder_id and _crown_streak >= GameConfig.CROWN_MUHTAR_STREAK and not _muhtar_toppled_shown:
 					_muhtar_toppled_shown = true
-					hud.push_event_feed("%s muhtarı devirdi!" % p.last_taunt_sender_name)
+					hud.push_event_feed(tr("%s muhtarı devirdi!") % p.last_taunt_sender_name)
 			var early_bot: bool = false
 			if _bot_plans.has(pid):
 				# Duyuru az önce geldiyse bot planındaki çarpışma anında ölür (görsel engelle aynı kalsın)
@@ -1263,7 +1263,7 @@ func _on_winner_announced(winner_id: int, is_draw: bool) -> void:
 	var title_text: String = "BERABERE!"
 	if not is_draw and NetworkManager.players.has(winner_id):
 		var w_name: String = str(NetworkManager.players[winner_id].get("name", "Böcek"))
-		title_text = "%s KAZANDI!" % w_name
+		title_text = tr("%s KAZANDI!") % w_name
 
 	# Kazanan / hayatta kalan böcekler tüm ekranlarda aynı anda halay çeker
 	var dancers: Array[Area2D] = []
@@ -1410,7 +1410,7 @@ func _show_crown_banner() -> void:
 	if _crown_holder_id == local_uid:
 		hud.show_phase_banner("Tahtını koru!" if _crown_streak < GameConfig.CROWN_MUHTAR_STREAK else "Muhtarlığını koru!")
 	else:
-		hud.show_phase_banner("%s'i tahtından indirin!" % c_name)
+		hud.show_phase_banner(tr("%s'i tahtından indirin!") % c_name)
 
 
 func _winner_from_results(results: Array) -> int:
@@ -1429,7 +1429,7 @@ func _announce_muhtar_toppled(winner_id: int) -> void:
 		return
 	_muhtar_toppled_shown = true
 	var w_name: String = str(NetworkManager.players.get(winner_id, {}).get("name", "Böcek"))
-	hud.push_event_feed("%s muhtarı devirdi!" % w_name)
+	hud.push_event_feed(tr("%s muhtarı devirdi!") % w_name)
 
 
 # ---------------------------------------------------------------------------
@@ -1588,11 +1588,11 @@ func _record_album_scare(type_id: String) -> void:
 	var pname: String = str(person["name"])
 	var tier: int = int(res.get("tier", 0))
 	if bool(res.get("new_card", false)):
-		hud.show_event_banner("Yeni komşu: %s!" % pname, "Mahalle Albümü'ne eklendi", 2.0, GameConfig.COLOR_SAGE)
+		hud.show_event_banner(tr("Yeni komşu: %s!") % tr(pname), tr("Mahalle Albümü'ne eklendi"), 2.0, GameConfig.COLOR_SAGE)
 		var pitch: float = float(person.get("pitch", 1.0))
 		AudioManager.play_sfx(GameConfig.ALBUM_SCREAM_SFX, pitch, pitch)
 	elif bool(res.get("tier_up", false)) and tier >= 2:
-		hud.show_event_banner("%s kart: %s!" % [GameConfig.ALBUM_TIER_NAMES[tier - 1], pname], "", 1.8, GameConfig.ALBUM_TIER_COLORS[tier - 1])
+		hud.show_event_banner(tr("%s kart: %s!") % [tr(GameConfig.ALBUM_TIER_NAMES[tier - 1]), tr(pname)], "", 1.8, GameConfig.ALBUM_TIER_COLORS[tier - 1])
 	for msg_v: Variant in (res.get("rewards", []) as Array):
 		hud.push_event_feed(str(msg_v))
 		if str(msg_v).contains("unvan") and local_player != null:

@@ -386,7 +386,7 @@ func _handle(msg: Dictionary) -> void:
 				requests_in.append(info)
 				friends_changed.emit()
 				friend_request_received.emit(info)
-				_queue_notice("%s (%s) arkadaş olmak istiyor" % [str(info.get("name", "Böcek")), GameConfig.format_account_id(fid)], fid)
+				_queue_notice(tr("%s (%s) arkadaş olmak istiyor") % [str(info.get("name", tr("Böcek"))), GameConfig.format_account_id(fid)], fid)
 		"friend_added":
 			var fe: Dictionary = msg.get("friend", {}) as Dictionary
 			var aid: String = str(fe.get("id", ""))
@@ -397,7 +397,7 @@ func _handle(msg: Dictionary) -> void:
 				_remove_from(requests_out, aid)
 				friends_changed.emit()
 				if was_out:
-					_queue_notice("%s artık arkadaşın!" % str(fe.get("name", "Böcek")), "")
+					_queue_notice(tr("%s artık arkadaşın!") % str(fe.get("name", tr("Böcek"))), "")
 		"friend_removed":
 			friends.erase(str(msg.get("id", "")))
 			friends_changed.emit()
@@ -413,7 +413,7 @@ func _handle(msg: Dictionary) -> void:
 			auto_join_wait = ""
 			if NetworkManager.in_match:
 				return
-			_queue_notice("Maç bitti, odaya katılıyorsun (%s)..." % str(msg.get("code", "")), "")
+			_queue_notice(tr("Maç bitti, odaya katılıyorsun (%s)...") % str(msg.get("code", "")), "")
 			join_with(msg)
 		"auto_join_failed":
 			auto_join_wait = ""
@@ -707,7 +707,7 @@ static func presence_text(entry: Dictionary) -> String:
 		"online":
 			return "Çevrimiçi"
 		"room":
-			return "Odada (%d/%d)" % [int(entry.get("room_n", 1)), int(entry.get("room_max", GameConfig.NET_MAX_CLIENTS + 1))]
+			return L10n.t("Odada (%d/%d)") % [int(entry.get("room_n", 1)), int(entry.get("room_max", GameConfig.NET_MAX_CLIENTS + 1))]
 		"match":
 			return "Maçta"
 	return GameConfig.last_seen_text(int(entry.get("last_seen", 0)), int(Time.get_unix_time_from_system()))
@@ -720,7 +720,7 @@ func link_status_text() -> String:
 		Link.CONNECTING, Link.HELLO:
 			return "Mahalle'ye bağlanılıyor..."
 		Link.WAIT_RETRY:
-			return "Bağlantı yok, tekrar denenecek. %s" % last_error
+			return tr("Bağlantı yok, tekrar denenecek. %s") % last_error
 		Link.AUTH_FAILED:
 			return last_error if not last_error.is_empty() else "Kimlik doğrulanamadı."
 	return last_error if not last_error.is_empty() else "Çevrimdışı"
@@ -912,7 +912,7 @@ func _remove_invite(from_id: String, emit: bool = true) -> void:
 
 static func invite_text(inv: Dictionary) -> String:
 	var from: Dictionary = inv.get("from", {}) as Dictionary
-	return "%s seni mutfağa çağırıyor! (Oda: %s, %d/%d)" % [
+	return L10n.t("%s seni mutfağa çağırıyor! (Oda: %s, %d/%d)") % [
 		str(from.get("name", "Böcek")), str(inv.get("code", "")), int(inv.get("n", 1)), int(inv.get("max", GameConfig.NET_MAX_CLIENTS + 1))]
 
 
@@ -1016,7 +1016,7 @@ func report_user(uid: String, reason_idx: int, cb: Callable) -> void:
 func delete_account(confirm_text: String, cb: Callable) -> void:
 	var typed: String = GameConfig.normalize_account_id(confirm_text)
 	if typed.is_empty() or typed != account_id:
-		cb.call({"ok": false, "reason": "Onay için kendi kimliğini (%s) yaz." % formatted_id()})
+		cb.call({"ok": false, "reason": tr("Onay için kendi kimliğini (%s) yaz.") % formatted_id()})
 		return
 	request("delete_account", {"confirm": typed}, func(res: Dictionary) -> void:
 		if bool(res.get("ok", false)):
@@ -1063,7 +1063,7 @@ func _update_invite_popup(delta: float) -> void:
 		_invite_left -= delta
 		var cd: Label = _invite_modal.find_child("Countdown", true, false) as Label
 		if cd != null:
-			cd.text = "%d sn" % ceili(maxf(_invite_left, 0.0))
+			cd.text = tr("%d sn") % ceili(maxf(_invite_left, 0.0))
 		if _invite_left <= 0.0 or NetworkManager.in_match:
 			_invite_modal.queue_free()
 			_invite_modal = null
@@ -1118,7 +1118,7 @@ func show_invite_popup(inv: Dictionary) -> Control:
 	portrait.setup(cid if CharacterData.CHARACTERS.has(cid) else "klasik", CharacterPortrait.EXPR_PROUD)
 	var info: Label = Label.new()
 	info.name = "Info"
-	info.text = "%s · Davet 10 dk geçerli" % GameConfig.format_account_id(fid)
+	info.text = tr("%s · Davet 10 dk geçerli") % GameConfig.format_account_id(fid)
 	info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	ComicUiHelper.style_label(info, GameConfig.FS_TINY, GameConfig.COLOR_BROWN, false)

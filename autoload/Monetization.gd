@@ -313,7 +313,7 @@ func grant_store_product(product_id: String, token: String = "") -> String:
 		if not already:
 			kirinti += amt
 			kirinti_changed.emit(kirinti)
-		msg = "+%d Kırıntı eklendi!" % amt
+		msg = tr("+%d Kırıntı eklendi!") % amt
 	elif product_id == "reklamsiz":
 		ad_free = true
 		interstitial_due = false
@@ -479,8 +479,8 @@ func quest_event(event: String, amount: int = 1, char_id: String = "") -> void:
 			continue
 		t["progress"] = after
 		changed = true
-		var hud_txt: String = str(d.get("hud", "{p}/{n}")).replace("{p}", str(after)).replace("{n}", str(goal))
-		quest_progressed.emit("Görev: " + hud_txt, after >= goal)
+		var hud_txt: String = tr(str(d.get("hud", "{p}/{n}"))).replace("{p}", str(after)).replace("{n}", str(goal))
+		quest_progressed.emit(tr("Görev: ") + hud_txt, after >= goal)
 	if changed:
 		if _in_match:
 			_quest_dirty = true
@@ -622,27 +622,27 @@ func _grant_reward(kind: String, amount: int) -> Dictionary:
 		var txt: String = grant_costume_parts(amount)
 		return {"kind": kind, "amount": amount, "text": txt}
 	add_kirinti(amount)
-	return {"kind": "kirinti", "amount": amount, "text": "+%d Kırıntı" % amount}
+	return {"kind": "kirinti", "amount": amount, "text": tr("+%d Kırıntı") % amount}
 
 
 ## Kostüm parçası ekler; yeterli parça birikince Pazar'daki sıradaki kilitli kostüm açılır.
 ## Tüm kostümler açıksa parça Kırıntıya döner.
 func grant_costume_parts(amount: int) -> String:
 	costume_parts += maxi(amount, 0)
-	var msgs: Array[String] = ["+%d kostüm parçası" % amount]
+	var msgs: Array[String] = [tr("+%d kostüm parçası") % amount]
 	while costume_parts >= GameConfig.COSTUME_PARTS_PER_SKIN:
 		var key: String = _next_locked_skin()
 		if key.is_empty():
 			break
 		costume_parts -= GameConfig.COSTUME_PARTS_PER_SKIN
 		unlocked_skins.append(key)
-		msgs.append("Yeni kostüm dolapta!")
+		msgs.append(tr("Yeni kostüm dolapta!"))
 	if _next_locked_skin().is_empty() and costume_parts > 0:
 		var k: int = costume_parts * GameConfig.COSTUME_PART_KIRINTI
 		costume_parts = 0
 		kirinti += k
 		kirinti_changed.emit(kirinti)
-		msgs = ["Dolap dolu: +%d Kırıntı" % k]
+		msgs = [tr("Dolap dolu: +%d Kırıntı") % k]
 	save_data()
 	return ", ".join(msgs)
 
@@ -911,20 +911,20 @@ func _album_check_rewards() -> Array[String]:
 	if not album_rewards.has("bronz") and album_all_at_least(1):
 		album_rewards.append("bronz")
 		add_kirinti(GameConfig.ALBUM_BRONZE_REWARD)
-		msgs.append("Albüm tamam (Bronz): +%d Kırıntı!" % GameConfig.ALBUM_BRONZE_REWARD)
+		msgs.append(tr("Albüm tamam (Bronz): +%d Kırıntı!") % GameConfig.ALBUM_BRONZE_REWARD)
 	if not album_rewards.has("gumus") and album_all_at_least(2):
 		album_rewards.append("gumus")
 		var key: String = _next_locked_skin()
 		if key.is_empty():
 			add_kirinti(GameConfig.ALBUM_SILVER_FALLBACK_KIRINTI)
-			msgs.append("Albüm Gümüş: dolap dolu, +%d Kırıntı!" % GameConfig.ALBUM_SILVER_FALLBACK_KIRINTI)
+			msgs.append(tr("Albüm Gümüş: dolap dolu, +%d Kırıntı!") % GameConfig.ALBUM_SILVER_FALLBACK_KIRINTI)
 		else:
 			unlocked_skins.append(key)
 			save_data()
 			msgs.append("Albüm Gümüş: özel kostüm dolapta!")
 	if not album_rewards.has("altin") and album_all_at_least(3):
 		album_rewards.append("altin")
-		msgs.append("Albüm Altın: \"%s\" unvanı senin!" % GameConfig.title_text(GameConfig.ALBUM_GOLD_TITLE_ID))
+		msgs.append(tr("Albüm Altın: \"%s\" unvanı senin!") % GameConfig.title_text(GameConfig.ALBUM_GOLD_TITLE_ID))
 	return msgs
 
 

@@ -202,7 +202,7 @@ func _relayout() -> void:
 
 
 func _kirinti_text(val: int) -> String:
-	return "%s Kırıntı" % _fmt_num(val)
+	return tr("%s Kırıntı") % _fmt_num(val)
 
 
 ## 2500 -> "2.500" (Türkçe binlik ayıracı)
@@ -335,9 +335,9 @@ func _add_buy_button(box: HBoxContainer, price: int, on_buy: Callable) -> Button
 			if Monetization.is_store_available():
 				# Kırıntı bitti: doğrudan keselere götür
 				_open_tab("paketler")
-				_show_status("%s Kırıntı eksik. Bir kese al, hemen aç." % _fmt_num(missing), true)
+				_show_status(tr("%s Kırıntı eksik. Bir kese al, hemen aç.") % _fmt_num(missing), true)
 			else:
-				_show_status("Kırıntın yetmedi, biraz daha uç bakalım. (%s eksik)" % _fmt_num(missing), true)
+				_show_status(tr("Kırıntın yetmedi, biraz daha uç bakalım. (%s eksik)") % _fmt_num(missing), true)
 			return
 		on_buy.call()
 	)
@@ -370,18 +370,18 @@ func _build_char_rows() -> void:
 		var tex: Texture2D = AssetHelper.texture(str(cdata["sprite_path"]), str(cdata["fallback_kind"]), GameConfig.PLAYER_SPRITE_SIZE)
 		var sub: String = str(cdata.get("tagline", ""))
 		if on_trial:
-			sub = "1 maçlık deneme hakkın var. " + sub
+			sub = tr("1 maçlık deneme hakkın var. ") + sub
 		var bg: Color = COLOR_ROW_SELECTED if selected else (COLOR_ROW if usable else COLOR_ROW_LOCKED)
 		var parts: Dictionary = _make_row(bg, tex, str(cdata["display_name"]), sub, not usable)
 		var box: HBoxContainer = parts["buttons"] as HBoxContainer
-		var dname: String = str(cdata["display_name"])
+		var dname: String = tr(str(cdata["display_name"]))
 
 		if usable:
 			if selected:
 				var sel_on: Button = _add_row_button(box, "Seçili", GameConfig.COLOR_SAGE)
 				ComicUiHelper.style_tab(sel_on, true, GameConfig.FS_BODY)
 				sel_on.pressed.connect(func() -> void:
-					_show_status("%s zaten seninle, keyfine bak." % dname)
+					_show_status(tr("%s zaten seninle, keyfine bak.") % dname)
 				)
 			else:
 				var sel_btn: Button = _add_row_button(box, "Seç", GameConfig.COLOR_GREEN_GO)
@@ -389,7 +389,7 @@ func _build_char_rows() -> void:
 					AudioManager.play_character_voice(cid, "dokun_1")
 					NetworkManager.save_selected_char(cid)
 					character_equipped.emit(cid)
-					_show_status("%s artık seninle uçuyor." % dname)
+					_show_status(tr("%s artık seninle uçuyor.") % dname)
 					_refresh_list()
 				)
 		else:
@@ -405,7 +405,7 @@ func _build_char_rows() -> void:
 						Monetization.grant_trial(cid)
 						NetworkManager.save_selected_char(cid)
 						character_equipped.emit(cid)
-						_show_status("%s 1 maçlığına senin!" % dname)
+						_show_status(tr("%s 1 maçlığına senin!") % dname)
 						_refresh_list()
 					else:
 						_show_status("Reklam yarıda kaldı, bir daha dener misin?", true)
@@ -416,7 +416,7 @@ func _build_char_rows() -> void:
 					AudioManager.play_character_voice(cid, "dokun_1")
 					NetworkManager.save_selected_char(cid)
 					character_equipped.emit(cid)
-					_show_status("%s açıldı, hayırlı uçuşlar!" % dname)
+					_show_status(tr("%s açıldı, hayırlı uçuşlar!") % dname)
 					_refresh_list()
 				else:
 					_show_status("Kırıntın yetmedi, biraz daha uç bakalım.", true)
@@ -431,7 +431,7 @@ func _build_skin_rows() -> void:
 			var sk_key: String = "%s_kostum_%d" % [cid, sk_idx]
 			var owned: bool = Monetization.unlocked_skins.has(sk_key)
 			var parts: Dictionary = _make_row(COLOR_ROW if owned else COLOR_ROW_LOCKED, tex,
-				"%s" % str(cdata["display_name"]), "Kostüm #%d" % sk_idx)
+				"%s" % str(cdata["display_name"]), tr("Kostüm #%d") % sk_idx)
 			var box: HBoxContainer = parts["buttons"] as HBoxContainer
 			if owned:
 				var ob: Button = _add_row_button(box, "Dolapta", GameConfig.COLOR_SAGE)

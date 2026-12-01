@@ -92,13 +92,13 @@ static func open_friends(parent: Node, start_tab: int = TAB_FRIENDS) -> Control:
 	var rebuild: Callable = func() -> void:
 		if not is_instance_valid(list):
 			return
-		id_lbl.text = "Kimliğin: %s" % Mahalle.formatted_id() if Mahalle.has_account() else "Kimliğin bağlanınca verilecek."
+		id_lbl.text = L10n.t("Kimliğin: %s") % Mahalle.formatted_id() if Mahalle.has_account() else L10n.t("Kimliğin bağlanınca verilecek.")
 		link_lbl.text = Mahalle.link_status_text()
 		link_lbl.visible = not Mahalle.is_online()
 		var n_in: int = Mahalle.requests_in.size()
-		tab_btns[TAB_FRIENDS].text = "Arkadaşlar (%d)" % Mahalle.friends.size()
+		tab_btns[TAB_FRIENDS].text = L10n.t("Arkadaşlar (%d)") % Mahalle.friends.size()
 		ComicUiHelper.set_badge_dot(tab_btns[TAB_FRIENDS], not Mahalle.live_invites().is_empty(), Mahalle.live_invites().size())
-		tab_btns[TAB_REQUESTS].text = "İstekler (%d)" % n_in if n_in > 0 else "İstekler"
+		tab_btns[TAB_REQUESTS].text = L10n.t("İstekler (%d)") % n_in if n_in > 0 else L10n.t("İstekler")
 		for i: int in range(tab_btns.size()):
 			ComicUiHelper.style_tab(tab_btns[i], i == int(state["tab"]), GameConfig.FS_TINY)
 		ComicUiHelper.set_badge_dot(tab_btns[TAB_REQUESTS], n_in > 0, n_in)
@@ -211,7 +211,7 @@ static func _fill_requests(root: Control, list: VBoxContainer) -> void:
 
 static func _fill_recent(root: Control, list: VBoxContainer) -> void:
 	if Mahalle.recent_players.is_empty():
-		list.add_child(_hint("Çevrimiçi ya da LAN maçında birlikte oynadığın son %d gerçek oyuncu burada görünür (botlar hariç)." % GameConfig.RECENT_PLAYERS_MAX))
+		list.add_child(_hint(L10n.t("Çevrimiçi ya da LAN maçında birlikte oynadığın son %d gerçek oyuncu burada görünür (botlar hariç).") % GameConfig.RECENT_PLAYERS_MAX))
 		return
 	var font: Font = AssetHelper.get_ui_font()
 	for r_v: Variant in Mahalle.recent_players:
@@ -413,7 +413,7 @@ static func open_link_confirm(parent: Node, uid: String) -> Control:
 	var root: Control = m["root"] as Control
 	root.name = "ModalFriendLink"
 	var body: VBoxContainer = m["body"] as VBoxContainer
-	body.add_child(_hint("%s kimlikli böceğe arkadaşlık isteği gönderilsin mi?" % GameConfig.format_account_id(uid)))
+	body.add_child(_hint(L10n.t("%s kimlikli böceğe arkadaşlık isteği gönderilsin mi?") % GameConfig.format_account_id(uid)))
 	var result: Label = _hint("")
 	result.visible = false
 	body.add_child(result)
@@ -705,7 +705,7 @@ static func open_account(parent: Node) -> Control:
 				return
 			restore_btn.disabled = false
 			if bool(res.get("ok", false)):
-				restore_msg.text = "Kimliğin geri geldi: %s" % Mahalle.formatted_id()
+				restore_msg.text = L10n.t("Kimliğin geri geldi: %s") % Mahalle.formatted_id()
 				code_in.text = ""
 			else:
 				restore_msg.text = str(res.get("reason", "Geri yüklenemedi."))
@@ -772,7 +772,7 @@ static func build_privacy_selector(state: Dictionary, hint: Label, on_pick: Call
 			if is_instance_valid(btns[i]):
 				ComicUiHelper.style_tab(btns[i], GameConfig.ROOM_PRIVACY_ORDER[i] == cur, GameConfig.FS_TINY)
 		if is_instance_valid(hint):
-			hint.text = "%s: %s" % [str(GameConfig.ROOM_PRIVACY_NAMES.get(cur, "")), str(GameConfig.ROOM_PRIVACY_HINTS.get(cur, ""))]
+			hint.text = "%s: %s" % [L10n.t(str(GameConfig.ROOM_PRIVACY_NAMES.get(cur, ""))), L10n.t(str(GameConfig.ROOM_PRIVACY_HINTS.get(cur, "")))]
 	state["refresh"] = refresh
 	for i: int in range(btns.size()):
 		var pv: String = GameConfig.ROOM_PRIVACY_ORDER[i]
@@ -798,7 +798,7 @@ static func _fill_invites(root: Control, list: VBoxContainer) -> void:
 		var fid: String = str(from.get("id", ""))
 		var left_min: int = maxi(1, ceili(float(int(inv.get("exp", 0)) - int(Time.get_unix_time_from_system())) / 60.0))
 		var row: PanelContainer = _person_row(str(from.get("name", "Böcek")), fid, str(from.get("char", "klasik")), "",
-			"Oda: %s (%d/%d) · %d dk" % [str(inv.get("code", "")), int(inv.get("n", 1)), int(inv.get("max", 5)), left_min])
+			L10n.t("Oda: %s (%d/%d) · %d dk") % [str(inv.get("code", "")), int(inv.get("n", 1)), int(inv.get("max", 5)), left_min])
 		row.name = "Invite_%s" % fid
 		list.add_child(row)
 		var box: HBoxContainer = row.get_node("H/Actions") as HBoxContainer
@@ -840,7 +840,7 @@ static func _join_button(root: Control, uid: String, p_name: String) -> Button:
 			if bool(res.get("in_match", false)):
 				_open_wait_offer(root, func() -> void:
 					Mahalle.join_friend(uid, true, func(r2: Dictionary) -> void:
-						_toast_result(root, r2, "Maç bitince %s'in odasına otomatik katılacaksın." % p_name))
+						_toast_result(root, r2, L10n.t("Maç bitince %s'in odasına otomatik katılacaksın.") % p_name))
 				)
 			else:
 				_toast_result(root, res, "")
@@ -874,7 +874,7 @@ static func open_invite_friends(parent: Node) -> Control:
 	root.name = "ModalInviteFriends"
 	var body: VBoxContainer = m["body"] as VBoxContainer
 	var font: Font = AssetHelper.get_ui_font()
-	body.add_child(_hint("Oda: %s · %s" % [NetworkManager.room_code, str(GameConfig.ROOM_PRIVACY_NAMES.get(NetworkManager.room_privacy, ""))]))
+	body.add_child(_hint(L10n.t("Oda: %s · %s") % [NetworkManager.room_code, L10n.t(str(GameConfig.ROOM_PRIVACY_NAMES.get(NetworkManager.room_privacy, "")))]))
 	var list: VBoxContainer = VBoxContainer.new()
 	list.name = "InviteList"
 	list.add_theme_constant_override("separation", GameConfig.SP_XS)
@@ -944,7 +944,7 @@ static func open_offline_share(parent: Node, p_name: String) -> Control:
 	var root: Control = m["root"] as Control
 	root.name = "ModalOfflineShare"
 	var body: VBoxContainer = m["body"] as VBoxContainer
-	body.add_child(_center("%s çevrimdışı. Davetin 10 dk saklanacak." % p_name, GameConfig.FS_BODY, GameConfig.COLOR_INK))
+	body.add_child(_center(L10n.t("%s çevrimdışı. Davetin 10 dk saklanacak.") % p_name, GameConfig.FS_BODY, GameConfig.COLOR_INK))
 	body.add_child(_center("Arkadaşın çevrimdışı. Bağlantıyı WhatsApp'tan gönder?", GameConfig.FS_SMALL, GameConfig.COLOR_BROWN))
 	var res_lbl: Label = _hint("")
 	res_lbl.visible = false
@@ -965,7 +965,7 @@ static func open_offline_share(parent: Node, p_name: String) -> Control:
 ## Oda bağlantısını paylaşır (eklenti yoksa panoya). Dönen metin kullanıcıya gösterilebilir.
 static func share_room_link() -> String:
 	var link: String = "%s/oda.html?k=%s" % [GameConfig.SHARE_SITE_URL, NetworkManager.room_code]
-	var msg: String = "Mutfakta yer açtım! Uçan Hamam Böceği odama gel. Oda kodu: %s  %s" % [NetworkManager.room_code, link]
+	var msg: String = L10n.t("Mutfakta yer açtım! Uçan Hamam Böceği odama gel. Oda kodu: %s  %s") % [NetworkManager.room_code, link]
 	Monetization.quest_event("invite")
 	if ShareHelper.share_text(msg):
 		return ""
@@ -982,7 +982,7 @@ static func open_block_confirm(parent: Node, uid: String, p_name: String) -> Con
 	var root: Control = m["root"] as Control
 	root.name = "ModalBlock"
 	var body: VBoxContainer = m["body"] as VBoxContainer
-	body.add_child(_center("%s (%s) engellensin mi?" % [p_name, GameConfig.format_account_id(uid)], GameConfig.FS_BODY, GameConfig.COLOR_INK))
+	body.add_child(_center(L10n.t("%s (%s) engellensin mi?") % [p_name, GameConfig.format_account_id(uid)], GameConfig.FS_BODY, GameConfig.COLOR_INK))
 	body.add_child(_hint("Arkadaşlığınız ve istekler silinir. Seni listesinde göremez, istek ve davet gönderemez, aynı odaya giremez; Hızlı Oyun'da aynı odaya düşmezsiniz. Hesabım → Engellenenler'den kaldırabilirsin."))
 	var res_lbl: Label = _hint("")
 	res_lbl.visible = false
@@ -1012,7 +1012,7 @@ static func open_report_profile(parent: Node, uid: String, p_name: String) -> Co
 	root.name = "ModalReportProfile"
 	root.process_mode = Node.PROCESS_MODE_ALWAYS
 	var body: VBoxContainer = m["body"] as VBoxContainer
-	body.add_child(_hint("%s (%s) neden bildiriliyor? Kimlik, ad ve sebep iletilir." % [p_name, GameConfig.format_account_id(uid)]))
+	body.add_child(_hint(L10n.t("%s (%s) neden bildiriliyor? Kimlik, ad ve sebep iletilir.") % [p_name, GameConfig.format_account_id(uid)]))
 	var res_lbl: Label = _hint("")
 	res_lbl.visible = false
 	var font: Font = AssetHelper.get_ui_font()
@@ -1089,7 +1089,7 @@ static func open_delete_account(parent: Node) -> Control:
 	warn.name = "Warning"
 	body.add_child(warn)
 	body.add_child(_hint("Kırıntı, açılan karakterler ve satın alımlar bu cihazda kalır (satın alımlar Google hesabına bağlıdır, geri yüklenebilir)."))
-	body.add_child(_hint("Onaylamak için kimliğini yaz: %s" % Mahalle.formatted_id()))
+	body.add_child(_hint(L10n.t("Onaylamak için kimliğini yaz: %s") % Mahalle.formatted_id()))
 	var input: LineEdit = LineEdit.new()
 	input.name = "ConfirmInput"
 	input.placeholder_text = "#XXXX-XXXX"

@@ -395,8 +395,8 @@ func _build_skill_row(sk: Dictionary, bug_tex: Texture2D, font: Font) -> PanelCo
 
 	var cd_val: float = float(sk.get("cooldown", 0.0))
 	var dur_val: float = float(sk.get("duration", 0.0))
-	var meta_txt: String = "Hep açık" if slot_name == "pasif" else ("%d sn bekleme · %.1f sn sürer" % [int(cd_val), dur_val])
-	var key_txt: String = "kendiliğinden" if slot_name == "pasif" else ("dokun ya da E" if slot_name == "aktif1" else "dokun ya da Q")
+	var meta_txt: String = tr("Hep açık") if slot_name == "pasif" else (tr("%d sn bekleme · %.1f sn sürer") % [int(cd_val), dur_val])
+	var key_txt: String = tr("kendiliğinden") if slot_name == "pasif" else (tr("dokun ya da E") if slot_name == "aktif1" else tr("dokun ya da Q"))
 	var meta_lbl: Label = Label.new()
 	meta_lbl.text = "%s · %s" % [meta_txt, key_txt]
 	meta_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -518,7 +518,7 @@ func _build_signature_row(sig_id: String, font: Font) -> PanelContainer:
 	mid_v.add_child(desc_lbl)
 
 	var meta_lbl: Label = Label.new()
-	meta_lbl.text = "Kutuların %%%d'u gizemli kutu; bu ödül oradan çıkar" % int(round(GameConfig.SIGNATURE_DROP_RATE * 100.0))
+	meta_lbl.text = tr("Kutuların %%%d'u gizemli kutu; bu ödül oradan çıkar") % int(round(GameConfig.SIGNATURE_DROP_RATE * 100.0))
 	meta_lbl.add_theme_font_override("font", font)
 	meta_lbl.add_theme_font_size_override("font_size", 13)
 	meta_lbl.add_theme_color_override("font_color", Color("#554A43"))

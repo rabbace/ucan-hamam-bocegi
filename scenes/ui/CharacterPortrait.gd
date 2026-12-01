@@ -101,7 +101,7 @@ func talk(duration: float) -> void:
 func say(text: String, duration: float = 2.4) -> void:
 	if _bubble == null:
 		return
-	_bubble_lbl.text = GameConfig.censor(text)
+	_bubble_lbl.text = GameConfig.censor(tr(text))
 	_bubble.visible = true
 	_bubble.modulate.a = 1.0
 	_layout_fx()

@@ -393,7 +393,11 @@ func _process(_delta: float) -> void:
 		_bar.queue_redraw()
 		if _loads_done and not _leaving:
 			_leaving = true
-			_go_menu()
+			# İlk açılış: dil seçilmeden menüye (ve tanıtım turuna) geçilmez
+			if AudioManager.needs_language_choice():
+				LanguagePicker.open(self, func(_lang: String) -> void: _go_menu())
+			else:
+				_go_menu()
 
 
 func _go_menu() -> void:

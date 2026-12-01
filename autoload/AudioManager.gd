@@ -34,6 +34,8 @@ var vc_bug_listen: bool = false
 var ui_feedback_enabled: bool = true
 var intro_enabled: bool = true
 var intro_seen: bool = false
+## Dil: "" = hiç seçilmedi (cihaz diline göre açılır, ilk açılışta sorulur), "tr", "en"
+var language: String = ""
 var _music_fade: Tween = null
 
 var _sfx_pool: Array[AudioStreamPlayer] = []
@@ -206,6 +208,10 @@ func load_audio_settings() -> void:
 		intro_seen = bool(cfg.get_value("intro", "seen", false))
 		# Yazı boyutu sahneler kurulmadan önce uygulanır
 		GameConfig.apply_font_scale(int(cfg.get_value("ui", "font_scale", GameConfig.FONT_SCALE_NORMAL)))
+		var lang: String = str(cfg.get_value("ui", "language", ""))
+		language = lang if L10n.LANGUAGES.has(lang) else ""
+	# Dil de sahneler kurulmadan önce uygulanır (seçilmediyse cihaz dili)
+	L10n.apply(L10n.resolve(language))
 	_apply_mute_state()
 
 
@@ -344,6 +350,20 @@ func set_ui_feedback_enabled(enabled: bool) -> void:
 func set_font_scale(level: int) -> void:
 	GameConfig.apply_font_scale(level)
 	_save_setting("ui", "font_scale", GameConfig.font_scale_level)
+
+
+## Dili seçer ve kaydeder. Ekrana tam yansıması için sahne yeniden kurulmalı (tr() ile kurulan yazılar).
+func set_language(lang: String) -> void:
+	if not L10n.LANGUAGES.has(lang):
+		return
+	language = lang
+	L10n.apply(lang)
+	_save_setting("ui", "language", lang)
+
+
+## İlk açılışta dil sorulmalı mı?
+func needs_language_choice() -> bool:
+	return language.is_empty()
 
 
 func set_intro_enabled(enabled: bool) -> void:

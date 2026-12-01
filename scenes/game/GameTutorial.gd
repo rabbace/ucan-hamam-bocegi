@@ -285,7 +285,7 @@ func _show_button_hint(key: String, id: String, slot: String) -> void:
 		how = "Küçülüp dar aralıktan sıyrıl. Düğmeye dokun ya da aşağı kaydır." if swipe else "Küçülüp dar aralıktan sıyrıl. Düğmeye dokun ve dene."
 	var title: String = "Yeteneğin hazır!" if id == "ability" else "KÜÇÜL"
 	var skill_name: String = str(sk.get("name", ""))
-	var text: String = how if skill_name.is_empty() else "%s: %s" % [skill_name, how]
+	var text: String = tr(how) if skill_name.is_empty() else "%s: %s" % [tr(skill_name), tr(how)]
 	var step: Dictionary = {
 		"target": Callable(world.hud, "tutorial_target").bind(id),
 		"until": _button_used.bind(id),
