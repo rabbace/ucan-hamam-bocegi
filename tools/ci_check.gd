@@ -1142,6 +1142,9 @@ func _faz13b_checks() -> void:
 	var st: Node = menu.find_child("ModalSettings", true, false)
 	if st == null or not _has_text(st, "Buton tık ve titreşimi") or not _has_text(st, "Açılış animasyonunu göster"):
 		push_error("Ayarlarda tık/titreşim veya açılış anahtarı yok")
+	if st == null or not _has_text(st, "Geri bildirim gönder") or not _has_text(st, "Bizi değerlendir") or not _has_text(st, "Yazı boyutu"):
+		push_error("Ayarlarda Destek / Yazı boyutu satırı yok")
+	_support_checks()
 	if st != null:
 		st.queue_free()
 		await get_tree().process_frame
@@ -1160,3 +1163,25 @@ func _faz13b_checks() -> void:
 	menu.queue_free()
 	await get_tree().process_frame
 	print("Faz 13B kontrolleri bitti.")
+
+
+## #59: geri bildirim adresi, değerlendirme kartı sabitleri ve yazı ölçeği
+func _support_checks() -> void:
+	if not GameConfig.FEEDBACK_EMAIL.contains("@") or GameConfig.ANDROID_PACKAGE_NAME.is_empty():
+		push_error("FEEDBACK_EMAIL / ANDROID_PACKAGE_NAME geçersiz")
+	var mail: String = SupportHelper.feedback_mailto()
+	if not mail.begins_with("mailto:" + GameConfig.FEEDBACK_EMAIL + "?subject=") or mail.contains(" ") or mail.contains("
+"):
+		push_error("mailto adresi kodlanmamış: " + mail.left(80))
+	if GameConfig.RATE_PROMPT_MIN_MATCHES < 1 or GameConfig.RATE_PROMPT_MAX_SHOWS < 1 or GameConfig.RATE_PROMPT_REPEAT_GAP < 1:
+		push_error("RATE_PROMPT sabitleri geçersiz")
+	if GameConfig.FONT_SCALE_FACTORS.size() != GameConfig.FONT_SCALE_NAMES.size():
+		push_error("FONT_SCALE_FACTORS / NAMES boyu farklı")
+	var keep: int = GameConfig.font_scale_level
+	GameConfig.apply_font_scale(GameConfig.FONT_SCALE_XLARGE)
+	if GameConfig.FS_BODY <= GameConfig.FS_BASE_BODY or GameConfig.FS_HERO > roundi(GameConfig.FS_BASE_HERO * 1.1):
+		push_error("Yazı ölçeği uygulanmadı ya da FS_HERO fazla büyüdü")
+	GameConfig.apply_font_scale(GameConfig.FONT_SCALE_NORMAL)
+	if GameConfig.FS_TINY != GameConfig.FS_BASE_TINY or GameConfig.FS_HERO != GameConfig.FS_BASE_HERO:
+		push_error("Normal yazı ölçeği taban değerlere dönmedi")
+	GameConfig.apply_font_scale(keep)

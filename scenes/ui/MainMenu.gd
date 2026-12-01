@@ -407,6 +407,12 @@ func _ready() -> void:
 		var link_id: String = Mahalle.pending_link_id
 		Mahalle.pending_link_id = ""
 		FriendsUi.open_link_confirm(self, link_id)
+	# Yazı boyutu değişince sahne yeniden kurulur; ayarlar penceresi yeniden açılır
+	if get_tree().root.has_meta("reopen_settings"):
+		get_tree().root.remove_meta("reopen_settings")
+		call_deferred("_open_settings_modal")
+	else:
+		get_tree().create_timer(GameConfig.RATE_PROMPT_DELAY_SEC).timeout.connect(_maybe_show_rate_prompt)
 
 
 # ---------------------------------------------------------------------------
@@ -2018,6 +2024,11 @@ func _open_settings_modal() -> void:
 		func() -> void: AudioManager.set_intro_enabled(not AudioManager.intro_enabled))
 
 	# Faz 11.7: kendi lafını kaydet
+	_section_label(body, "Okunabilirlik")
+	_add_setting_row(body, "Yazı boyutu", "Menü ve oyun yazılarını büyütür",
+		func() -> Array: return [GameConfig.FONT_SCALE_NAMES[GameConfig.font_scale_level], GameConfig.font_scale_level > GameConfig.FONT_SCALE_NORMAL],
+		func() -> void: _cycle_font_scale(), 180.0)
+
 	_section_label(body, "Benim Lafım")
 	var filled: int = 0
 	for slot: String in GameConfig.VOICE_SLOTS:
@@ -2054,7 +2065,68 @@ func _open_settings_modal() -> void:
 	_section_label(body, "Kontroller")
 	_build_controls_section(body)
 
+	_section_label(body, "Destek")
+	_add_setting_row(body, "Geri bildirim gönder", "Hata, öneri, dert: e-posta taslağı açılır",
+		func() -> Array: return ["Yaz", true],
+		func() -> void: _send_feedback())
+	_add_setting_row(body, "Bizi değerlendir", "Google Play'de puan ver, mahalle büyüsün",
+		func() -> Array: return ["Puanla", true],
+		func() -> void: SupportHelper.open_store_page())
+
 	_add_close_button(m, "Tamam")
+
+
+## Normal → Büyük → Çok büyük → Normal. Yazılar sahne kurulurken okunduğu için menü yeniden kurulur.
+func _cycle_font_scale() -> void:
+	var next: int = (GameConfig.font_scale_level + 1) % GameConfig.FONT_SCALE_NAMES.size()
+	AudioManager.set_font_scale(next)
+	get_tree().root.set_meta("reopen_settings", true)
+	get_tree().reload_current_scene()
+
+
+func _send_feedback() -> void:
+	if not SupportHelper.open_feedback_email():
+		_show_notice("E-posta uygulaması açılamadı. Adres: " + GameConfig.FEEDBACK_EMAIL)
+
+
+## Rekor kırılan maçtan sonra ana menüde bir kez (en fazla RATE_PROMPT_MAX_SHOWS) "Oyunu sevdin mi?"
+func _maybe_show_rate_prompt() -> void:
+	if not is_inside_tree():
+		return
+	for c: Node in get_children():
+		if c is Control and (c as Control).visible and (c.name.begins_with("Modal") or c is ShopModal or c is SkillsModal or c is GuideModal):
+			return
+	if not SupportHelper.should_show_rate_prompt(Monetization.total_matches):
+		SupportHelper.clear_record_pending()
+		return
+	SupportHelper.mark_rate_prompt_shown(Monetization.total_matches)
+	_open_rate_prompt()
+
+
+func _open_rate_prompt() -> void:
+	var m: Dictionary = ComicUiHelper.build_modal(self, "OYUNU SEVDİN Mİ?", GameConfig.COLOR_CREAM, 0.0, true)
+	var root: Control = m["root"] as Control
+	root.name = "ModalRatePrompt"
+	var body: VBoxContainer = m["body"] as VBoxContainer
+	_hint_label(body, "Rekor kırdın, mahalle seni konuşuyor! Hoşuna gittiyse Play'de bir puan bırakır mısın? Beğenmediysen derdini bize yaz.")
+	var footer: VBoxContainer = m["footer"] as VBoxContainer
+	var yes_btn: Button = _modal_button("Evet, puanlayayım", GameConfig.COLOR_GREEN_GO)
+	yes_btn.pressed.connect(func() -> void:
+		SupportHelper.mark_rate_done()
+		SupportHelper.open_store_page()
+		ComicUiHelper.close_modal(root)
+	)
+	footer.add_child(yes_btn)
+	var no_btn: Button = _modal_button("Pek değil, yazayım", GameConfig.COLOR_PEACH)
+	no_btn.pressed.connect(func() -> void:
+		SupportHelper.mark_rate_done()
+		_send_feedback()
+		ComicUiHelper.close_modal(root)
+	)
+	footer.add_child(no_btn)
+	var later_btn: Button = _modal_button("Sonra", Color("#E6DACB"))
+	later_btn.pressed.connect(func() -> void: ComicUiHelper.close_modal(root))
+	footer.add_child(later_btn)
 
 
 func _build_theme_grid(parent: Control) -> void:

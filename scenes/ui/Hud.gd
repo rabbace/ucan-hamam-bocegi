@@ -387,6 +387,7 @@ func show_death_panel(final_score: int, char_id: String = "klasik", death_cause:
 
 	# Rekor satırı (yeni rekorda vurgulu altın şerit)
 	if is_new_record and final_score > 0:
+		SupportHelper.note_new_record()
 		_record_label.text = "YENİ REKOR%s: %d! Mahalle seni konuşuyor!" % [_difficulty_tag(), best]
 		_record_label.add_theme_stylebox_override("normal", _pill_style(GameConfig.COLOR_GOLD, GameConfig.COLOR_INK))
 		_record_label.add_theme_color_override("font_color", GameConfig.COLOR_INK)
@@ -617,7 +618,8 @@ func _apply_styles() -> void:
 	seed_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	char_badge_label.add_theme_font_override("font", font)
-	char_badge_label.add_theme_font_size_override("font_size", GameConfig.FS_SMALL)
+	# Üst çubuk dar: büyük yazıda isim en fazla gövde boyuna çıkar
+	char_badge_label.add_theme_font_size_override("font_size", mini(GameConfig.FS_SMALL, GameConfig.FS_BASE_BODY))
 	char_badge_label.add_theme_color_override("font_color", GameConfig.COLOR_INK)
 	char_badge_label.clip_text = true
 	char_badge_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -707,7 +709,7 @@ func _build_top_bar() -> void:
 	_level_badge.text = "Sv 1"
 	_level_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_level_badge.add_theme_font_override("font", AssetHelper.get_title_font())
-	_level_badge.add_theme_font_size_override("font_size", GameConfig.FS_SMALL)
+	_level_badge.add_theme_font_size_override("font_size", mini(GameConfig.FS_SMALL, GameConfig.FS_BASE_BODY))
 	_level_badge.add_theme_color_override("font_color", GameConfig.COLOR_INK)
 	row.add_child(_level_badge)
 

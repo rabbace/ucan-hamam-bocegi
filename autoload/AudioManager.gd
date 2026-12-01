@@ -204,6 +204,8 @@ func load_audio_settings() -> void:
 		ui_feedback_enabled = bool(cfg.get_value("ui", "feedback", true))
 		intro_enabled = bool(cfg.get_value("intro", "enabled", true))
 		intro_seen = bool(cfg.get_value("intro", "seen", false))
+		# Yazı boyutu sahneler kurulmadan önce uygulanır
+		GameConfig.apply_font_scale(int(cfg.get_value("ui", "font_scale", GameConfig.FONT_SCALE_NORMAL)))
 	_apply_mute_state()
 
 
@@ -326,6 +328,12 @@ func _save_setting(section: String, key: String, value: Variant) -> void:
 func set_ui_feedback_enabled(enabled: bool) -> void:
 	ui_feedback_enabled = enabled
 	_save_setting("ui", "feedback", enabled)
+
+
+## Yazı boyutu (0 Normal, 1 Büyük, 2 Çok büyük). Ekrana yansıması için sahne yeniden kurulmalı.
+func set_font_scale(level: int) -> void:
+	GameConfig.apply_font_scale(level)
+	_save_setting("ui", "font_scale", GameConfig.font_scale_level)
 
 
 func set_intro_enabled(enabled: bool) -> void:

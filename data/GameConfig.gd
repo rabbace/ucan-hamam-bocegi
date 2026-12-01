@@ -36,13 +36,53 @@ const UI_FONT_BODY: int = 30
 const UI_FONT_SMALL: int = 22
 # Yazı ölçeği (720 px taban genişlik). 360 dp'lik telefonda 1 birim ≈ 0.5 dp olduğundan
 # okunabilir alt sınır 18'dir; bu ölçeğin dışında yazı boyutu kullanılmaz.
-const FS_TINY: int = 18     # rozet, numara, küçük etiket
-const FS_SMALL: int = 21    # ikincil açıklama, alt yazı
-const FS_BODY: int = 24     # gövde metni, liste satırı
-const FS_BUTTON: int = 26   # standart buton
-const FS_H2: int = 32       # pencere başlığı
-const FS_H1: int = 44       # büyük duyuru / banner
-const FS_HERO: int = 64     # skor, geri sayım
+# Taban değerler; ekranda kullanılan FS_* "Yazı boyutu" ayarıyla ölçeklenir (apply_font_scale).
+const FS_BASE_TINY: int = 18     # rozet, numara, küçük etiket
+const FS_BASE_SMALL: int = 21    # ikincil açıklama, alt yazı
+const FS_BASE_BODY: int = 24     # gövde metni, liste satırı
+const FS_BASE_BUTTON: int = 26   # standart buton
+const FS_BASE_H2: int = 32       # pencere başlığı
+const FS_BASE_H1: int = 44       # büyük duyuru / banner
+const FS_BASE_HERO: int = 64     # skor, geri sayım
+static var FS_TINY: int = FS_BASE_TINY
+static var FS_SMALL: int = FS_BASE_SMALL
+static var FS_BODY: int = FS_BASE_BODY
+static var FS_BUTTON: int = FS_BASE_BUTTON
+static var FS_H2: int = FS_BASE_H2
+static var FS_H1: int = FS_BASE_H1
+static var FS_HERO: int = FS_BASE_HERO
+# Yazı boyutu ayarı: 0 Normal, 1 Büyük, 2 Çok büyük
+const FONT_SCALE_NORMAL: int = 0
+const FONT_SCALE_LARGE: int = 1
+const FONT_SCALE_XLARGE: int = 2
+const FONT_SCALE_NAMES: Array[String] = ["Normal", "Büyük", "Çok büyük"]
+const FONT_SCALE_FACTORS: Array[float] = [1.0, 1.15, 1.3]
+# Başlık/skor gibi zaten büyük yazılar daha az büyür (taşmasın)
+const FONT_SCALE_H1_MAX: float = 1.1
+const FONT_SCALE_HERO_MAX: float = 1.0
+# Büyük yazıda ikincil (kahverengi) yazılar biraz koyulaşır
+const COLOR_BROWN_STRONG: Color = Color("#5E4334")
+static var font_scale_level: int = FONT_SCALE_NORMAL
+
+
+## Yazı ölçeğini uygular. Sahneler kurulmadan önce çağrılmalı (AudioManager ayar yüklerken).
+static func apply_font_scale(level: int) -> void:
+	font_scale_level = clampi(level, FONT_SCALE_NORMAL, FONT_SCALE_XLARGE)
+	var f: float = FONT_SCALE_FACTORS[font_scale_level]
+	FS_TINY = roundi(FS_BASE_TINY * f)
+	FS_SMALL = roundi(FS_BASE_SMALL * f)
+	FS_BODY = roundi(FS_BASE_BODY * f)
+	FS_BUTTON = roundi(FS_BASE_BUTTON * f)
+	FS_H2 = roundi(FS_BASE_H2 * minf(f, FONT_SCALE_H1_MAX + 0.05))
+	FS_H1 = roundi(FS_BASE_H1 * minf(f, FONT_SCALE_H1_MAX))
+	FS_HERO = roundi(FS_BASE_HERO * minf(f, FONT_SCALE_HERO_MAX))
+
+
+## İkincil yazı rengi: büyük yazıda biraz daha koyu (okunurluk).
+static func secondary_text_color() -> Color:
+	return COLOR_BROWN_STRONG if font_scale_level > FONT_SCALE_NORMAL else COLOR_BROWN
+
+
 # Boşluk ölçeği (8'in katları)
 const SP_XS: int = 8
 const SP_S: int = 12
@@ -274,6 +314,19 @@ const STORE_PACKS: Array[Array] = [
 const STORE_RECONNECT_SEC: float = 20.0
 const SHARE_SITE_URL: String = "https://aykut.github.io/hamam-bocegi"
 const ANDROID_PACKAGE_NAME: String = "com.aykut.ucanhamambocegi"
+# --- Destek: geri bildirim ve değerlendirme ---
+const FEEDBACK_EMAIL: String = "aykutdiren2@gmail.com"
+const FEEDBACK_SUBJECT: String = "Uçan Hamam Böceği geri bildirim"
+const GAME_VERSION_FALLBACK: String = "1.0"
+const STORE_MARKET_URL: String = "market://details?id=%s"
+const STORE_WEB_URL: String = "https://play.google.com/store/apps/details?id=%s"
+# "Oyunu sevdin mi?" kartı: en az bu kadar maçtan sonra, rekor kırılınca, ana menüye dönüşte
+const RATE_PROMPT_MIN_MATCHES: int = 15
+const RATE_PROMPT_MAX_SHOWS: int = 2
+# "Sonra" denirse ikinci kez en az bu kadar maç sonra
+const RATE_PROMPT_REPEAT_GAP: int = 25
+# Ana menü açıldıktan sonra kartın gecikmesi (diğer pencereler önce açılsın)
+const RATE_PROMPT_DELAY_SEC: float = 0.8
 const SHARE_TEXT_KING: String = "Mahallenin Kralı oldum! {n} kişiyi sandalyeye çıkardım. Sıra sende: {link}"
 const SHARE_TEXT_SOLO: String = "Uçan Hamam Böceği'nde {skor} puan yaptım! Sen kaç geçersin? {link}"
 # --- AdMob ---

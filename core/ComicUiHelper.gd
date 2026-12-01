@@ -416,7 +416,9 @@ static func close_modal(root: Control) -> void:
 static func style_label(lbl: Control, size: int, color: Color = GameConfig.COLOR_DARK_TEXT, is_title: bool = false) -> void:
 	lbl.add_theme_font_override("font", AssetHelper.get_title_font() if is_title else AssetHelper.get_ui_font())
 	lbl.add_theme_font_size_override("font_size", size)
-	lbl.add_theme_color_override("font_color", color)
+	# Büyük yazıda soluk kahverengi ikincil yazılar biraz koyulaşır
+	var c: Color = GameConfig.secondary_text_color() if color == GameConfig.COLOR_BROWN else color
+	lbl.add_theme_color_override("font_color", c)
 
 
 ## Sekme butonu: seçili sekme koyu mürekkep zemin + krem yazı, diğerleri soluk krem.
