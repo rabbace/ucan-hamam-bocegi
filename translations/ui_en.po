@@ -20,7 +20,7 @@ msgid "  ·  %d sn"
 msgstr "  ·  %d s"
 
 msgid "  ·  %s karta %d kaldı"
-msgstr "  ·  %d more for %s"
+msgstr "  ·  %s card in %d more"
 
 msgid "  ·  Herkes gelmedi"
 msgstr "  ·  Not everyone came"

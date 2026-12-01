@@ -72,6 +72,7 @@ func _run_smoke_test() -> void:
 		await get_tree().process_frame
 	await _tour_checks(packed)
 	_data_translation_checks()
+	_ui_translation_checks()
 	get_tree().quit(0)
 
 
@@ -1344,6 +1345,75 @@ func _support_checks() -> void:
 
 
 ## #61: oyun verisi İngilizce çevirisi (translations/data_en.po) ve İngilizce argo süzgeci
+## #60: arayüz çevirisi (ui_en.po), dil seçimi ve proje ayarı
+func _ui_translation_checks() -> void:
+	var fallback: String = str(ProjectSettings.get_setting("internationalization/locale/fallback", "en"))
+	if fallback != L10n.LANG_TR:
+		push_error("locale/fallback 'tr' olmalı (yoksa Türkçede İngilizce görünür): " + fallback)
+	var registered: PackedStringArray = ProjectSettings.get_setting("internationalization/locale/translations", PackedStringArray()) as PackedStringArray
+	for p: String in L10n.PO_FILES:
+		if not registered.has(p):
+			push_error("Çeviri dosyası proje ayarında kayıtlı değil: " + p)
+	var po: Translation = ResourceLoader.load("res://translations/ui_en.po", "", ResourceLoader.CACHE_MODE_IGNORE) as Translation
+	if po == null:
+		push_error("ui_en.po yüklenemedi")
+		return
+	var fmt: RegEx = RegEx.new()
+	fmt.compile("%(?:\\d+\\$)?[-+0]?\\d*(?:\\.\\d+)?[sdifcxXov]")
+	var count: int = 0
+	for id: String in po.get_message_list():
+		# Bağlamlı (msgctxt) girdiler "bağlammetin" olarak listelenir; onlar aşağıda ayrıca denenir
+		if id.is_empty() or id.contains(char(4)):
+			continue
+		count += 1
+		var en: String = String(po.get_message(id))
+		if en.strip_edges().is_empty():
+			push_error("ui_en.po boş çeviri: " + id)
+			continue
+		var a: String = id.replace("%%", "")
+		var b: String = en.replace("%%", "")
+		var ta: String = ""
+		var tb: String = ""
+		for m: RegExMatch in fmt.search_all(a):
+			ta += m.get_string().right(1)
+		for m: RegExMatch in fmt.search_all(b):
+			tb += m.get_string().right(1)
+		# Sayı ve sıra aynı olmalı (yoksa % biçimleme çöker ya da yanlış yere yazar)
+		if ta != tb or id.count("%%") != en.count("%%"):
+			push_error("ui_en.po biçim belirteçleri farklı: " + id)
+			continue
+		# Biçimleme çökmemeli: örnek değerlerle dene
+		var vals: Array = []
+		for ch: String in ta:
+			vals.append("x" if ch == "s" else 1)
+		if not vals.is_empty():
+			var _probe: String = en % vals
+	if count < 600:
+		push_error("ui_en.po çok az girdi: %d" % count)
+	# Cihaz diline göre öneri
+	if L10n.suggested_for("tr") != L10n.LANG_TR or L10n.suggested_for("az") != L10n.LANG_TR or L10n.suggested_for("de") != L10n.LANG_EN:
+		push_error("Cihaz diline göre dil önerisi hatalı")
+	if L10n.resolve("en") != L10n.LANG_EN or L10n.resolve("xx") != L10n.device_language():
+		push_error("Kayıtlı dil çözümlemesi hatalı")
+	var old_locale: String = TranslationServer.get_locale()
+	TranslationServer.add_translation(po)
+	L10n.apply(L10n.LANG_EN)
+	var expect: Dictionary = {"Ayarlar": "Settings", "Pazar": "Market", "Görevler": "Quests", "+%d Kırıntı": "+%d Crumbs", "Tek Başına": "Solo"}
+	for k: String in expect.keys():
+		if L10n.t(k) != str(expect[k]):
+			push_error("Arayüz çevirisi hatalı: %s -> %s" % [k, L10n.t(k)])
+	if String(TranslationServer.translate("Usta", "short_name")) != "Mechanic":
+		push_error("Bağlamlı çeviri (short_name) çalışmıyor")
+	if L10n.t("+%d Kırıntı") % 5 != "+5 Crumbs":
+		push_error("Biçimli çeviri hatalı")
+	L10n.apply(L10n.LANG_TR)
+	if L10n.t("Ayarlar") != "Ayarlar":
+		push_error("Türkçede kaynak metin görünmeli (fallback)")
+	TranslationServer.set_locale(old_locale)
+	TranslationServer.remove_translation(po)
+	print("Arayüz çevirisi kontrolleri bitti: %d girdi." % count)
+
+
 func _data_translation_checks() -> void:
 	var po_path: String = "res://translations/data_en.po"
 	# Önbelleği atla: proje ayarından yüklenen örneği kaldırmayalım
