@@ -14,30 +14,116 @@ Bu sürüm: **1.0 (sürüm kodu 1)** · Paket: `com.aykut.ucanhamambocegi` · Ç
 **İmza:** AAB, upload anahtarıyla imzalı. İlk yüklemede Play "Play Uygulama İmzalama"yı açmanı ister: **Google'ın oluşturduğu anahtarı kullan** seçeneğini kabul et.
 Upload anahtarı ve şifresi: `%APPDATA%\Godot\keystores\ucan_hamam_upload.keystore` ve yanındaki `ucan_hamam_upload_SIFRE.txt`. **İkisini de yedekle** (USB/bulut). Kaybedersen Play'den upload anahtarı sıfırlama istenebilir ama günler sürer.
 
-## Mağaza metinleri
+## Mağaza metinleri (ASO, 2026-12-01 — tester raporu önerisiyle yenilendi)
 
-**Uygulama adı (30):** Uçan Hamam Böceği
+Play'de **Türkçe (tr-TR)** varsayılan giriş, **İngilizce (en-US)** ek çeviri olarak girilir (Ana mağaza girişi → Çevirileri yönet → Kendi çevirilerini ekle). Oyun içi dil cihaz diline göre seçildiği için İngilizce giriş artık yanıltıcı değil.
+
+Anahtar kelime notu: Google Play ayrı anahtar kelime alanı tutmaz; ad, kısa açıklama ve tam açıklamadaki kelimelere bakar. Kelimeleri doğal cümlede 2–4 kez geçir, alt alta kelime listesi yapma (Play bunu "keyword stuffing" sayıp reddedebilir). Başka oyunların adını (ör. Flappy Bird) **kullanma**: marka ihlali sayılır.
+Hedef kelimeler TR: hamam böceği, uçan böcek, terlik, tek dokunuş, refleks oyunu, zor oyun, komik oyun, internetsiz / çevrimdışı oyun, arkadaşla oyna, aynı Wi-Fi.
+Hedef kelimeler EN: cockroach, flying bug, slipper, one tap, tap to fly, arcade, reflex game, hard game, funny, offline game, play with friends, local multiplayer.
+
+### Türkçe (tr-TR)
+
+**Uygulama adı (30):** Uçan Hamam Böceği: Terlik Kaç
+(Eski ad "Uçan Hamam Böceği" de olur; ek kısım arama için. 29 karakter.)
 
 **Kısa açıklama (80):**
-Terliklerden kaç, mutfağın son böceği sen ol! Komik, hızlı, mahalle usulü.
+Tek dokunuşla uç, terliklerden kaç! İnternetsiz oynanan komik böcek oyunu.
 
 **Tam açıklama:**
 ```
-Mutfakta ışık yandı, terlikler havada! Uçan Hamam Böceği'nde ekrana dokun, kanat çırp ve mahallenin en inatçı böceği ol.
+Mutfakta ışık yandı, terlikler havada! Uçan Hamam Böceği, tek dokunuşla oynanan, refleks isteyen komik bir uçma oyunu. Ekrana dokun, kanat çırp, terliklerin arasından süzül ve mahallenin en inatçı hamam böceği sen ol.
 
-• 13 komik böcek: Diva, Duktur, Halay Başı, Kahvehane Dayısı, Saftirik ve diğerleri. Her birinin kendi yeteneği var.
-• Annem Geldi, Elektrik Kesildi, Misafir Var, Belediye İlaçlıyor: oyun ortasında patlayan ani olaylar.
-• Günün Mutfağı: bugün herkes aynı parkurda, rekorunu kır.
-• Kolay, Normal, Zor: kendine göre zorluk seç.
-• Aynı Wi-Fi'deki arkadaşlarınla oda kur, botlarla yarış, son böcek sen ol.
-• Günlük görevler, seri ödülleri, böcek albümü ve elenme kartı: sinirlen, paylaş, rövanş iste.
+KOLAY ÖĞREN, BIRAKAMA
+• Tek parmakla oynanır: dokun ve uç. İlk oyunda adım adım öğreten etkileşimli tanıtım var.
+• Her terlik çifti bir puan. Hız ve zorluk yavaş yavaş artar; rekorunu kırmak için "bir el daha" dersin.
+• Kolay, Normal, Zor: kendine göre zorluk seç. Zor'da daha çok kırıntı kazanırsın.
 
-Not: Oyun küfürlü mahalle mizahı barındırır. Argo modu başta kapalıdır (küfürler bip'lenir); Ayarlar'dan açabilirsin.
+13 KOMİK BÖCEK, 13 FARKLI YETENEK
+• Diva, Duktur, Halay Başı, Plaza Böceği, Sanayi Ustası, Emlakçı, Kahvehane Dayısı, Saftirik ve diğerleri.
+• Her böceğin bir pasif yeteneği, bir aktif yeteneği ve bir küçülme hareketi var: kalkan aç, havada asılı kal, engeli sök, terliklerin arasına sığ.
+• Her böceğin kendine has lafları ve sesleri: mahalle mizahı tam gaz.
+
+OYUNU KARIŞTIRAN ANİ OLAYLAR
+• Annem Geldi, Elektrik Kesildi, Misafir Var, Belediye İlaçlıyor: oyun ortasında her şey değişir.
+• Füzeler, sallanan terlikler, karanlıkta uçuş ve sürpriz güçlendirmeler: Dondurma, Turbo Kanat, Yedek Bacak, Kum Saati.
+• 8 mekan: Mutfak, Banyo, Kahvehane, Gece Sokağı, Belediye Otobüsü, Oto Sanayi, Kır Düğünü ve daha fazlası.
+
+ARKADAŞLARINLA OYNA
+• Aynı Wi-Fi'deki arkadaşlarınla oda kur, aynı parkurda yarış, son kalan böcek kazanır.
+• Arkadaşın yoksa botlarla oyna.
+• Günün Mutfağı: bugün herkes aynı parkurda; kim daha uzağa gidecek?
+
+HER GÜN YENİ BİR SEBEP
+• Günlük görevler, seri ödülleri, böcek albümü.
+• Kırıntı topla, yeni böcekleri ve kostümleri aç.
+• Ölünce çizgi roman tadında elenme kartı: sinirlen, arkadaşına gönder, rövanş iste.
+
+İNTERNETSİZ OYNA
+Uçan Hamam Böceği internet olmadan da oynanır; otobüste, sırada, molada.
+
+Not: Oyun küfürlü mahalle mizahı içerir. Argo modu başta kapalıdır (küfürler bip'lenir); Ayarlar'dan açabilirsin. Oyunda isteğe bağlı reklam ve uygulama içi satın alma (Kırıntı kesesi, Reklamsız) vardır.
+
+Görüşün bizim için önemli: Ayarlar → Destek → Geri bildirim gönder.
 ```
 
-**Sürüm notu (kapalı test):**
+### English (en-US)
+
+**App name (30):** Flying Cockroach: Slipper Dash
+
+**Short description (80):**
+Tap to fly, dodge the slippers! A funny one-tap bug game you can play offline.
+
+**Full description:**
 ```
-İlk kapalı test sürümü. Sesler ve çevrimiçi mod henüz yok; hata, takılma ve zorluk hakkındaki görüşlerini bekliyoruz.
+The kitchen light is on and the slippers are flying! Flying Cockroach is a funny one-tap arcade game that tests your reflexes. Tap the screen, flap your wings, slip between the slippers and become the most stubborn cockroach in the neighbourhood.
+
+EASY TO LEARN, HARD TO PUT DOWN
+• One finger is all you need: tap to fly. An interactive tutorial teaches you step by step in your first run.
+• Every pair of slippers is a point. Speed and difficulty rise slowly, so you always want "just one more run".
+• Easy, Normal, Hard: pick your challenge. Hard mode pays more crumbs.
+
+13 FUNNY BUGS, 13 UNIQUE ABILITIES
+• The Diva, the Doctor, the Dance Leader, the Office Bug, the Mechanic, the Realtor, the Tea House Uncle, the Silly One and more.
+• Every bug has a passive skill, an active skill and a shrink move: raise a shield, hover in mid-air, rip out an obstacle, squeeze through the gap.
+• Every bug has its own lines and voice: loud, cheeky neighbourhood humour.
+
+SURPRISE EVENTS THAT SHAKE UP THE RUN
+• Mom's Home, Power Cut, Guests Are Coming, Bug Spray Day: everything changes in the middle of a run.
+• Missiles, swinging slippers, flying in the dark and surprise power-ups: Ice Cream, Turbo Wings, Spare Leg, Hourglass.
+• 8 places: Kitchen, Bathroom, Tea House, Night Street, City Bus, Car Repair Shop, Village Wedding and more.
+
+PLAY WITH FRIENDS
+• Create a room with friends on the same Wi-Fi, race on the same course, the last bug flying wins.
+• No friends around? Play against bots.
+• Daily Kitchen: everyone gets the same course today. Who goes the farthest?
+
+A NEW REASON EVERY DAY
+• Daily quests, streak rewards and a bug album.
+• Collect crumbs to unlock new bugs and costumes.
+• A comic-strip knockout card when you fall: get annoyed, send it to a friend, ask for a rematch.
+
+PLAY OFFLINE
+Flying Cockroach works without internet: on the bus, in a queue, on your break.
+
+Note: The game contains rude, slang-heavy humour. Slang mode is off by default (swear words are bleeped); you can turn it on in Settings. Voice lines are in Turkish with subtitles in your language. The game has optional ads and in-app purchases (crumb packs, Remove Ads).
+
+We read every message: Settings → Support → Send feedback.
+```
+
+> İngilizce böcek adları oyun içi çevirideki adlarla aynı olmalı; dil desteği bitince bu listeyi `translations/` dosyasıyla karşılaştır.
+
+**Sürüm notu (bu güncelleme):**
+```
+tr-TR
+• Yeni: adım adım öğreten etkileşimli tanıtım turu.
+• Yeni: İngilizce dil desteği; dil cihazına göre seçilir, Ayarlar'dan değiştirilebilir.
+• Yeni: Büyük yazı seçeneği, geri bildirim ve değerlendirme düğmeleri.
+
+en-US
+• New: interactive step-by-step tutorial.
+• New: English language support, picked from your device language and changeable in Settings.
+• New: larger text option, feedback and rating buttons.
 ```
 
 ## Uygulama içeriği formları
