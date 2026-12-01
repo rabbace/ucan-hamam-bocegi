@@ -1,4 +1,6 @@
-# Veri dosyalarının (GameConfig, CharacterData, VoiceLines) çevirisi.
+# Uçan Hamam Böceği — oyun verisi (data/*.gd) İngilizce çevirisi.
+# msgid = kaynaktaki Türkçe metnin birebir aynısı; Türkçe metin değişirse msgid de değişmeli (yoksa çeviri düşer).
+# Yeni veri metni eklenince buraya elle ekle. Küfür kelimesi eklersen GameConfig.CENSOR_PATTERNS_EN'e de ekle.
 msgid ""
 msgstr ""
 "Project-Id-Version: Ucan Hamam Bocegi\n"
@@ -7,3 +9,3018 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#: data/GameConfig.gd:58
+msgid "Normal"
+msgstr "Normal"
+
+#: data/GameConfig.gd:58
+msgid "Büyük"
+msgstr "Large"
+
+#: data/GameConfig.gd:58
+msgid "Çok büyük"
+msgstr "Extra large"
+
+#: data/GameConfig.gd:205
+msgid "Mutfak"
+msgstr "Kitchen"
+
+#: data/GameConfig.gd:206
+msgid "Pavyon"
+msgstr "Night Club"
+
+#: data/GameConfig.gd:207
+msgid "Banyo"
+msgstr "Bathroom"
+
+#: data/GameConfig.gd:208
+msgid "Gece Sokağı"
+msgstr "Night Street"
+
+#: data/GameConfig.gd:209
+msgid "Kahvehane"
+msgstr "Tea House"
+
+#: data/GameConfig.gd:210
+msgid "Belediye Otobüsü"
+msgstr "City Bus"
+
+#: data/GameConfig.gd:211
+msgid "Oto Sanayi"
+msgstr "Car Repair Shop"
+
+#: data/GameConfig.gd:212
+msgid "Kır Düğünü"
+msgstr "Village Wedding"
+
+#: data/GameConfig.gd:246
+msgid "İKİ GÖZÜM ŞURALARI BİR AYDINLAT HELE!"
+msgstr "SOMEBODY TURN ON THE LIGHTS, SWEETIE!"
+
+#: data/GameConfig.gd:271
+msgid "Çevrimiçi mod yakında!"
+msgstr "Online mode coming soon!"
+
+#: data/GameConfig.gd:272
+msgid "Uzaktaki kankalarla oynamak için mutfağı hazırlıyoruz. Şimdilik botlarla ya da aynı Wi-Fi'deki arkadaşlarınla oynayabilirsin."
+msgstr "We're getting the kitchen ready for playing with far-away pals. For now you can play with bots or with friends on the same Wi-Fi."
+
+#: data/GameConfig.gd:309
+msgid "Küçük Kırıntı Kesesi"
+msgstr "Small Crumb Pack"
+
+#: data/GameConfig.gd:309
+msgid "+1.500 Kırıntı · 3 kostüm eder"
+msgstr "+1,500 Crumbs · worth 3 costumes"
+
+#: data/GameConfig.gd:310
+msgid "Orta Kırıntı Kesesi"
+msgstr "Medium Crumb Pack"
+
+#: data/GameConfig.gd:310
+msgid "+4.000 Kırıntı · bir böcek ve fazlası"
+msgstr "+4,000 Crumbs · a bug and then some"
+
+#: data/GameConfig.gd:311
+msgid "Büyük Kırıntı Kesesi"
+msgstr "Large Crumb Pack"
+
+#: data/GameConfig.gd:311
+msgid "+10.000 Kırıntı · en avantajlısı"
+msgstr "+10,000 Crumbs · best value"
+
+#: data/GameConfig.gd:312
+msgid "Reklamsız"
+msgstr "Remove Ads"
+
+#: data/GameConfig.gd:312
+msgid "Maç arası reklamlar kalkar (ödüllü reklamlar isteğe bağlı kalır)"
+msgstr "No more ads between runs (rewarded ads stay optional)"
+
+#: data/GameConfig.gd:319
+msgid "Uçan Hamam Böceği geri bildirim"
+msgstr "Flying Cockroach feedback"
+
+#: data/GameConfig.gd:330
+msgid "Mahallenin Kralı oldum! {n} kişiyi sandalyeye çıkardım. Sıra sende: {link}"
+msgstr "I'm King of the Neighbourhood! I sent {n} people screaming onto their chairs. Your turn: {link}"
+
+#: data/GameConfig.gd:331
+msgid "Uçan Hamam Böceği'nde {skor} puan yaptım! Sen kaç geçersin? {link}"
+msgstr "I scored {skor} in Flying Cockroach! Can you beat it? {link}"
+
+#: data/GameConfig.gd:373
+msgid "Mutfak Turu"
+msgstr "Kitchen Tour"
+
+#: data/GameConfig.gd:374
+msgid "Salon Paniği"
+msgstr "Living Room Panic"
+
+#: data/GameConfig.gd:375
+msgid "Anne Uyandı"
+msgstr "Mom Woke Up"
+
+#: data/GameConfig.gd:376
+msgid "Komşular Toplandı"
+msgstr "The Neighbours Gathered"
+
+#: data/GameConfig.gd:377
+msgid "Belediye İlaçlıyor"
+msgstr "Bug Spray Day"
+
+#: data/GameConfig.gd:378
+msgid "Efsane Böcek"
+msgstr "Legendary Bug"
+
+#: data/GameConfig.gd:391
+msgid "Kolay"
+msgstr "Easy"
+
+#: data/GameConfig.gd:393
+msgid "Zor"
+msgstr "Hard"
+
+#: data/GameConfig.gd:423
+msgid "YENİ: Böcek İlacı Bulutu! Sis bulutuna girme, yavaşlatır."
+msgstr "NEW: Bug Spray Cloud! Stay out of the fog, it slows you down."
+
+#: data/GameConfig.gd:424
+msgid "YENİ: Açılan Dolap Kapağı! Kapak açılmadan aralığı yakala."
+msgstr "NEW: Swinging Cupboard Door! Slip through before it opens."
+
+#: data/GameConfig.gd:425
+msgid "YENİ: Fırlayan Terlik! Uyarıyı görünce yön değiştir."
+msgstr "NEW: Flying Slipper! Change course when you see the warning."
+
+#: data/GameConfig.gd:426
+msgid "YENİ: Süpürge Sapı! Altından ya da üstünden geç."
+msgstr "NEW: Broom Handle! Go over it or under it."
+
+#: data/GameConfig.gd:436
+msgid "Kapalıyken küfürler bip'lenir, yazılar yıldızlanır"
+msgstr "When off, swear words are bleeped and starred out"
+
+#: data/GameConfig.gd:459
+msgid "Terlikler bilendi."
+msgstr "The slippers have been sharpened."
+
+#: data/GameConfig.gd:460
+msgid "Mahallede söylenti yayıldı."
+msgstr "Word is spreading around the block."
+
+#: data/GameConfig.gd:461
+msgid "Biri 'Ayyy!' dedi."
+msgstr "Somebody screamed 'Eeek!'."
+
+#: data/GameConfig.gd:462
+msgid "Böcek ilacı stokları tükeniyor."
+msgstr "Bug spray is selling out."
+
+#: data/GameConfig.gd:463
+msgid "Bu böcek ruhsatlı mı?"
+msgstr "Does this bug have a licence?"
+
+#: data/GameConfig.gd:476
+msgid "BELEDİYE SENİ ARIYOR"
+msgstr "PEST CONTROL WANTS YOU"
+
+#: data/GameConfig.gd:477
+msgid "Mahallenin Korkulu Rüyası"
+msgstr "Neighbourhood Nightmare"
+
+#: data/GameConfig.gd:478
+msgid "Böcek Lord"
+msgstr "Bug Lord"
+
+#: data/GameConfig.gd:479
+msgid "Kanatlar ısındı"
+msgstr "Wings warmed up"
+
+#: data/GameConfig.gd:480
+msgid "Fena değil"
+msgstr "Not bad"
+
+#: data/GameConfig.gd:499
+msgid "Dondurma"
+msgstr "Ice Cream"
+
+#: data/GameConfig.gd:504
+msgid "Beyin dondu ama değdi."
+msgstr "Brain freeze, totally worth it."
+
+#: data/GameConfig.gd:508
+msgid "Turbo Kanat"
+msgstr "Turbo Wings"
+
+#: data/GameConfig.gd:509
+msgid "Turbo"
+msgstr "Turbo"
+
+#: data/GameConfig.gd:513
+msgid "Bas bas kökle amk kökleeee"
+msgstr "Floor it, floor it, damn it, floor iiit!"
+
+#: data/GameConfig.gd:517
+msgid "Yedek Bacak"
+msgstr "Spare Leg"
+
+#: data/GameConfig.gd:518
+msgid "Bacak"
+msgstr "Leg"
+
+#: data/GameConfig.gd:522
+msgid "Altı tane var zaten."
+msgstr "Got six of them anyway."
+
+#: data/GameConfig.gd:526
+msgid "Kırıntı Mıknatısı"
+msgstr "Crumb Magnet"
+
+#: data/GameConfig.gd:527
+msgid "Mıknatıs"
+msgstr "Magnet"
+
+#: data/GameConfig.gd:531
+msgid "Kırıntılar bana gelsin!"
+msgstr "Crumbs, come to papa!"
+
+#: data/GameConfig.gd:535
+msgid "Kum Saati"
+msgstr "Hourglass"
+
+#: data/GameConfig.gd:540
+msgid "Kum saati döndü, yetenek hazır!"
+msgstr "Hourglass flipped, ability ready!"
+
+#: data/GameConfig.gd:570
+msgid "{isim} uçan terliği göremedi, terlik onu gördü."
+msgstr "{isim} didn't see the slipper. The slipper saw {isim}."
+
+#: data/GameConfig.gd:571
+msgid "{isim} havadan gelen terliğe yakalandı."
+msgstr "{isim} got caught by an airborne slipper."
+
+#: data/GameConfig.gd:574
+msgid "{isim} annenin terliğine kafa attı."
+msgstr "{isim} headbutted Mom's slipper."
+
+#: data/GameConfig.gd:575
+msgid "{isim} terliğin altını öptü."
+msgstr "{isim} kissed the bottom of a slipper."
+
+#: data/GameConfig.gd:578
+msgid "{isim} sandalyedeki amcanın çorabına daldı."
+msgstr "{isim} dove into the uncle's sock on the chair."
+
+#: data/GameConfig.gd:579
+msgid "{isim} çığlık atan teyzeye tosladı."
+msgstr "{isim} crashed into the screaming auntie."
+
+#: data/GameConfig.gd:582
+msgid "{isim} süpürge sapına takıldı."
+msgstr "{isim} tripped over the broom handle."
+
+#: data/GameConfig.gd:583
+msgid "{isim} mutfak kazasına kurban gitti."
+msgstr "{isim} was the victim of a kitchen accident."
+
+#: data/GameConfig.gd:586
+msgid "{isim} aydınlandı. Hem de çok."
+msgstr "{isim} saw the light. A lot of it."
+
+#: data/GameConfig.gd:587
+msgid "{isim} füze ile yakın temas kurdu."
+msgstr "{isim} made close contact with a missile."
+
+#: data/GameConfig.gd:590
+msgid "{isim} tezgâha yapıştı."
+msgstr "{isim} got stuck to the countertop."
+
+#: data/GameConfig.gd:591
+msgid "{isim} mutfak mermerini test etti."
+msgstr "{isim} tested the kitchen marble."
+
+#: data/GameConfig.gd:594
+msgid "{isim} tavanda lambayla tanıştı."
+msgstr "{isim} met the ceiling lamp."
+
+#: data/GameConfig.gd:595
+msgid "{isim} avizeye kafa attı."
+msgstr "{isim} headbutted the chandelier."
+
+#: data/GameConfig.gd:598
+msgid "{isim}, intikam terliğine kurban gitti."
+msgstr "{isim} fell to a revenge slipper."
+
+#: data/GameConfig.gd:601
+msgid "{isim} belediyenin sisine daldı."
+msgstr "{isim} flew into the pest control fog."
+
+#: data/GameConfig.gd:602
+msgid "{isim} ilaçlamaya yakalandı."
+msgstr "{isim} got caught in the spraying."
+
+#: data/GameConfig.gd:616
+msgid "Efsane Böcek +%d"
+msgstr "Legendary Bug +%d"
+
+#: data/GameConfig.gd:642
+msgid "{isim} talihsiz bir kaza geçirdi."
+msgstr "{isim} had an unfortunate accident."
+
+#: data/GameConfig.gd:672
+msgid "Uç bakalım uç!"
+msgstr "Go on, fly, fly!"
+
+#: data/GameConfig.gd:673
+msgid "Terliği yedin mi?"
+msgstr "Did you eat that slipper?"
+
+#: data/GameConfig.gd:674
+msgid "Annen çağırıyor!"
+msgstr "Your mom's calling!"
+
+#: data/GameConfig.gd:675
+msgid "Bu ne hız ya?"
+msgstr "What kind of speed is that?"
+
+#: data/GameConfig.gd:676
+msgid "Hadi ordan böcek!"
+msgstr "Get outta here, bug!"
+
+#: data/GameConfig.gd:677
+msgid "Kahve ısmarlarım, yeter ki öl."
+msgstr "Coffee's on me if you just die already."
+
+#: data/GameConfig.gd:683
+msgid "Buz Kalıbı"
+msgstr "Ice Block"
+
+#: data/GameConfig.gd:684
+msgid "Buz"
+msgstr "Ice"
+
+#: data/GameConfig.gd:693
+msgid "Şeker Bombası"
+msgstr "Sugar Bomb"
+
+#: data/GameConfig.gd:694
+msgid "Şeker"
+msgstr "Sugar"
+
+#: data/GameConfig.gd:703
+msgid "Kirli Çorap"
+msgstr "Dirty Sock"
+
+#: data/GameConfig.gd:704
+msgid "Çorap"
+msgstr "Sock"
+
+#: data/GameConfig.gd:713
+msgid "Komşu Teyze"
+msgstr "Nosy Auntie"
+
+#: data/GameConfig.gd:714
+msgid "Teyze"
+msgstr "Auntie"
+
+#: data/GameConfig.gd:723
+msgid "Ayna"
+msgstr "Mirror"
+
+#: data/GameConfig.gd:748
+msgid "Gizemli Kutu"
+msgstr "Mystery Box"
+
+#: data/GameConfig.gd:749
+msgid "Sürpriz"
+msgstr "Surprise"
+
+#: data/GameConfig.gd:791
+msgid "Bayat Ekmek"
+msgstr "Stale Bread"
+
+#: data/GameConfig.gd:791
+msgid "Ekmek"
+msgstr "Bread"
+
+#: data/GameConfig.gd:791
+msgid "5 sn boyunca hitbox ayrıca %15 küçülür ve yakın kaçış puanı ikiye katlanır."
+msgstr "For 5 s your hitbox shrinks another 15% and close-call points are doubled."
+
+#: data/GameConfig.gd:791
+msgid "Eski dost, eski ekmek."
+msgstr "Old friend, old bread."
+
+#: data/GameConfig.gd:792
+msgid "Ruj Tazeleme"
+msgstr "Lipstick Touch-up"
+
+#: data/GameConfig.gd:792
+msgid "Ruj"
+msgstr "Lipstick"
+
+#: data/GameConfig.gd:792
+msgid "Kalkan bekleme süresini anında sıfırlar; bir sonraki kalkan 1 sn uzun sürer."
+msgstr "Instantly resets the shield cooldown; the next shield lasts 1 s longer."
+
+#: data/GameConfig.gd:792
+msgid "Önce makyaj, sonra kaçış."
+msgstr "Makeup first, escape later."
+
+#: data/GameConfig.gd:793
+msgid "Aşı"
+msgstr "Vaccine"
+
+#: data/GameConfig.gd:793
+msgid "8 sn boyunca tüm sataşmalara ve böcek ilacı bulutuna bağışıklık."
+msgstr "Immune to all pranks and bug spray clouds for 8 s."
+
+#: data/GameConfig.gd:793
+msgid "Aşını oldun mu?"
+msgstr "Have you had your shot?"
+
+#: data/GameConfig.gd:794
+msgid "Davul"
+msgstr "Drum"
+
+#: data/GameConfig.gd:794
+msgid "4 sn boyunca insan engelleri aynı ritimde, yavaş ve öngörülebilir sallanır. Rakiplere kısa konfeti."
+msgstr "For 4 s, people obstacles sway to the same slow, predictable beat. Rivals get a burst of confetti."
+
+#: data/GameConfig.gd:794
+msgid "Davulcu geldi, halay başlasın!"
+msgstr "The drummer's here, let the dance begin!"
+
+#: data/GameConfig.gd:795
+msgid "Filtre Kahve"
+msgstr "Filter Coffee"
+
+#: data/GameConfig.gd:795
+msgid "Kahve"
+msgstr "Coffee"
+
+#: data/GameConfig.gd:795
+msgid "6 sn boyunca iki yeteneğin bekleme süresi 2 kat hızlı dolar."
+msgstr "For 6 s both ability cooldowns refill twice as fast."
+
+#: data/GameConfig.gd:795
+msgid "Üçüncü kahve, toplantıya hazırım."
+msgstr "Third coffee, ready for the meeting."
+
+#: data/GameConfig.gd:796
+msgid "İngiliz Anahtarı"
+msgstr "Wrench"
+
+#: data/GameConfig.gd:796
+msgid "Anahtar"
+msgstr "Key"
+
+#: data/GameConfig.gd:796
+msgid "Önündeki ilk engel çiftini anında söker."
+msgstr "Instantly rips out the next obstacle pair."
+
+#: data/GameConfig.gd:796
+msgid "Söktüm abi, hayırlı olsun."
+msgstr "Ripped it out, boss. Enjoy."
+
+#: data/GameConfig.gd:797
+msgid "Yedek Anahtar"
+msgstr "Spare Key"
+
+#: data/GameConfig.gd:797
+msgid "5 sn boyunca engellerin kapısı açılır: aralıklar %25 genişler."
+msgstr "For 5 s the doors swing open: gaps get 25% wider."
+
+#: data/GameConfig.gd:797
+msgid "Anahtar teslim, buyrun."
+msgstr "Keys handed over, it's all yours."
+
+#: data/GameConfig.gd:798
+msgid "Pil"
+msgstr "Battery"
+
+#: data/GameConfig.gd:798
+msgid "İki yeteneğin bekleme süresini anında doldurur."
+msgstr "Instantly refills both ability cooldowns."
+
+#: data/GameConfig.gd:798
+msgid "Şarj yüzde yüz."
+msgstr "Battery at 100 percent."
+
+#: data/GameConfig.gd:799
+msgid "Gece Eriştesi"
+msgstr "Midnight Noodles"
+
+#: data/GameConfig.gd:799
+msgid "Erişte"
+msgstr "Noodles"
+
+#: data/GameConfig.gd:799
+msgid "Oda Arkadaşı'nı bekleme süresine bakmadan anında çağırır."
+msgstr "Calls the Roommate instantly, cooldown or not."
+
+#: data/GameConfig.gd:799
+msgid "Erişte kokusuna geldi."
+msgstr "Followed the smell of noodles."
+
+#: data/GameConfig.gd:800
+msgid "Demlik Çay"
+msgstr "Pot of Tea"
+
+#: data/GameConfig.gd:800
+msgid "Çay"
+msgstr "Tea"
+
+#: data/GameConfig.gd:800
+msgid "6 sn boyunca yakın kaçış mesafesi +10 px ve her yakın kaçışa +1 Kırıntı."
+msgstr "For 6 s close-call range is +10 px and every close call gives +1 Crumb."
+
+#: data/GameConfig.gd:800
+msgid "Tavşan kanı, tam kıvamında."
+msgstr "Brewed dark, just right."
+
+#: data/GameConfig.gd:801
+msgid "Top"
+msgstr "Ball"
+
+#: data/GameConfig.gd:801
+msgid "Frikik'i bekleme süresine bakmadan bir kez kullanır."
+msgstr "Uses Free Kick once, cooldown or not."
+
+#: data/GameConfig.gd:801
+msgid "Ver topu bana!"
+msgstr "Pass me the ball!"
+
+#: data/GameConfig.gd:802
+msgid "Balon"
+msgstr "Balloon"
+
+#: data/GameConfig.gd:802
+msgid "3 sn boyunca balona tutunur: yerçekimi çok azalır, yavaşça süzülür."
+msgstr "Holds on to a balloon for 3 s: gravity drops a lot and you drift slowly."
+
+#: data/GameConfig.gd:802
+msgid "Balonla uçuyorum, bakın!"
+msgstr "Look, I'm flying with a balloon!"
+
+#: data/GameConfig.gd:803
+msgid "Acı Biber"
+msgstr "Hot Pepper"
+
+#: data/GameConfig.gd:803
+msgid "Biber"
+msgstr "Pepper"
+
+#: data/GameConfig.gd:803
+msgid "4 sn kıpkırmızı olur, antenlerinden duman çıkar; zıplama gücü ×1.2 ve ilk çarptığı engeli yakıp geçer. Kontrol biraz çılgınlaşır."
+msgstr "Turns bright red for 4 s with smoke pouring from the antennae; flap power ×1.2 and burns through the first obstacle it hits. Controls get a little wild."
+
+#: data/GameConfig.gd:803
+msgid "Acı mı? Ben acıyı yerim!"
+msgstr "Spicy? I eat spicy for breakfast!"
+
+#: data/GameConfig.gd:976
+msgid "Komşu Remzi"
+msgstr "Neighbour Remzi"
+
+#: data/GameConfig.gd:976
+msgid "Kapıcı Böcek"
+msgstr "Doorman Bug"
+
+#: data/GameConfig.gd:976
+msgid "Lavabo Altı Ferit"
+msgstr "Under-the-Sink Ferit"
+
+#: data/GameConfig.gd:976
+msgid "Bakkal Şükrü'nün Böceği"
+msgstr "Grocer Şükrü's Bug"
+
+#: data/GameConfig.gd:976
+msgid "Gece Vardiyası"
+msgstr "Night Shift"
+
+#: data/GameConfig.gd:977
+msgid "Kırıntı Avcısı"
+msgstr "Crumb Hunter"
+
+#: data/GameConfig.gd:977
+msgid "Kalorifer Kaçkını"
+msgstr "Radiator Runaway"
+
+#: data/GameConfig.gd:977
+msgid "Buzdolabı Arkası"
+msgstr "Behind the Fridge"
+
+#: data/GameConfig.gd:977
+msgid "Çöp Kovası Sakini"
+msgstr "Trash Can Tenant"
+
+#: data/GameConfig.gd:977
+msgid "Teyze'nin Kâbusu"
+msgstr "Auntie's Nightmare"
+
+#: data/GameConfig.gd:980
+msgid "Acemi"
+msgstr "Rookie"
+
+#: data/GameConfig.gd:980
+msgid "Mahalleli"
+msgstr "Local"
+
+#: data/GameConfig.gd:980
+msgid "Usta"
+msgstr "Pro"
+
+#: data/GameConfig.gd:1074
+msgid "Böyle öldüm. Sen daha iyisini yapabilir misin? {link}"
+msgstr "This is how I died. Can you do better? {link}"
+
+#: data/GameConfig.gd:1077
+msgid "ŞAPP!"
+msgstr "SLAP!"
+
+#: data/GameConfig.gd:1080
+msgid "BUMM!"
+msgstr "BOOM!"
+
+#: data/GameConfig.gd:1081
+msgid "PIRT!"
+msgstr "SPLAT!"
+
+#: data/GameConfig.gd:1082
+msgid "DONK!"
+msgstr "BONK!"
+
+#: data/GameConfig.gd:1083
+msgid "FIŞŞŞ!"
+msgstr "PSSSHH!"
+
+#: data/GameConfig.gd:1084
+msgid "İNTİKAM!"
+msgstr "REVENGE!"
+
+#: data/GameConfig.gd:1090
+msgid "Gece {saat}. Mutfak sessiz…"
+msgstr "{saat} at night. The kitchen is quiet…"
+
+#: data/GameConfig.gd:1091
+msgid "Sabah {saat}. Çaydanlık fokurduyor…"
+msgstr "{saat} in the morning. The kettle is bubbling…"
+
+#: data/GameConfig.gd:1092
+msgid "Öğlen {saat}. Kimse mutfakta yok sanıyordu…"
+msgstr "{saat}, midday. Nobody was supposed to be in the kitchen…"
+
+#: data/GameConfig.gd:1093
+msgid "Akşam {saat}. Annem bulaşıkta…"
+msgstr "{saat} in the evening. Mom's doing the dishes…"
+
+#: data/GameConfig.gd:1095
+msgid "Rekor kapıdaydı…"
+msgstr "The record was right there…"
+
+#: data/GameConfig.gd:1096
+msgid "Her şey yolunda gidiyordu…"
+msgstr "Everything was going so well…"
+
+#: data/GameConfig.gd:1145
+msgid "Bir maçta {n} kişiyi korkut"
+msgstr "Scare {n} people in one run"
+
+#: data/GameConfig.gd:1145
+msgid "{p}/{n} kişi korkutuldu"
+msgstr "{p}/{n} people scared"
+
+#: data/GameConfig.gd:1146
+msgid "Bugün toplam {n} kişiyi korkut"
+msgstr "Scare {n} people today"
+
+#: data/GameConfig.gd:1147
+msgid "{n} engel geç"
+msgstr "Pass {n} obstacles"
+
+#: data/GameConfig.gd:1147
+msgid "{p}/{n} engel geçildi"
+msgstr "{p}/{n} obstacles passed"
+
+#: data/GameConfig.gd:1148
+msgid "Bir maçta {n} engel geç"
+msgstr "Pass {n} obstacles in one run"
+
+#: data/GameConfig.gd:1149
+msgid "{n} yakın kaçış yap"
+msgstr "Make {n} close calls"
+
+#: data/GameConfig.gd:1149
+msgid "{p}/{n} yakın kaçış"
+msgstr "{p}/{n} close calls"
+
+#: data/GameConfig.gd:1150
+msgid "Bir maçta {n} yakın kaçış yap"
+msgstr "Make {n} close calls in one run"
+
+#: data/GameConfig.gd:1151
+msgid "Yakın kaçışla x{n} kombo yap"
+msgstr "Reach an x{n} close-call combo"
+
+#: data/GameConfig.gd:1151
+msgid "Kombo x{p}/{n}"
+msgstr "Combo x{p}/{n}"
+
+#: data/GameConfig.gd:1152
+msgid "{karakter} ile {n} kez küçül"
+msgstr "Shrink {n} times as {karakter}"
+
+#: data/GameConfig.gd:1152
+msgid "{p}/{n} kez küçüldün"
+msgstr "Shrunk {p}/{n} times"
+
+#: data/GameConfig.gd:1153
+msgid "{n} gizemli kutu topla"
+msgstr "Collect {n} mystery boxes"
+
+#: data/GameConfig.gd:1153
+msgid "{p}/{n} gizemli kutu"
+msgstr "{p}/{n} mystery boxes"
+
+#: data/GameConfig.gd:1154
+msgid "{n} kutu topla"
+msgstr "Collect {n} boxes"
+
+#: data/GameConfig.gd:1154
+msgid "{p}/{n} kutu toplandı"
+msgstr "{p}/{n} boxes collected"
+
+#: data/GameConfig.gd:1155
+msgid "Füze yağmurundan {n} kez sağ çık"
+msgstr "Survive {n} missile showers"
+
+#: data/GameConfig.gd:1155
+msgid "{p}/{n} füze yağmuru atlatıldı"
+msgstr "{p}/{n} missile showers survived"
+
+#: data/GameConfig.gd:1156
+msgid "Seviye {n}'e ulaş"
+msgstr "Reach level {n}"
+
+#: data/GameConfig.gd:1156
+msgid "Seviye {p}/{n}"
+msgstr "Level {p}/{n}"
+
+#: data/GameConfig.gd:1157
+msgid "Bir maçta {n} kez sataşma gönder"
+msgstr "Send {n} pranks in one match"
+
+#: data/GameConfig.gd:1157
+msgid "{p}/{n} sataşma"
+msgstr "{p}/{n} pranks"
+
+#: data/GameConfig.gd:1158
+msgid "Bir arkadaşını davet et"
+msgstr "Invite a friend"
+
+#: data/GameConfig.gd:1158
+msgid "Davet gönderildi"
+msgstr "Invite sent"
+
+#: data/GameConfig.gd:1159
+msgid "Ölüm Kareni paylaş"
+msgstr "Share your Knockout Card"
+
+#: data/GameConfig.gd:1159
+msgid "Ölüm Karesi paylaşıldı"
+msgstr "Knockout Card shared"
+
+#: data/GameConfig.gd:1160
+msgid "{n} maç oyna"
+msgstr "Play {n} runs"
+
+#: data/GameConfig.gd:1160
+msgid "{p}/{n} maç oynandı"
+msgstr "{p}/{n} runs played"
+
+#: data/GameConfig.gd:1161
+msgid "{n} çok oyunculu maç oyna"
+msgstr "Play {n} multiplayer matches"
+
+#: data/GameConfig.gd:1161
+msgid "{p}/{n} çok oyunculu maç"
+msgstr "{p}/{n} multiplayer matches"
+
+#: data/GameConfig.gd:1162
+msgid "Çok oyunculu {n} maç kazan"
+msgstr "Win {n} multiplayer matches"
+
+#: data/GameConfig.gd:1162
+msgid "{p}/{n} galibiyet"
+msgstr "{p}/{n} wins"
+
+#: data/GameConfig.gd:1163
+msgid "Yeteneğini {n} kez kullan"
+msgstr "Use your ability {n} times"
+
+#: data/GameConfig.gd:1163
+msgid "{p}/{n} yetenek"
+msgstr "{p}/{n} abilities"
+
+#: data/GameConfig.gd:1164
+msgid "{karakter} ile {n} maç oyna"
+msgstr "Play {n} runs as {karakter}"
+
+#: data/GameConfig.gd:1164
+msgid "{p}/{n} maç"
+msgstr "{p}/{n} runs"
+
+#: data/GameConfig.gd:1165
+msgid "Bir maçta {n} saniye hayatta kal"
+msgstr "Survive {n} seconds in one run"
+
+#: data/GameConfig.gd:1165
+msgid "{p}/{n} saniye"
+msgstr "{p}/{n} seconds"
+
+#: data/GameConfig.gd:1166
+msgid "{n} güçlendirme kullan"
+msgstr "Use {n} power-ups"
+
+#: data/GameConfig.gd:1166
+msgid "{p}/{n} güçlendirme"
+msgstr "{p}/{n} power-ups"
+
+#: data/GameConfig.gd:1167
+msgid "İmza ödülünü {n} kez kullan"
+msgstr "Use your signature reward {n} times"
+
+#: data/GameConfig.gd:1167
+msgid "{p}/{n} imza ödülü"
+msgstr "{p}/{n} signature rewards"
+
+#: data/GameConfig.gd:1168
+msgid "Günün Mutfağı'nda {n} kez uç"
+msgstr "Fly {n} times in the Daily Kitchen"
+
+#: data/GameConfig.gd:1168
+msgid "{p}/{n} Günün Mutfağı"
+msgstr "{p}/{n} Daily Kitchen"
+
+#: data/GameConfig.gd:1169
+msgid "Aynı Parkur'da {n} deneme yap"
+msgstr "Make {n} attempts on Same Course"
+
+#: data/GameConfig.gd:1169
+msgid "{p}/{n} Aynı Parkur"
+msgstr "{p}/{n} Same Course"
+
+#: data/GameConfig.gd:1170
+msgid "{n} kez rövanş iste"
+msgstr "Ask for a rematch {n} times"
+
+#: data/GameConfig.gd:1170
+msgid "{p}/{n} rövanş"
+msgstr "{p}/{n} rematches"
+
+#: data/GameConfig.gd:1171
+msgid "Maçta {n} kez laf at"
+msgstr "Throw {n} quick lines in matches"
+
+#: data/GameConfig.gd:1171
+msgid "{p}/{n} laf"
+msgstr "{p}/{n} lines"
+
+#: data/GameConfig.gd:1172
+msgid "Elendikten sonra {n} hayalet terlik fırlat"
+msgstr "Throw {n} ghost slippers after you're out"
+
+#: data/GameConfig.gd:1172
+msgid "{p}/{n} hayalet terlik"
+msgstr "{p}/{n} ghost slippers"
+
+#: data/GameConfig.gd:1173
+msgid "Annem Geldi olayında {n} kez yakalanma"
+msgstr "Don't get caught {n} times during Mom's Home"
+
+#: data/GameConfig.gd:1173
+msgid "{p}/{n} kez sıvıştın"
+msgstr "Slipped away {p}/{n} times"
+
+#: data/GameConfig.gd:1184
+msgid "Olası içerik: 100, 150 ya da 200 Kırıntı veya 1 kostüm parçası"
+msgstr "Possible contents: 100, 150 or 200 Crumbs, or 1 costume piece"
+
+#: data/GameConfig.gd:1312
+msgid "Terlikli Anne"
+msgstr "Slipper Mom"
+
+#: data/GameConfig.gd:1312
+msgid "Terliği fırlatmadan önce üç kez uyarır. Üçüncüde nişan alır."
+msgstr "Warns you three times before throwing. On three, she takes aim."
+
+#: data/GameConfig.gd:1313
+msgid "Gel buraya!"
+msgstr "Get over here!"
+
+#: data/GameConfig.gd:1313
+msgid "Terlik nerede?!"
+msgstr "Where's my slipper?!"
+
+#: data/GameConfig.gd:1313
+msgid "Üç diyorum, üç!"
+msgstr "I'm counting to three!"
+
+#: data/GameConfig.gd:1314
+msgid "Sandalyedeki Amca"
+msgstr "Uncle on the Chair"
+
+#: data/GameConfig.gd:1314
+msgid "Kırk yıldır bu sandalyede. Böcek görünce ilk kez kalktı."
+msgstr "Forty years in this chair. A bug finally got him up."
+
+#: data/GameConfig.gd:1315
+msgid "Hanıım!"
+msgstr "Hooneyyy!"
+
+#: data/GameConfig.gd:1315
+msgid "Gözlüğüm nerede?!"
+msgstr "Where are my glasses?!"
+
+#: data/GameConfig.gd:1315
+msgid "Ayy belim!"
+msgstr "Ow, my back!"
+
+#: data/GameConfig.gd:1316
+msgid "Çığlıkçı Teyze"
+msgstr "Screaming Auntie"
+
+#: data/GameConfig.gd:1316
+msgid "Sesi üç apartman öteden duyulur."
+msgstr "You can hear her three buildings away."
+
+#: data/GameConfig.gd:1317
+msgid "AAAAAAA!"
+msgstr "AAAAAAA!"
+
+#: data/GameConfig.gd:1317
+msgid "Kurtarın beni!"
+msgstr "Save me!"
+
+#: data/GameConfig.gd:1317
+msgid "Komşulaaar!"
+msgstr "Neighbooours!"
+
+#: data/GameConfig.gd:1318
+msgid "Kapıcı Efendi"
+msgstr "Mister Doorman"
+
+#: data/GameConfig.gd:1318
+msgid "Ekmekleri bırakır, böceği kovalar."
+msgstr "Drops the bread, chases the bug."
+
+#: data/GameConfig.gd:1319
+msgid "Ekmekler düştü!"
+msgstr "The bread fell!"
+
+#: data/GameConfig.gd:1319
+msgid "Yönetime söylicem!"
+msgstr "I'm telling the building manager!"
+
+#: data/GameConfig.gd:1319
+msgid "Hop hop hop!"
+msgstr "Whoa whoa whoa!"
+
+#: data/GameConfig.gd:1320
+msgid "Misafir Teyze"
+msgstr "Guest Auntie"
+
+#: data/GameConfig.gd:1320
+msgid "Tam kek yerken gördü. Kek de uçtu."
+msgstr "Saw it mid-cake. The cake flew too."
+
+#: data/GameConfig.gd:1321
+msgid "Kekim!"
+msgstr "My cake!"
+
+#: data/GameConfig.gd:1321
+msgid "Bu evde böcek mi var?!"
+msgstr "There are bugs in this house?!"
+
+#: data/GameConfig.gd:1321
+msgid "Hemen kalkalım!"
+msgstr "We're leaving right now!"
+
+#: data/GameConfig.gd:1322
+msgid "Ev Arkadaşı"
+msgstr "Flatmate"
+
+#: data/GameConfig.gd:1322
+msgid "Bulaşığı o yıkamadı, böcek de oradan geldi."
+msgstr "Didn't do the dishes. That's where the bug came from."
+
+#: data/GameConfig.gd:1323
+msgid "Bulaşık senindi!"
+msgstr "It was your turn for the dishes!"
+
+#: data/GameConfig.gd:1323
+msgid "Ev sahibine yazma!"
+msgstr "Don't text the landlord!"
+
+#: data/GameConfig.gd:1323
+msgid "Kanka kaç!"
+msgstr "Run, buddy!"
+
+#: data/GameConfig.gd:1324
+msgid "Kapıdaki Kurye"
+msgstr "Courier at the Door"
+
+#: data/GameConfig.gd:1324
+msgid "Siparişi bıraktı, koşarak kaçtı."
+msgstr "Dropped the order and ran."
+
+#: data/GameConfig.gd:1325
+msgid "Afiyet olsun!"
+msgstr "Enjoy your meal!"
+
+#: data/GameConfig.gd:1325
+msgid "Puan verin ama!"
+msgstr "Don't forget to rate me!"
+
+#: data/GameConfig.gd:1325
+msgid "Ben kaçtım!"
+msgstr "I'm outta here!"
+
+#: data/GameConfig.gd:1326
+msgid "Apartman Yöneticisi"
+msgstr "Building Manager"
+
+#: data/GameConfig.gd:1326
+msgid "Aidatı ödemeyen böceklere karşı."
+msgstr "Has a problem with bugs who don't pay their dues."
+
+#: data/GameConfig.gd:1327
+msgid "Aidat!"
+msgstr "Your dues!"
+
+#: data/GameConfig.gd:1327
+msgid "Toplantı var!"
+msgstr "There's a meeting!"
+
+#: data/GameConfig.gd:1327
+msgid "Karar defterine yaz!"
+msgstr "Put it in the minutes!"
+
+#: data/GameConfig.gd:1328
+msgid "Bakkal Amca"
+msgstr "Corner Shop Uncle"
+
+#: data/GameConfig.gd:1328
+msgid "Veresiye defterine böceği de yazdı."
+msgstr "Put the bug on his tab too."
+
+#: data/GameConfig.gd:1329
+msgid "Veresiye yok!"
+msgstr "No more credit!"
+
+#: data/GameConfig.gd:1329
+msgid "Defter nerede?!"
+msgstr "Where's my ledger?!"
+
+#: data/GameConfig.gd:1329
+msgid "Kapatıyoruz!"
+msgstr "We're closing!"
+
+#: data/GameConfig.gd:1330
+msgid "Kayınvalide"
+msgstr "Mother-in-Law"
+
+#: data/GameConfig.gd:1330
+msgid "Böceği görünce gelinine baktı."
+msgstr "Saw the bug, then looked at her daughter-in-law."
+
+#: data/GameConfig.gd:1331
+msgid "Gelin hanım!"
+msgstr "Oh, daughter-in-law!"
+
+#: data/GameConfig.gd:1331
+msgid "Bizim evde olmazdı!"
+msgstr "This would never happen in my house!"
+
+#: data/GameConfig.gd:1331
+msgid "Tövbe tövbe!"
+msgstr "Heaven help us!"
+
+#: data/GameConfig.gd:1332
+msgid "Belediye Görevlisi"
+msgstr "Pest Control Officer"
+
+#: data/GameConfig.gd:1332
+msgid "Elinde ilaç, gözünde intikam."
+msgstr "Spray in hand, revenge in his eyes."
+
+#: data/GameConfig.gd:1333
+msgid "İlaçlıyoruz!"
+msgstr "Spraying now!"
+
+#: data/GameConfig.gd:1333
+msgid "Kaçamazsın!"
+msgstr "You can't escape!"
+
+#: data/GameConfig.gd:1333
+msgid "Maskemi takayım!"
+msgstr "Let me put my mask on!"
+
+#: data/GameConfig.gd:1334
+msgid "Mahalle Muhtarı"
+msgstr "Neighbourhood Headman"
+
+#: data/GameConfig.gd:1334
+msgid "Mahalleyi böcekten temizleme sözü verdi. Seçim yakın."
+msgstr "Promised a bug-free neighbourhood. Elections are coming."
+
+#: data/GameConfig.gd:1335
+msgid "Oylarınızı bekliyorum!"
+msgstr "I'm counting on your votes!"
+
+#: data/GameConfig.gd:1335
+msgid "Muhtarlığa gel!"
+msgstr "Come see me at the office!"
+
+#: data/GameConfig.gd:1335
+msgid "Söz verdim!"
+msgstr "I made a promise!"
+
+#: data/GameConfig.gd:1339
+msgid "Bronz"
+msgstr "Bronze"
+
+#: data/GameConfig.gd:1339
+msgid "Gümüş"
+msgstr "Silver"
+
+#: data/GameConfig.gd:1339
+msgid "Altın"
+msgstr "Gold"
+
+#: data/GameConfig.gd:1347
+msgid "Mahallenin Kâbusu"
+msgstr "Neighbourhood Nightmare"
+
+#: data/GameConfig.gd:1384
+msgid "Seviye {n}{ek} ortaya çıkar"
+msgstr "Appears at level {n}"
+
+#: data/GameConfig.gd:1412
+msgid "Annem Geldi!"
+msgstr "Mom's Home!"
+
+#: data/GameConfig.gd:1413
+msgid "Anahtar sesi gelince küçül! Işık yanınca büyüksen yakalanırsın."
+msgstr "Shrink when you hear the keys! If you're big when the light comes on, you're caught."
+
+#: data/GameConfig.gd:1414
+msgid "Anahtar sesi gelince küçül; ışık yandığında büyüksen 1 sn donarsın."
+msgstr "Shrink when you hear the keys; if you're big when the light comes on, you freeze for 1 s."
+
+#: data/GameConfig.gd:1415
+msgid "Belediye İlaçlıyor!"
+msgstr "Bug Spray Day!"
+
+#: data/GameConfig.gd:1416
+msgid "Sis duvarlarındaki delikten geç! Ok, deliğin yerini gösterir."
+msgstr "Fly through the hole in the fog walls! The arrow shows where it is."
+
+#: data/GameConfig.gd:1417
+msgid "Seviye 5'te ve her 3 seviyede sis duvarları gelir; oka bak, delikten geç, +40 Kırıntı kap."
+msgstr "At level 5 and every 3 levels after, fog walls roll in; follow the arrow, fly through the hole, grab +40 Crumbs."
+
+#: data/GameConfig.gd:1418
+msgid "Elektrik Kesildi!"
+msgstr "Power Cut!"
+
+#: data/GameConfig.gd:1419
+msgid "Her yer karanlık! Engel konturlarına bak; aralıklar biraz geniş."
+msgstr "It's pitch dark! Watch the obstacle outlines; the gaps are a bit wider."
+
+#: data/GameConfig.gd:1420
+msgid "6 sn zifiri karanlık olur; yalnızca gözler ve engel konturları görünür, aralıklar genişler."
+msgstr "Pitch dark for 6 s; only eyes and obstacle outlines show, and the gaps get wider."
+
+#: data/GameConfig.gd:1421
+msgid "Misafir Var!"
+msgstr "Guests Are Coming!"
+
+#: data/GameConfig.gd:1422
+msgid "Misafir önünde rezil olma! Korkutma puanı iki katı, kutular sık."
+msgstr "Don't embarrass us in front of the guests! Double scare points, more boxes."
+
+#: data/GameConfig.gd:1423
+msgid "8 sn boyunca korkutma puanı iki katı olur ve kutular daha sık çıkar."
+msgstr "For 8 s scare points are doubled and boxes show up more often."
+
+#: data/GameConfig.gd:1474
+msgid " …hem de misafirin önünde!"
+msgstr " …right in front of the guests!"
+
+#: data/GameConfig.gd:1507
+msgid "Laf atma"
+msgstr "Quick line"
+
+#: data/GameConfig.gd:1507
+msgid "Sataşma"
+msgstr "Prank"
+
+#: data/GameConfig.gd:1507
+msgid "Zafer"
+msgstr "Victory"
+
+#: data/GameConfig.gd:1509
+msgid "Laf menüsünde 8. seçenek olur."
+msgstr "Becomes the 8th option in the quick line menu."
+
+#: data/GameConfig.gd:1510
+msgid "Sataşınca \"Özür dilerim pıttığım\" yerine çalar."
+msgstr "Plays instead of \"Sorry, sweetie\" when you prank someone."
+
+#: data/GameConfig.gd:1511
+msgid "Maçı kazanınca çalar."
+msgstr "Plays when you win a match."
+
+#: data/GameConfig.gd:1542
+msgid "Rahatsız edici ses"
+msgstr "Disturbing audio"
+
+#: data/GameConfig.gd:1543
+msgid "Küfür / hakaret"
+msgstr "Swearing / insults"
+
+#: data/GameConfig.gd:1544
+msgid "Uygunsuz isim"
+msgstr "Inappropriate name"
+
+#: data/GameConfig.gd:1545
+msgid "Diğer"
+msgstr "Other"
+
+#: data/GameConfig.gd:1553
+msgid "Benim Lafım (sesli)"
+msgstr "My Line (voice)"
+
+#: data/GameConfig.gd:1554
+msgid "(sesli laf)"
+msgstr "(voice line)"
+
+#: data/GameConfig.gd:1619
+msgid "Bu odada sesli sohbet var. Katılmak ister misin? (En iyi deneyim için kulaklık tak.)"
+msgstr "This room has voice chat. Want to join? (Headphones give the best experience.)"
+
+#: data/GameConfig.gd:1620
+msgid "Hoparlörden oynarken yankı olabilir; kulaklık en iyisi."
+msgstr "Playing on the speaker can cause echo; headphones work best."
+
+#: data/GameConfig.gd:1683
+msgid "Uçan Hamam Böceği'nde arkadaş olalım! Kimliğim: {kimlik} {link}"
+msgstr "Let's be friends in Flying Cockroach! My ID: {kimlik} {link}"
+
+#: data/GameConfig.gd:1732
+msgid "Çevrimdışı"
+msgstr "Offline"
+
+#: data/GameConfig.gd:1735
+msgid "Son görülme: az önce"
+msgstr "Last seen: just now"
+
+#: data/GameConfig.gd:1737
+msgid "Son görülme: %d dk önce"
+msgstr "Last seen: %d min ago"
+
+#: data/GameConfig.gd:1739
+msgid "Son görülme: %d saat önce"
+msgstr "Last seen: %d h ago"
+
+#: data/GameConfig.gd:1740
+msgid "Son görülme: %d gün önce"
+msgstr "Last seen: %d d ago"
+
+#: data/GameConfig.gd:1753
+msgid "Kodla açık"
+msgstr "Open with code"
+
+#: data/GameConfig.gd:1754
+msgid "Sadece arkadaşlarım"
+msgstr "Friends only"
+
+#: data/GameConfig.gd:1755
+msgid "Sadece davetliler"
+msgstr "Invite only"
+
+#: data/GameConfig.gd:1758
+msgid "Oda kodunu bilen herkes girebilir."
+msgstr "Anyone with the room code can join."
+
+#: data/GameConfig.gd:1759
+msgid "Oda sahibinin arkadaşları ve davet edilenler girebilir."
+msgstr "The host's friends and invited players can join."
+
+#: data/GameConfig.gd:1760
+msgid "Yalnızca oda sahibinin davet ettiği kişiler girebilir."
+msgstr "Only players the host invites can join."
+
+#: data/GameConfig.gd:1777
+msgid "Taciz"
+msgstr "Harassment"
+
+#: data/GameConfig.gd:1777
+msgid "Hile"
+msgstr "Cheating"
+
+#: data/GameConfig.gd:1909
+msgid "Arkadaşlarınla son böcek sen ol!"
+msgstr "Be the last bug flying with your friends!"
+
+#: data/GameConfig.gd:1910
+msgid "Annem Geldi! Küçül ve saklan"
+msgstr "Mom's Home! Shrink and hide"
+
+#: data/GameConfig.gd:1911
+msgid "13 komik böcek, hepsinin yeteneği farklı"
+msgstr "13 funny bugs, each with its own ability"
+
+#: data/GameConfig.gd:1912
+msgid "Sinirlen, paylaş, rövanş iste"
+msgstr "Get mad, share it, demand a rematch"
+
+#: data/GameConfig.gd:1913
+msgid "Sesli sohbetle mahalle toplantısı"
+msgstr "Neighbourhood meeting with voice chat"
+
+#: data/GameConfig.gd:1914
+msgid "Her gün yeni görevler"
+msgstr "New quests every day"
+
+#: data/CharacterData.gd:12
+msgid "Klasik Böcek"
+msgstr "Classic Bug"
+
+#: data/CharacterData.gd:17
+msgid "Mutfağın eskisi"
+msgstr "Kitchen old-timer"
+
+#: data/CharacterData.gd:18
+msgid "Pasif: Çevik Kanatlar (Hitbox %20 küçük)"
+msgstr "Passive: Nimble Wings (20% smaller hitbox)"
+
+#: data/CharacterData.gd:19
+msgid "Ani Fren"
+msgstr "Hard Brake"
+
+#: data/CharacterData.gd:20
+msgid "Düşüşü durdurur, 0.5 sn havada asılı kalır."
+msgstr "Stops the fall and hangs in the air for 0.5 s."
+
+#: data/CharacterData.gd:26
+msgid "Kaç, kaç, kaç!"
+msgstr "Run, run, run!"
+
+#: data/CharacterData.gd:27
+msgid "Ben bu mutfağın eskisiyim, çömez!"
+msgstr "I've been in this kitchen forever, rookie!"
+
+#: data/CharacterData.gd:29
+msgid "Efendim?"
+msgstr "Yes?"
+
+#: data/CharacterData.gd:29
+msgid "Ben buranın eskisiyim lan."
+msgstr "I'm the old-timer here, pal."
+
+#: data/CharacterData.gd:29
+msgid "Işığı kapat, utanıyorum."
+msgstr "Turn off the light, I'm shy."
+
+#: data/CharacterData.gd:30
+msgid "Dürtme beni, hıyar!"
+msgstr "Quit poking me, dimwit!"
+
+#: data/CharacterData.gd:31
+msgid "Tamam, ben kaçtım!"
+msgstr "Okay, I'm outta here!"
+
+#: data/CharacterData.gd:33
+msgid "Çevik Kanatlar"
+msgstr "Nimble Wings"
+
+#: data/CharacterData.gd:33
+msgid "PASİF"
+msgstr "PASSIVE"
+
+#: data/CharacterData.gd:33
+msgid "Hitbox %20 küçük, kanat çırpması biraz daha keskin."
+msgstr "20% smaller hitbox and a slightly snappier flap."
+
+#: data/CharacterData.gd:34
+msgid "AKTİF"
+msgstr "ACTIVE"
+
+#: data/CharacterData.gd:34
+msgid "Düşüşü anında durdurur, 0.5 sn havada asılı kalır."
+msgstr "Instantly stops the fall and hangs in the air for 0.5 s."
+
+#: data/CharacterData.gd:35
+msgid "Kanat Toplama"
+msgstr "Wing Tuck"
+
+#: data/CharacterData.gd:35
+msgid "KÜÇÜLME"
+msgstr "SHRINK"
+
+#: data/CharacterData.gd:35
+msgid "Hafif (%70 boyut) ama sık kullanılabilen küçülme."
+msgstr "A light shrink (70% size) you can use often."
+
+#: data/CharacterData.gd:35
+msgid "Kendimi topluyorum."
+msgstr "Pulling myself together."
+
+#: data/CharacterData.gd:38
+msgid "Kaybettin lan g.t!!!"
+msgstr "You lost, you a**!!!"
+
+#: data/CharacterData.gd:39
+msgid "Ulan @#% yine mi terlik?!"
+msgstr "What the @#%, a slipper again?!"
+
+#: data/CharacterData.gd:40
+msgid "Böcek gibi ezildin lan!"
+msgstr "Squashed like a bug, man!"
+
+#: data/CharacterData.gd:41
+msgid "Ah be #@%& gitti maç!"
+msgstr "Oh #@%&, there goes the match!"
+
+#: data/CharacterData.gd:42
+msgid "Gahpe oğlu gahpe!"
+msgstr "Bastard son of a bastard!"
+
+#: data/CharacterData.gd:43
+msgid "Aaaa duktur yok mu duktur!"
+msgstr "Aaaah, is there no doctor, a DOCTOR!"
+
+#: data/CharacterData.gd:45
+msgid "Kim tutar beni!"
+msgstr "Nobody can stop me!"
+
+#: data/CharacterData.gd:45
+msgid "Mutfağın kralı benim!"
+msgstr "I'm the king of the kitchen!"
+
+#: data/CharacterData.gd:45
+msgid "Makara abi bunlar!"
+msgstr "These guys are a joke, bro!"
+
+#: data/CharacterData.gd:45
+msgid "Makarayız abiiii!"
+msgstr "We're just messing around, brooo!"
+
+#: data/CharacterData.gd:49
+msgid "Diva Böcek"
+msgstr "Diva Bug"
+
+#: data/CharacterData.gd:54
+msgid "Gözlüklü, süslü, alıngan"
+msgstr "Glasses, glam, easily offended"
+
+#: data/CharacterData.gd:55
+msgid "Pasif: Işıltı (Karanlıkta %50 geniş ışık)"
+msgstr "Passive: Sparkle (50% wider light in the dark)"
+
+#: data/CharacterData.gd:56
+msgid "Ayy Terlik Geliyor!"
+msgstr "Eek, Slipper Incoming!"
+
+#: data/CharacterData.gd:57
+msgid "2.5 sn pembe kalkan; çarptığı engeli parçalar."
+msgstr "A pink shield for 2.5 s; smashes any obstacle it hits."
+
+#: data/CharacterData.gd:63
+msgid "Ayyy terlik geliyor!"
+msgstr "Eeek, slipper incoming!"
+
+#: data/CharacterData.gd:64
+msgid "Ayy ne bakıyorsun, hıyar?!"
+msgstr "Ugh, what are you looking at, dimwit?!"
+
+#: data/CharacterData.gd:66
+msgid "Aaaay dokunmaaa, ojem yeni!"
+msgstr "Aaah, don't touch, my nails are fresh!"
+
+#: data/CharacterData.gd:66
+msgid "Fotoğrafım çekilecekse... önce haber verin canım."
+msgstr "If there are photos... warn me first, darling."
+
+#: data/CharacterData.gd:66
+msgid "Iııyyy... Bu mutfak bana çok küçük!"
+msgstr "Ewww... this kitchen is way too small for me!"
+
+#: data/CharacterData.gd:66
+msgid "Ben divayım aşkım!"
+msgstr "I'm a diva, honey!"
+
+#: data/CharacterData.gd:67
+msgid "Dürtme beni ayol, terbiyesiz!"
+msgstr "Don't you poke me, you rude thing!"
+
+#: data/CharacterData.gd:70
+msgid "Işıltı"
+msgstr "Sparkle"
+
+#: data/CharacterData.gd:70
+msgid "Füze evresinde ışığı %50 geniş; uyarı çizgilerini 0.2 sn erken görür."
+msgstr "50% wider light during missile showers; sees warning lines 0.2 s earlier."
+
+#: data/CharacterData.gd:71
+msgid "2.5 sn pembe kalkan; çarptığı terlik, füze ve engeli parçalar."
+msgstr "A pink shield for 2.5 s; smashes any slipper, missile or obstacle it hits."
+
+#: data/CharacterData.gd:72
+msgid "Kendimi Küçük Hissettim"
+msgstr "I Feel So Small"
+
+#: data/CharacterData.gd:72
+msgid "%60 boyuta küçülür, küçükken düşüş hızı %20 yavaşlar."
+msgstr "Shrinks to 60% size and falls 20% slower while small."
+
+#: data/CharacterData.gd:72
+msgid "Kimse beni anlamıyor..."
+msgstr "Nobody understands me..."
+
+#: data/CharacterData.gd:76
+msgid "Gözlüğüm kırıldı @#%!"
+msgstr "My glasses broke, @#%!"
+
+#: data/CharacterData.gd:77
+msgid "Bu ne biçim terlik be ★★★!"
+msgstr "What kind of slipper is that, ★★★!"
+
+#: data/CharacterData.gd:78
+msgid "Makyajım aktı lan!"
+msgstr "My makeup is running, ugh!"
+
+#: data/CharacterData.gd:82
+msgid "Terlik mi? Hı hı, kesin!"
+msgstr "A slipper? Oh sure, totally!"
+
+#: data/CharacterData.gd:82
+msgid "Sahne benim canım!"
+msgstr "The stage is mine, darling!"
+
+#: data/CharacterData.gd:86
+msgid "Duktur Böcek"
+msgstr "Doctor Bug"
+
+#: data/CharacterData.gd:91
+msgid "Önlüklü, reçeteli"
+msgstr "Lab coat, prescription pad"
+
+#: data/CharacterData.gd:92
+msgid "Pasif: Bağışıklık Sistemi (Sataşmalar %40 kısa)"
+msgstr "Passive: Immune System (pranks 40% shorter)"
+
+#: data/CharacterData.gd:93
+msgid "Serum Takviyesi"
+msgstr "IV Drip"
+
+#: data/CharacterData.gd:94
+msgid "4 sn boyunca kontrollü süzülme (yerçekimi ×0.55)."
+msgstr "Controlled gliding for 4 s (gravity ×0.55)."
+
+#: data/CharacterData.gd:100
+msgid "Serumu taktım, rahatım."
+msgstr "Drip's in, I'm chill."
+
+#: data/CharacterData.gd:101
+msgid "Reçeteni yazdım bile, dangalak."
+msgstr "Already wrote your prescription, numbskull."
+
+#: data/CharacterData.gd:103
+msgid "Ağzını aç, aaaa de."
+msgstr "Open wide, say aaah."
+
+#: data/CharacterData.gd:103
+msgid "Bu kırıntı çok yağlı."
+msgstr "This crumb is way too greasy."
+
+#: data/CharacterData.gd:103
+msgid "Randevun var mıydı?"
+msgstr "Do you have an appointment?"
+
+#: data/CharacterData.gd:104
+msgid "Dürtme, hastayım lan!"
+msgstr "Don't poke me, I'm sick, man!"
+
+#: data/CharacterData.gd:107
+msgid "Bağışıklık Sistemi"
+msgstr "Immune System"
+
+#: data/CharacterData.gd:107
+msgid "Rakiplerden gelen sataşmaların süresi %40 kısa sürer."
+msgstr "Pranks from rivals last 40% shorter."
+
+#: data/CharacterData.gd:108
+msgid "4 sn boyunca yerçekimi ×0.55 ve maksimum düşüş hızı ×0.6."
+msgstr "For 4 s gravity ×0.55 and max fall speed ×0.6."
+
+#: data/CharacterData.gd:109
+msgid "Duktur Müdahalesi"
+msgstr "Doctor's Orders"
+
+#: data/CharacterData.gd:109
+msgid "%50 boyuta (en güçlü küçülme) iner, yerçekimi ×0.7."
+msgstr "Shrinks to 50% size (the strongest shrink), gravity ×0.7."
+
+#: data/CharacterData.gd:109
+msgid "Duktur müdahalesi!"
+msgstr "Doctor's orders!"
+
+#: data/CharacterData.gd:113
+msgid "Reçeteyi yanlış yazdık @#%!"
+msgstr "Wrong prescription, @#%!"
+
+#: data/CharacterData.gd:114
+msgid "Yandık anam, müdahale yetmedi!"
+msgstr "We're toast, the treatment didn't work!"
+
+#: data/CharacterData.gd:115
+msgid "Bu nasıl refleks lan?!"
+msgstr "What kind of reflexes are those, man?!"
+
+#: data/CharacterData.gd:119
+msgid "Tıbben kanıtlandı!"
+msgstr "Medically proven!"
+
+#: data/CharacterData.gd:119
+msgid "Hepinizi yedim lan!"
+msgstr "I ate you all for breakfast!"
+
+#: data/CharacterData.gd:123
+msgid "Halay Başı Böcek"
+msgstr "Dance Leader Bug"
+
+#: data/CharacterData.gd:128
+msgid "Mendil elde, omuz omuza"
+msgstr "Hanky in hand, shoulder to shoulder"
+
+#: data/CharacterData.gd:129
+msgid "Pasif: Davul Zurna (5 Yakın Kaçışta -2 sn CD)"
+msgstr "Passive: Drum & Pipe (-2 s cooldown every 5 close calls)"
+
+#: data/CharacterData.gd:130
+msgid "Mendil Sallama"
+msgstr "Hanky Wave"
+
+#: data/CharacterData.gd:131
+msgid "2 sn hayalet fazı; engellerden geçer + konfeti."
+msgstr "Ghost mode for 2 s; passes through obstacles + confetti."
+
+#: data/CharacterData.gd:137
+msgid "Hadi bakalım halaya!"
+msgstr "Come on, everybody dance!"
+
+#: data/CharacterData.gd:138
+msgid "Halaya gel lan, halaya!"
+msgstr "Get in the dance line, pal, come on!"
+
+#: data/CharacterData.gd:140
+msgid "Hadi kalk, halaya!"
+msgstr "Get up, join the dance!"
+
+#: data/CharacterData.gd:140
+msgid "Mendil nerde mendil?!"
+msgstr "Where's my hanky, my hanky?!"
+
+#: data/CharacterData.gd:140
+msgid "Davulcu nerde kaldı lan?!"
+msgstr "Where the heck is the drummer?!"
+
+#: data/CharacterData.gd:141
+msgid "Dürtme, sırayı bozma eşşek!"
+msgstr "No poking, don't break the line, you donkey!"
+
+#: data/CharacterData.gd:144
+msgid "Davul Zurna"
+msgstr "Drum & Pipe"
+
+#: data/CharacterData.gd:144
+msgid "Her 5 Yakın Kaçışta iki aktif yeteneğinin beklemesi 2 sn kısalır."
+msgstr "Every 5 close calls cut 2 s off both active abilities' cooldowns."
+
+#: data/CharacterData.gd:145
+msgid "2 sn hayalet fazı; rakiplerin ekran kenarlarında konfeti uçar."
+msgstr "Ghost mode for 2 s; confetti flies across rivals' screen edges."
+
+#: data/CharacterData.gd:146
+msgid "Omuz Omuza"
+msgstr "Shoulder to Shoulder"
+
+#: data/CharacterData.gd:146
+msgid "%65 boyuta küçülür, halay adımıyla sağa sola sallanır."
+msgstr "Shrinks to 65% size and sways side to side to the dance step."
+
+#: data/CharacterData.gd:146
+msgid "Sıkışın biraz, sıkışın!"
+msgstr "Squeeze in, everybody, squeeze in!"
+
+#: data/CharacterData.gd:150
+msgid "Mendil düştü @#%!"
+msgstr "Dropped the hanky, @#%!"
+
+#: data/CharacterData.gd:151
+msgid "Annem bunu duymasın… kaybettin!"
+msgstr "Don't let my mom hear this… you lost!"
+
+#: data/CharacterData.gd:152
+msgid "Halay bozuldu lan!"
+msgstr "The dance line's ruined, man!"
+
+#: data/CharacterData.gd:156
+msgid "Çek halayı!"
+msgstr "Keep that dance going!"
+
+#: data/CharacterData.gd:159
+msgid "Plaza Böceği"
+msgstr "Office Bug"
+
+#: data/CharacterData.gd:159
+msgid "Gömlek, kravat, yaka kartı"
+msgstr "Shirt, tie, ID badge"
+
+#: data/CharacterData.gd:161
+msgid "Pasif: Excel Gözü (Mıknatıs menzili +%30)"
+msgstr "Passive: Excel Eye (+30% magnet range)"
+
+#: data/CharacterData.gd:161
+msgid "Hücreyi Genişlet"
+msgstr "Widen the Cell"
+
+#: data/CharacterData.gd:161
+msgid "Önündeki ilk engelin aralığını %30 açar."
+msgstr "Widens the next obstacle's gap by 30%."
+
+#: data/CharacterData.gd:163
+msgid "Bunu Excel'e sığdırırız."
+msgstr "We'll fit it into a spreadsheet."
+
+#: data/CharacterData.gd:163
+msgid "Toplantıya yetişmem lazım, çekil hıyar."
+msgstr "I've got a meeting, move it, dimwit."
+
+#: data/CharacterData.gd:164
+msgid "Toplantıdayım, sonra dönerim."
+msgstr "In a meeting, I'll get back to you."
+
+#: data/CharacterData.gd:164
+msgid "Bunu mail atar mısın?"
+msgstr "Can you put that in an email?"
+
+#: data/CharacterData.gd:164
+msgid "Cuma'ya yetiştiririz."
+msgstr "We'll have it by Friday."
+
+#: data/CharacterData.gd:164
+msgid "Mesai saatindeyim, salak!"
+msgstr "I'm on the clock, idiot!"
+
+#: data/CharacterData.gd:166
+msgid "Excel Gözü"
+msgstr "Excel Eye"
+
+#: data/CharacterData.gd:166
+msgid "Güçlendirmeleri daha uzaktan çeker (Mıknatıs +%30)."
+msgstr "Pulls in power-ups from farther away (+30% magnet)."
+
+#: data/CharacterData.gd:167
+msgid "Önündeki ilk engel çiftinin aralığını yerelde %30 genişletir."
+msgstr "Locally widens the next obstacle pair's gap by 30%."
+
+#: data/CharacterData.gd:168
+msgid "Kompakt Mod"
+msgstr "Compact Mode"
+
+#: data/CharacterData.gd:168
+msgid "%65 boyuta küçülür."
+msgstr "Shrinks to 65% size."
+
+#: data/CharacterData.gd:168
+msgid "Toplantıya sığarım."
+msgstr "I can squeeze into the meeting."
+
+#: data/CharacterData.gd:170
+msgid "Deadline kaçtı!"
+msgstr "Missed the deadline!"
+
+#: data/CharacterData.gd:170
+msgid "Sunum harikaydı!"
+msgstr "Great presentation!"
+
+#: data/CharacterData.gd:173
+msgid "Sanayi Ustası"
+msgstr "Master Mechanic"
+
+#: data/CharacterData.gd:173
+msgid "Baret, yelek, usta eli"
+msgstr "Hard hat, vest, magic hands"
+
+#: data/CharacterData.gd:175
+msgid "Pasif: Usta Eli (2 Yedek Bacak taşır)"
+msgstr "Passive: Magic Hands (carries 2 Spare Legs)"
+
+#: data/CharacterData.gd:175
+msgid "Motor İnecek"
+msgstr "Engine's Gotta Come Out"
+
+#: data/CharacterData.gd:175
+msgid "Önündeki ilk engeli anahtarla söker."
+msgstr "Rips out the next obstacle with a wrench."
+
+#: data/CharacterData.gd:177
+msgid "Abi motor inecek."
+msgstr "Bro, the engine's gotta come out."
+
+#: data/CharacterData.gd:177
+msgid "Bu orijinal parça değil, dangalak."
+msgstr "That's not an original part, numbskull."
+
+#: data/CharacterData.gd:178
+msgid "Bir kahve koy, bakarız."
+msgstr "Pour me a coffee, we'll take a look."
+
+#: data/CharacterData.gd:178
+msgid "Bu orijinal parça değil."
+msgstr "That's not an original part."
+
+#: data/CharacterData.gd:178
+msgid "Çırak mısın lan sen?"
+msgstr "What are you, the apprentice?"
+
+#: data/CharacterData.gd:180
+msgid "Usta Eli"
+msgstr "Magic Hands"
+
+#: data/CharacterData.gd:180
+msgid "Yedek Bacak sigortasından 2 tane taşıyabilir."
+msgstr "Can carry 2 Spare Leg insurances."
+
+#: data/CharacterData.gd:181
+msgid "Önündeki ilk engeli İngiliz anahtarıyla söker."
+msgstr "Rips out the next obstacle with a wrench."
+
+#: data/CharacterData.gd:182
+msgid "Kaportanın Altı"
+msgstr "Under the Hood"
+
+#: data/CharacterData.gd:182
+msgid "%60 boyuta küçülür."
+msgstr "Shrinks to 60% size."
+
+#: data/CharacterData.gd:182
+msgid "Altına bi bakayım."
+msgstr "Let me take a look underneath."
+
+#: data/CharacterData.gd:184
+msgid "Conta yaktık!"
+msgstr "Blew the head gasket!"
+
+#: data/CharacterData.gd:184
+msgid "Sıfır hata!"
+msgstr "Zero mistakes!"
+
+#: data/CharacterData.gd:187
+msgid "Emlakçı Böcek"
+msgstr "Realtor Bug"
+
+#: data/CharacterData.gd:187
+msgid "Takım elbise, anahtar demeti"
+msgstr "Suit and a bunch of keys"
+
+#: data/CharacterData.gd:189
+msgid "Pasif: Komisyon (+%20 Kırıntı)"
+msgstr "Passive: Commission (+20% Crumbs)"
+
+#: data/CharacterData.gd:189
+msgid "Daireyi Gezdir"
+msgstr "House Tour"
+
+#: data/CharacterData.gd:189
+msgid "En yakın aralığın ortasına ışınlanır."
+msgstr "Teleports to the middle of the nearest gap."
+
+#: data/CharacterData.gd:191
+msgid "Bakın burası güney cephe."
+msgstr "And this one is south-facing."
+
+#: data/CharacterData.gd:191
+msgid "Depozito iki kira, beğenmeyen siktirsin gitsin."
+msgstr "Deposit is two months' rent, don't like it, piss off."
+
+#: data/CharacterData.gd:192
+msgid "Depozito iki kira."
+msgstr "Deposit is two months' rent."
+
+#: data/CharacterData.gd:192
+msgid "Metroya yürüme mesafesi."
+msgstr "Walking distance to the metro."
+
+#: data/CharacterData.gd:192
+msgid "Lavabo altı, ferah daire."
+msgstr "Under-the-sink unit, very spacious."
+
+#: data/CharacterData.gd:192
+msgid "Komisyonsuz olmaz, hıyar!"
+msgstr "No commission, no deal, dimwit!"
+
+#: data/CharacterData.gd:194
+msgid "Komisyon"
+msgstr "Commission"
+
+#: data/CharacterData.gd:194
+msgid "Maç sonu Kırıntı kazancı +%20 artar."
+msgstr "+20% Crumbs at the end of each run."
+
+#: data/CharacterData.gd:195
+msgid "En yakın gap'in ortasına 0.3 sn ışınlanma efektiyle geçer."
+msgstr "Teleports to the middle of the nearest gap with a 0.3 s effect."
+
+#: data/CharacterData.gd:196
+msgid "Stüdyo Daire"
+msgstr "Studio Flat"
+
+#: data/CharacterData.gd:196
+msgid "%55 boyuta küçülür."
+msgstr "Shrinks to 55% size."
+
+#: data/CharacterData.gd:196
+msgid "1+0'a da sığarım."
+msgstr "I can fit in a studio, too."
+
+#: data/CharacterData.gd:198
+msgid "Kira arttı!"
+msgstr "The rent went up!"
+
+#: data/CharacterData.gd:198
+msgid "Satıldı!"
+msgstr "Sold!"
+
+#: data/CharacterData.gd:201
+msgid "Siber Böcek"
+msgstr "Cyber Bug"
+
+#: data/CharacterData.gd:201
+msgid "Sırt pili, LED antenler"
+msgstr "Back battery, LED antennae"
+
+#: data/CharacterData.gd:203
+msgid "Pasif: Pil Tasarrufu (%15 kısa bekleme)"
+msgstr "Passive: Battery Saver (15% shorter cooldowns)"
+
+#: data/CharacterData.gd:203
+msgid "Uzaktan Kumanda"
+msgstr "Remote Control"
+
+#: data/CharacterData.gd:203
+msgid "3 sn yumuşak süzülme modu."
+msgstr "Smooth glide mode for 3 s."
+
+#: data/CharacterData.gd:205
+msgid "Bağlantı kuruldu."
+msgstr "Connection established."
+
+#: data/CharacterData.gd:205
+msgid "Kullanıcı tespit edildi. Seviye: dangalak."
+msgstr "User detected. Level: numbskull."
+
+#: data/CharacterData.gd:206
+msgid "Sistem başlatıldı."
+msgstr "System booted."
+
+#: data/CharacterData.gd:206
+msgid "Şarjım yüzde on beş."
+msgstr "Battery at fifteen percent."
+
+#: data/CharacterData.gd:206
+msgid "Güncelleme var, yükleyeyim mi?"
+msgstr "Update available, install now?"
+
+#: data/CharacterData.gd:206
+msgid "Hata kodu dört yüz dört! Dürtme lan!"
+msgstr "Error code four-oh-four! Quit poking me!"
+
+#: data/CharacterData.gd:208
+msgid "Pil Tasarrufu"
+msgstr "Battery Saver"
+
+#: data/CharacterData.gd:208
+msgid "Tüm bekleme süreleri %15 kısa sürer."
+msgstr "All cooldowns are 15% shorter."
+
+#: data/CharacterData.gd:209
+msgid "3 sn boyunca kontrollü yumuşak süzülme sağlar."
+msgstr "Controlled, smooth gliding for 3 s."
+
+#: data/CharacterData.gd:210
+msgid "Mikro Mod"
+msgstr "Micro Mode"
+
+#: data/CharacterData.gd:210
+msgid "%50 boyuta küçülür."
+msgstr "Shrinks to 50% size."
+
+#: data/CharacterData.gd:210
+msgid "Boyut optimize edildi."
+msgstr "Size optimized."
+
+#: data/CharacterData.gd:212
+msgid "Mavi ekran!"
+msgstr "Blue screen!"
+
+#: data/CharacterData.gd:212
+msgid "%100 verimlilik!"
+msgstr "100% efficiency!"
+
+#: data/CharacterData.gd:215
+msgid "Yurt Böceği"
+msgstr "Dorm Bug"
+
+#: data/CharacterData.gd:215
+msgid "Pijama, kulaklık"
+msgstr "Pyjamas, headphones"
+
+#: data/CharacterData.gd:217
+msgid "Pasif: Alıştık (Sprey/Çorap işlemez)"
+msgstr "Passive: Used To It (immune to Spray/Sock)"
+
+#: data/CharacterData.gd:217
+msgid "Oda Arkadaşı"
+msgstr "Roommate"
+
+#: data/CharacterData.gd:217
+msgid "4 sn kalkan; ilk çarpışmayı üstlenir."
+msgstr "Shield for 4 s; takes the first hit for you."
+
+#: data/CharacterData.gd:219
+msgid "Kanka sen al bunu."
+msgstr "Buddy, you take this one."
+
+#: data/CharacterData.gd:219
+msgid "Yoklamaya beni de yaz, hıyar."
+msgstr "Sign me in for roll call, dimwit."
+
+#: data/CharacterData.gd:220
+msgid "Yemekhane açık mı?"
+msgstr "Is the cafeteria open?"
+
+#: data/CharacterData.gd:220
+msgid "Oda arkadaşım yine yok."
+msgstr "My roommate's gone again."
+
+#: data/CharacterData.gd:220
+msgid "Yoklamaya beni de yaz."
+msgstr "Sign me in for roll call."
+
+#: data/CharacterData.gd:220
+msgid "Etüt saatindeyim lan!"
+msgstr "It's study hour, man!"
+
+#: data/CharacterData.gd:222
+msgid "Alıştık"
+msgstr "Used To It"
+
+#: data/CharacterData.gd:222
+msgid "Böcek ilacı bulutu ve Kirli Çorap ona etki etmez."
+msgstr "Bug spray clouds and Dirty Socks don't affect it."
+
+#: data/CharacterData.gd:223
+msgid "4 sn yanında minik böcek uçar; ilk ölümcül çarpışmayı üstlenir."
+msgstr "A tiny bug flies beside you for 4 s and takes the first deadly hit."
+
+#: data/CharacterData.gd:224
+msgid "Ranzaya Saklan"
+msgstr "Hide in the Bunk"
+
+#: data/CharacterData.gd:224
+msgid "Yoklama mı var?"
+msgstr "Is there a roll call?"
+
+#: data/CharacterData.gd:226
+msgid "Yemekhane kapanmış!"
+msgstr "The cafeteria's closed!"
+
+#: data/CharacterData.gd:226
+msgid "İzin kağıdı onaylandı!"
+msgstr "Leave pass approved!"
+
+#: data/CharacterData.gd:229
+msgid "Kahvehane Dayısı"
+msgstr "Tea House Uncle"
+
+#: data/CharacterData.gd:229
+msgid "Atlet, bıyık, telefon elde"
+msgstr "Tank top, moustache, phone in hand"
+
+#: data/CharacterData.gd:231
+msgid "Pasif: Tecrübe (+6 px yakın kaçış)"
+msgstr "Passive: Experience (+6 px close calls)"
+
+#: data/CharacterData.gd:231
+msgid "Çay Molası"
+msgstr "Tea Break"
+
+#: data/CharacterData.gd:231
+msgid "2 sn olduğu yükseklikte sabit süzülür."
+msgstr "Hovers at the same height for 2 s."
+
+#: data/CharacterData.gd:233
+msgid "Bi çay söyle evladım."
+msgstr "Order me a tea, kiddo."
+
+#: data/CharacterData.gd:233
+msgid "Okey dördüncüsü lazım, gel lan buraya."
+msgstr "We need a fourth for the game, get over here."
+
+#: data/CharacterData.gd:234
+msgid "Bir çay söyle evladım."
+msgstr "Order me a tea, kiddo."
+
+#: data/CharacterData.gd:234
+msgid "Bizim zamanımızda terlik yoktu."
+msgstr "Back in my day there were no slippers."
+
+#: data/CharacterData.gd:234
+msgid "Okey dördüncüsü lazım."
+msgstr "We need a fourth for the game."
+
+#: data/CharacterData.gd:234
+msgid "Saygısızlık etme yeğen, eşşoğlueşek!"
+msgstr "Show some respect, nephew, you son of a donkey!"
+
+#: data/CharacterData.gd:236
+msgid "Tecrübe"
+msgstr "Experience"
+
+#: data/CharacterData.gd:236
+msgid "Yakın kaçış mesafesi +6 px geniş sayılır."
+msgstr "Close-call range counts as 6 px wider."
+
+#: data/CharacterData.gd:237
+msgid "2 sn boyunca olduğu yükseklikte sabit süzülür."
+msgstr "Hovers at the same height for 2 s."
+
+#: data/CharacterData.gd:238
+msgid "Tabureye Sığ"
+msgstr "Fit on the Stool"
+
+#: data/CharacterData.gd:238
+msgid "Yer var, yer var."
+msgstr "Plenty of room, plenty of room."
+
+#: data/CharacterData.gd:240
+msgid "Çay soğudu!"
+msgstr "The tea's gone cold!"
+
+#: data/CharacterData.gd:240
+msgid "Okey döndü!"
+msgstr "Winning tile!"
+
+#: data/CharacterData.gd:243
+msgid "Taraftar Böcek"
+msgstr "Fan Bug"
+
+#: data/CharacterData.gd:243
+msgid "Forma, atkı (sadece renkler)"
+msgstr "Jersey, scarf (team colours only)"
+
+#: data/CharacterData.gd:245
+msgid "Pasif: Tribün (Elenen rakipte -3 sn CD)"
+msgstr "Passive: The Stands (-3 s cooldown per knocked-out rival)"
+
+#: data/CharacterData.gd:245
+msgid "Frikik"
+msgstr "Free Kick"
+
+#: data/CharacterData.gd:245
+msgid "1.2 sn ileri şutlanır, ilk engeli deler."
+msgstr "Shoots forward for 1.2 s and smashes through the first obstacle."
+
+#: data/CharacterData.gd:247
+msgid "Doksana!"
+msgstr "Top corner!"
+
+#: data/CharacterData.gd:247
+msgid "Bu sene bizim sene, ezik!"
+msgstr "This is our year, loser!"
+
+#: data/CharacterData.gd:248
+msgid "Bu sene bizim sene!"
+msgstr "This is our year!"
+
+#: data/CharacterData.gd:248
+msgid "Hakem kör mü lan?!"
+msgstr "Is the ref blind?!"
+
+#: data/CharacterData.gd:248
+msgid "Doksana takarım!"
+msgstr "Top corner, watch me!"
+
+#: data/CharacterData.gd:248
+msgid "Sarı kart mı o, şerefsiz?!"
+msgstr "A yellow card? Seriously, you lowlife?!"
+
+#: data/CharacterData.gd:250
+msgid "Tribün"
+msgstr "The Stands"
+
+#: data/CharacterData.gd:250
+msgid "Her elenen rakip için bekleme süreleri 3 sn kısalır."
+msgstr "Cooldowns drop by 3 s for every rival knocked out."
+
+#: data/CharacterData.gd:251
+msgid "1.2 sn top gibi ileri şutlanır, ilk engeli delip geçer."
+msgstr "Shoots forward like a ball for 1.2 s and bursts through the first obstacle."
+
+#: data/CharacterData.gd:252
+msgid "Baraj"
+msgstr "The Wall"
+
+#: data/CharacterData.gd:252
+msgid "Barajı kurdum."
+msgstr "Wall's set up."
+
+#: data/CharacterData.gd:254
+msgid "Ofsayt var!"
+msgstr "Offside!"
+
+#: data/CharacterData.gd:254
+msgid "Şampiyon!"
+msgstr "Champions!"
+
+#: data/CharacterData.gd:257
+msgid "Saftirik Böcek"
+msgstr "Silly Bug"
+
+#: data/CharacterData.gd:257
+msgid "İki dişli, şaşkın otobüs yolcusu"
+msgstr "Two teeth, lost bus passenger"
+
+#: data/CharacterData.gd:259
+msgid "Pasif: Şaşkın Bakış (Hitbox %10 küçük)"
+msgstr "Passive: Puzzled Look (10% smaller hitbox)"
+
+#: data/CharacterData.gd:259
+msgid "Otobüsü Kaçırdım!"
+msgstr "I Missed the Bus!"
+
+#: data/CharacterData.gd:259
+msgid "1.8 sn şaşkınlık kalkanı; çarptığı engeli savurur."
+msgstr "A confusion shield for 1.8 s; knocks away any obstacle it hits."
+
+#: data/CharacterData.gd:261
+msgid "Abi durak burası mı?!"
+msgstr "Bro, is this my stop?!"
+
+#: data/CharacterData.gd:261
+msgid "Akbil basmadı galiba."
+msgstr "I think my bus card didn't beep."
+
+#: data/CharacterData.gd:262
+msgid "Abi bu otobüs Taksim'e gider mi?"
+msgstr "Bro, does this bus go downtown?"
+
+#: data/CharacterData.gd:262
+msgid "Akbilim bitmiş ya..."
+msgstr "My bus card's out of credit..."
+
+#: data/CharacterData.gd:262
+msgid "Bana mı baktın abi?"
+msgstr "Were you looking at me, bro?"
+
+#: data/CharacterData.gd:262
+msgid "Dürtme, koltuktan düşecem!"
+msgstr "Don't poke me, I'll fall off the seat!"
+
+#: data/CharacterData.gd:264
+msgid "Şaşkın Bakış"
+msgstr "Puzzled Look"
+
+#: data/CharacterData.gd:264
+msgid "Hitbox %10 küçük, masum bakışlarla sıyrılır."
+msgstr "10% smaller hitbox; gets away with an innocent look."
+
+#: data/CharacterData.gd:265
+msgid "1.8 sn şaşkınlık kalkanı açar."
+msgstr "Raises a confusion shield for 1.8 s."
+
+#: data/CharacterData.gd:266
+msgid "Koltuk Arası"
+msgstr "Between the Seats"
+
+#: data/CharacterData.gd:266
+msgid "Ben şuraya sıkışırım."
+msgstr "I'll squeeze in right here."
+
+#: data/CharacterData.gd:268
+msgid "İnecek var!"
+msgstr "Next stop, please!"
+
+#: data/CharacterData.gd:268
+msgid "Koltuk buldum!"
+msgstr "I found a seat!"
+
+#: data/CharacterData.gd:271
+msgid "Deli Böcek"
+msgstr "Nutty Bug"
+
+#: data/CharacterData.gd:271
+msgid "Beyaz önlük, sıfır fren"
+msgstr "White gown, zero brakes"
+
+#: data/CharacterData.gd:273
+msgid "Pasif: Deli Cesareti (Kanat %8 keskin)"
+msgstr "Passive: Nutty Nerve (8% snappier flap)"
+
+#: data/CharacterData.gd:273
+msgid "Tımarhane Firarı"
+msgstr "Great Escape"
+
+#: data/CharacterData.gd:273
+msgid "2 sn deli kalkanı; önündeki engeli parçalar."
+msgstr "A nutty shield for 2 s; smashes the obstacle ahead."
+
+#: data/CharacterData.gd:275
+msgid "Benim raporum var!"
+msgstr "I've got a doctor's note!"
+
+#: data/CharacterData.gd:275
+msgid "Gömleği arkadan bağlamışlar, şerefsizler."
+msgstr "They tied my sleeves in the back, the lowlifes."
+
+#: data/CharacterData.gd:276
+msgid "Terlikler uçuyor mu?"
+msgstr "Are the slippers flying?"
+
+#: data/CharacterData.gd:276
+msgid "Doktor bey kapıyı aç!"
+msgstr "Doctor, open the door!"
+
+#: data/CharacterData.gd:276
+msgid "Bana iğne yapma lan!"
+msgstr "No needles, man!"
+
+#: data/CharacterData.gd:278
+msgid "Deli Cesareti"
+msgstr "Nutty Nerve"
+
+#: data/CharacterData.gd:278
+msgid "Kanat çırpması %8 daha keskindir."
+msgstr "Flaps are 8% snappier."
+
+#: data/CharacterData.gd:279
+msgid "2 sn koruma kalkanı; çarptığı engeli parçalar."
+msgstr "A protective shield for 2 s; smashes any obstacle it hits."
+
+#: data/CharacterData.gd:280
+msgid "Deli Gömleği"
+msgstr "Straitjacket"
+
+#: data/CharacterData.gd:280
+msgid "%55 boyuta sıkışıp küçülür."
+msgstr "Squeezes down to 55% size."
+
+#: data/CharacterData.gd:280
+msgid "Kollarım bağlı ama sığarım!"
+msgstr "My arms are tied, but I'll fit!"
+
+#: data/CharacterData.gd:282
+msgid "Rapor bitti!"
+msgstr "Doctor's note expired!"
+
+#: data/CharacterData.gd:282
+msgid "Firar tamam!"
+msgstr "Escape complete!"
+
+#: data/CharacterData.gd:313
+msgid "Oçuz abi, piçiz abi!"
+msgstr "Oçuz bro, we're bastards, bro!"
+
+#: data/CharacterData.gd:316
+msgid "Oçuz abi!"
+msgstr "Oçuz bro!"
+
+#: data/CharacterData.gd:385
+msgid "Ayy terlik!"
+msgstr "Eek, a slipper!"
+
+#: data/CharacterData.gd:408
+msgid "Az kalmıştı…"
+msgstr "So close…"
+
+#: data/CharacterData.gd:423
+msgid "Bu mutfakta bir daha görüşeceğiz!"
+msgstr "We'll meet again in this kitchen!"
+
+#: data/CharacterData.gd:423
+msgid "Işığı kim açtı lan?!"
+msgstr "Who turned on the light?!"
+
+#: data/CharacterData.gd:423
+msgid "Eski böceğe bu yapılır mı?"
+msgstr "Is this how you treat a veteran bug?"
+
+#: data/CharacterData.gd:424
+msgid "Bu terlik bana mı fırlatıldı?! Avukatım arayacak!"
+msgstr "Was that slipper thrown at ME?! My lawyer will call!"
+
+#: data/CharacterData.gd:424
+msgid "Ayy makyajım aktı, bakmayın!"
+msgstr "Ugh, my makeup's running, don't look!"
+
+#: data/CharacterData.gd:424
+msgid "Bu mutfak beni hak etmiyor!"
+msgstr "This kitchen doesn't deserve me!"
+
+#: data/CharacterData.gd:425
+msgid "Bu bir tıbbi hataydı, rapor yazıyorum!"
+msgstr "That was medical malpractice, I'm filing a report!"
+
+#: data/CharacterData.gd:425
+msgid "Teşhis: terlik. Tedavi: intikam!"
+msgstr "Diagnosis: slipper. Treatment: revenge!"
+
+#: data/CharacterData.gd:425
+msgid "Randevusuz terlik atılmaz!"
+msgstr "No slippers without an appointment!"
+
+#: data/CharacterData.gd:426
+msgid "Halayı bozdunuz ya, halayı!"
+msgstr "You ruined the dance, the whole dance!"
+
+#: data/CharacterData.gd:426
+msgid "Davulcu nerede, ritim kaçtı!"
+msgstr "Where's the drummer, we lost the beat!"
+
+#: data/CharacterData.gd:426
+msgid "Mendilimi geri verin!"
+msgstr "Give me back my hanky!"
+
+#: data/CharacterData.gd:427
+msgid "Bunu İK'ya bildiriyorum!"
+msgstr "I'm reporting this to HR!"
+
+#: data/CharacterData.gd:427
+msgid "Toplantı iptal, herkes dağılsın!"
+msgstr "Meeting cancelled, everybody out!"
+
+#: data/CharacterData.gd:427
+msgid "Bu performans değerlendirmeme yazılmasın!"
+msgstr "This better not go on my performance review!"
+
+#: data/CharacterData.gd:428
+msgid "Abi bu parça orijinal değildi!"
+msgstr "Bro, that part wasn't original!"
+
+#: data/CharacterData.gd:428
+msgid "Kaporta gitti abi, kaporta!"
+msgstr "The bodywork's wrecked, bro, wrecked!"
+
+#: data/CharacterData.gd:428
+msgid "Bunu sanayide konuşuruz!"
+msgstr "We'll settle this at the garage!"
+
+#: data/CharacterData.gd:429
+msgid "Depozitonu yaktım, haberin olsun!"
+msgstr "Kiss your deposit goodbye!"
+
+#: data/CharacterData.gd:429
+msgid "Bu daire kiralık değil artık!"
+msgstr "This flat is off the market!"
+
+#: data/CharacterData.gd:429
+msgid "Komisyonumu kim ödeyecek?!"
+msgstr "Who's paying my commission?!"
+
+#: data/CharacterData.gd:430
+msgid "HATA 404: Hayat bulunamadı."
+msgstr "ERROR 404: Life not found."
+
+#: data/CharacterData.gd:430
+msgid "Sistem çöktü, yeniden başlatılıyor…"
+msgstr "System crashed, rebooting…"
+
+#: data/CharacterData.gd:430
+msgid "Pilim bitmeden intikam alacağım!"
+msgstr "I'll get my revenge before my battery dies!"
+
+#: data/CharacterData.gd:431
+msgid "Yurttan atılmak bundan iyiydi!"
+msgstr "Getting kicked out of the dorm was better than this!"
+
+#: data/CharacterData.gd:431
+msgid "Oda arkadaşım nerede kaldı?!"
+msgstr "Where the heck is my roommate?!"
+
+#: data/CharacterData.gd:431
+msgid "Yoklamayı da kaçırdım şimdi!"
+msgstr "And now I missed roll call too!"
+
+#: data/CharacterData.gd:432
+msgid "Bizim zamanımızda böyle terlik yoktu!"
+msgstr "Back in my day there were no slippers like this!"
+
+#: data/CharacterData.gd:432
+msgid "Çayım soğudu, sinirim değil!"
+msgstr "My tea went cold, my temper didn't!"
+
+#: data/CharacterData.gd:432
+msgid "Okeyde de böyle yenilmedim!"
+msgstr "I never lost like this even at the tea house!"
+
+#: data/CharacterData.gd:433
+msgid "Hakem! Penaltı bu, penaltı!"
+msgstr "Ref! That's a penalty, a PENALTY!"
+
+#: data/CharacterData.gd:433
+msgid "VAR'a gidin, VAR'a!"
+msgstr "Check VAR, go to VAR!"
+
+#: data/CharacterData.gd:433
+msgid "Bu maç tekrar oynanacak!"
+msgstr "This match will be replayed!"
+
+#: data/CharacterData.gd:434
+msgid "Ama ben bir şey yapmadım ki!"
+msgstr "But I didn't do anything!"
+
+#: data/CharacterData.gd:434
+msgid "Neden herkes bana terlik atıyor?"
+msgstr "Why is everyone throwing slippers at me?"
+
+#: data/CharacterData.gd:434
+msgid "Bu çok ayıp oldu ama…"
+msgstr "That was really rude, though…"
+
+#: data/CharacterData.gd:435
+msgid "Hahaha… şaka şaka. ÇOK SİNİRLİYİM!"
+msgstr "Hahaha… just kidding. I'M FURIOUS!"
+
+#: data/CharacterData.gd:435
+msgid "Terliği yiyeceğim, bak yiyeceğim!"
+msgstr "I'll eat that slipper, I swear I will!"
+
+#: data/CharacterData.gd:435
+msgid "Kimse durduramaz beni… ah dur!"
+msgstr "Nobody can stop me… oh, wait!"
+
+#: data/VoiceLines.gd:15
+msgid "Ulan hıyar, taşı da yanlış attın!"
+msgstr "Oh you dimwit, you played the wrong tile!"
+
+#: data/VoiceLines.gd:16
+msgid "Anasını satayım böyle gençliğin!"
+msgstr "Kids these days, for crying out loud!"
+
+#: data/VoiceLines.gd:18
+msgid "Bizim zamanımızda böyle terlik yoktu, terbiyesiz!"
+msgstr "Back in my day there were no slippers like this, you brat!"
+
+#: data/VoiceLines.gd:19
+msgid "Çayım soğudu, sinirim değil! Hassiktir!"
+msgstr "My tea went cold, my temper didn't! Holy shit!"
+
+#: data/VoiceLines.gd:20
+msgid "Okeyde de böyle yenilmedim, it oğlu it!"
+msgstr "Never lost like this at the tea house, you son of a dog!"
+
+#: data/VoiceLines.gd:21
+msgid "Siktir git lan, saygısız pezevenk!"
+msgstr "Piss off, you disrespectful bastard!"
+
+#: data/VoiceLines.gd:22
+msgid "Amına koduğumun veledi, okeyi bozdun!"
+msgstr "You little shit, you ruined the game!"
+
+#: data/VoiceLines.gd:23
+msgid "Böyle düzenin amına koyim evladım!"
+msgstr "To hell with this whole damn system, kiddo!"
+
+#: data/VoiceLines.gd:32
+msgid "Hahaha! Hassiktir! Hahaha!"
+msgstr "Hahaha! Holy shit! Hahaha!"
+
+#: data/VoiceLines.gd:33
+msgid "Raporum var lan, sövebilirim! Dangalak! Hıyar! Eşşek!"
+msgstr "I've got a doctor's note, I can swear! Numbskull! Dimwit! Donkey!"
+
+#: data/VoiceLines.gd:35
+msgid "Hahaha... şaka şaka. ÇOK SİNİRLİYİM LAN!"
+msgstr "Hahaha... just kidding. I'M FURIOUS, MAN!"
+
+#: data/VoiceLines.gd:36
+msgid "Terliği yiyeceğim, bak yiyeceğim, gahpe!"
+msgstr "I'll eat that slipper, I swear I will, you bastard!"
+
+#: data/VoiceLines.gd:37
+msgid "Kimse durduramaz beni... ah dur!"
+msgstr "Nobody can stop me... oh, wait!"
+
+#: data/VoiceLines.gd:46
+msgid "Kaybettin lan, salak!"
+msgstr "You lost, you idiot!"
+
+#: data/VoiceLines.gd:47
+msgid "Ayyy gözlüğüm kırıldı, Allah belanı versin!"
+msgstr "Eek, my glasses broke, curse you!"
+
+#: data/VoiceLines.gd:48
+msgid "Bu ne biçim terlik ayol! Makyajım aktı, eşşoğlueşek!"
+msgstr "What kind of slipper is that! My makeup's running, you son of a donkey!"
+
+#: data/VoiceLines.gd:49
+msgid "Ayy siktir git be varoş!"
+msgstr "Ugh, piss off, you tacky thing!"
+
+#: data/VoiceLines.gd:50
+msgid "Kezban mısın ayol, o terlik ne?!"
+msgstr "Who dressed you, darling? What is that slipper?!"
+
+#: data/VoiceLines.gd:51
+msgid "Sikerim mutfağını da seni de, gidiyorum ben!"
+msgstr "Screw your kitchen and screw you, I'm out of here!"
+
+#: data/VoiceLines.gd:52
+msgid "Götüme baka baka terlik attı şerefsiz!"
+msgstr "Threw a slipper right at my ass, the lowlife!"
+
+#: data/VoiceLines.gd:53
+msgid "Terbiyesiz! Görgüsüz! Köylü!"
+msgstr "Rude! Tacky! Peasant!"
+
+#: data/VoiceLines.gd:54
+msgid "Hassiktir ayol, tırnağım kırıldı!"
+msgstr "Oh shit, darling, I broke a nail!"
+
+#: data/VoiceLines.gd:56
+msgid "Terlik mi? Hı hı, kesin canım!"
+msgstr "A slipper? Oh sure, totally, darling!"
+
+#: data/VoiceLines.gd:57
+msgid "Sahne benim! Kim tutar beni!"
+msgstr "The stage is mine! Nobody can stop me!"
+
+#: data/VoiceLines.gd:58
+msgid "Bu terlik bana mı fırlatıldı?! Avukatım arayacak seni, gahpe!"
+msgstr "Was that slipper thrown at ME?! My lawyer will call you, you bitch!"
+
+#: data/VoiceLines.gd:59
+msgid "Ayy makyajım aktı, bakmayın lan!"
+msgstr "Ugh, my makeup's running, don't look!"
+
+#: data/VoiceLines.gd:60
+msgid "Bu mutfak beni hak etmiyor, hepiniz köylüsünüz!"
+msgstr "This kitchen doesn't deserve me, you're all peasants!"
+
+#: data/VoiceLines.gd:69
+msgid "Teşhis koydum: sen tam bir eşşeksin!"
+msgstr "Diagnosis: you're a total donkey!"
+
+#: data/VoiceLines.gd:70
+msgid "Hassiktir, steteskobum kırıldı!"
+msgstr "Oh shit, my stethoscope broke!"
+
+#: data/VoiceLines.gd:72
+msgid "Bu bir tıbbi hataydı, rapor yazıyorum, şerefsiz!"
+msgstr "That was malpractice, I'm filing a report, you lowlife!"
+
+#: data/VoiceLines.gd:74
+msgid "Randevusuz terlik atılmaz, hıyar!"
+msgstr "No slippers without an appointment, dimwit!"
+
+#: data/VoiceLines.gd:83
+msgid "Hassiktir, kiracı da terlik atar mı?!"
+msgstr "Holy shit, since when do tenants throw slippers?!"
+
+#: data/VoiceLines.gd:84
+msgid "Ulan dangalak, burası lüks daire!"
+msgstr "You numbskull, this is a luxury flat!"
+
+#: data/VoiceLines.gd:86
+msgid "Depozitonu yaktım, haberin olsun, şerefsiz!"
+msgstr "Kiss your deposit goodbye, you lowlife!"
+
+#: data/VoiceLines.gd:87
+msgid "Bu daire kiralık değil artık lan!"
+msgstr "This flat is off the market, pal!"
+
+#: data/VoiceLines.gd:88
+msgid "Komisyonumu kim ödeyecek, gahpe?!"
+msgstr "Who's paying my commission, you bastard?!"
+
+#: data/VoiceLines.gd:97
+msgid "Ulan düğünü mahvettin, it oğlu it!"
+msgstr "You ruined the wedding, you son of a dog!"
+
+#: data/VoiceLines.gd:98
+msgid "Hassiktir, omuz atmayı bilmiyor bunlar!"
+msgstr "Holy shit, these guys can't even shoulder-shimmy!"
+
+#: data/VoiceLines.gd:100
+msgid "Halayı bozdunuz ya, halayı! Anasını satayım!"
+msgstr "You ruined the dance, the whole dance! For crying out loud!"
+
+#: data/VoiceLines.gd:101
+msgid "Davulcu nerede, ritim kaçtı, gahpe!"
+msgstr "Where's the drummer, we lost the beat, you bastard!"
+
+#: data/VoiceLines.gd:102
+msgid "Mendilimi geri verin lan, şerefsizler!"
+msgstr "Give me back my hanky, you lowlifes!"
+
+#: data/VoiceLines.gd:103
+msgid "Davulcu ananı sikeyim ritim kaçtı!"
+msgstr "Drummer, you son of a bitch, we lost the beat!"
+
+#: data/VoiceLines.gd:104
+msgid "Siktirin gidin lan, halayı bozdunuz!"
+msgstr "Piss off, all of you, you ruined the dance!"
+
+#: data/VoiceLines.gd:113
+msgid "Kırk yıllık böceğim, böyle terlik görmedim, hassiktir!"
+msgstr "Forty years a bug and I've never seen a slipper like that, holy shit!"
+
+#: data/VoiceLines.gd:114
+msgid "Ulan dangalak, lavabonun altını bile bilmiyorsun!"
+msgstr "You numbskull, you don't even know what's under the sink!"
+
+#: data/VoiceLines.gd:116
+msgid "Bu mutfakta bir daha görüşeceğiz, şerefsiz!"
+msgstr "We'll meet again in this kitchen, you lowlife!"
+
+#: data/VoiceLines.gd:118
+msgid "Eski böceğe bu yapılır mı, it herif?"
+msgstr "Is this how you treat a veteran bug, you dog?"
+
+#: data/VoiceLines.gd:127
+msgid "Hay böyle şirketin de, müdürün de!"
+msgstr "Curse this company and its manager!"
+
+#: data/VoiceLines.gd:128
+msgid "Bilgin olsun, sen bir dangalaksın. Saygılarımla."
+msgstr "For your information, you're a numbskull. Kind regards."
+
+#: data/VoiceLines.gd:130
+msgid "Bunu İK'ya bildiriyorum, şerefsiz!"
+msgstr "I'm reporting this to HR, you lowlife!"
+
+#: data/VoiceLines.gd:131
+msgid "Toplantı iptal, herkes dağılsın! Hassiktir!"
+msgstr "Meeting cancelled, everybody out! Holy shit!"
+
+#: data/VoiceLines.gd:132
+msgid "Bu performans değerlendirmeme yazılmasın lan!"
+msgstr "This better not go on my performance review, man!"
+
+#: data/VoiceLines.gd:133
+msgid "Böyle KPI'ın da terliğin de amına koyim!"
+msgstr "To hell with these damn KPIs and this damn slipper!"
+
+#: data/VoiceLines.gd:134
+msgid "Siktir et toplantıyı, can derdine düştük!"
+msgstr "Screw the meeting, we're running for our lives!"
+
+#: data/VoiceLines.gd:143
+msgid "Abi küfür etmek istemem ama... hassiktir!"
+msgstr "Bro, I don't like to swear, but... holy shit!"
+
+#: data/VoiceLines.gd:144
+msgid "Annem lan demeyi yasakladı... lan!"
+msgstr "My mom told me not to say \"man\"... MAN!"
+
+#: data/VoiceLines.gd:146
+msgid "Ama ben bir şey yapmadım ki, hıyar!"
+msgstr "But I didn't do anything, dimwit!"
+
+#: data/VoiceLines.gd:147
+msgid "Neden herkes bana terlik atıyor lan?"
+msgstr "Why is everyone throwing slippers at me, man?"
+
+#: data/VoiceLines.gd:148
+msgid "Bu çok ayıp oldu ama... eşşek."
+msgstr "That was really rude, though... donkey."
+
+#: data/VoiceLines.gd:157
+msgid "Analiz tamamlandı. Sonuç: eşşoğlueşek."
+msgstr "Analysis complete. Result: son of a donkey."
+
+#: data/VoiceLines.gd:158
+msgid "Küfür modülü aktif. Gahpe. Gahpe. Gahpe."
+msgstr "Swear module active. Bastard. Bastard. Bastard."
+
+#: data/VoiceLines.gd:160
+msgid "HATA DÖRT YÜZ DÖRT: Hayat bulunamadı."
+msgstr "ERROR FOUR-OH-FOUR: Life not found."
+
+#: data/VoiceLines.gd:161
+msgid "Sistem çöktü, yeniden başlatılıyor... hassiktir."
+msgstr "System crashed, rebooting... oh shit."
+
+#: data/VoiceLines.gd:162
+msgid "Pilim bitmeden intikam alacağım, şerefsiz!"
+msgstr "I'll get my revenge before my battery dies, you lowlife!"
+
+#: data/VoiceLines.gd:171
+msgid "Hakem istifa! Hakem şerefsiz!"
+msgstr "Ref, resign! The ref's a lowlife!"
+
+#: data/VoiceLines.gd:172
+msgid "Ulan dangalak, ofsayt bu ofsayt!"
+msgstr "You numbskull, that's offside, OFFSIDE!"
+
+#: data/VoiceLines.gd:174
+msgid "Hakem! Penaltı bu, penaltı! Gahpe hakem!"
+msgstr "Ref! That's a penalty, a PENALTY! Bastard ref!"
+
+#: data/VoiceLines.gd:175
+msgid "VAR'a gidin lan, VAR'a!"
+msgstr "Check VAR, man, go to VAR!"
+
+#: data/VoiceLines.gd:176
+msgid "Bu maç tekrar oynanacak, hassiktir!"
+msgstr "This match will be replayed, holy shit!"
+
+#: data/VoiceLines.gd:177
+msgid "Hakem senin ananı avradını sikeyim!"
+msgstr "Ref, you son of a bitch, you and your whole family!"
+
+#: data/VoiceLines.gd:178
+msgid "İbne hakem, terliği görmüyor musun?!"
+msgstr "Damn ref, can't you see the slipper?!"
+
+#: data/VoiceLines.gd:179
+msgid "Siktir git lan, ofsayt yok orada!"
+msgstr "Piss off, that's not offside!"
+
+#: data/VoiceLines.gd:187
+msgid "Ulan eşşoğlueşek, on yedilik anahtarı ver!"
+msgstr "You son of a donkey, hand me the 17 mil wrench!"
+
+#: data/VoiceLines.gd:188
+msgid "Hay senin terliğini de, kaportanı da!"
+msgstr "Curse your slipper and your bodywork too!"
+
+#: data/VoiceLines.gd:190
+msgid "Abi bu parça orijinal değildi! Hassiktir!"
+msgstr "Bro, that part wasn't original! Holy shit!"
+
+#: data/VoiceLines.gd:191
+msgid "Kaporta gitti abi, kaporta! Anasını satayım!"
+msgstr "The bodywork's wrecked, bro, wrecked! For crying out loud!"
+
+#: data/VoiceLines.gd:192
+msgid "Bunu sanayide konuşuruz, it herif!"
+msgstr "We'll settle this at the garage, you dog!"
+
+#: data/VoiceLines.gd:193
+msgid "Ebesinin amı ama abi, bu kaçıncı terlik?!"
+msgstr "Holy crap, bro, how many slippers is that now?!"
+
+#: data/VoiceLines.gd:194
+msgid "Sikerim böyle işi, dükkanı kapatıp gidiyoruz!"
+msgstr "Screw this job, we're closing the shop!"
+
+#: data/VoiceLines.gd:195
+msgid "Amına koyim orijinal anteni kırdın!"
+msgstr "Damn it, you broke my original antenna!"
+
+#: data/VoiceLines.gd:203
+msgid "Kanka sen tam bir dangalaksın ya..."
+msgstr "Buddy, you're a total numbskull..."
+
+#: data/VoiceLines.gd:204
+msgid "Hay böyle yurdun da, yemekhanenin de!"
+msgstr "Curse this dorm and its cafeteria!"
+
+#: data/VoiceLines.gd:206
+msgid "Yurttan atılmak bundan iyiydi, hassiktir!"
+msgstr "Getting kicked out of the dorm was better than this, holy shit!"
+
+#: data/VoiceLines.gd:207
+msgid "Oda arkadaşım nerede kaldı lan?!"
+msgstr "Where the heck is my roommate, man?!"
+
+#: data/VoiceLines.gd:208
+msgid "Yoklamayı da kaçırdım şimdi, anasını satayım!"
+msgstr "And now I missed roll call too, for crying out loud!"
+
+#: data/VoiceLines.gd:216
+msgid "Kaybettin lan!"
+msgstr "You lost, man!"
+
+#: data/VoiceLines.gd:217
+msgid "Ulan! Yine mi terlik?! Hassiktir!"
+msgstr "Oh man! A slipper again?! Holy shit!"
+
+#: data/VoiceLines.gd:218
+msgid "Bu ne biçim refleks be, dangalak!"
+msgstr "What kind of reflexes are those, numbskull!"
+
+#: data/VoiceLines.gd:219
+msgid "Böcek gibi ezildin lan, salak!"
+msgstr "Squashed like a bug, you idiot!"
+
+#: data/VoiceLines.gd:220
+msgid "Ah be! Gitti maç! Anasını satayım!"
+msgstr "Oh man! There goes the match! For crying out loud!"
+
+#: data/VoiceLines.gd:221
+msgid "Yine mi çaktın duvara, eşşek!"
+msgstr "Hit the wall again, you donkey!"
+
+#: data/VoiceLines.gd:222
+msgid "Annem bunu duymasın... hassiktir!"
+msgstr "Don't let my mom hear this... holy shit!"
+
+#: data/VoiceLines.gd:223
+msgid "Terliği kim attı lan, şerefsiz?!"
+msgstr "Who threw that slipper, you lowlife?!"
+
+#: data/VoiceLines.gd:224
+msgid "Ulan amına koyim ya, yine mi sen?!"
+msgstr "Oh, damn it, you again?!"
+
+#: data/VoiceLines.gd:225
+msgid "Siktir git laaan buradan, ev bizim!"
+msgstr "Piss off, maaan, this house is ours!"
+
+#: data/VoiceLines.gd:226
+msgid "Oğlum bak siktir git, terliği kafana yersin!"
+msgstr "Kid, piss off, or you'll get a slipper to the head!"
+
+#: data/VoiceLines.gd:227
+msgid "Amına koduğumun mutfağında bir rahat vermediniz!"
+msgstr "No peace in this damn kitchen, not for one second!"
+
+#: data/VoiceLines.gd:228
+msgid "Lan siktir git, kırıntı mı bıraktın da bakıyorsun?!"
+msgstr "Piss off, man, did you leave crumbs or something?!"
+
+#: data/VoiceLines.gd:229
+msgid "Götün yiyorsa ışığı yakma lan!"
+msgstr "Think you're tough, smartass? Then leave the light off!"
+
+#: data/VoiceLines.gd:230
+msgid "Ananı sikeyim terlik geliyor, kaçın!"
+msgstr "Son of a bitch, slipper incoming, run!"
+
+#: data/VoiceLines.gd:231
+msgid "Orospu çocuğu yine ilaç sıkmış, nefes alamıyoruz!"
+msgstr "That son of a bitch sprayed again, we can't breathe!"
+
+#: data/VoiceLines.gd:232
+msgid "Yavşak herif, gece gece mutfağa inmiş!"
+msgstr "Sleazy bastard, sneaking into the kitchen at night!"
+
+#: data/VoiceLines.gd:233
+msgid "Beni mi ezicen lan amcık?!"
+msgstr "You gonna squash me, asshole?!"
+
+#: data/VoiceLines.gd:234
+msgid "Hay senin terliğine de, atana da!"
+msgstr "Curse your slipper and whoever threw it!"
+
+#: data/VoiceLines.gd:235
+msgid "İt oğlu it! Arkadan attı terliği!"
+msgstr "Son of a dog! Threw the slipper from behind!"
+
+#: data/VoiceLines.gd:236
+msgid "Hay ben böyle oyunun içine!"
+msgstr "Ugh, curse this game!"
+
+#: data/VoiceLines.gd:237
+msgid "Oha lan! Oha!"
+msgstr "Whoa, man! WHOA!"
+
+#: data/VoiceLines.gd:240
+msgid "Kim tutar beni! Mutfağın kralı benim lan!"
+msgstr "Nobody can stop me! I'm the king of the kitchen, man!"
+
+#: data/VoiceLines.gd:241
+msgid "Hepinizi yedim lan! Terlik mi? Hı hı, kesin!"
+msgstr "I ate you all for breakfast! A slipper? Oh sure, totally!"
+
+#: data/VoiceLines.gd:242
+msgid "Mutfağın kralı geldi, çekilin ezikler!"
+msgstr "The king of the kitchen is here, move it, losers!"
+
+#: data/VoiceLines.gd:243
+msgid "Halaya gelin lan!"
+msgstr "Everybody, join the dance!"
+
+#: data/VoiceLines.gd:244
+msgid "Yediniz mi lan terliği? Yediniz!"
+msgstr "Did you eat that slipper? You sure did!"

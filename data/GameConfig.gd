@@ -441,6 +441,15 @@ const ARGO_DEMO_SOUND: String = "res://assets/sounds/ortak/kufur_10.ogg"
 const CENSOR_MAP: Dictionary = {
 	"oçuz": "o***",
 }
+## İngilizce altyazılardaki kaba kelimeler (translations/data_en.po; büyük/küçük harf duyarsız,
+## kelime başından eşleşir). VoiceLines otomatik üretildiği için burada durur.
+const CENSOR_PATTERNS_EN: Array[String] = [
+	"shit\\p{L}*", "bullshit\\p{L}*", "damn\\p{L}*", "goddamn\\p{L}*", "hell", "crap\\p{L}*",
+	"ass", "asses", "asshole\\p{L}*", "smartass\\p{L}*", "dumbass\\p{L}*", "jackass\\p{L}*",
+	"bastard\\p{L}*", "bitch\\p{L}*", "piss\\p{L}*", "screw", "fuck\\p{L}*", "motherfuck\\p{L}*",
+]
+## İngilizce metinde sıradan kelimelere takılan Türkçe kalıplar ("am", "sick"): İngilizcede uygulanmaz
+const CENSOR_TR_SKIP_IN_EN: Array[String] = ["[aA]m", "[sS]ik\\p{L}*"]
 
 ## Seviye atlama şeridi ekranda bu kadar kalır (eskiden 2 sn, oyunu örtüyordu) ve yarı saydamdır
 const LEVEL_BANNER_SEC: float = 1.1
@@ -604,7 +613,7 @@ static func get_level_config(level_num: int) -> Dictionary:
 	var last: Dictionary = LEVELS[LEVELS.size() - 1]
 	return {
 		"level": lv,
-		"name": "Efsane Böcek +%d" % extra,
+		"name": translated("Efsane Böcek +%d") % extra,
 		"start_pairs": int(last["start_pairs"]) + extra * LEVEL_EXTRA_EVERY_PAIRS,
 		"speed": minf(float(last["speed"]) + float(extra) * 15.0, 520.0),
 		"gap": maxf(float(last["gap"]) - float(extra) * 2.0, DIFFICULTY_GAP_FLOOR),
@@ -633,7 +642,7 @@ static func get_random_death_cause_line(cause: String, player_name: String) -> S
 	var pool: Array = DEATH_CAUSE_LINES.get(cause, ["{isim} talihsiz bir kaza geçirdi."]) as Array
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.randomize()
-	var tmpl: String = str(pool[rng.randi_range(0, pool.size() - 1)])
+	var tmpl: String = translated(str(pool[rng.randi_range(0, pool.size() - 1)]))
 	return tmpl.replace("{isim}", player_name)
 
 
@@ -641,8 +650,13 @@ static func get_random_death_cause_line(cause: String, player_name: String) -> S
 static func get_combo_title(combo_count: int) -> String:
 	for entry: Dictionary in COMBO_TITLES:
 		if combo_count >= int(entry["min"]):
-			return str(entry["title"])
+			return translated(str(entry["title"]))
 	return ""
+
+
+## Veri metnini etkin dile çevirir (static fonksiyonlarda tr() yok). Kaynak dil Türkçe.
+static func translated(text: String) -> String:
+	return String(TranslationServer.translate(text))
 
 
 # Faz 7: Çoklu oyunda sataşma, laf atma ve hayalet terlik sabitleri
@@ -846,29 +860,57 @@ static func time_for_distance(dist: float) -> float:
 
 
 ## Argo modu kapalıysa metindeki küfürleri ilk harfi kalacak şekilde yıldızlar
-## (CENSOR_MAP + seslerde bip'lenen VoiceLines.CENSOR_PATTERNS).
+## (CENSOR_MAP + seslerde bip'lenen VoiceLines.CENSOR_PATTERNS; İngilizcede CENSOR_PATTERNS_EN).
 static func censor(text: String) -> String:
 	if not AudioManager.is_censor_enabled:
 		return text
+	return censor_for(text, TranslationServer.get_locale())
+
+
+## Argo modundan bağımsız yıldızlama. locale "en..." ise İngilizce kalıplar + İngilizcede yanlış
+## eşleşmeyen Türkçe kalıplar; diğer her dilde Türkçe kalıplar (seslerdeki bip ile aynı).
+static func censor_for(text: String, locale: String) -> String:
 	var out: String = text
 	for word_key: String in CENSOR_MAP.keys():
 		var rep: String = str(CENSOR_MAP[word_key])
 		var rx: RegEx = RegEx.new()
 		rx.compile("(?i)\\b" + word_key + "\\b")
 		out = rx.sub(out, rep, true)
-	if _censor_rx == null:
-		_censor_rx = RegEx.new()
-		_censor_rx.compile("(?<!\\p{L})(?:" + "|".join(VoiceLines.CENSOR_PATTERNS) + ")(?!\\p{L})")
+	if not locale.begins_with("en"):
+		if _censor_rx == null:
+			_censor_rx = _censor_compile("", VoiceLines.CENSOR_PATTERNS)
+		return _censor_stars(out, _censor_rx)
+	if _censor_rx_en == null:
+		_censor_rx_en = _censor_compile("(?i)", CENSOR_PATTERNS_EN)
+		var tr_safe: Array[String] = []
+		for p: String in VoiceLines.CENSOR_PATTERNS:
+			if not CENSOR_TR_SKIP_IN_EN.has(p):
+				tr_safe.append(p)
+		_censor_rx_en_tr = _censor_compile("", tr_safe)
+	return _censor_stars(_censor_stars(out, _censor_rx_en), _censor_rx_en_tr)
+
+
+## Kalıpları kelime sınırlı tek ifadede birleştirir. Türkçe kalıplarda (?i) kullanılmaz (sık/sik).
+static func _censor_compile(flags: String, patterns: Array[String]) -> RegEx:
+	var rx: RegEx = RegEx.new()
+	rx.compile(flags + "(?<!\\p{L})(?:" + "|".join(patterns) + ")(?!\\p{L})")
+	return rx
+
+
+## Eşleşen her kelimenin ilk harfini bırakıp kalanını yıldızlar.
+static func _censor_stars(text: String, rx: RegEx) -> String:
 	var res: String = ""
 	var last: int = 0
-	for m: RegExMatch in _censor_rx.search_all(out):
+	for m: RegExMatch in rx.search_all(text):
 		var word: String = m.get_string()
-		res += out.substr(last, m.get_start() - last) + word.left(1) + "*".repeat(word.length() - 1)
+		res += text.substr(last, m.get_start() - last) + word.left(1) + "*".repeat(word.length() - 1)
 		last = m.get_end()
-	return res + out.substr(last)
+	return res + text.substr(last)
 
 
 static var _censor_rx: RegEx = null
+static var _censor_rx_en: RegEx = null
+static var _censor_rx_en_tr: RegEx = null
 
 
 # Ağ güvenliği
@@ -1060,20 +1102,20 @@ const DEATH_CARD_SHORT_RUN_SEC: float = 12.0
 
 ## Ölüm sebebine göre büyük ses efekti yazısı.
 static func death_card_sfx(cause: String) -> String:
-	return str(DEATH_CARD_SFX.get(cause, DEATH_CARD_SFX_DEFAULT))
+	return translated(str(DEATH_CARD_SFX.get(cause, DEATH_CARD_SFX_DEFAULT)))
 
 
 ## Çizgi romanın 1. karesindeki anlatı cümlesi (saate, rekora ve maç süresine göre).
 static func death_card_narration(hour: int, minute: int, score_val: int, best: int, run_sec: float) -> String:
 	if best > 0 and score_val >= int(ceilf(float(best) * DEATH_CARD_RECORD_RATIO)):
-		return DEATH_CARD_NARRATION_RECORD
+		return translated(DEATH_CARD_NARRATION_RECORD)
 	if run_sec < DEATH_CARD_SHORT_RUN_SEC:
-		return DEATH_CARD_NARRATION_SHORT
+		return translated(DEATH_CARD_NARRATION_SHORT)
 	var tmpl: String = str(DEATH_CARD_NARRATION_BY_HOUR[0][1])
 	for row: Array in DEATH_CARD_NARRATION_BY_HOUR:
 		if hour >= int(row[0]):
 			tmpl = str(row[1])
-	return tmpl.replace("{saat}", "%02d:%02d" % [hour, minute])
+	return translated(tmpl).replace("{saat}", "%02d:%02d" % [hour, minute])
 
 
 # ---------------------------------------------------------------------------
@@ -1232,8 +1274,8 @@ static func pick_daily_tasks(date_str: String, count: int = DAILY_TASK_COUNT, ex
 ## Görev metnini parametreleriyle doldurur.
 static func daily_task_text(task_id: String, n: int, char_id: String) -> String:
 	var d: Dictionary = get_daily_task_def(task_id)
-	var cname: String = str(CharacterData.get_character(char_id).get("display_name", char_id)) if not char_id.is_empty() else ""
-	return str(d.get("text", task_id)).replace("{n}", str(n)).replace("{karakter}", cname)
+	var cname: String = translated(str(CharacterData.get_character(char_id).get("display_name", char_id))) if not char_id.is_empty() else ""
+	return translated(str(d.get("text", task_id))).replace("{n}", str(n)).replace("{karakter}", cname)
 
 
 ## Günün Sürprizi içeriği (tarih seed'iyle, herkeste aynı).
@@ -1337,12 +1379,14 @@ static func album_tier_for(count: int) -> int:
 	return tier
 
 
+## "Seviye 4'te ortaya çıkar": Türkçe ek {ek} yalnızca Türkçe şablonda var (çeviride kullanılmaz).
 static func level_hint_text(level_num: int) -> String:
-	return "Seviye %d%s ortaya çıkar" % [level_num, str(LEVEL_SUFFIX_DE.get(level_num, "'de"))]
+	return translated("Seviye {n}{ek} ortaya çıkar").replace("{n}", str(level_num)).replace("{ek}", str(LEVEL_SUFFIX_DE.get(level_num, "'de")))
 
 
 static func title_text(title_id: String) -> String:
-	return str(ALBUM_TITLES.get(title_id, ""))
+	var t: String = str(ALBUM_TITLES.get(title_id, ""))
+	return translated(t) if not t.is_empty() else ""
 
 
 # ---------------------------------------------------------------------------
@@ -1685,15 +1729,15 @@ static func format_recovery_code(code: String) -> String:
 ## "Son görülme: 2 saat önce"
 static func last_seen_text(last_seen_unix: int, now_unix: int) -> String:
 	if last_seen_unix <= 0:
-		return "Çevrimdışı"
+		return translated("Çevrimdışı")
 	var d: int = maxi(0, now_unix - last_seen_unix)
 	if d < 60:
-		return "Son görülme: az önce"
+		return translated("Son görülme: az önce")
 	if d < 3600:
-		return "Son görülme: %d dk önce" % (d / 60)
+		return translated("Son görülme: %d dk önce") % (d / 60)
 	if d < 86400:
-		return "Son görülme: %d saat önce" % (d / 3600)
-	return "Son görülme: %d gün önce" % (d / 86400)
+		return translated("Son görülme: %d saat önce") % (d / 3600)
+	return translated("Son görülme: %d gün önce") % (d / 86400)
 
 
 # ---------------------------------------------------------------------------
