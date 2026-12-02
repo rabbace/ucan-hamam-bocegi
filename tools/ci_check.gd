@@ -75,6 +75,7 @@ func _run_smoke_test() -> void:
 	_ui_translation_checks()
 	_l10n_po_checks()
 	await _l10n_infra_checks()
+	await _rtl_align_checks()
 	get_tree().quit(0)
 
 
@@ -1662,3 +1663,56 @@ func _l10n_infra_checks() -> void:
 	if GameConfig.censor_for("Sik", "tr") == "Sik":
 		push_error("Türkçe kısa kalıplar Türkçede uygulanmalı")
 	print("Çok dil altyapısı kontrolleri bitti: %d dil." % codes.size())
+
+
+## Arapça/Farsça yazı hizası (gecmis #63): kök LTR kalırken yazılar sağa yaslanır, dil dönünce geri alınır.
+func _rtl_align_checks() -> void:
+	var old_lang: String = L10n.current()
+	L10n.apply("ar")
+	# Örnek ekran: Rehber penceresi + elle konumlanan (kap dışı) sola yaslı yazı
+	var host: Control = Control.new()
+	host.set_anchors_preset(Control.PRESET_FULL_RECT)
+	get_tree().root.add_child(host)
+	var gm: GuideModal = GuideModal.new()
+	host.add_child(gm)
+	var manual: Label = Label.new()
+	manual.text = "Ayarlar"
+	manual.position = Vector2(20.0, 40.0)
+	manual.size = Vector2(300.0, 40.0)
+	host.add_child(manual)
+	var late: Label = Label.new()
+	host.add_child(late)
+	late.text = "Pazar"
+	late.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	var keep: Label = Label.new()
+	L10n.keep_ltr(keep)
+	host.add_child(keep)
+	var pinned_pos: Vector2 = manual.position
+	for i: int in 3:
+		await get_tree().process_frame
+	var bad: Array[String] = []
+	for n: Node in host.find_children("*", "Label", true, false):
+		var l: Label = n as Label
+		if l == keep or not l.is_visible_in_tree():
+			continue
+		if l.horizontal_alignment == HORIZONTAL_ALIGNMENT_LEFT and not l.is_layout_rtl():
+			bad.append(str(host.get_path_to(l)))
+		if L10n.has_arabic(l.atr(l.text)) and l.text_direction != Control.TEXT_DIRECTION_RTL:
+			bad.append("yön:" + str(host.get_path_to(l)))
+	if not bad.is_empty():
+		push_error("Arapçada sola yaslı / soldan sağa yazı kaldı: " + ", ".join(bad))
+	if manual.horizontal_alignment != HORIZONTAL_ALIGNMENT_RIGHT or late.horizontal_alignment != HORIZONTAL_ALIGNMENT_RIGHT:
+		push_error("Elle konumlanan yazı Arapçada sağa yaslanmadı")
+	if manual.position != pinned_pos or host.is_layout_rtl():
+		push_error("RTL hizası konumu kaydırdı: %s" % str(manual.position))
+	if keep.horizontal_alignment != HORIZONTAL_ALIGNMENT_LEFT:
+		push_error("keep_ltr yazısı çevrildi")
+	if GameConfig.level_hint_text(4).contains("'"):
+		push_error("Arapçada seviye ipucuna Türkçe ek eklendi: " + GameConfig.level_hint_text(4))
+	L10n.apply(L10n.LANG_TR)
+	await get_tree().process_frame
+	if manual.horizontal_alignment != HORIZONTAL_ALIGNMENT_LEFT or manual.text_direction != Control.TEXT_DIRECTION_AUTO:
+		push_error("Türkçeye dönünce yazı hizası geri alınmadı")
+	host.free()
+	L10n.apply(old_lang)
+	print("RTL hizalama kontrolleri bitti")

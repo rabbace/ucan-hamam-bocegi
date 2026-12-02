@@ -860,6 +860,9 @@ func _switch_tab(t: String) -> void:
 		_after_shop_closed()
 	var w: float = _pages_clip.size.x
 	var dir: float = 1.0 if TAB_ORDER.find(t) > TAB_ORDER.find(old) else -1.0
+	# Sağdan sola dilde alt gezinme aynalı: sayfa da ters yönden kayar
+	if L10n.current_is_rtl():
+		dir = -dir
 	new_page.visible = true
 	new_page.position = Vector2(w * dir, 0.0)
 	if _tab_tween != null and _tab_tween.is_valid():

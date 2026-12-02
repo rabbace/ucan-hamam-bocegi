@@ -59,6 +59,9 @@ func _ready() -> void:
 	# Deneme hakkı bitmiş karakterle lobiye dönüldüyse varsayılana geç.
 	Monetization.end_match_character()
 	ComicUiHelper.enable_touch_scroll(char_scroll)
+	# Sağdan sola dilde karakter şeridi ve düğme satırı sağdan başlar (kap tabanlı, kayma yok)
+	L10n.follow_locale_direction(char_scroll)
+	L10n.follow_locale_direction(secondary_row)
 	ComicUiHelper.enable_touch_scroll($SafeMargin/MainVBox/PlayersScroll as ScrollContainer)
 	if not Monetization.is_char_unlocked(NetworkManager.selected_char_id):
 		NetworkManager.request_char_change("klasik")
@@ -386,6 +389,7 @@ func _build_bot_row() -> void:
 	var font: Font = AssetHelper.get_ui_font()
 	var action_box: Node = start_button.get_parent()
 	_bot_row = HBoxContainer.new()
+	L10n.follow_locale_direction(_bot_row)
 	_bot_row.name = "BotRow"
 	_bot_row.add_theme_constant_override("separation", GameConfig.SP_S)
 	action_box.add_child(_bot_row)

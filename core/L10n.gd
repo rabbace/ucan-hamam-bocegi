@@ -98,6 +98,7 @@ static func apply(lang: String) -> void:
 	TranslationServer.set_locale(code)
 	_install_en_fill(code)
 	AssetHelper.on_language_changed()
+	_install_rtl_hook()
 
 
 static func current() -> String:
@@ -128,6 +129,145 @@ static func current_is_rtl() -> bool:
 ## tur balonunun içi) bununla dilin yönüne geçer: sıra aynalanır, yazılar sağa yaslanır.
 static func follow_locale_direction(c: Control) -> void:
 	c.layout_direction = Control.LAYOUT_DIRECTION_APPLICATION_LOCALE
+
+
+## --- Sağdan sola yazı hizası (ar, fa) ---
+## Kök yön LTR olduğu için elle konumlanan alanlardaki yazılar (HUD, ölüm paneli, balonlar, menü
+## ana sayfası) sola yaslı kalıyordu. Konumlara dokunmadan yalnız yazı hizası çevrilir: Label,
+## RichTextLabel, Button ve LineEdit'te sola hiza sağa, Button'da sol ikon sağa; Arap harfi içeren
+## yazının paragraf yönü sağdan sola. Ortalı yazılar değişmez. Zaten dilin yönündeki kaplarda
+## (is_layout_rtl) Godot hizayı kendisi aynaladığı için dokunulmaz. Sahneye eklenen her yazı
+## denetimine kendiliğinden uygulanır (SceneTree.node_added); dil değişince geri alınır.
+const RTL_FLIP_META: StringName = &"l10n_rtl_flip"
+const RTL_ICON_META: StringName = &"l10n_rtl_icon"
+const RTL_DIR_META: StringName = &"l10n_rtl_dir"
+## Bu metaya sahip denetim çevrilmez (ör. harf testi, sayı alanı): keep_ltr()
+const RTL_KEEP_META: StringName = &"l10n_keep_ltr"
+const RTL_WATCH_META: StringName = &"l10n_rtl_watch"
+
+static var _rtl_now: bool = false
+static var _hooked: bool = false
+
+
+## Denetim sağdan sola hizadan muaf (soldan sağa kalır).
+static func keep_ltr(c: Control) -> void:
+	c.set_meta(RTL_KEEP_META, true)
+	align_label(c)
+
+
+## Tek bir yazı denetimini etkin dilin yönüne göre hizalar (geri alınabilir, tekrar çağrılabilir).
+static func align_label(c: Control) -> void:
+	if c == null or not is_instance_valid(c):
+		return
+	if not (c is Label or c is RichTextLabel or c is Button or c is LineEdit):
+		return
+	var want: bool = _rtl_now and c.is_inside_tree() and not c.is_layout_rtl() and not c.has_meta(RTL_KEEP_META)
+	var align_prop: String = "alignment" if (c is Button or c is LineEdit) else "horizontal_alignment"
+	var cur: int = int(c.get(align_prop))
+	if want:
+		if cur == HORIZONTAL_ALIGNMENT_LEFT:
+			c.set(align_prop, HORIZONTAL_ALIGNMENT_RIGHT)
+			c.set_meta(RTL_FLIP_META, true)
+		if c is Button and (c as Button).icon_alignment == HORIZONTAL_ALIGNMENT_LEFT and (c as Button).icon != null:
+			(c as Button).icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			c.set_meta(RTL_ICON_META, true)
+	else:
+		if c.has_meta(RTL_FLIP_META):
+			if cur == HORIZONTAL_ALIGNMENT_RIGHT:
+				c.set(align_prop, HORIZONTAL_ALIGNMENT_LEFT)
+			c.remove_meta(RTL_FLIP_META)
+		if c.has_meta(RTL_ICON_META):
+			if (c as Button).icon_alignment == HORIZONTAL_ALIGNMENT_RIGHT:
+				(c as Button).icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
+			c.remove_meta(RTL_ICON_META)
+	# Paragraf yönü kap yönünden bağımsız: sağdan sola kapta da "Aykut (الصرصور)" sağdan başlamalı
+	_apply_paragraph_direction(c, _rtl_now and c.is_inside_tree() and not c.has_meta(RTL_KEEP_META))
+
+
+## Arap harfi içeren yazı sağdan sola paragraf: "Aykut (الصرصور)" sağdan başlar. Yalnız Latin/sayı
+## içeren yazı (oyuncu adı, "2 / 8", skor) kendi yönünde (AUTO) kalır, sayılar ters dönmez.
+static func _apply_paragraph_direction(c: Control, want: bool) -> void:
+	if c is Button or c is LineEdit:
+		return
+	var td: int = int(c.get("text_direction"))
+	if want and td == Control.TEXT_DIRECTION_AUTO and has_arabic(_shown_text(c)):
+		c.set("text_direction", Control.TEXT_DIRECTION_RTL)
+		c.set_meta(RTL_DIR_META, true)
+	elif c.has_meta(RTL_DIR_META) and (not want or not has_arabic(_shown_text(c))):
+		if td == Control.TEXT_DIRECTION_RTL:
+			c.set("text_direction", Control.TEXT_DIRECTION_AUTO)
+		c.remove_meta(RTL_DIR_META)
+
+
+static func _shown_text(c: Control) -> String:
+	if c is RichTextLabel:
+		return (c as RichTextLabel).get_parsed_text()
+	return c.atr(str(c.get("text")))
+
+
+## Metinde Arap yazısı harfi var mı (Arapça, Farsça).
+static func has_arabic(s: String) -> bool:
+	for i: int in s.length():
+		var u: int = s.unicode_at(i)
+		if (u >= 0x0600 and u <= 0x06FF) or (u >= 0x0750 and u <= 0x077F) or (u >= 0xFB50 and u <= 0xFDFF) or (u >= 0xFE70 and u <= 0xFEFF):
+			return true
+	return false
+
+
+## Alt ağaçtaki tüm yazı denetimlerini hizalar.
+static func apply_rtl_tree(n: Node) -> void:
+	if n == null:
+		return
+	if n is Control:
+		_watch(n as Control)
+		align_label(n as Control)
+	for ch: Node in n.get_children(true):
+		apply_rtl_tree(ch)
+
+
+## Dil uygulanınca: kanca bir kez kurulur, ağaçtaki mevcut yazılar yeni dile göre hizalanır.
+static func _install_rtl_hook() -> void:
+	_rtl_now = current_is_rtl()
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	if tree == null:
+		return
+	if not _hooked:
+		tree.node_added.connect(_on_node_added)
+		_hooked = true
+	if tree.root != null:
+		apply_rtl_tree(tree.root)
+
+
+static func _on_node_added(n: Node) -> void:
+	if not _rtl_now:
+		return
+	if n is Label or n is RichTextLabel or n is Button or n is LineEdit:
+		_watch(n as Control)
+		# Hiza çoğu yerde add_child'dan sonra verilir: kare sonunda uygula
+		_align_by_id.call_deferred(n.get_instance_id())
+
+
+## Yazı ya da hiza sonradan değişirse (kod LEFT verir, metin değişir) çizimde yeniden denetlenir.
+static func _watch(c: Control) -> void:
+	if c.has_meta(RTL_WATCH_META) or not (c is Label or c is RichTextLabel or c is Button or c is LineEdit):
+		return
+	c.set_meta(RTL_WATCH_META, true)
+	c.draw.connect(_on_watched_draw.bind(c.get_instance_id()))
+
+
+static func _on_watched_draw(id: int) -> void:
+	var c: Control = instance_from_id(id) as Control
+	if c == null:
+		return
+	if _rtl_now or c.has_meta(RTL_FLIP_META) or c.has_meta(RTL_ICON_META) or c.has_meta(RTL_DIR_META):
+		# Çizim sırasındaki değişiklik yeniden çizim istemez: kare sonunda uygula
+		_align_by_id.call_deferred(id)
+
+
+static func _align_by_id(id: int) -> void:
+	var c: Control = instance_from_id(id) as Control
+	if c != null:
+		align_label(c)
 
 
 static func script_of(lang: String) -> String:

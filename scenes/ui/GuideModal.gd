@@ -167,6 +167,8 @@ func _build_ui() -> void:
 	_events_box.name = "EventsBox"
 	_events_box.visible = false
 	_events_box.add_theme_constant_override("separation", GameConfig.SP_S)
+	# Sağdan sola dilde ikon sağda, yazı sağa yaslı (mini sahne aynalanmaz)
+	L10n.follow_locale_direction(_events_box)
 	root_v.add_child(_events_box)
 	for eid: String in GameConfig.EVENT_ORDER:
 		var def: Dictionary = GameConfig.get_event_def(eid)
@@ -207,10 +209,13 @@ func _build_ui() -> void:
 	_dots_box.alignment = BoxContainer.ALIGNMENT_CENTER
 	_dots_box.custom_minimum_size = Vector2(0.0, DOT_BIG)
 	_dots_box.add_theme_constant_override("separation", GameConfig.SP_XS)
+	L10n.follow_locale_direction(_dots_box)
 	root_v.add_child(_dots_box)
 
 	var btn_h: HBoxContainer = HBoxContainer.new()
 	btn_h.add_theme_constant_override("separation", GameConfig.SP_S)
+	# Sağdan sola: "İleri" solda (okuma yönünde ilerler)
+	L10n.follow_locale_direction(btn_h)
 	root_v.add_child(btn_h)
 
 	var skip_btn: Button = Button.new()
@@ -287,7 +292,9 @@ func _input(event: InputEvent) -> void:
 		_dragging = false
 		var dx: float = mb.position.x - _drag_start_x
 		if absf(dx) > SWIPE_MIN_PX:
-			_page_idx = clampi(_page_idx + (-1 if dx > 0.0 else 1), 0, PAGES.size() - 1)
+			# Sağdan sola dilde sayfalar ters yönde kayar
+			var fwd: bool = dx > 0.0 if L10n.current_is_rtl() else dx < 0.0
+			_page_idx = clampi(_page_idx + (1 if fwd else -1), 0, PAGES.size() - 1)
 			_refresh_page()
 
 

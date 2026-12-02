@@ -714,6 +714,8 @@ func _build_top_bar() -> void:
 	var lv: VBoxContainer = VBoxContainer.new()
 	lv.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	lv.add_theme_constant_override("separation", 2)
+	# Sağdan sola dilde blok yerinde kalır, içi (ad, seviye rozeti + çubuk) dilin yönünde
+	L10n.follow_locale_direction(lv)
 	_left_block.add_child(lv)
 
 	char_badge_label.reparent(lv, false)
@@ -942,6 +944,8 @@ func _build_notice_stack() -> void:
 	_event_feed_vbox.name = "EventFeed"
 	_event_feed_vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_event_feed_vbox.add_theme_constant_override("separation", 4)
+	# Sağdan sola dilde olay hapları sağa yaslanır (yığının yeri değişmez)
+	L10n.follow_locale_direction(_event_feed_vbox)
 	_notice_stack.add_child(_event_feed_vbox)
 
 	# 8) Faz 11.4: küçük görev ilerleme bildirimi
@@ -1177,6 +1181,7 @@ func _build_same_course_button() -> void:
 	var row: HBoxContainer = HBoxContainer.new()
 	row.name = "RetryRow"
 	row.add_theme_constant_override("separation", GameConfig.SP_S)
+	L10n.follow_locale_direction(row)
 	vbox.add_child(row)
 	vbox.move_child(row, retry_button.get_index())
 	retry_button.reparent(row, false)
@@ -2497,7 +2502,9 @@ func show_results_ranking(results: Array, local_pid: int, _is_host: bool) -> voi
 		var delay: float = float(results.size() - 1 - idx) * 0.4
 		var rtw: Tween = create_tween()
 		rtw.tween_interval(delay)
-		rtw.tween_property(row_card, "position:y", 0.0, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		# position yerine kenar payları: sağdan sola pencerede position yatayı sağ kenardan ölçüp kaydırıyordu
+		rtw.tween_property(row_card, "offset_top", 0.0, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		rtw.parallel().tween_property(row_card, "offset_bottom", RESULTS_ROW_H - 6.0, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		rtw.parallel().tween_property(row_card, "modulate:a", 1.0, 0.22)
 		if idx == 0:
 			rtw.tween_callback(func() -> void:
@@ -2740,6 +2747,7 @@ func _ensure_death_share_button() -> void:
 	var share_row: HBoxContainer = HBoxContainer.new()
 	share_row.name = "ShareRow"
 	share_row.add_theme_constant_override("separation", GameConfig.SP_S)
+	L10n.follow_locale_direction(share_row)
 	vbox.add_child(share_row)
 	vbox.move_child(share_row, menu_button.get_index())
 	share_row.add_child(_death_share_btn)

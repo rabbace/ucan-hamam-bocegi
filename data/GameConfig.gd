@@ -1392,7 +1392,9 @@ static func album_tier_for(count: int) -> int:
 
 ## "Seviye 4'te ortaya çıkar": Türkçe ek {ek} yalnızca Türkçe şablonda var (çeviride kullanılmaz).
 static func level_hint_text(level_num: int) -> String:
-	return translated("Seviye {n}{ek} ortaya çıkar").replace("{n}", str(level_num)).replace("{ek}", str(LEVEL_SUFFIX_DE.get(level_num, "'de")))
+	# Türkçe ek ('de/'te/'da) yalnız Türkçede; çeviri {ek}'i bıraksa da başka dilde boş
+	var ek: String = str(LEVEL_SUFFIX_DE.get(level_num, "'de")) if L10n.current() == L10n.LANG_TR else ""
+	return translated("Seviye {n}{ek} ortaya çıkar").replace("{n}", str(level_num)).replace("{ek}", ek)
 
 
 static func title_text(title_id: String) -> String:

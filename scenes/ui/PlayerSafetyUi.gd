@@ -12,6 +12,8 @@ static func build_actions_row(host: Node, pid: int) -> HBoxContainer:
 	var row: HBoxContainer = HBoxContainer.new()
 	row.name = "SafetyRow_%d" % pid
 	row.add_theme_constant_override("separation", GameConfig.SP_S)
+	# Lobi listesi soldan sağa kökte: satır sırası dilin yönünde
+	L10n.follow_locale_direction(row)
 	if NetworkManager.is_bot_id(pid) or pid == NetworkManager._local_pid():
 		return row
 	var font: Font = AssetHelper.get_ui_font()

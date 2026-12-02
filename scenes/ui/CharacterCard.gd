@@ -29,6 +29,8 @@ func _ready() -> void:
 	gui_input.connect(_on_gui_input)
 	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	desc_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	# Sağdan sola dilde ikon sağda, yazılar sağa yaslı (damga katmanı serbest konumlu, etkilenmez)
+	L10n.follow_locale_direction($HBox as Control)
 	_ensure_stamp()
 	_apply_style()
 
