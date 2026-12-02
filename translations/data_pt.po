@@ -1,0 +1,2271 @@
+# Ucan Hamam Bocegi: oyun verisi cevirisi (Turkce kaynak -> Portekizce). msgid = koddaki Turkce metin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Ucan Hamam Bocegi\n"
+"Language: pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Büyük"
+msgstr "Grande"
+
+msgid "Çok büyük"
+msgstr "Muito grande"
+
+msgid "Mutfak"
+msgstr "Cozinha"
+
+msgid "Pavyon"
+msgstr "Boate"
+
+msgid "Banyo"
+msgstr "Banheiro"
+
+msgid "Gece Sokağı"
+msgstr "Rua à noite"
+
+msgid "Kahvehane"
+msgstr "Casa de chá"
+
+msgid "Belediye Otobüsü"
+msgstr "Ônibus municipal"
+
+msgid "Oto Sanayi"
+msgstr "Oficina mecânica"
+
+msgid "Kır Düğünü"
+msgstr "Casamento na roça"
+
+msgid "İKİ GÖZÜM ŞURALARI BİR AYDINLAT HELE!"
+msgstr "QUERIDO, ALGUÉM ACENDE ESSA LUZ!"
+
+msgid "Çevrimiçi mod yakında!"
+msgstr "Modo online em breve!"
+
+msgid "Uzaktaki kankalarla oynamak için mutfağı hazırlıyoruz. Şimdilik botlarla ya da aynı Wi-Fi'deki arkadaşlarınla oynayabilirsin."
+msgstr "Estamos preparando a cozinha para jogar com os parças de longe. Por enquanto, jogue com bots ou com amigos no mesmo Wi-Fi."
+
+msgid "Küçük Kırıntı Kesesi"
+msgstr "Saquinho pequeno de Migalhas"
+
+msgid "+1.500 Kırıntı · 3 kostüm eder"
+msgstr "+1.500 Migalhas · valem 3 fantasias"
+
+msgid "Orta Kırıntı Kesesi"
+msgstr "Saquinho médio de Migalhas"
+
+msgid "+4.000 Kırıntı · bir böcek ve fazlası"
+msgstr "+4.000 Migalhas · uma barata e mais um pouco"
+
+msgid "Büyük Kırıntı Kesesi"
+msgstr "Saquinho grande de Migalhas"
+
+msgid "+10.000 Kırıntı · en avantajlısı"
+msgstr "+10.000 Migalhas · o melhor custo-benefício"
+
+msgid "Reklamsız"
+msgstr "Sem anúncios"
+
+msgid "Maç arası reklamlar kalkar (ödüllü reklamlar isteğe bağlı kalır)"
+msgstr "Acabam os anúncios entre as partidas (anúncios com prêmio continuam opcionais)"
+
+msgid "Uçan Hamam Böceği geri bildirim"
+msgstr "Feedback do Barata Voadora"
+
+msgid "Mahallenin Kralı oldum! {n} kişiyi sandalyeye çıkardım. Sıra sende: {link}"
+msgstr "Sou o Rei do bairro! Fiz {n} pessoas subirem gritando nas cadeiras. Sua vez: {link}"
+
+msgid "Uçan Hamam Böceği'nde {skor} puan yaptım! Sen kaç geçersin? {link}"
+msgstr "Fiz {skor} pontos no Barata Voadora! Consegue me passar? {link}"
+
+msgid "Mutfak Turu"
+msgstr "Volta na cozinha"
+
+msgid "Salon Paniği"
+msgstr "Pânico na sala"
+
+msgid "Anne Uyandı"
+msgstr "A mãe acordou"
+
+msgid "Komşular Toplandı"
+msgstr "Os vizinhos se juntaram"
+
+msgid "Belediye İlaçlıyor"
+msgstr "Dia de dedetização"
+
+msgid "Efsane Böcek"
+msgstr "Barata lendária"
+
+msgid "Kolay"
+msgstr "Fácil"
+
+msgid "Zor"
+msgstr "Difícil"
+
+msgid "YENİ: Böcek İlacı Bulutu! Sis bulutuna girme, yavaşlatır."
+msgstr "NOVO: Nuvem de inseticida! Fique fora da névoa, ela te deixa lento."
+
+msgid "YENİ: Açılan Dolap Kapağı! Kapak açılmadan aralığı yakala."
+msgstr "NOVO: Porta de armário! Passe antes que ela abra."
+
+msgid "YENİ: Fırlayan Terlik! Uyarıyı görünce yön değiştir."
+msgstr "NOVO: Chinelo voador! Mude de direção ao ver o aviso."
+
+msgid "YENİ: Süpürge Sapı! Altından ya da üstünden geç."
+msgstr "NOVO: Cabo de vassoura! Passe por cima ou por baixo."
+
+msgid "Kapalıyken küfürler bip'lenir, yazılar yıldızlanır"
+msgstr "Desligado, os palavrões levam bip e asteriscos"
+
+msgid "Terlikler bilendi."
+msgstr "Os chinelos foram afiados."
+
+msgid "Mahallede söylenti yayıldı."
+msgstr "Tem boato correndo no bairro."
+
+msgid "Biri 'Ayyy!' dedi."
+msgstr "Alguém gritou 'Aiii!'."
+
+msgid "Böcek ilacı stokları tükeniyor."
+msgstr "O inseticida está acabando."
+
+msgid "Bu böcek ruhsatlı mı?"
+msgstr "Essa barata tem alvará?"
+
+msgid "BELEDİYE SENİ ARIYOR"
+msgstr "A DEDETIZAÇÃO ESTÁ ATRÁS DE VOCÊ"
+
+msgid "Mahallenin Korkulu Rüyası"
+msgstr "Pesadelo do bairro"
+
+msgid "Böcek Lord"
+msgstr "Lorde das baratas"
+
+msgid "Kanatlar ısındı"
+msgstr "Asas aquecidas"
+
+msgid "Fena değil"
+msgstr "Nada mal"
+
+msgid "Dondurma"
+msgstr "Sorvete"
+
+msgid "Beyin dondu ama değdi."
+msgstr "Congelou o cérebro, mas valeu a pena."
+
+msgid "Turbo Kanat"
+msgstr "Asas turbo"
+
+msgid "Turbo"
+msgstr "Turbo"
+
+msgid "Bas bas kökle amk kökleeee"
+msgstr "Pisa, pisa, caramba, pisa fundooo!"
+
+msgid "Yedek Bacak"
+msgstr "Perna reserva"
+
+msgid "Bacak"
+msgstr "Perna"
+
+msgid "Altı tane var zaten."
+msgstr "Tenho seis mesmo."
+
+msgid "Kırıntı Mıknatısı"
+msgstr "Ímã de Migalhas"
+
+msgid "Mıknatıs"
+msgstr "Ímã"
+
+msgid "Kırıntılar bana gelsin!"
+msgstr "Migalhas, venham pro papai!"
+
+msgid "Kum Saati"
+msgstr "Ampulheta"
+
+msgid "Kum saati döndü, yetenek hazır!"
+msgstr "Ampulheta virada, habilidade pronta!"
+
+msgid "{isim} uçan terliği göremedi, terlik onu gördü."
+msgstr "{isim} não viu o chinelo voador. O chinelo viu {isim}."
+
+msgid "{isim} havadan gelen terliğe yakalandı."
+msgstr "{isim} foi pego por um chinelo voador."
+
+msgid "{isim} annenin terliğine kafa attı."
+msgstr "{isim} deu uma cabeçada no chinelo da mãe."
+
+msgid "{isim} terliğin altını öptü."
+msgstr "{isim} beijou a sola do chinelo."
+
+msgid "{isim} sandalyedeki amcanın çorabına daldı."
+msgstr "{isim} mergulhou na meia do tio na cadeira."
+
+msgid "{isim} çığlık atan teyzeye tosladı."
+msgstr "{isim} trombou na tia que gritava."
+
+msgid "{isim} süpürge sapına takıldı."
+msgstr "{isim} tropeçou no cabo da vassoura."
+
+msgid "{isim} mutfak kazasına kurban gitti."
+msgstr "{isim} foi vítima de um acidente na cozinha."
+
+msgid "{isim} aydınlandı. Hem de çok."
+msgstr "{isim} viu a luz. E muita."
+
+msgid "{isim} füze ile yakın temas kurdu."
+msgstr "{isim} teve contato imediato com um míssil."
+
+msgid "{isim} tezgâha yapıştı."
+msgstr "{isim} grudou na bancada."
+
+msgid "{isim} mutfak mermerini test etti."
+msgstr "{isim} testou o mármore da cozinha."
+
+msgid "{isim} tavanda lambayla tanıştı."
+msgstr "{isim} conheceu a lâmpada do teto."
+
+msgid "{isim} avizeye kafa attı."
+msgstr "{isim} deu uma cabeçada no lustre."
+
+msgid "{isim}, intikam terliğine kurban gitti."
+msgstr "{isim} caiu para um chinelo vingador."
+
+msgid "{isim} belediyenin sisine daldı."
+msgstr "{isim} voou para a névoa da dedetização."
+
+msgid "{isim} ilaçlamaya yakalandı."
+msgstr "{isim} foi pego pela dedetização."
+
+msgid "Efsane Böcek +%d"
+msgstr "Barata lendária +%d"
+
+msgid "{isim} talihsiz bir kaza geçirdi."
+msgstr "{isim} sofreu um acidente infeliz."
+
+msgid "Uç bakalım uç!"
+msgstr "Vai, voa, voa!"
+
+msgid "Terliği yedin mi?"
+msgstr "Comeu o chinelo, foi?"
+
+msgid "Annen çağırıyor!"
+msgstr "Sua mãe tá chamando!"
+
+msgid "Bu ne hız ya?"
+msgstr "Que velocidade é essa?"
+
+msgid "Hadi ordan böcek!"
+msgstr "Some daqui, barata!"
+
+msgid "Kahve ısmarlarım, yeter ki öl."
+msgstr "Te pago um café se você morrer logo."
+
+msgid "Buz Kalıbı"
+msgstr "Bloco de gelo"
+
+msgid "Buz"
+msgstr "Gelo"
+
+msgid "Şeker Bombası"
+msgstr "Bomba de açúcar"
+
+msgid "Şeker"
+msgstr "Açúcar"
+
+msgid "Kirli Çorap"
+msgstr "Meia suja"
+
+msgid "Çorap"
+msgstr "Meia"
+
+msgid "Komşu Teyze"
+msgstr "Vizinha fofoqueira"
+
+msgid "Teyze"
+msgstr "Vizinha"
+
+msgid "Ayna"
+msgstr "Espelho"
+
+msgid "Gizemli Kutu"
+msgstr "Caixa misteriosa"
+
+msgid "Sürpriz"
+msgstr "Surpresa"
+
+msgid "Bayat Ekmek"
+msgstr "Pão velho"
+
+msgid "Ekmek"
+msgstr "Pão"
+
+msgid "5 sn boyunca hitbox ayrıca %15 küçülür ve yakın kaçış puanı ikiye katlanır."
+msgstr "Por 5 s sua hitbox encolhe mais 15 por cento e os pontos de raspão dobram."
+
+msgid "Eski dost, eski ekmek."
+msgstr "Velho amigo, pão velho."
+
+msgid "Ruj Tazeleme"
+msgstr "Retoque de batom"
+
+msgid "Ruj"
+msgstr "Batom"
+
+msgid "Kalkan bekleme süresini anında sıfırlar; bir sonraki kalkan 1 sn uzun sürer."
+msgstr "Zera na hora a recarga do escudo; o próximo escudo dura 1 s a mais."
+
+msgid "Önce makyaj, sonra kaçış."
+msgstr "Primeiro a maquiagem, depois a fuga."
+
+msgid "Aşı"
+msgstr "Vacina"
+
+msgid "8 sn boyunca tüm sataşmalara ve böcek ilacı bulutuna bağışıklık."
+msgstr "Imune a todas as zoeiras e nuvens de inseticida por 8 s."
+
+msgid "Aşını oldun mu?"
+msgstr "Já tomou a vacina?"
+
+msgid "Davul"
+msgstr "Tambor"
+
+msgid "4 sn boyunca insan engelleri aynı ritimde, yavaş ve öngörülebilir sallanır. Rakiplere kısa konfeti."
+msgstr "Por 4 s, os obstáculos humanos balançam no mesmo ritmo lento e previsível. Os rivais levam uma chuva de confete."
+
+msgid "Davulcu geldi, halay başlasın!"
+msgstr "O tocador chegou, que comece a dança!"
+
+msgid "Filtre Kahve"
+msgstr "Café coado"
+
+msgid "Kahve"
+msgstr "Café"
+
+msgid "6 sn boyunca iki yeteneğin bekleme süresi 2 kat hızlı dolar."
+msgstr "Por 6 s, as duas habilidades recarregam duas vezes mais rápido."
+
+msgid "Üçüncü kahve, toplantıya hazırım."
+msgstr "Terceiro café, pronto para a reunião."
+
+msgid "İngiliz Anahtarı"
+msgstr "Chave inglesa"
+
+msgid "Anahtar"
+msgstr "Chave"
+
+msgid "Önündeki ilk engel çiftini anında söker."
+msgstr "Arranca na hora o próximo par de obstáculos."
+
+msgid "Söktüm abi, hayırlı olsun."
+msgstr "Arranquei, chefe. Bom proveito."
+
+msgid "Yedek Anahtar"
+msgstr "Chave reserva"
+
+msgid "5 sn boyunca engellerin kapısı açılır: aralıklar %25 genişler."
+msgstr "Por 5 s as portas se abrem: os vãos ficam 25 por cento mais largos."
+
+msgid "Anahtar teslim, buyrun."
+msgstr "Chaves entregues, é tudo seu."
+
+msgid "Pil"
+msgstr "Pilha"
+
+msgid "İki yeteneğin bekleme süresini anında doldurur."
+msgstr "Recarrega na hora as duas habilidades."
+
+msgid "Şarj yüzde yüz."
+msgstr "Bateria em cem por cento."
+
+msgid "Gece Eriştesi"
+msgstr "Miojo da madrugada"
+
+msgid "Erişte"
+msgstr "Miojo"
+
+msgid "Oda Arkadaşı'nı bekleme süresine bakmadan anında çağırır."
+msgstr "Chama o Colega de quarto na hora, com ou sem recarga."
+
+msgid "Erişte kokusuna geldi."
+msgstr "Veio atrás do cheiro de miojo."
+
+msgid "Demlik Çay"
+msgstr "Bule de chá"
+
+msgid "Çay"
+msgstr "Chá"
+
+msgid "6 sn boyunca yakın kaçış mesafesi +10 px ve her yakın kaçışa +1 Kırıntı."
+msgstr "Por 6 s, o alcance do raspão é +10 px e cada raspão dá +1 Migalha."
+
+msgid "Tavşan kanı, tam kıvamında."
+msgstr "Bem forte, no ponto certo."
+
+msgid "Top"
+msgstr "Bola"
+
+msgid "Frikik'i bekleme süresine bakmadan bir kez kullanır."
+msgstr "Usa Cobrança de falta uma vez, com ou sem recarga."
+
+msgid "Ver topu bana!"
+msgstr "Passa a bola!"
+
+msgid "Balon"
+msgstr "Balão"
+
+msgid "3 sn boyunca balona tutunur: yerçekimi çok azalır, yavaşça süzülür."
+msgstr "Segura num balão por 3 s: a gravidade cai muito e você flutua devagar."
+
+msgid "Balonla uçuyorum, bakın!"
+msgstr "Olha, tô voando de balão!"
+
+msgid "Acı Biber"
+msgstr "Pimenta ardida"
+
+msgid "Biber"
+msgstr "Pimenta"
+
+msgid "4 sn kıpkırmızı olur, antenlerinden duman çıkar; zıplama gücü ×1.2 ve ilk çarptığı engeli yakıp geçer. Kontrol biraz çılgınlaşır."
+msgstr "Fica vermelhona por 4 s, saindo fumaça das antenas; força do bater de asas ×1.2 e queima o primeiro obstáculo que bater. O controle fica meio doido."
+
+msgid "Acı mı? Ben acıyı yerim!"
+msgstr "Ardida? Eu como pimenta no café da manhã!"
+
+msgid "Komşu Remzi"
+msgstr "Vizinho Remzi"
+
+msgid "Kapıcı Böcek"
+msgstr "Barata porteira"
+
+msgid "Lavabo Altı Ferit"
+msgstr "Ferit de Baixo da Pia"
+
+msgid "Bakkal Şükrü'nün Böceği"
+msgstr "A barata do quitandeiro Şükrü"
+
+msgid "Gece Vardiyası"
+msgstr "Turno da noite"
+
+msgid "Kırıntı Avcısı"
+msgstr "Caçadora de Migalhas"
+
+msgid "Kalorifer Kaçkını"
+msgstr "Fugitiva do aquecedor"
+
+msgid "Buzdolabı Arkası"
+msgstr "Atrás da geladeira"
+
+msgid "Çöp Kovası Sakini"
+msgstr "Inquilina da lixeira"
+
+msgid "Teyze'nin Kâbusu"
+msgstr "Pesadelo da tia"
+
+msgid "Acemi"
+msgstr "Novato"
+
+msgid "Mahalleli"
+msgstr "Morador"
+
+msgid "Usta"
+msgstr "Profissa"
+
+msgid "Böyle öldüm. Sen daha iyisini yapabilir misin? {link}"
+msgstr "Foi assim que eu morri. Você consegue fazer melhor? {link}"
+
+msgid "ŞAPP!"
+msgstr "PLAFT!"
+
+msgid "BUMM!"
+msgstr "BUM!"
+
+msgid "PIRT!"
+msgstr "SPLASH!"
+
+msgid "DONK!"
+msgstr "TÓIM!"
+
+msgid "FIŞŞŞ!"
+msgstr "PSSSHH!"
+
+msgid "İNTİKAM!"
+msgstr "VINGANÇA!"
+
+msgid "Gece {saat}. Mutfak sessiz…"
+msgstr "{saat} da noite. A cozinha está quieta…"
+
+msgid "Sabah {saat}. Çaydanlık fokurduyor…"
+msgstr "{saat} da manhã. A chaleira está borbulhando…"
+
+msgid "Öğlen {saat}. Kimse mutfakta yok sanıyordu…"
+msgstr "{saat}, meio-dia. Não era para ter ninguém na cozinha…"
+
+msgid "Akşam {saat}. Annem bulaşıkta…"
+msgstr "{saat} da noite. A mãe está lavando a louça…"
+
+msgid "Rekor kapıdaydı…"
+msgstr "O recorde estava logo ali…"
+
+msgid "Her şey yolunda gidiyordu…"
+msgstr "Estava tudo indo tão bem…"
+
+msgid "Bir maçta {n} kişiyi korkut"
+msgstr "Assuste {n} pessoas em uma partida"
+
+msgid "{p}/{n} kişi korkutuldu"
+msgstr "{p}/{n} pessoas assustadas"
+
+msgid "Bugün toplam {n} kişiyi korkut"
+msgstr "Assuste {n} pessoas hoje"
+
+msgid "{n} engel geç"
+msgstr "Passe por {n} obstáculos"
+
+msgid "{p}/{n} engel geçildi"
+msgstr "{p}/{n} obstáculos passados"
+
+msgid "Bir maçta {n} engel geç"
+msgstr "Passe por {n} obstáculos em uma partida"
+
+msgid "{n} yakın kaçış yap"
+msgstr "Faça {n} raspões"
+
+msgid "{p}/{n} yakın kaçış"
+msgstr "{p}/{n} raspões"
+
+msgid "Bir maçta {n} yakın kaçış yap"
+msgstr "Faça {n} raspões em uma partida"
+
+msgid "Yakın kaçışla x{n} kombo yap"
+msgstr "Faça um combo de raspões x{n}"
+
+msgid "Kombo x{p}/{n}"
+msgstr "Combo x{p}/{n}"
+
+msgid "{karakter} ile {n} kez küçül"
+msgstr "Encolha {n} vezes com {karakter}"
+
+msgid "{p}/{n} kez küçüldün"
+msgstr "Encolheu {p}/{n} vezes"
+
+msgid "{n} gizemli kutu topla"
+msgstr "Junte {n} caixas misteriosas"
+
+msgid "{p}/{n} gizemli kutu"
+msgstr "{p}/{n} caixas misteriosas"
+
+msgid "{n} kutu topla"
+msgstr "Junte {n} caixas"
+
+msgid "{p}/{n} kutu toplandı"
+msgstr "{p}/{n} caixas coletadas"
+
+msgid "Füze yağmurundan {n} kez sağ çık"
+msgstr "Sobreviva a {n} chuvas de mísseis"
+
+msgid "{p}/{n} füze yağmuru atlatıldı"
+msgstr "{p}/{n} chuvas de mísseis superadas"
+
+msgid "Seviye {n}'e ulaş"
+msgstr "Chegue ao nível {n}"
+
+msgid "Seviye {p}/{n}"
+msgstr "Nível {p}/{n}"
+
+msgid "Bir maçta {n} kez sataşma gönder"
+msgstr "Envie {n} zoeiras em uma partida"
+
+msgid "{p}/{n} sataşma"
+msgstr "{p}/{n} zoeiras"
+
+msgid "Bir arkadaşını davet et"
+msgstr "Convide um amigo"
+
+msgid "Davet gönderildi"
+msgstr "Convite enviado"
+
+msgid "Ölüm Kareni paylaş"
+msgstr "Compartilhe sua Carta nocaute"
+
+msgid "Ölüm Karesi paylaşıldı"
+msgstr "Carta nocaute compartilhada"
+
+msgid "{n} maç oyna"
+msgstr "Jogue {n} partidas"
+
+msgid "{p}/{n} maç oynandı"
+msgstr "{p}/{n} partidas jogadas"
+
+msgid "{n} çok oyunculu maç oyna"
+msgstr "Jogue {n} partidas multijogador"
+
+msgid "{p}/{n} çok oyunculu maç"
+msgstr "{p}/{n} partidas multijogador"
+
+msgid "Çok oyunculu {n} maç kazan"
+msgstr "Vença {n} partidas multijogador"
+
+msgid "{p}/{n} galibiyet"
+msgstr "{p}/{n} vitórias"
+
+msgid "Yeteneğini {n} kez kullan"
+msgstr "Use sua habilidade {n} vezes"
+
+msgid "{p}/{n} yetenek"
+msgstr "{p}/{n} habilidades"
+
+msgid "{karakter} ile {n} maç oyna"
+msgstr "Jogue {n} partidas com {karakter}"
+
+msgid "{p}/{n} maç"
+msgstr "{p}/{n} partidas"
+
+msgid "Bir maçta {n} saniye hayatta kal"
+msgstr "Sobreviva {n} segundos em uma partida"
+
+msgid "{p}/{n} saniye"
+msgstr "{p}/{n} segundos"
+
+msgid "{n} güçlendirme kullan"
+msgstr "Use {n} poderes"
+
+msgid "{p}/{n} güçlendirme"
+msgstr "{p}/{n} poderes"
+
+msgid "İmza ödülünü {n} kez kullan"
+msgstr "Use seu prêmio exclusivo {n} vezes"
+
+msgid "{p}/{n} imza ödülü"
+msgstr "{p}/{n} prêmios exclusivos"
+
+msgid "Günün Mutfağı'nda {n} kez uç"
+msgstr "Voe {n} vezes na Cozinha do dia"
+
+msgid "{p}/{n} Günün Mutfağı"
+msgstr "{p}/{n} Cozinha do dia"
+
+msgid "Aynı Parkur'da {n} deneme yap"
+msgstr "Faça {n} tentativas no Mesmo percurso"
+
+msgid "{p}/{n} Aynı Parkur"
+msgstr "{p}/{n} Mesmo percurso"
+
+msgid "{n} kez rövanş iste"
+msgstr "Peça revanche {n} vezes"
+
+msgid "{p}/{n} rövanş"
+msgstr "{p}/{n} revanches"
+
+msgid "Maçta {n} kez laf at"
+msgstr "Solte {n} provocações nas partidas"
+
+msgid "{p}/{n} laf"
+msgstr "{p}/{n} provocações"
+
+msgid "Elendikten sonra {n} hayalet terlik fırlat"
+msgstr "Jogue {n} chinelos fantasmas depois de eliminado"
+
+msgid "{p}/{n} hayalet terlik"
+msgstr "{p}/{n} chinelos fantasmas"
+
+msgid "Annem Geldi olayında {n} kez yakalanma"
+msgstr "Não seja pego {n} vezes no A mãe chegou"
+
+msgid "{p}/{n} kez sıvıştın"
+msgstr "Escapou de fininho {p}/{n} vezes"
+
+msgid "Olası içerik: 100, 150 ya da 200 Kırıntı veya 1 kostüm parçası"
+msgstr "Conteúdo possível: 100, 150 ou 200 Migalhas, ou 1 peça de fantasia"
+
+msgid "Terlikli Anne"
+msgstr "Mãe do chinelo"
+
+msgid "Terliği fırlatmadan önce üç kez uyarır. Üçüncüde nişan alır."
+msgstr "Avisa três vezes antes de jogar. No três, ela mira."
+
+msgid "Gel buraya!"
+msgstr "Vem cá!"
+
+msgid "Terlik nerede?!"
+msgstr "Cadê meu chinelo?!"
+
+msgid "Üç diyorum, üç!"
+msgstr "Vou contar até três!"
+
+msgid "Sandalyedeki Amca"
+msgstr "Tio da cadeira"
+
+msgid "Kırk yıldır bu sandalyede. Böcek görünce ilk kez kalktı."
+msgstr "Quarenta anos nesta cadeira. Uma barata finalmente o fez levantar."
+
+msgid "Hanıım!"
+msgstr "Amooor!"
+
+msgid "Gözlüğüm nerede?!"
+msgstr "Cadê meus óculos?!"
+
+msgid "Ayy belim!"
+msgstr "Ai, minhas costas!"
+
+msgid "Çığlıkçı Teyze"
+msgstr "Tia gritona"
+
+msgid "Sesi üç apartman öteden duyulur."
+msgstr "Dá para ouvir a três prédios de distância."
+
+msgid "AAAAAAA!"
+msgstr "AAAAAAA!"
+
+msgid "Kurtarın beni!"
+msgstr "Socorro!"
+
+msgid "Komşulaaar!"
+msgstr "Vizinhooos!"
+
+msgid "Kapıcı Efendi"
+msgstr "Seu Porteiro"
+
+msgid "Ekmekleri bırakır, böceği kovalar."
+msgstr "Larga o pão e corre atrás da barata."
+
+msgid "Ekmekler düştü!"
+msgstr "O pão caiu!"
+
+msgid "Yönetime söylicem!"
+msgstr "Vou contar pro síndico!"
+
+msgid "Hop hop hop!"
+msgstr "Opa, opa, opa!"
+
+msgid "Misafir Teyze"
+msgstr "Tia visita"
+
+msgid "Tam kek yerken gördü. Kek de uçtu."
+msgstr "Viu bem na hora do bolo. O bolo voou junto."
+
+msgid "Kekim!"
+msgstr "Meu bolo!"
+
+msgid "Bu evde böcek mi var?!"
+msgstr "Tem barata nesta casa?!"
+
+msgid "Hemen kalkalım!"
+msgstr "Vamos embora agora!"
+
+msgid "Ev Arkadaşı"
+msgstr "Colega de quarto"
+
+msgid "Bulaşığı o yıkamadı, böcek de oradan geldi."
+msgstr "Não lavou a louça. A barata veio de lá."
+
+msgid "Bulaşık senindi!"
+msgstr "Era sua vez de lavar a louça!"
+
+msgid "Ev sahibine yazma!"
+msgstr "Não manda mensagem pro dono!"
+
+msgid "Kanka kaç!"
+msgstr "Corre, parça!"
+
+msgid "Kapıdaki Kurye"
+msgstr "Entregador na porta"
+
+msgid "Siparişi bıraktı, koşarak kaçtı."
+msgstr "Largou o pedido e saiu correndo."
+
+msgid "Afiyet olsun!"
+msgstr "Bom apetite!"
+
+msgid "Puan verin ama!"
+msgstr "Não esquece de me avaliar!"
+
+msgid "Ben kaçtım!"
+msgstr "Tô fora!"
+
+msgid "Apartman Yöneticisi"
+msgstr "Síndico"
+
+msgid "Aidatı ödemeyen böceklere karşı."
+msgstr "Contra baratas que não pagam o condomínio."
+
+msgid "Aidat!"
+msgstr "O condomínio!"
+
+msgid "Toplantı var!"
+msgstr "Tem reunião!"
+
+msgid "Karar defterine yaz!"
+msgstr "Coloca na ata!"
+
+msgid "Bakkal Amca"
+msgstr "Tio da venda"
+
+msgid "Veresiye defterine böceği de yazdı."
+msgstr "Anotou a barata na caderneta de fiado."
+
+msgid "Veresiye yok!"
+msgstr "Fiado acabou!"
+
+msgid "Defter nerede?!"
+msgstr "Cadê minha caderneta?!"
+
+msgid "Kapatıyoruz!"
+msgstr "Estamos fechando!"
+
+msgid "Kayınvalide"
+msgstr "Sogra"
+
+msgid "Böceği görünce gelinine baktı."
+msgstr "Viu a barata e olhou para a nora."
+
+msgid "Gelin hanım!"
+msgstr "Ô, nora!"
+
+msgid "Bizim evde olmazdı!"
+msgstr "Na minha casa isso não acontecia!"
+
+msgid "Tövbe tövbe!"
+msgstr "Deus me livre!"
+
+msgid "Belediye Görevlisi"
+msgstr "Agente da dedetização"
+
+msgid "Elinde ilaç, gözünde intikam."
+msgstr "Inseticida na mão, vingança no olhar."
+
+msgid "İlaçlıyoruz!"
+msgstr "Dedetizando!"
+
+msgid "Kaçamazsın!"
+msgstr "Você não escapa!"
+
+msgid "Maskemi takayım!"
+msgstr "Deixa eu pôr a máscara!"
+
+msgid "Mahalle Muhtarı"
+msgstr "Chefe do bairro"
+
+msgid "Mahalleyi böcekten temizleme sözü verdi. Seçim yakın."
+msgstr "Prometeu um bairro sem baratas. A eleição está chegando."
+
+msgid "Oylarınızı bekliyorum!"
+msgstr "Conto com o voto de vocês!"
+
+msgid "Muhtarlığa gel!"
+msgstr "Passa no meu escritório!"
+
+msgid "Söz verdim!"
+msgstr "Eu prometi!"
+
+msgid "Bronz"
+msgstr "Bronze"
+
+msgid "Gümüş"
+msgstr "Prata"
+
+msgid "Altın"
+msgstr "Ouro"
+
+msgid "Mahallenin Kâbusu"
+msgstr "Pesadelo do bairro"
+
+msgid "Seviye {n}{ek} ortaya çıkar"
+msgstr "Aparece no nível {n}"
+
+msgid "Annem Geldi!"
+msgstr "A mãe chegou!"
+
+msgid "Anahtar sesi gelince küçül! Işık yanınca büyüksen yakalanırsın."
+msgstr "Encolha quando ouvir as chaves! Se estiver grande quando a luz acender, você é pego."
+
+msgid "Anahtar sesi gelince küçül; ışık yandığında büyüksen 1 sn donarsın."
+msgstr "Encolha quando ouvir as chaves; se estiver grande quando a luz acender, você congela por 1 s."
+
+msgid "Belediye İlaçlıyor!"
+msgstr "Dia de dedetização!"
+
+msgid "Sis duvarlarındaki delikten geç! Ok, deliğin yerini gösterir."
+msgstr "Passe pelo buraco nas paredes de névoa! A seta mostra onde ele está."
+
+msgid "Seviye 5'te ve her 3 seviyede sis duvarları gelir; oka bak, delikten geç, +40 Kırıntı kap."
+msgstr "No nível 5 e a cada 3 níveis vêm paredes de névoa; siga a seta, passe pelo buraco e pegue +40 Migalhas."
+
+msgid "Elektrik Kesildi!"
+msgstr "Acabou a luz!"
+
+msgid "Her yer karanlık! Engel konturlarına bak; aralıklar biraz geniş."
+msgstr "Breu total! Olhe os contornos dos obstáculos; os vãos estão um pouco mais largos."
+
+msgid "6 sn zifiri karanlık olur; yalnızca gözler ve engel konturları görünür, aralıklar genişler."
+msgstr "6 s de breu total; só aparecem olhos e contornos dos obstáculos, e os vãos ficam mais largos."
+
+msgid "Misafir Var!"
+msgstr "Visita chegando!"
+
+msgid "Misafir önünde rezil olma! Korkutma puanı iki katı, kutular sık."
+msgstr "Não faça a gente passar vergonha na frente da visita! Pontos de susto em dobro, mais caixas."
+
+msgid "8 sn boyunca korkutma puanı iki katı olur ve kutular daha sık çıkar."
+msgstr "Por 8 s os pontos de susto dobram e aparecem mais caixas."
+
+msgid " …hem de misafirin önünde!"
+msgstr " …bem na frente da visita!"
+
+msgid "Laf atma"
+msgstr "Provocação"
+
+msgid "Sataşma"
+msgstr "Zoeira"
+
+msgid "Zafer"
+msgstr "Vitória"
+
+msgid "Laf menüsünde 8. seçenek olur."
+msgstr "Vira a 8ª opção no menu de provocações."
+
+msgid "Sataşınca \"Özür dilerim pıttığım\" yerine çalar."
+msgstr "Toca no lugar de \"Desculpa, minha baratinha amassada\" quando você zoa alguém."
+
+msgid "Maçı kazanınca çalar."
+msgstr "Toca quando você vence uma partida."
+
+msgid "Rahatsız edici ses"
+msgstr "Áudio perturbador"
+
+msgid "Küfür / hakaret"
+msgstr "Palavrões / ofensas"
+
+msgid "Uygunsuz isim"
+msgstr "Nome impróprio"
+
+msgid "Diğer"
+msgstr "Outro"
+
+msgid "Benim Lafım (sesli)"
+msgstr "Minha fala (voz)"
+
+msgid "(sesli laf)"
+msgstr "(fala de voz)"
+
+msgid "Bu odada sesli sohbet var. Katılmak ister misin? (En iyi deneyim için kulaklık tak.)"
+msgstr "Esta sala tem chat de voz. Quer entrar? (Com fone fica melhor.)"
+
+msgid "Hoparlörden oynarken yankı olabilir; kulaklık en iyisi."
+msgstr "Jogar no alto-falante pode dar eco; fone é o melhor."
+
+msgid "Uçan Hamam Böceği'nde arkadaş olalım! Kimliğim: {kimlik} {link}"
+msgstr "Vamos ser amigos no Barata Voadora! Minha ID: {kimlik} {link}"
+
+msgid "Çevrimdışı"
+msgstr "Offline"
+
+msgid "Son görülme: az önce"
+msgstr "Visto por último: agora há pouco"
+
+msgid "Son görülme: %d dk önce"
+msgstr "Visto por último: há %d min"
+
+msgid "Son görülme: %d saat önce"
+msgstr "Visto por último: há %d h"
+
+msgid "Son görülme: %d gün önce"
+msgstr "Visto por último: há %d d"
+
+msgid "Kodla açık"
+msgstr "Aberta com código"
+
+msgid "Sadece arkadaşlarım"
+msgstr "Só amigos"
+
+msgid "Sadece davetliler"
+msgstr "Só convidados"
+
+msgid "Oda kodunu bilen herkes girebilir."
+msgstr "Qualquer um com o código da sala pode entrar."
+
+msgid "Oda sahibinin arkadaşları ve davet edilenler girebilir."
+msgstr "Amigos do anfitrião e convidados podem entrar."
+
+msgid "Yalnızca oda sahibinin davet ettiği kişiler girebilir."
+msgstr "Só quem o anfitrião convidar pode entrar."
+
+msgid "Taciz"
+msgstr "Assédio"
+
+msgid "Hile"
+msgstr "Trapaça"
+
+msgid "Arkadaşlarınla son böcek sen ol!"
+msgstr "Seja a última barata voando com seus amigos!"
+
+msgid "Annem Geldi! Küçül ve saklan"
+msgstr "A mãe chegou! Encolha e se esconda"
+
+msgid "13 komik böcek, hepsinin yeteneği farklı"
+msgstr "13 baratas engraçadas, cada uma com sua habilidade"
+
+msgid "Sinirlen, paylaş, rövanş iste"
+msgstr "Fique bravo, compartilhe, peça revanche"
+
+msgid "Sesli sohbetle mahalle toplantısı"
+msgstr "Reunião do bairro com chat de voz"
+
+msgid "Her gün yeni görevler"
+msgstr "Missões novas todo dia"
+
+msgid "Klasik Böcek"
+msgstr "Barata clássica"
+
+msgid "Mutfağın eskisi"
+msgstr "Veterana da cozinha"
+
+msgid "Pasif: Çevik Kanatlar (Hitbox %20 küçük)"
+msgstr "Passiva: Asas ágeis (hitbox 20 por cento menor)"
+
+msgid "Ani Fren"
+msgstr "Freada brusca"
+
+msgid "Düşüşü durdurur, 0.5 sn havada asılı kalır."
+msgstr "Para a queda e fica 0.5 s parada no ar."
+
+msgid "Kaç, kaç, kaç!"
+msgstr "Corre, corre, corre!"
+
+msgid "Ben bu mutfağın eskisiyim, çömez!"
+msgstr "Eu sou a mais antiga desta cozinha, novata!"
+
+msgid "Efendim?"
+msgstr "Oi?"
+
+msgid "Ben buranın eskisiyim lan."
+msgstr "Aqui a veterana sou eu, parça."
+
+msgid "Işığı kapat, utanıyorum."
+msgstr "Apaga a luz, tô com vergonha."
+
+msgid "Dürtme beni, hıyar!"
+msgstr "Para de me cutucar, seu pepino!"
+
+msgid "Tamam, ben kaçtım!"
+msgstr "Tá, tô fora!"
+
+msgid "Çevik Kanatlar"
+msgstr "Asas ágeis"
+
+msgid "PASİF"
+msgstr "PASSIVA"
+
+msgid "Hitbox %20 küçük, kanat çırpması biraz daha keskin."
+msgstr "Hitbox 20 por cento menor e um bater de asas um pouco mais rápido."
+
+msgid "AKTİF"
+msgstr "ATIVA"
+
+msgid "Düşüşü anında durdurur, 0.5 sn havada asılı kalır."
+msgstr "Para a queda na hora e fica 0.5 s parada no ar."
+
+msgid "Kanat Toplama"
+msgstr "Asas recolhidas"
+
+msgid "KÜÇÜLME"
+msgstr "ENCOLHER"
+
+msgid "Hafif (%70 boyut) ama sık kullanılabilen küçülme."
+msgstr "Um encolhimento leve (70 por cento do tamanho) que dá para usar sempre."
+
+msgid "Kendimi topluyorum."
+msgstr "Tô me recompondo."
+
+msgid "Kaybettin lan g.t!!!"
+msgstr "Perdeu, seu pateta!!!"
+
+msgid "Ulan @#% yine mi terlik?!"
+msgstr "Que @#%, chinelo de novo?!"
+
+msgid "Böcek gibi ezildin lan!"
+msgstr "Esmagado feito barata, mano!"
+
+msgid "Ah be #@%& gitti maç!"
+msgstr "Ah #@%&, lá se foi a partida!"
+
+msgid "Gahpe oğlu gahpe!"
+msgstr "Safado, filho de safado!"
+
+msgid "Aaaa duktur yok mu duktur!"
+msgstr "Aaah, não tem um médico, um MÉDICO?!"
+
+msgid "Kim tutar beni!"
+msgstr "Ninguém me segura!"
+
+msgid "Mutfağın kralı benim!"
+msgstr "Eu sou o rei da cozinha!"
+
+msgid "Makara abi bunlar!"
+msgstr "Esses caras são uma piada, mano!"
+
+msgid "Makarayız abiiii!"
+msgstr "A gente só tá zoando, manooo!"
+
+msgid "Diva Böcek"
+msgstr "Barata diva"
+
+msgid "Gözlüklü, süslü, alıngan"
+msgstr "Óculos, glamour e melindrosa"
+
+msgid "Pasif: Işıltı (Karanlıkta %50 geniş ışık)"
+msgstr "Passiva: Brilho (luz 50 por cento maior no escuro)"
+
+msgid "Ayy Terlik Geliyor!"
+msgstr "Ai, lá vem o chinelo!"
+
+msgid "2.5 sn pembe kalkan; çarptığı engeli parçalar."
+msgstr "Escudo rosa por 2.5 s; destrói qualquer obstáculo em que bater."
+
+msgid "Ayyy terlik geliyor!"
+msgstr "Aiii, lá vem o chinelo!"
+
+msgid "Ayy ne bakıyorsun, hıyar?!"
+msgstr "Aff, tá olhando o quê, seu pepino?!"
+
+msgid "Aaaay dokunmaaa, ojem yeni!"
+msgstr "Aaai, não encosta, minha unha tá feita!"
+
+msgid "Fotoğrafım çekilecekse... önce haber verin canım."
+msgstr "Se for ter foto... me avisem antes, querido."
+
+msgid "Iııyyy... Bu mutfak bana çok küçük!"
+msgstr "Eca... essa cozinha é pequena demais pra mim!"
+
+msgid "Ben divayım aşkım!"
+msgstr "Eu sou uma diva, amor!"
+
+msgid "Dürtme beni ayol, terbiyesiz!"
+msgstr "Não me cutuca, seu mal-educado!"
+
+msgid "Işıltı"
+msgstr "Brilho"
+
+msgid "Füze evresinde ışığı %50 geniş; uyarı çizgilerini 0.2 sn erken görür."
+msgstr "Luz 50 por cento maior nas chuvas de mísseis; vê as linhas de aviso 0.2 s antes."
+
+msgid "2.5 sn pembe kalkan; çarptığı terlik, füze ve engeli parçalar."
+msgstr "Escudo rosa por 2.5 s; destrói qualquer chinelo, míssil ou obstáculo em que bater."
+
+msgid "Kendimi Küçük Hissettim"
+msgstr "Me sinto tão pequena"
+
+msgid "%60 boyuta küçülür, küçükken düşüş hızı %20 yavaşlar."
+msgstr "Encolhe para 60 por cento e cai 20 por cento mais devagar enquanto está pequena."
+
+msgid "Kimse beni anlamıyor..."
+msgstr "Ninguém me entende..."
+
+msgid "Gözlüğüm kırıldı @#%!"
+msgstr "Meus óculos quebraram, @#%!"
+
+msgid "Bu ne biçim terlik be ★★★!"
+msgstr "Que chinelo é esse, ★★★!"
+
+msgid "Makyajım aktı lan!"
+msgstr "Minha maquiagem tá escorrendo, aff!"
+
+msgid "Terlik mi? Hı hı, kesin!"
+msgstr "Um chinelo? Ahã, com certeza!"
+
+msgid "Sahne benim canım!"
+msgstr "O palco é meu, querido!"
+
+msgid "Duktur Böcek"
+msgstr "Doutor Barata"
+
+msgid "Önlüklü, reçeteli"
+msgstr "Jaleco e receituário"
+
+msgid "Pasif: Bağışıklık Sistemi (Sataşmalar %40 kısa)"
+msgstr "Passiva: Sistema imune (zoeiras 40 por cento mais curtas)"
+
+msgid "Serum Takviyesi"
+msgstr "Soro na veia"
+
+msgid "4 sn boyunca kontrollü süzülme (yerçekimi ×0.55)."
+msgstr "Planagem controlada por 4 s (gravidade ×0.55)."
+
+msgid "Serumu taktım, rahatım."
+msgstr "Soro na veia, tô tranquilo."
+
+msgid "Reçeteni yazdım bile, dangalak."
+msgstr "Já escrevi sua receita, seu tonto."
+
+msgid "Ağzını aç, aaaa de."
+msgstr "Abre a boca, fala aaah."
+
+msgid "Bu kırıntı çok yağlı."
+msgstr "Essa migalha é gordurosa demais."
+
+msgid "Randevun var mıydı?"
+msgstr "Você tinha consulta marcada?"
+
+msgid "Dürtme, hastayım lan!"
+msgstr "Não me cutuca, tô doente, mano!"
+
+msgid "Bağışıklık Sistemi"
+msgstr "Sistema imune"
+
+msgid "Rakiplerden gelen sataşmaların süresi %40 kısa sürer."
+msgstr "As zoeiras dos rivais duram 40 por cento menos."
+
+msgid "4 sn boyunca yerçekimi ×0.55 ve maksimum düşüş hızı ×0.6."
+msgstr "Por 4 s, gravidade ×0.55 e velocidade máx. de queda ×0.6."
+
+msgid "Duktur Müdahalesi"
+msgstr "Ordens médicas"
+
+msgid "%50 boyuta (en güçlü küçülme) iner, yerçekimi ×0.7."
+msgstr "Encolhe para 50 por cento (o encolhimento mais forte), gravidade ×0.7."
+
+msgid "Duktur müdahalesi!"
+msgstr "Ordens médicas!"
+
+msgid "Reçeteyi yanlış yazdık @#%!"
+msgstr "Receita errada, @#%!"
+
+msgid "Yandık anam, müdahale yetmedi!"
+msgstr "Ferrou, o tratamento não funcionou!"
+
+msgid "Bu nasıl refleks lan?!"
+msgstr "Que reflexo é esse, mano?!"
+
+msgid "Tıbben kanıtlandı!"
+msgstr "Comprovado pela medicina!"
+
+msgid "Hepinizi yedim lan!"
+msgstr "Comi todo mundo no café da manhã!"
+
+msgid "Halay Başı Böcek"
+msgstr "Barata puxadora da dança"
+
+msgid "Mendil elde, omuz omuza"
+msgstr "Lenço na mão, ombro a ombro"
+
+msgid "Pasif: Davul Zurna (5 Yakın Kaçışta -2 sn CD)"
+msgstr "Passiva: Tambor e flauta (-2 s de recarga a cada 5 raspões)"
+
+msgid "Mendil Sallama"
+msgstr "Balançar o lenço"
+
+msgid "2 sn hayalet fazı; engellerden geçer + konfeti."
+msgstr "Modo fantasma por 2 s; atravessa obstáculos + confete."
+
+msgid "Hadi bakalım halaya!"
+msgstr "Bora, todo mundo dançar!"
+
+msgid "Halaya gel lan, halaya!"
+msgstr "Entra na roda, parça, vem!"
+
+msgid "Hadi kalk, halaya!"
+msgstr "Levanta, vem dançar!"
+
+msgid "Mendil nerde mendil?!"
+msgstr "Cadê meu lenço, meu lenço?!"
+
+msgid "Davulcu nerde kaldı lan?!"
+msgstr "Cadê o tocador, caramba?!"
+
+msgid "Dürtme, sırayı bozma eşşek!"
+msgstr "Não cutuca, não quebra a roda, seu jumento!"
+
+msgid "Davul Zurna"
+msgstr "Tambor e flauta"
+
+msgid "Her 5 Yakın Kaçışta iki aktif yeteneğinin beklemesi 2 sn kısalır."
+msgstr "A cada 5 raspões, a recarga das duas habilidades ativas cai 2 s."
+
+msgid "2 sn hayalet fazı; rakiplerin ekran kenarlarında konfeti uçar."
+msgstr "Modo fantasma por 2 s; confete voa nas bordas da tela dos rivais."
+
+msgid "Omuz Omuza"
+msgstr "Ombro a ombro"
+
+msgid "%65 boyuta küçülür, halay adımıyla sağa sola sallanır."
+msgstr "Encolhe para 65 por cento e balança de um lado pro outro no passo da dança."
+
+msgid "Sıkışın biraz, sıkışın!"
+msgstr "Chega mais, gente, chega mais!"
+
+msgid "Mendil düştü @#%!"
+msgstr "Derrubei o lenço, @#%!"
+
+msgid "Annem bunu duymasın… kaybettin!"
+msgstr "Não deixa minha mãe ouvir… você perdeu!"
+
+msgid "Halay bozuldu lan!"
+msgstr "A roda desandou, mano!"
+
+msgid "Çek halayı!"
+msgstr "Segue a dança!"
+
+msgid "Plaza Böceği"
+msgstr "Barata de escritório"
+
+msgid "Gömlek, kravat, yaka kartı"
+msgstr "Camisa, gravata, crachá"
+
+msgid "Pasif: Excel Gözü (Mıknatıs menzili +%30)"
+msgstr "Passiva: Olho de Excel (+30 por cento de alcance do ímã)"
+
+msgid "Hücreyi Genişlet"
+msgstr "Ampliar a célula"
+
+msgid "Önündeki ilk engelin aralığını %30 açar."
+msgstr "Alarga em 30 por cento o vão do próximo obstáculo."
+
+msgid "Bunu Excel'e sığdırırız."
+msgstr "A gente encaixa isso numa planilha."
+
+msgid "Toplantıya yetişmem lazım, çekil hıyar."
+msgstr "Tenho reunião, sai da frente, seu pepino."
+
+msgid "Toplantıdayım, sonra dönerim."
+msgstr "Tô em reunião, te retorno depois."
+
+msgid "Bunu mail atar mısın?"
+msgstr "Manda isso por e-mail?"
+
+msgid "Cuma'ya yetiştiririz."
+msgstr "Até sexta a gente entrega."
+
+msgid "Mesai saatindeyim, salak!"
+msgstr "Tô no expediente, seu bobo!"
+
+msgid "Excel Gözü"
+msgstr "Olho de Excel"
+
+msgid "Güçlendirmeleri daha uzaktan çeker (Mıknatıs +%30)."
+msgstr "Puxa poderes de mais longe (ímã +30 por cento)."
+
+msgid "Önündeki ilk engel çiftinin aralığını yerelde %30 genişletir."
+msgstr "Alarga localmente em 30 por cento o vão do próximo par de obstáculos."
+
+msgid "Kompakt Mod"
+msgstr "Modo compacto"
+
+msgid "%65 boyuta küçülür."
+msgstr "Encolhe para 65 por cento."
+
+msgid "Toplantıya sığarım."
+msgstr "Eu caibo na reunião."
+
+msgid "Deadline kaçtı!"
+msgstr "Perdi o prazo!"
+
+msgid "Sunum harikaydı!"
+msgstr "Apresentação incrível!"
+
+msgid "Sanayi Ustası"
+msgstr "Mestre mecânico"
+
+msgid "Baret, yelek, usta eli"
+msgstr "Capacete, colete, mãos de ouro"
+
+msgid "Pasif: Usta Eli (2 Yedek Bacak taşır)"
+msgstr "Passiva: Mãos de ouro (carrega 2 Pernas reserva)"
+
+msgid "Motor İnecek"
+msgstr "O motor tem que sair"
+
+msgid "Önündeki ilk engeli anahtarla söker."
+msgstr "Arranca o próximo obstáculo com a chave."
+
+msgid "Abi motor inecek."
+msgstr "Mano, o motor tem que sair."
+
+msgid "Bu orijinal parça değil, dangalak."
+msgstr "Essa peça não é original, seu tonto."
+
+msgid "Bir kahve koy, bakarız."
+msgstr "Passa um café que a gente dá uma olhada."
+
+msgid "Bu orijinal parça değil."
+msgstr "Essa peça não é original."
+
+msgid "Çırak mısın lan sen?"
+msgstr "Você é o aprendiz, é?"
+
+msgid "Usta Eli"
+msgstr "Mãos de ouro"
+
+msgid "Yedek Bacak sigortasından 2 tane taşıyabilir."
+msgstr "Pode carregar 2 seguros de Perna reserva."
+
+msgid "Önündeki ilk engeli İngiliz anahtarıyla söker."
+msgstr "Arranca o próximo obstáculo com a chave inglesa."
+
+msgid "Kaportanın Altı"
+msgstr "Debaixo do capô"
+
+msgid "%60 boyuta küçülür."
+msgstr "Encolhe para 60 por cento."
+
+msgid "Altına bi bakayım."
+msgstr "Deixa eu dar uma olhada por baixo."
+
+msgid "Conta yaktık!"
+msgstr "Queimou a junta do cabeçote!"
+
+msgid "Sıfır hata!"
+msgstr "Zero erro!"
+
+msgid "Emlakçı Böcek"
+msgstr "Barata corretora"
+
+msgid "Takım elbise, anahtar demeti"
+msgstr "Terno e um molho de chaves"
+
+msgid "Pasif: Komisyon (+%20 Kırıntı)"
+msgstr "Passiva: Comissão (+20 por cento de Migalhas)"
+
+msgid "Daireyi Gezdir"
+msgstr "Visita ao imóvel"
+
+msgid "En yakın aralığın ortasına ışınlanır."
+msgstr "Se teletransporta para o meio do vão mais próximo."
+
+msgid "Bakın burası güney cephe."
+msgstr "E aqui é face sul."
+
+msgid "Depozito iki kira, beğenmeyen siktirsin gitsin."
+msgstr "Caução de dois aluguéis, quem não gostar, rua."
+
+msgid "Depozito iki kira."
+msgstr "Caução de dois aluguéis."
+
+msgid "Metroya yürüme mesafesi."
+msgstr "Pertinho do metrô."
+
+msgid "Lavabo altı, ferah daire."
+msgstr "Embaixo da pia, bem espaçoso."
+
+msgid "Komisyonsuz olmaz, hıyar!"
+msgstr "Sem comissão não tem negócio, seu pepino!"
+
+msgid "Komisyon"
+msgstr "Comissão"
+
+msgid "Maç sonu Kırıntı kazancı +%20 artar."
+msgstr "+20 por cento de Migalhas no fim de cada partida."
+
+msgid "En yakın gap'in ortasına 0.3 sn ışınlanma efektiyle geçer."
+msgstr "Se teletransporta para o meio do vão mais próximo com um efeito de 0.3 s."
+
+msgid "Stüdyo Daire"
+msgstr "Quitinete"
+
+msgid "%55 boyuta küçülür."
+msgstr "Encolhe para 55 por cento."
+
+msgid "1+0'a da sığarım."
+msgstr "Eu caibo até numa quitinete."
+
+msgid "Kira arttı!"
+msgstr "O aluguel subiu!"
+
+msgid "Satıldı!"
+msgstr "Vendido!"
+
+msgid "Siber Böcek"
+msgstr "Ciberbarata"
+
+msgid "Sırt pili, LED antenler"
+msgstr "Bateria nas costas, antenas de LED"
+
+msgid "Pasif: Pil Tasarrufu (%15 kısa bekleme)"
+msgstr "Passiva: Economia de bateria (recargas 15 por cento mais curtas)"
+
+msgid "Uzaktan Kumanda"
+msgstr "Controle remoto"
+
+msgid "3 sn yumuşak süzülme modu."
+msgstr "Modo de planagem suave por 3 s."
+
+msgid "Bağlantı kuruldu."
+msgstr "Conexão estabelecida."
+
+msgid "Kullanıcı tespit edildi. Seviye: dangalak."
+msgstr "Usuário detectado. Nível: tonto."
+
+msgid "Sistem başlatıldı."
+msgstr "Sistema iniciado."
+
+msgid "Şarjım yüzde on beş."
+msgstr "Bateria em quinze por cento."
+
+msgid "Güncelleme var, yükleyeyim mi?"
+msgstr "Atualização disponível, instalo agora?"
+
+msgid "Hata kodu dört yüz dört! Dürtme lan!"
+msgstr "Código de erro quatro-zero-quatro! Para de me cutucar!"
+
+msgid "Pil Tasarrufu"
+msgstr "Economia de bateria"
+
+msgid "Tüm bekleme süreleri %15 kısa sürer."
+msgstr "Todas as recargas são 15 por cento mais curtas."
+
+msgid "3 sn boyunca kontrollü yumuşak süzülme sağlar."
+msgstr "Planagem suave e controlada por 3 s."
+
+msgid "Mikro Mod"
+msgstr "Modo micro"
+
+msgid "%50 boyuta küçülür."
+msgstr "Encolhe para 50 por cento."
+
+msgid "Boyut optimize edildi."
+msgstr "Tamanho otimizado."
+
+msgid "Mavi ekran!"
+msgstr "Tela azul!"
+
+msgid "%100 verimlilik!"
+msgstr "Cem por cento de eficiência!"
+
+msgid "Yurt Böceği"
+msgstr "Barata de república"
+
+msgid "Pijama, kulaklık"
+msgstr "Pijama e fone"
+
+msgid "Pasif: Alıştık (Sprey/Çorap işlemez)"
+msgstr "Passiva: Já acostumei (imune a Spray/Meia)"
+
+msgid "Oda Arkadaşı"
+msgstr "Colega de quarto"
+
+msgid "4 sn kalkan; ilk çarpışmayı üstlenir."
+msgstr "Escudo por 4 s; segura o primeiro impacto por você."
+
+msgid "Kanka sen al bunu."
+msgstr "Parça, essa é com você."
+
+msgid "Yoklamaya beni de yaz, hıyar."
+msgstr "Assina a chamada por mim, seu pepino."
+
+msgid "Yemekhane açık mı?"
+msgstr "O bandejão tá aberto?"
+
+msgid "Oda arkadaşım yine yok."
+msgstr "Meu colega de quarto sumiu de novo."
+
+msgid "Yoklamaya beni de yaz."
+msgstr "Assina a chamada por mim."
+
+msgid "Etüt saatindeyim lan!"
+msgstr "É hora de estudo, mano!"
+
+msgid "Alıştık"
+msgstr "Já acostumei"
+
+msgid "Böcek ilacı bulutu ve Kirli Çorap ona etki etmez."
+msgstr "Nuvens de inseticida e Meias sujas não fazem efeito nele."
+
+msgid "4 sn yanında minik böcek uçar; ilk ölümcül çarpışmayı üstlenir."
+msgstr "Uma baratinha voa do seu lado por 4 s e segura o primeiro impacto fatal."
+
+msgid "Ranzaya Saklan"
+msgstr "Esconde no beliche"
+
+msgid "Yoklama mı var?"
+msgstr "Vai ter chamada?"
+
+msgid "Yemekhane kapanmış!"
+msgstr "O bandejão fechou!"
+
+msgid "İzin kağıdı onaylandı!"
+msgstr "Autorização de saída aprovada!"
+
+msgid "Kahvehane Dayısı"
+msgstr "Tio da casa de chá"
+
+msgid "Atlet, bıyık, telefon elde"
+msgstr "Regata, bigode, celular na mão"
+
+msgid "Pasif: Tecrübe (+6 px yakın kaçış)"
+msgstr "Passiva: Experiência (+6 px de raspão)"
+
+msgid "Çay Molası"
+msgstr "Pausa pro chá"
+
+msgid "2 sn olduğu yükseklikte sabit süzülür."
+msgstr "Flutua na mesma altura por 2 s."
+
+msgid "Bi çay söyle evladım."
+msgstr "Pede um chá pra mim, filho."
+
+msgid "Okey dördüncüsü lazım, gel lan buraya."
+msgstr "Falta um quarto pro jogo, vem cá."
+
+msgid "Bir çay söyle evladım."
+msgstr "Pede um chá pra mim, filho."
+
+msgid "Bizim zamanımızda terlik yoktu."
+msgstr "No meu tempo não tinha chinelo."
+
+msgid "Okey dördüncüsü lazım."
+msgstr "Falta um quarto pro jogo."
+
+msgid "Saygısızlık etme yeğen, eşşoğlueşek!"
+msgstr "Mais respeito, sobrinho, seu jumento!"
+
+msgid "Tecrübe"
+msgstr "Experiência"
+
+msgid "Yakın kaçış mesafesi +6 px geniş sayılır."
+msgstr "O alcance do raspão conta 6 px a mais."
+
+msgid "2 sn boyunca olduğu yükseklikte sabit süzülür."
+msgstr "Flutua por 2 s na mesma altura."
+
+msgid "Tabureye Sığ"
+msgstr "Cabe no banquinho"
+
+msgid "Yer var, yer var."
+msgstr "Tem lugar, tem lugar."
+
+msgid "Çay soğudu!"
+msgstr "O chá esfriou!"
+
+msgid "Okey döndü!"
+msgstr "Pedra da vitória!"
+
+msgid "Taraftar Böcek"
+msgstr "Barata torcedora"
+
+msgid "Forma, atkı (sadece renkler)"
+msgstr "Camisa, cachecol (só as cores do time)"
+
+msgid "Pasif: Tribün (Elenen rakipte -3 sn CD)"
+msgstr "Passiva: Arquibancada (-3 s de recarga por rival eliminado)"
+
+msgid "Frikik"
+msgstr "Cobrança de falta"
+
+msgid "1.2 sn ileri şutlanır, ilk engeli deler."
+msgstr "Dispara para a frente por 1.2 s e fura o primeiro obstáculo."
+
+msgid "Doksana!"
+msgstr "No ângulo!"
+
+msgid "Bu sene bizim sene, ezik!"
+msgstr "Esse ano é nosso, seu perdedor!"
+
+msgid "Bu sene bizim sene!"
+msgstr "Esse ano é nosso!"
+
+msgid "Hakem kör mü lan?!"
+msgstr "O juiz tá cego?!"
+
+msgid "Doksana takarım!"
+msgstr "No ângulo, olha só!"
+
+msgid "Sarı kart mı o, şerefsiz?!"
+msgstr "Cartão amarelo? Sério, seu safado?!"
+
+msgid "Tribün"
+msgstr "Arquibancada"
+
+msgid "Her elenen rakip için bekleme süreleri 3 sn kısalır."
+msgstr "As recargas caem 3 s para cada rival eliminado."
+
+msgid "1.2 sn top gibi ileri şutlanır, ilk engeli delip geçer."
+msgstr "Dispara como uma bola por 1.2 s e fura o primeiro obstáculo."
+
+msgid "Baraj"
+msgstr "A barreira"
+
+msgid "Barajı kurdum."
+msgstr "Barreira armada."
+
+msgid "Ofsayt var!"
+msgstr "Impedimento!"
+
+msgid "Şampiyon!"
+msgstr "É campeão!"
+
+msgid "Saftirik Böcek"
+msgstr "Barata tonta"
+
+msgid "İki dişli, şaşkın otobüs yolcusu"
+msgstr "Dois dentes, passageiro perdido do ônibus"
+
+msgid "Pasif: Şaşkın Bakış (Hitbox %10 küçük)"
+msgstr "Passiva: Olhar perdido (hitbox 10 por cento menor)"
+
+msgid "Otobüsü Kaçırdım!"
+msgstr "Perdi o ônibus!"
+
+msgid "1.8 sn şaşkınlık kalkanı; çarptığı engeli savurur."
+msgstr "Escudo da confusão por 1.8 s; arremessa qualquer obstáculo em que bater."
+
+msgid "Abi durak burası mı?!"
+msgstr "Mano, é aqui o meu ponto?!"
+
+msgid "Akbil basmadı galiba."
+msgstr "Acho que meu cartão não passou."
+
+msgid "Abi bu otobüs Taksim'e gider mi?"
+msgstr "Mano, esse ônibus vai pro centro?"
+
+msgid "Akbilim bitmiş ya..."
+msgstr "Meu cartão tá sem crédito..."
+
+msgid "Bana mı baktın abi?"
+msgstr "Tá olhando pra mim, mano?"
+
+msgid "Dürtme, koltuktan düşecem!"
+msgstr "Não cutuca, vou cair do banco!"
+
+msgid "Şaşkın Bakış"
+msgstr "Olhar perdido"
+
+msgid "Hitbox %10 küçük, masum bakışlarla sıyrılır."
+msgstr "Hitbox 10 por cento menor; escapa com cara de inocente."
+
+msgid "1.8 sn şaşkınlık kalkanı açar."
+msgstr "Ativa um escudo da confusão por 1.8 s."
+
+msgid "Koltuk Arası"
+msgstr "Entre os bancos"
+
+msgid "Ben şuraya sıkışırım."
+msgstr "Eu me espremo aqui."
+
+msgid "İnecek var!"
+msgstr "Vai descer!"
+
+msgid "Koltuk buldum!"
+msgstr "Achei um lugar!"
+
+msgid "Deli Böcek"
+msgstr "Barata pirada"
+
+msgid "Beyaz önlük, sıfır fren"
+msgstr "Avental branco, zero freio"
+
+msgid "Pasif: Deli Cesareti (Kanat %8 keskin)"
+msgstr "Passiva: Coragem pirada (bater de asas 8 por cento mais rápido)"
+
+msgid "Tımarhane Firarı"
+msgstr "A grande fuga"
+
+msgid "2 sn deli kalkanı; önündeki engeli parçalar."
+msgstr "Escudo pirado por 2 s; destrói o obstáculo da frente."
+
+msgid "Benim raporum var!"
+msgstr "Eu tenho atestado!"
+
+msgid "Gömleği arkadan bağlamışlar, şerefsizler."
+msgstr "Amarraram minhas mangas atrás, os safados."
+
+msgid "Terlikler uçuyor mu?"
+msgstr "Os chinelos tão voando?"
+
+msgid "Doktor bey kapıyı aç!"
+msgstr "Doutor, abre a porta!"
+
+msgid "Bana iğne yapma lan!"
+msgstr "Nada de agulha, mano!"
+
+msgid "Deli Cesareti"
+msgstr "Coragem pirada"
+
+msgid "Kanat çırpması %8 daha keskindir."
+msgstr "O bater de asas é 8 por cento mais rápido."
+
+msgid "2 sn koruma kalkanı; çarptığı engeli parçalar."
+msgstr "Escudo protetor por 2 s; destrói qualquer obstáculo em que bater."
+
+msgid "Deli Gömleği"
+msgstr "Camisa de força"
+
+msgid "%55 boyuta sıkışıp küçülür."
+msgstr "Se espreme até 55 por cento."
+
+msgid "Kollarım bağlı ama sığarım!"
+msgstr "Tô com os braços amarrados, mas eu caibo!"
+
+msgid "Rapor bitti!"
+msgstr "Acabou o atestado!"
+
+msgid "Firar tamam!"
+msgstr "Fuga concluída!"
+
+msgid "Oçuz abi, piçiz abi!"
+msgstr "Oçuz, mano, a gente é tudo pilantra, mano!"
+
+msgid "Oçuz abi!"
+msgstr "Oçuz, mano!"
+
+msgid "Ayy terlik!"
+msgstr "Ai, um chinelo!"
+
+msgid "Az kalmıştı…"
+msgstr "Foi por pouco…"
+
+msgid "Bu mutfakta bir daha görüşeceğiz!"
+msgstr "A gente se vê de novo nesta cozinha!"
+
+msgid "Işığı kim açtı lan?!"
+msgstr "Quem acendeu a luz?!"
+
+msgid "Eski böceğe bu yapılır mı?"
+msgstr "É assim que se trata uma barata veterana?"
+
+msgid "Bu terlik bana mı fırlatıldı?! Avukatım arayacak!"
+msgstr "Esse chinelo foi jogado em MIM?! Meu advogado vai ligar!"
+
+msgid "Ayy makyajım aktı, bakmayın!"
+msgstr "Ai, minha maquiagem escorreu, não olhem!"
+
+msgid "Bu mutfak beni hak etmiyor!"
+msgstr "Essa cozinha não me merece!"
+
+msgid "Bu bir tıbbi hataydı, rapor yazıyorum!"
+msgstr "Isso foi erro médico, vou fazer um relatório!"
+
+msgid "Teşhis: terlik. Tedavi: intikam!"
+msgstr "Diagnóstico: chinelo. Tratamento: vingança!"
+
+msgid "Randevusuz terlik atılmaz!"
+msgstr "Sem consulta marcada não se joga chinelo!"
+
+msgid "Halayı bozdunuz ya, halayı!"
+msgstr "Vocês estragaram a dança, a dança toda!"
+
+msgid "Davulcu nerede, ritim kaçtı!"
+msgstr "Cadê o tocador, perdemos o ritmo!"
+
+msgid "Mendilimi geri verin!"
+msgstr "Devolvam meu lenço!"
+
+msgid "Bunu İK'ya bildiriyorum!"
+msgstr "Vou reportar isso pro RH!"
+
+msgid "Toplantı iptal, herkes dağılsın!"
+msgstr "Reunião cancelada, todo mundo pra fora!"
+
+msgid "Bu performans değerlendirmeme yazılmasın!"
+msgstr "Isso não pode entrar na minha avaliação de desempenho!"
+
+msgid "Abi bu parça orijinal değildi!"
+msgstr "Mano, essa peça não era original!"
+
+msgid "Kaporta gitti abi, kaporta!"
+msgstr "A lataria foi pro saco, mano, já era!"
+
+msgid "Bunu sanayide konuşuruz!"
+msgstr "A gente resolve isso na oficina!"
+
+msgid "Depozitonu yaktım, haberin olsun!"
+msgstr "Pode dar tchau pra sua caução!"
+
+msgid "Bu daire kiralık değil artık!"
+msgstr "Esse imóvel não tá mais pra alugar!"
+
+msgid "Komisyonumu kim ödeyecek?!"
+msgstr "Quem vai pagar minha comissão?!"
+
+msgid "HATA 404: Hayat bulunamadı."
+msgstr "ERRO 404: Vida não encontrada."
+
+msgid "Sistem çöktü, yeniden başlatılıyor…"
+msgstr "O sistema travou, reiniciando…"
+
+msgid "Pilim bitmeden intikam alacağım!"
+msgstr "Vou me vingar antes da bateria acabar!"
+
+msgid "Yurttan atılmak bundan iyiydi!"
+msgstr "Ser expulso da república foi melhor que isso!"
+
+msgid "Oda arkadaşım nerede kaldı?!"
+msgstr "Cadê meu colega de quarto, caramba?!"
+
+msgid "Yoklamayı da kaçırdım şimdi!"
+msgstr "E agora ainda perdi a chamada!"
+
+msgid "Bizim zamanımızda böyle terlik yoktu!"
+msgstr "No meu tempo não tinha chinelo assim!"
+
+msgid "Çayım soğudu, sinirim değil!"
+msgstr "Meu chá esfriou, minha raiva não!"
+
+msgid "Okeyde de böyle yenilmedim!"
+msgstr "Nem na casa de chá eu perdi assim!"
+
+msgid "Hakem! Penaltı bu, penaltı!"
+msgstr "Juiz! Isso é pênalti, PÊNALTI!"
+
+msgid "VAR'a gidin, VAR'a!"
+msgstr "Chama o VAR, o VAR!"
+
+msgid "Bu maç tekrar oynanacak!"
+msgstr "Esse jogo vai ser remarcado!"
+
+msgid "Ama ben bir şey yapmadım ki!"
+msgstr "Mas eu não fiz nada!"
+
+msgid "Neden herkes bana terlik atıyor?"
+msgstr "Por que todo mundo joga chinelo em mim?"
+
+msgid "Bu çok ayıp oldu ama…"
+msgstr "Isso foi muito feio, viu…"
+
+msgid "Hahaha… şaka şaka. ÇOK SİNİRLİYİM!"
+msgstr "Hahaha… brincadeira, brincadeira. TÔ FURIOSO!"
+
+msgid "Terliği yiyeceğim, bak yiyeceğim!"
+msgstr "Eu vou comer esse chinelo, juro que vou!"
+
+msgid "Kimse durduramaz beni… ah dur!"
+msgstr "Ninguém me segura… ah, peraí!"
+
+msgid "Ulan hıyar, taşı da yanlış attın!"
+msgstr "Seu pepino, jogou a pedra errada!"
+
+msgid "Anasını satayım böyle gençliğin!"
+msgstr "Essa juventude de hoje, minha nossa!"
+
+msgid "Bizim zamanımızda böyle terlik yoktu, terbiyesiz!"
+msgstr "No meu tempo não tinha chinelo assim, seu moleque!"
+
+msgid "Çayım soğudu, sinirim değil! Hassiktir!"
+msgstr "Meu chá esfriou, minha raiva não! Raios!"
+
+msgid "Okeyde de böyle yenilmedim, it oğlu it!"
+msgstr "Nem na casa de chá eu perdi assim, seu cachorro sarnento!"
+
+msgid "Siktir git lan, saygısız pezevenk!"
+msgstr "Some daqui, seu safado sem respeito!"
+
+msgid "Amına koduğumun veledi, okeyi bozdun!"
+msgstr "Seu moleque dos infernos, estragou o jogo!"
+
+msgid "Böyle düzenin amına koyim evladım!"
+msgstr "Pro inferno com essa bagunça toda, filho!"
+
+msgid "Hahaha! Hassiktir! Hahaha!"
+msgstr "Hahaha! Raios! Hahaha!"
+
+msgid "Raporum var lan, sövebilirim! Dangalak! Hıyar! Eşşek!"
+msgstr "Eu tenho atestado, posso xingar! Tonto! Pepino! Jumento!"
+
+msgid "Hahaha... şaka şaka. ÇOK SİNİRLİYİM LAN!"
+msgstr "Hahaha... brincadeira, brincadeira. TÔ FURIOSO, MANO!"
+
+msgid "Terliği yiyeceğim, bak yiyeceğim, gahpe!"
+msgstr "Eu vou comer esse chinelo, juro, seu safado!"
+
+msgid "Kimse durduramaz beni... ah dur!"
+msgstr "Ninguém me segura... ah, peraí!"
+
+msgid "Kaybettin lan, salak!"
+msgstr "Perdeu, seu bobo!"
+
+msgid "Ayyy gözlüğüm kırıldı, Allah belanı versin!"
+msgstr "Ai, meus óculos quebraram, maldito seja!"
+
+msgid "Bu ne biçim terlik ayol! Makyajım aktı, eşşoğlueşek!"
+msgstr "Que chinelo é esse! Minha maquiagem escorreu, seu jumento!"
+
+msgid "Ayy siktir git be varoş!"
+msgstr "Aff, vaza daqui, seu brega!"
+
+msgid "Kezban mısın ayol, o terlik ne?!"
+msgstr "Quem te vestiu, querido? Que chinelo é esse?!"
+
+msgid "Sikerim mutfağını da seni de, gidiyorum ben!"
+msgstr "Que se dane sua cozinha e você, tô indo embora!"
+
+msgid "Götüme baka baka terlik attı şerefsiz!"
+msgstr "Jogou o chinelo bem no meu traseiro, o safado!"
+
+msgid "Terbiyesiz! Görgüsüz! Köylü!"
+msgstr "Mal-educado! Brega! Caipira!"
+
+msgid "Hassiktir ayol, tırnağım kırıldı!"
+msgstr "Droga, querido, quebrei uma unha!"
+
+msgid "Terlik mi? Hı hı, kesin canım!"
+msgstr "Um chinelo? Ahã, com certeza, querido!"
+
+msgid "Sahne benim! Kim tutar beni!"
+msgstr "O palco é meu! Ninguém me segura!"
+
+msgid "Bu terlik bana mı fırlatıldı?! Avukatım arayacak seni, gahpe!"
+msgstr "Esse chinelo foi jogado em MIM?! Meu advogado vai te ligar, sua bruxa!"
+
+msgid "Ayy makyajım aktı, bakmayın lan!"
+msgstr "Ai, minha maquiagem escorreu, não olhem!"
+
+msgid "Bu mutfak beni hak etmiyor, hepiniz köylüsünüz!"
+msgstr "Essa cozinha não me merece, vocês são todos caipiras!"
+
+msgid "Teşhis koydum: sen tam bir eşşeksin!"
+msgstr "Diagnóstico: você é um jumento completo!"
+
+msgid "Hassiktir, steteskobum kırıldı!"
+msgstr "Droga, meu estetoscópio quebrou!"
+
+msgid "Bu bir tıbbi hataydı, rapor yazıyorum, şerefsiz!"
+msgstr "Isso foi erro médico, vou fazer um relatório, seu safado!"
+
+msgid "Randevusuz terlik atılmaz, hıyar!"
+msgstr "Sem consulta marcada não se joga chinelo, seu pepino!"
+
+msgid "Hassiktir, kiracı da terlik atar mı?!"
+msgstr "Caramba, desde quando inquilino joga chinelo?!"
+
+msgid "Ulan dangalak, burası lüks daire!"
+msgstr "Seu tonto, isso aqui é apartamento de luxo!"
+
+msgid "Depozitonu yaktım, haberin olsun, şerefsiz!"
+msgstr "Pode dar tchau pra sua caução, seu safado!"
+
+msgid "Bu daire kiralık değil artık lan!"
+msgstr "Esse imóvel não tá mais pra alugar, parça!"
+
+msgid "Komisyonumu kim ödeyecek, gahpe?!"
+msgstr "Quem vai pagar minha comissão, seu safado?!"
+
+msgid "Ulan düğünü mahvettin, it oğlu it!"
+msgstr "Você estragou o casamento, seu cachorro sarnento!"
+
+msgid "Hassiktir, omuz atmayı bilmiyor bunlar!"
+msgstr "Caramba, esses aí nem sabem mexer os ombros!"
+
+msgid "Halayı bozdunuz ya, halayı! Anasını satayım!"
+msgstr "Vocês estragaram a dança, a dança toda! Minha nossa!"
+
+msgid "Davulcu nerede, ritim kaçtı, gahpe!"
+msgstr "Cadê o tocador, perdemos o ritmo, seu safado!"
+
+msgid "Mendilimi geri verin lan, şerefsizler!"
+msgstr "Devolvam meu lenço, seus safados!"
+
+msgid "Davulcu ananı sikeyim ritim kaçtı!"
+msgstr "Tocador, seu cabeça de vento, perdemos o ritmo!"
+
+msgid "Siktirin gidin lan, halayı bozdunuz!"
+msgstr "Vazem todos, vocês estragaram a dança!"
+
+msgid "Kırk yıllık böceğim, böyle terlik görmedim, hassiktir!"
+msgstr "Quarenta anos de barata e nunca vi um chinelo assim, raios!"
+
+msgid "Ulan dangalak, lavabonun altını bile bilmiyorsun!"
+msgstr "Seu tonto, você nem sabe o que tem embaixo da pia!"
+
+msgid "Bu mutfakta bir daha görüşeceğiz, şerefsiz!"
+msgstr "A gente se vê de novo nesta cozinha, seu safado!"
+
+msgid "Eski böceğe bu yapılır mı, it herif?"
+msgstr "É assim que se trata uma barata veterana, seu vira-lata?"
+
+msgid "Hay böyle şirketin de, müdürün de!"
+msgstr "Pro inferno com essa empresa e com o chefe!"
+
+msgid "Bilgin olsun, sen bir dangalaksın. Saygılarımla."
+msgstr "Para sua informação, você é um tonto. Atenciosamente."
+
+msgid "Bunu İK'ya bildiriyorum, şerefsiz!"
+msgstr "Vou reportar isso pro RH, seu safado!"
+
+msgid "Toplantı iptal, herkes dağılsın! Hassiktir!"
+msgstr "Reunião cancelada, todo mundo pra fora! Raios!"
+
+msgid "Bu performans değerlendirmeme yazılmasın lan!"
+msgstr "Isso não pode entrar na minha avaliação de desempenho, mano!"
+
+msgid "Böyle KPI'ın da terliğin de amına koyim!"
+msgstr "Pro inferno com esses KPIs e esse chinelo!"
+
+msgid "Siktir et toplantıyı, can derdine düştük!"
+msgstr "Esquece a reunião, a gente tá correndo pela vida!"
+
+msgid "Abi küfür etmek istemem ama... hassiktir!"
+msgstr "Mano, não gosto de xingar, mas... raios!"
+
+msgid "Annem lan demeyi yasakladı... lan!"
+msgstr "Minha mãe me proibiu de falar \"mano\"... MANO!"
+
+msgid "Ama ben bir şey yapmadım ki, hıyar!"
+msgstr "Mas eu não fiz nada, seu pepino!"
+
+msgid "Neden herkes bana terlik atıyor lan?"
+msgstr "Por que todo mundo joga chinelo em mim, mano?"
+
+msgid "Bu çok ayıp oldu ama... eşşek."
+msgstr "Isso foi muito feio, viu... jumento."
+
+msgid "Analiz tamamlandı. Sonuç: eşşoğlueşek."
+msgstr "Análise concluída. Resultado: filho de jumento."
+
+msgid "Küfür modülü aktif. Gahpe. Gahpe. Gahpe."
+msgstr "Módulo de xingamento ativo. Safado. Safado. Safado."
+
+msgid "HATA DÖRT YÜZ DÖRT: Hayat bulunamadı."
+msgstr "ERRO QUATRO-ZERO-QUATRO: Vida não encontrada."
+
+msgid "Sistem çöktü, yeniden başlatılıyor... hassiktir."
+msgstr "O sistema travou, reiniciando... droga."
+
+msgid "Pilim bitmeden intikam alacağım, şerefsiz!"
+msgstr "Vou me vingar antes da bateria acabar, seu safado!"
+
+msgid "Hakem istifa! Hakem şerefsiz!"
+msgstr "Juiz, pede pra sair! O juiz é um safado!"
+
+msgid "Ulan dangalak, ofsayt bu ofsayt!"
+msgstr "Seu tonto, isso é impedimento, IMPEDIMENTO!"
+
+msgid "Hakem! Penaltı bu, penaltı! Gahpe hakem!"
+msgstr "Juiz! Isso é pênalti, PÊNALTI! Juiz safado!"
+
+msgid "VAR'a gidin lan, VAR'a!"
+msgstr "Chama o VAR, mano, o VAR!"
+
+msgid "Bu maç tekrar oynanacak, hassiktir!"
+msgstr "Esse jogo vai ser remarcado, raios!"
+
+msgid "Hakem senin ananı avradını sikeyim!"
+msgstr "Juiz, seu cegueta, você e toda a sua família!"
+
+msgid "İbne hakem, terliği görmüyor musun?!"
+msgstr "Pô, juiz, não tá vendo o chinelo?!"
+
+msgid "Siktir git lan, ofsayt yok orada!"
+msgstr "Vaza, aquilo não foi impedimento!"
+
+msgid "Ulan eşşoğlueşek, on yedilik anahtarı ver!"
+msgstr "Seu filho de jumento, me passa a chave 17!"
+
+msgid "Hay senin terliğini de, kaportanı da!"
+msgstr "Pro inferno com seu chinelo e sua lataria!"
+
+msgid "Abi bu parça orijinal değildi! Hassiktir!"
+msgstr "Mano, essa peça não era original! Raios!"
+
+msgid "Kaporta gitti abi, kaporta! Anasını satayım!"
+msgstr "A lataria foi pro saco, mano, já era! Minha nossa!"
+
+msgid "Bunu sanayide konuşuruz, it herif!"
+msgstr "A gente resolve isso na oficina, seu vira-lata!"
+
+msgid "Ebesinin amı ama abi, bu kaçıncı terlik?!"
+msgstr "Santo Deus, mano, já é o quanto de chinelo?!"
+
+msgid "Sikerim böyle işi, dükkanı kapatıp gidiyoruz!"
+msgstr "Que se dane esse trampo, vamos fechar a oficina!"
+
+msgid "Amına koyim orijinal anteni kırdın!"
+msgstr "Droga, você quebrou minha antena original!"
+
+msgid "Kanka sen tam bir dangalaksın ya..."
+msgstr "Parça, você é muito tonto..."
+
+msgid "Hay böyle yurdun da, yemekhanenin de!"
+msgstr "Pro inferno com essa república e o bandejão!"
+
+msgid "Yurttan atılmak bundan iyiydi, hassiktir!"
+msgstr "Ser expulso da república foi melhor que isso, raios!"
+
+msgid "Oda arkadaşım nerede kaldı lan?!"
+msgstr "Cadê meu colega de quarto, mano?!"
+
+msgid "Yoklamayı da kaçırdım şimdi, anasını satayım!"
+msgstr "E agora ainda perdi a chamada, minha nossa!"
+
+msgid "Kaybettin lan!"
+msgstr "Perdeu, mano!"
+
+msgid "Ulan! Yine mi terlik?! Hassiktir!"
+msgstr "Ah, mano! Chinelo de novo?! Raios!"
+
+msgid "Bu ne biçim refleks be, dangalak!"
+msgstr "Que reflexo é esse, seu tonto!"
+
+msgid "Böcek gibi ezildin lan, salak!"
+msgstr "Esmagado feito barata, seu bobo!"
+
+msgid "Ah be! Gitti maç! Anasını satayım!"
+msgstr "Ah, mano! Lá se foi a partida! Minha nossa!"
+
+msgid "Yine mi çaktın duvara, eşşek!"
+msgstr "Bateu na parede de novo, seu jumento!"
+
+msgid "Annem bunu duymasın... hassiktir!"
+msgstr "Não deixa minha mãe ouvir... raios!"
+
+msgid "Terliği kim attı lan, şerefsiz?!"
+msgstr "Quem jogou esse chinelo, seu safado?!"
+
+msgid "Ulan amına koyim ya, yine mi sen?!"
+msgstr "Ah, droga, você de novo?!"
+
+msgid "Siktir git laaan buradan, ev bizim!"
+msgstr "Vaza daqui, manooo, a casa é nossa!"
+
+msgid "Oğlum bak siktir git, terliği kafana yersin!"
+msgstr "Moleque, vaza, ou leva chinelada na cabeça!"
+
+msgid "Amına koduğumun mutfağında bir rahat vermediniz!"
+msgstr "Nem um segundo de paz nessa maldita cozinha!"
+
+msgid "Lan siktir git, kırıntı mı bıraktın da bakıyorsun?!"
+msgstr "Vaza, mano, deixou migalha aqui, foi?!"
+
+msgid "Götün yiyorsa ışığı yakma lan!"
+msgstr "Se acha corajoso, espertinho? Então deixa a luz apagada!"
+
+msgid "Ananı sikeyim terlik geliyor, kaçın!"
+msgstr "Droga, lá vem o chinelo, corre!"
+
+msgid "Orospu çocuğu yine ilaç sıkmış, nefes alamıyoruz!"
+msgstr "O safado dedetizou de novo, não dá pra respirar!"
+
+msgid "Yavşak herif, gece gece mutfağa inmiş!"
+msgstr "Sujeitinho, descendo pra cozinha no meio da noite!"
+
+msgid "Beni mi ezicen lan amcık?!"
+msgstr "Vai me esmagar, seu idiota?!"
+
+msgid "Hay senin terliğine de, atana da!"
+msgstr "Pro inferno com seu chinelo e com quem jogou!"
+
+msgid "İt oğlu it! Arkadan attı terliği!"
+msgstr "Cachorro sarnento! Jogou o chinelo pelas costas!"
+
+msgid "Hay ben böyle oyunun içine!"
+msgstr "Aff, jogo maldito!"
+
+msgid "Oha lan! Oha!"
+msgstr "Eita, mano! EITA!"
+
+msgid "Kim tutar beni! Mutfağın kralı benim lan!"
+msgstr "Ninguém me segura! Eu sou o rei da cozinha, mano!"
+
+msgid "Hepinizi yedim lan! Terlik mi? Hı hı, kesin!"
+msgstr "Comi todo mundo! Um chinelo? Ahã, com certeza!"
+
+msgid "Mutfağın kralı geldi, çekilin ezikler!"
+msgstr "O rei da cozinha chegou, sai da frente, perdedores!"
+
+msgid "Halaya gelin lan!"
+msgstr "Todo mundo pra dança!"
+
+msgid "Yediniz mi lan terliği? Yediniz!"
+msgstr "Comeram o chinelo? Comeram, sim!"

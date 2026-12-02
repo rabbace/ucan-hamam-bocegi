@@ -1,0 +1,2271 @@
+# Ucan Hamam Bocegi: oyun verisi cevirisi (Turkce kaynak -> Almanca). msgid = koddaki Turkce metin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Ucan Hamam Bocegi\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Büyük"
+msgstr "Groß"
+
+msgid "Çok büyük"
+msgstr "Sehr groß"
+
+msgid "Mutfak"
+msgstr "Küche"
+
+msgid "Pavyon"
+msgstr "Nachtclub"
+
+msgid "Banyo"
+msgstr "Bad"
+
+msgid "Gece Sokağı"
+msgstr "Nachtstraße"
+
+msgid "Kahvehane"
+msgstr "Teehaus"
+
+msgid "Belediye Otobüsü"
+msgstr "Stadtbus"
+
+msgid "Oto Sanayi"
+msgstr "Autowerkstatt"
+
+msgid "Kır Düğünü"
+msgstr "Dorfhochzeit"
+
+msgid "İKİ GÖZÜM ŞURALARI BİR AYDINLAT HELE!"
+msgstr "SCHÄTZCHEN, MACH MAL JEMAND DAS LICHT AN!"
+
+msgid "Çevrimiçi mod yakında!"
+msgstr "Online-Modus kommt bald!"
+
+msgid "Uzaktaki kankalarla oynamak için mutfağı hazırlıyoruz. Şimdilik botlarla ya da aynı Wi-Fi'deki arkadaşlarınla oynayabilirsin."
+msgstr "Wir machen die Küche fertig fürs Spielen mit Kumpels in der Ferne. Bis dahin kannst du mit Bots oder mit Freunden im gleichen WLAN spielen."
+
+msgid "Küçük Kırıntı Kesesi"
+msgstr "Kleiner Krümelbeutel"
+
+msgid "+1.500 Kırıntı · 3 kostüm eder"
+msgstr "+1.500 Krümel · reicht für 3 Kostüme"
+
+msgid "Orta Kırıntı Kesesi"
+msgstr "Mittlerer Krümelbeutel"
+
+msgid "+4.000 Kırıntı · bir böcek ve fazlası"
+msgstr "+4.000 Krümel · ein Käfer und mehr"
+
+msgid "Büyük Kırıntı Kesesi"
+msgstr "Großer Krümelbeutel"
+
+msgid "+10.000 Kırıntı · en avantajlısı"
+msgstr "+10.000 Krümel · bester Preis"
+
+msgid "Reklamsız"
+msgstr "Werbefrei"
+
+msgid "Maç arası reklamlar kalkar (ödüllü reklamlar isteğe bağlı kalır)"
+msgstr "Keine Werbung mehr zwischen den Runden (Belohnungswerbung bleibt freiwillig)"
+
+msgid "Uçan Hamam Böceği geri bildirim"
+msgstr "Fliegende Kakerlake Feedback"
+
+msgid "Mahallenin Kralı oldum! {n} kişiyi sandalyeye çıkardım. Sıra sende: {link}"
+msgstr "Ich bin König des Viertels! Ich hab {n} Leute schreiend auf die Stühle gejagt. Du bist dran: {link}"
+
+msgid "Uçan Hamam Böceği'nde {skor} puan yaptım! Sen kaç geçersin? {link}"
+msgstr "Ich hab {skor} Punkte in Fliegende Kakerlake! Schaffst du mehr? {link}"
+
+msgid "Mutfak Turu"
+msgstr "Küchentour"
+
+msgid "Salon Paniği"
+msgstr "Panik im Wohnzimmer"
+
+msgid "Anne Uyandı"
+msgstr "Mama ist wach"
+
+msgid "Komşular Toplandı"
+msgstr "Die Nachbarn sind da"
+
+msgid "Belediye İlaçlıyor"
+msgstr "Sprühtag"
+
+msgid "Efsane Böcek"
+msgstr "Legendärer Käfer"
+
+msgid "Kolay"
+msgstr "Leicht"
+
+msgid "Zor"
+msgstr "Schwer"
+
+msgid "YENİ: Böcek İlacı Bulutu! Sis bulutuna girme, yavaşlatır."
+msgstr "NEU: Sprühwolke! Bleib aus dem Nebel, er bremst dich."
+
+msgid "YENİ: Açılan Dolap Kapağı! Kapak açılmadan aralığı yakala."
+msgstr "NEU: Schwingende Schranktür! Schlüpf durch, bevor sie aufgeht."
+
+msgid "YENİ: Fırlayan Terlik! Uyarıyı görünce yön değiştir."
+msgstr "NEU: Fliegender Pantoffel! Bei der Warnung Kurs ändern."
+
+msgid "YENİ: Süpürge Sapı! Altından ya da üstünden geç."
+msgstr "NEU: Besenstiel! Drüber oder drunter durch."
+
+msgid "Kapalıyken küfürler bip'lenir, yazılar yıldızlanır"
+msgstr "Wenn aus, werden Schimpfwörter überpiept und ausgesternt"
+
+msgid "Terlikler bilendi."
+msgstr "Die Pantoffeln wurden geschärft."
+
+msgid "Mahallede söylenti yayıldı."
+msgstr "Im Viertel geht ein Gerücht um."
+
+msgid "Biri 'Ayyy!' dedi."
+msgstr "Jemand hat 'Iiiih!' geschrien."
+
+msgid "Böcek ilacı stokları tükeniyor."
+msgstr "Das Käferspray wird knapp."
+
+msgid "Bu böcek ruhsatlı mı?"
+msgstr "Hat dieser Käfer eine Lizenz?"
+
+msgid "BELEDİYE SENİ ARIYOR"
+msgstr "DER KAMMERJÄGER SUCHT DICH"
+
+msgid "Mahallenin Korkulu Rüyası"
+msgstr "Albtraum des Viertels"
+
+msgid "Böcek Lord"
+msgstr "Käferlord"
+
+msgid "Kanatlar ısındı"
+msgstr "Flügel aufgewärmt"
+
+msgid "Fena değil"
+msgstr "Nicht übel"
+
+msgid "Dondurma"
+msgstr "Eis"
+
+msgid "Beyin dondu ama değdi."
+msgstr "Hirnfrost, hat sich gelohnt."
+
+msgid "Turbo Kanat"
+msgstr "Turboflügel"
+
+msgid "Turbo"
+msgstr "Turbo"
+
+msgid "Bas bas kökle amk kökleeee"
+msgstr "Gib Gas, gib Gas, verflixt, Vollgaaas!"
+
+msgid "Yedek Bacak"
+msgstr "Ersatzbein"
+
+msgid "Bacak"
+msgstr "Bein"
+
+msgid "Altı tane var zaten."
+msgstr "Hab eh sechs davon."
+
+msgid "Kırıntı Mıknatısı"
+msgstr "Krümelmagnet"
+
+msgid "Mıknatıs"
+msgstr "Magnet"
+
+msgid "Kırıntılar bana gelsin!"
+msgstr "Krümel, kommt zu Papa!"
+
+msgid "Kum Saati"
+msgstr "Sanduhr"
+
+msgid "Kum saati döndü, yetenek hazır!"
+msgstr "Sanduhr gedreht, Fähigkeit bereit!"
+
+msgid "{isim} uçan terliği göremedi, terlik onu gördü."
+msgstr "{isim} hat den fliegenden Pantoffel nicht gesehen. Der Pantoffel aber {isim}."
+
+msgid "{isim} havadan gelen terliğe yakalandı."
+msgstr "{isim} wurde von einem Pantoffel aus der Luft erwischt."
+
+msgid "{isim} annenin terliğine kafa attı."
+msgstr "{isim} hat Mamas Pantoffel einen Kopfstoß verpasst."
+
+msgid "{isim} terliğin altını öptü."
+msgstr "{isim} hat die Pantoffelsohle geküsst."
+
+msgid "{isim} sandalyedeki amcanın çorabına daldı."
+msgstr "{isim} ist in die Socke des Onkels auf dem Stuhl getaucht."
+
+msgid "{isim} çığlık atan teyzeye tosladı."
+msgstr "{isim} ist in die kreischende Tante gekracht."
+
+msgid "{isim} süpürge sapına takıldı."
+msgstr "{isim} ist am Besenstiel hängen geblieben."
+
+msgid "{isim} mutfak kazasına kurban gitti."
+msgstr "{isim} wurde Opfer eines Küchenunfalls."
+
+msgid "{isim} aydınlandı. Hem de çok."
+msgstr "{isim} hat das Licht gesehen. Und zwar viel davon."
+
+msgid "{isim} füze ile yakın temas kurdu."
+msgstr "{isim} hatte engen Kontakt mit einer Rakete."
+
+msgid "{isim} tezgâha yapıştı."
+msgstr "{isim} klebt an der Arbeitsplatte."
+
+msgid "{isim} mutfak mermerini test etti."
+msgstr "{isim} hat den Küchenmarmor getestet."
+
+msgid "{isim} tavanda lambayla tanıştı."
+msgstr "{isim} hat die Deckenlampe kennengelernt."
+
+msgid "{isim} avizeye kafa attı."
+msgstr "{isim} hat den Kronleuchter geköpft."
+
+msgid "{isim}, intikam terliğine kurban gitti."
+msgstr "{isim} ist einem Rachepantoffel zum Opfer gefallen."
+
+msgid "{isim} belediyenin sisine daldı."
+msgstr "{isim} ist in den Nebel des Kammerjägers geflogen."
+
+msgid "{isim} ilaçlamaya yakalandı."
+msgstr "{isim} geriet in die Sprühaktion."
+
+msgid "Efsane Böcek +%d"
+msgstr "Legendärer Käfer +%d"
+
+msgid "{isim} talihsiz bir kaza geçirdi."
+msgstr "{isim} hatte einen unglücklichen Unfall."
+
+msgid "Uç bakalım uç!"
+msgstr "Los, flieg, flieg!"
+
+msgid "Terliği yedin mi?"
+msgstr "Hast du den Pantoffel gegessen?"
+
+msgid "Annen çağırıyor!"
+msgstr "Deine Mama ruft!"
+
+msgid "Bu ne hız ya?"
+msgstr "Was ist das denn für ein Tempo?"
+
+msgid "Hadi ordan böcek!"
+msgstr "Hau ab, Käfer!"
+
+msgid "Kahve ısmarlarım, yeter ki öl."
+msgstr "Ich geb dir 'nen Kaffee aus, wenn du endlich umkippst."
+
+msgid "Buz Kalıbı"
+msgstr "Eisblock"
+
+msgid "Buz"
+msgstr "Eis"
+
+msgid "Şeker Bombası"
+msgstr "Zuckerbombe"
+
+msgid "Şeker"
+msgstr "Zucker"
+
+msgid "Kirli Çorap"
+msgstr "Dreckige Socke"
+
+msgid "Çorap"
+msgstr "Socke"
+
+msgid "Komşu Teyze"
+msgstr "Neugierige Tante"
+
+msgid "Teyze"
+msgstr "Tante"
+
+msgid "Ayna"
+msgstr "Spiegel"
+
+msgid "Gizemli Kutu"
+msgstr "Wunderkiste"
+
+msgid "Sürpriz"
+msgstr "Überraschung"
+
+msgid "Bayat Ekmek"
+msgstr "Altes Brot"
+
+msgid "Ekmek"
+msgstr "Brot"
+
+msgid "5 sn boyunca hitbox ayrıca %15 küçülür ve yakın kaçış puanı ikiye katlanır."
+msgstr "5 s lang schrumpft deine Hitbox um weitere 15 Prozent und knappe Ausweichpunkte verdoppeln sich."
+
+msgid "Eski dost, eski ekmek."
+msgstr "Alter Freund, altes Brot."
+
+msgid "Ruj Tazeleme"
+msgstr "Lippenstift nachziehen"
+
+msgid "Ruj"
+msgstr "Lippenstift"
+
+msgid "Kalkan bekleme süresini anında sıfırlar; bir sonraki kalkan 1 sn uzun sürer."
+msgstr "Setzt die Schild-Abklingzeit sofort zurück; das nächste Schild hält 1 s länger."
+
+msgid "Önce makyaj, sonra kaçış."
+msgstr "Erst Make-up, dann Flucht."
+
+msgid "Aşı"
+msgstr "Impfung"
+
+msgid "8 sn boyunca tüm sataşmalara ve böcek ilacı bulutuna bağışıklık."
+msgstr "8 s lang immun gegen alle Streiche und Sprühwolken."
+
+msgid "Aşını oldun mu?"
+msgstr "Schon geimpft?"
+
+msgid "Davul"
+msgstr "Trommel"
+
+msgid "4 sn boyunca insan engelleri aynı ritimde, yavaş ve öngörülebilir sallanır. Rakiplere kısa konfeti."
+msgstr "4 s lang schwanken die Menschen-Hindernisse im gleichen langsamen, berechenbaren Takt. Gegner kriegen kurz Konfetti."
+
+msgid "Davulcu geldi, halay başlasın!"
+msgstr "Der Trommler ist da, lasst uns tanzen!"
+
+msgid "Filtre Kahve"
+msgstr "Filterkaffee"
+
+msgid "Kahve"
+msgstr "Kaffee"
+
+msgid "6 sn boyunca iki yeteneğin bekleme süresi 2 kat hızlı dolar."
+msgstr "6 s lang laden beide Fähigkeiten doppelt so schnell auf."
+
+msgid "Üçüncü kahve, toplantıya hazırım."
+msgstr "Dritter Kaffee, bereit fürs Meeting."
+
+msgid "İngiliz Anahtarı"
+msgstr "Schraubenschlüssel"
+
+msgid "Anahtar"
+msgstr "Schlüssel"
+
+msgid "Önündeki ilk engel çiftini anında söker."
+msgstr "Reißt das nächste Hindernispaar sofort raus."
+
+msgid "Söktüm abi, hayırlı olsun."
+msgstr "Rausgerissen, Chef. Viel Spaß damit."
+
+msgid "Yedek Anahtar"
+msgstr "Ersatzschlüssel"
+
+msgid "5 sn boyunca engellerin kapısı açılır: aralıklar %25 genişler."
+msgstr "5 s lang gehen die Türen auf: Lücken werden 25 Prozent breiter."
+
+msgid "Anahtar teslim, buyrun."
+msgstr "Schlüssel übergeben, gehört alles dir."
+
+msgid "Pil"
+msgstr "Batterie"
+
+msgid "İki yeteneğin bekleme süresini anında doldurur."
+msgstr "Füllt die Abklingzeit beider Fähigkeiten sofort auf."
+
+msgid "Şarj yüzde yüz."
+msgstr "Akku auf 100 Prozent."
+
+msgid "Gece Eriştesi"
+msgstr "Mitternachtsnudeln"
+
+msgid "Erişte"
+msgstr "Nudeln"
+
+msgid "Oda Arkadaşı'nı bekleme süresine bakmadan anında çağırır."
+msgstr "Ruft den Mitbewohner sofort, egal ob Abklingzeit."
+
+msgid "Erişte kokusuna geldi."
+msgstr "Kam dem Nudelduft nach."
+
+msgid "Demlik Çay"
+msgstr "Kanne Tee"
+
+msgid "Çay"
+msgstr "Tee"
+
+msgid "6 sn boyunca yakın kaçış mesafesi +10 px ve her yakın kaçışa +1 Kırıntı."
+msgstr "6 s lang +10 px Reichweite für knappe Ausweicher und +1 Krümel für jeden."
+
+msgid "Tavşan kanı, tam kıvamında."
+msgstr "Schön kräftig, genau richtig."
+
+msgid "Top"
+msgstr "Ball"
+
+msgid "Frikik'i bekleme süresine bakmadan bir kez kullanır."
+msgstr "Setzt Freistoß einmal ein, egal ob Abklingzeit."
+
+msgid "Ver topu bana!"
+msgstr "Gib mir den Ball!"
+
+msgid "Balon"
+msgstr "Ballon"
+
+msgid "3 sn boyunca balona tutunur: yerçekimi çok azalır, yavaşça süzülür."
+msgstr "Hält sich 3 s an einem Ballon fest: viel weniger Schwerkraft, du schwebst langsam."
+
+msgid "Balonla uçuyorum, bakın!"
+msgstr "Schaut, ich fliege mit einem Ballon!"
+
+msgid "Acı Biber"
+msgstr "Scharfe Chili"
+
+msgid "Biber"
+msgstr "Chili"
+
+msgid "4 sn kıpkırmızı olur, antenlerinden duman çıkar; zıplama gücü ×1.2 ve ilk çarptığı engeli yakıp geçer. Kontrol biraz çılgınlaşır."
+msgstr "Wird 4 s knallrot, Rauch steigt aus den Fühlern; Flatterkraft ×1.2 und brennt sich durch das erste Hindernis. Die Steuerung wird etwas wild."
+
+msgid "Acı mı? Ben acıyı yerim!"
+msgstr "Scharf? Ich ess Scharfes zum Frühstück!"
+
+msgid "Komşu Remzi"
+msgstr "Nachbar Remzi"
+
+msgid "Kapıcı Böcek"
+msgstr "Hausmeisterkäfer"
+
+msgid "Lavabo Altı Ferit"
+msgstr "Ferit unterm Spülbecken"
+
+msgid "Bakkal Şükrü'nün Böceği"
+msgstr "Krämer Şükrüs Käfer"
+
+msgid "Gece Vardiyası"
+msgstr "Nachtschicht"
+
+msgid "Kırıntı Avcısı"
+msgstr "Krümeljäger"
+
+msgid "Kalorifer Kaçkını"
+msgstr "Heizungsflüchtling"
+
+msgid "Buzdolabı Arkası"
+msgstr "Hinterm Kühlschrank"
+
+msgid "Çöp Kovası Sakini"
+msgstr "Mülleimer-Mieter"
+
+msgid "Teyze'nin Kâbusu"
+msgstr "Albtraum der Tante"
+
+msgid "Acemi"
+msgstr "Anfänger"
+
+msgid "Mahalleli"
+msgstr "Anwohner"
+
+msgid "Usta"
+msgstr "Profi"
+
+msgid "Böyle öldüm. Sen daha iyisini yapabilir misin? {link}"
+msgstr "So bin ich gestorben. Kannst du es besser? {link}"
+
+msgid "ŞAPP!"
+msgstr "KLATSCH!"
+
+msgid "BUMM!"
+msgstr "BUMM!"
+
+msgid "PIRT!"
+msgstr "PLATSCH!"
+
+msgid "DONK!"
+msgstr "BONK!"
+
+msgid "FIŞŞŞ!"
+msgstr "PSSSCHH!"
+
+msgid "İNTİKAM!"
+msgstr "RACHE!"
+
+msgid "Gece {saat}. Mutfak sessiz…"
+msgstr "{saat} Uhr nachts. Die Küche ist still…"
+
+msgid "Sabah {saat}. Çaydanlık fokurduyor…"
+msgstr "{saat} Uhr morgens. Der Teekessel brodelt…"
+
+msgid "Öğlen {saat}. Kimse mutfakta yok sanıyordu…"
+msgstr "{saat} Uhr mittags. Eigentlich sollte keiner in der Küche sein…"
+
+msgid "Akşam {saat}. Annem bulaşıkta…"
+msgstr "{saat} Uhr abends. Mama spült ab…"
+
+msgid "Rekor kapıdaydı…"
+msgstr "Der Rekord war so nah…"
+
+msgid "Her şey yolunda gidiyordu…"
+msgstr "Alles lief so gut…"
+
+msgid "Bir maçta {n} kişiyi korkut"
+msgstr "Erschrecke {n} Leute in einer Runde"
+
+msgid "{p}/{n} kişi korkutuldu"
+msgstr "{p}/{n} Leute erschreckt"
+
+msgid "Bugün toplam {n} kişiyi korkut"
+msgstr "Erschrecke heute {n} Leute"
+
+msgid "{n} engel geç"
+msgstr "Passiere {n} Hindernisse"
+
+msgid "{p}/{n} engel geçildi"
+msgstr "{p}/{n} Hindernisse passiert"
+
+msgid "Bir maçta {n} engel geç"
+msgstr "Passiere {n} Hindernisse in einer Runde"
+
+msgid "{n} yakın kaçış yap"
+msgstr "Schaff {n} knappe Ausweicher"
+
+msgid "{p}/{n} yakın kaçış"
+msgstr "{p}/{n} knappe Ausweicher"
+
+msgid "Bir maçta {n} yakın kaçış yap"
+msgstr "Schaff {n} knappe Ausweicher in einer Runde"
+
+msgid "Yakın kaçışla x{n} kombo yap"
+msgstr "Erreiche eine x{n}-Ausweichkombo"
+
+msgid "Kombo x{p}/{n}"
+msgstr "Kombo x{p}/{n}"
+
+msgid "{karakter} ile {n} kez küçül"
+msgstr "Schrumpf {n}-mal als {karakter}"
+
+msgid "{p}/{n} kez küçüldün"
+msgstr "{p}/{n}-mal geschrumpft"
+
+msgid "{n} gizemli kutu topla"
+msgstr "Sammle {n} Wunderkisten"
+
+msgid "{p}/{n} gizemli kutu"
+msgstr "{p}/{n} Wunderkisten"
+
+msgid "{n} kutu topla"
+msgstr "Sammle {n} Kisten"
+
+msgid "{p}/{n} kutu toplandı"
+msgstr "{p}/{n} Kisten gesammelt"
+
+msgid "Füze yağmurundan {n} kez sağ çık"
+msgstr "Überlebe {n} Raketenschauer"
+
+msgid "{p}/{n} füze yağmuru atlatıldı"
+msgstr "{p}/{n} Raketenschauer überlebt"
+
+msgid "Seviye {n}'e ulaş"
+msgstr "Erreiche Level {n}"
+
+msgid "Seviye {p}/{n}"
+msgstr "Level {p}/{n}"
+
+msgid "Bir maçta {n} kez sataşma gönder"
+msgstr "Schick {n} Streiche in einem Match"
+
+msgid "{p}/{n} sataşma"
+msgstr "{p}/{n} Streiche"
+
+msgid "Bir arkadaşını davet et"
+msgstr "Lade einen Freund ein"
+
+msgid "Davet gönderildi"
+msgstr "Einladung gesendet"
+
+msgid "Ölüm Kareni paylaş"
+msgstr "Teile deine K.-o.-Karte"
+
+msgid "Ölüm Karesi paylaşıldı"
+msgstr "K.-o.-Karte geteilt"
+
+msgid "{n} maç oyna"
+msgstr "Spiel {n} Runden"
+
+msgid "{p}/{n} maç oynandı"
+msgstr "{p}/{n} Runden gespielt"
+
+msgid "{n} çok oyunculu maç oyna"
+msgstr "Spiel {n} Mehrspieler-Matches"
+
+msgid "{p}/{n} çok oyunculu maç"
+msgstr "{p}/{n} Mehrspieler-Matches"
+
+msgid "Çok oyunculu {n} maç kazan"
+msgstr "Gewinne {n} Mehrspieler-Matches"
+
+msgid "{p}/{n} galibiyet"
+msgstr "{p}/{n} Siege"
+
+msgid "Yeteneğini {n} kez kullan"
+msgstr "Nutze deine Fähigkeit {n}-mal"
+
+msgid "{p}/{n} yetenek"
+msgstr "{p}/{n} Fähigkeiten"
+
+msgid "{karakter} ile {n} maç oyna"
+msgstr "Spiel {n} Runden als {karakter}"
+
+msgid "{p}/{n} maç"
+msgstr "{p}/{n} Runden"
+
+msgid "Bir maçta {n} saniye hayatta kal"
+msgstr "Überlebe {n} Sekunden in einer Runde"
+
+msgid "{p}/{n} saniye"
+msgstr "{p}/{n} Sekunden"
+
+msgid "{n} güçlendirme kullan"
+msgstr "Nutze {n} Power-ups"
+
+msgid "{p}/{n} güçlendirme"
+msgstr "{p}/{n} Power-ups"
+
+msgid "İmza ödülünü {n} kez kullan"
+msgstr "Nutze deine Signatur-Belohnung {n}-mal"
+
+msgid "{p}/{n} imza ödülü"
+msgstr "{p}/{n} Signatur-Belohnungen"
+
+msgid "Günün Mutfağı'nda {n} kez uç"
+msgstr "Flieg {n}-mal in der Küche des Tages"
+
+msgid "{p}/{n} Günün Mutfağı"
+msgstr "{p}/{n} Küche des Tages"
+
+msgid "Aynı Parkur'da {n} deneme yap"
+msgstr "Mach {n} Versuche auf Gleiche Strecke"
+
+msgid "{p}/{n} Aynı Parkur"
+msgstr "{p}/{n} Gleiche Strecke"
+
+msgid "{n} kez rövanş iste"
+msgstr "Fordere {n}-mal Revanche"
+
+msgid "{p}/{n} rövanş"
+msgstr "{p}/{n} Revanchen"
+
+msgid "Maçta {n} kez laf at"
+msgstr "Hau {n} Sprüche in Matches raus"
+
+msgid "{p}/{n} laf"
+msgstr "{p}/{n} Sprüche"
+
+msgid "Elendikten sonra {n} hayalet terlik fırlat"
+msgstr "Wirf {n} Geisterpantoffeln, nachdem du raus bist"
+
+msgid "{p}/{n} hayalet terlik"
+msgstr "{p}/{n} Geisterpantoffeln"
+
+msgid "Annem Geldi olayında {n} kez yakalanma"
+msgstr "Lass dich {n}-mal nicht erwischen, wenn Mama kommt"
+
+msgid "{p}/{n} kez sıvıştın"
+msgstr "{p}/{n}-mal entwischt"
+
+msgid "Olası içerik: 100, 150 ya da 200 Kırıntı veya 1 kostüm parçası"
+msgstr "Möglicher Inhalt: 100, 150 oder 200 Krümel oder 1 Kostümteil"
+
+msgid "Terlikli Anne"
+msgstr "Pantoffel-Mama"
+
+msgid "Terliği fırlatmadan önce üç kez uyarır. Üçüncüde nişan alır."
+msgstr "Warnt dreimal, bevor sie wirft. Bei drei zielt sie."
+
+msgid "Gel buraya!"
+msgstr "Komm sofort her!"
+
+msgid "Terlik nerede?!"
+msgstr "Wo ist mein Pantoffel?!"
+
+msgid "Üç diyorum, üç!"
+msgstr "Ich zähle bis drei!"
+
+msgid "Sandalyedeki Amca"
+msgstr "Onkel auf dem Stuhl"
+
+msgid "Kırk yıldır bu sandalyede. Böcek görünce ilk kez kalktı."
+msgstr "Seit vierzig Jahren auf diesem Stuhl. Erst ein Käfer hat ihn hochgebracht."
+
+msgid "Hanıım!"
+msgstr "Schaaatz!"
+
+msgid "Gözlüğüm nerede?!"
+msgstr "Wo ist meine Brille?!"
+
+msgid "Ayy belim!"
+msgstr "Au, mein Rücken!"
+
+msgid "Çığlıkçı Teyze"
+msgstr "Kreischende Tante"
+
+msgid "Sesi üç apartman öteden duyulur."
+msgstr "Man hört sie drei Häuser weiter."
+
+msgid "AAAAAAA!"
+msgstr "AAAAAAA!"
+
+msgid "Kurtarın beni!"
+msgstr "Rettet mich!"
+
+msgid "Komşulaaar!"
+msgstr "Nachbaaarn!"
+
+msgid "Kapıcı Efendi"
+msgstr "Herr Hausmeister"
+
+msgid "Ekmekleri bırakır, böceği kovalar."
+msgstr "Lässt die Brote fallen, jagt den Käfer."
+
+msgid "Ekmekler düştü!"
+msgstr "Die Brote sind runtergefallen!"
+
+msgid "Yönetime söylicem!"
+msgstr "Das sag ich der Hausverwaltung!"
+
+msgid "Hop hop hop!"
+msgstr "Hoppla hopp hopp!"
+
+msgid "Misafir Teyze"
+msgstr "Besuchstante"
+
+msgid "Tam kek yerken gördü. Kek de uçtu."
+msgstr "Hat's mitten im Kuchen gesehen. Der Kuchen flog auch."
+
+msgid "Kekim!"
+msgstr "Mein Kuchen!"
+
+msgid "Bu evde böcek mi var?!"
+msgstr "In diesem Haus gibt's Käfer?!"
+
+msgid "Hemen kalkalım!"
+msgstr "Wir gehen sofort!"
+
+msgid "Ev Arkadaşı"
+msgstr "Mitbewohner"
+
+msgid "Bulaşığı o yıkamadı, böcek de oradan geldi."
+msgstr "Hat nicht abgespült. Daher kam der Käfer."
+
+msgid "Bulaşık senindi!"
+msgstr "Du warst mit Abwasch dran!"
+
+msgid "Ev sahibine yazma!"
+msgstr "Schreib nicht dem Vermieter!"
+
+msgid "Kanka kaç!"
+msgstr "Lauf, Kumpel!"
+
+msgid "Kapıdaki Kurye"
+msgstr "Kurier an der Tür"
+
+msgid "Siparişi bıraktı, koşarak kaçtı."
+msgstr "Hat die Bestellung abgestellt und ist gerannt."
+
+msgid "Afiyet olsun!"
+msgstr "Guten Appetit!"
+
+msgid "Puan verin ama!"
+msgstr "Bewerten nicht vergessen!"
+
+msgid "Ben kaçtım!"
+msgstr "Ich bin weg!"
+
+msgid "Apartman Yöneticisi"
+msgstr "Hausverwalter"
+
+msgid "Aidatı ödemeyen böceklere karşı."
+msgstr "Hat was gegen Käfer, die ihr Hausgeld nicht zahlen."
+
+msgid "Aidat!"
+msgstr "Hausgeld!"
+
+msgid "Toplantı var!"
+msgstr "Es gibt eine Versammlung!"
+
+msgid "Karar defterine yaz!"
+msgstr "Ins Protokoll damit!"
+
+msgid "Bakkal Amca"
+msgstr "Onkel vom Eckladen"
+
+msgid "Veresiye defterine böceği de yazdı."
+msgstr "Hat den Käfer auch anschreiben lassen."
+
+msgid "Veresiye yok!"
+msgstr "Kein Anschreiben mehr!"
+
+msgid "Defter nerede?!"
+msgstr "Wo ist mein Heft?!"
+
+msgid "Kapatıyoruz!"
+msgstr "Wir schließen!"
+
+msgid "Kayınvalide"
+msgstr "Schwiegermutter"
+
+msgid "Böceği görünce gelinine baktı."
+msgstr "Sah den Käfer, dann ihre Schwiegertochter an."
+
+msgid "Gelin hanım!"
+msgstr "Ach, Schwiegertochter!"
+
+msgid "Bizim evde olmazdı!"
+msgstr "Bei mir zu Hause gäb's das nicht!"
+
+msgid "Tövbe tövbe!"
+msgstr "Gott steh uns bei!"
+
+msgid "Belediye Görevlisi"
+msgstr "Kammerjäger"
+
+msgid "Elinde ilaç, gözünde intikam."
+msgstr "Spray in der Hand, Rache im Blick."
+
+msgid "İlaçlıyoruz!"
+msgstr "Wir sprühen!"
+
+msgid "Kaçamazsın!"
+msgstr "Du entkommst nicht!"
+
+msgid "Maskemi takayım!"
+msgstr "Erst mal die Maske auf!"
+
+msgid "Mahalle Muhtarı"
+msgstr "Ortsvorsteher"
+
+msgid "Mahalleyi böcekten temizleme sözü verdi. Seçim yakın."
+msgstr "Hat ein käferfreies Viertel versprochen. Die Wahl steht an."
+
+msgid "Oylarınızı bekliyorum!"
+msgstr "Ich zähle auf eure Stimmen!"
+
+msgid "Muhtarlığa gel!"
+msgstr "Komm in mein Büro!"
+
+msgid "Söz verdim!"
+msgstr "Ich hab's versprochen!"
+
+msgid "Bronz"
+msgstr "Bronze"
+
+msgid "Gümüş"
+msgstr "Silber"
+
+msgid "Altın"
+msgstr "Gold"
+
+msgid "Mahallenin Kâbusu"
+msgstr "Albtraum des Viertels"
+
+msgid "Seviye {n}{ek} ortaya çıkar"
+msgstr "Erscheint ab Level {n}"
+
+msgid "Annem Geldi!"
+msgstr "Mama kommt!"
+
+msgid "Anahtar sesi gelince küçül! Işık yanınca büyüksen yakalanırsın."
+msgstr "Schrumpf, wenn die Schlüssel klimpern! Bist du groß, wenn das Licht angeht, wirst du erwischt."
+
+msgid "Anahtar sesi gelince küçül; ışık yandığında büyüksen 1 sn donarsın."
+msgstr "Schrumpf, wenn die Schlüssel klimpern; bist du groß, wenn das Licht angeht, frierst du 1 s ein."
+
+msgid "Belediye İlaçlıyor!"
+msgstr "Sprühtag!"
+
+msgid "Sis duvarlarındaki delikten geç! Ok, deliğin yerini gösterir."
+msgstr "Flieg durchs Loch in den Nebelwänden! Der Pfeil zeigt, wo es ist."
+
+msgid "Seviye 5'te ve her 3 seviyede sis duvarları gelir; oka bak, delikten geç, +40 Kırıntı kap."
+msgstr "Ab Level 5 und dann alle 3 Level kommen Nebelwände; folg dem Pfeil, flieg durchs Loch, schnapp dir +40 Krümel."
+
+msgid "Elektrik Kesildi!"
+msgstr "Stromausfall!"
+
+msgid "Her yer karanlık! Engel konturlarına bak; aralıklar biraz geniş."
+msgstr "Stockdunkel! Achte auf die Umrisse der Hindernisse; die Lücken sind etwas breiter."
+
+msgid "6 sn zifiri karanlık olur; yalnızca gözler ve engel konturları görünür, aralıklar genişler."
+msgstr "6 s stockdunkel; nur Augen und Umrisse der Hindernisse sind zu sehen, die Lücken werden breiter."
+
+msgid "Misafir Var!"
+msgstr "Besuch kommt!"
+
+msgid "Misafir önünde rezil olma! Korkutma puanı iki katı, kutular sık."
+msgstr "Blamier uns nicht vor dem Besuch! Doppelte Schreckpunkte, mehr Kisten."
+
+msgid "8 sn boyunca korkutma puanı iki katı olur ve kutular daha sık çıkar."
+msgstr "8 s lang doppelte Schreckpunkte und häufiger Kisten."
+
+msgid " …hem de misafirin önünde!"
+msgstr " …und das vor dem Besuch!"
+
+msgid "Laf atma"
+msgstr "Spruch"
+
+msgid "Sataşma"
+msgstr "Streich"
+
+msgid "Zafer"
+msgstr "Sieg"
+
+msgid "Laf menüsünde 8. seçenek olur."
+msgstr "Wird die 8. Option im Spruchmenü."
+
+msgid "Sataşınca \"Özür dilerim pıttığım\" yerine çalar."
+msgstr "Läuft statt \"Sorry, mein kleiner Matsch\", wenn du jemandem einen Streich spielst."
+
+msgid "Maçı kazanınca çalar."
+msgstr "Läuft, wenn du ein Match gewinnst."
+
+msgid "Rahatsız edici ses"
+msgstr "Störender Ton"
+
+msgid "Küfür / hakaret"
+msgstr "Fluchen / Beleidigungen"
+
+msgid "Uygunsuz isim"
+msgstr "Unpassender Name"
+
+msgid "Diğer"
+msgstr "Sonstiges"
+
+msgid "Benim Lafım (sesli)"
+msgstr "Mein Spruch (Stimme)"
+
+msgid "(sesli laf)"
+msgstr "(Sprachspruch)"
+
+msgid "Bu odada sesli sohbet var. Katılmak ister misin? (En iyi deneyim için kulaklık tak.)"
+msgstr "In diesem Raum gibt es Sprachchat. Mitmachen? (Mit Kopfhörern am besten.)"
+
+msgid "Hoparlörden oynarken yankı olabilir; kulaklık en iyisi."
+msgstr "Über Lautsprecher kann es hallen; Kopfhörer sind am besten."
+
+msgid "Uçan Hamam Böceği'nde arkadaş olalım! Kimliğim: {kimlik} {link}"
+msgstr "Lass uns in Fliegende Kakerlake Freunde sein! Meine ID: {kimlik} {link}"
+
+msgid "Çevrimdışı"
+msgstr "Offline"
+
+msgid "Son görülme: az önce"
+msgstr "Zuletzt gesehen: gerade eben"
+
+msgid "Son görülme: %d dk önce"
+msgstr "Zuletzt gesehen: vor %d Min."
+
+msgid "Son görülme: %d saat önce"
+msgstr "Zuletzt gesehen: vor %d Std."
+
+msgid "Son görülme: %d gün önce"
+msgstr "Zuletzt gesehen: vor %d T."
+
+msgid "Kodla açık"
+msgstr "Offen mit Code"
+
+msgid "Sadece arkadaşlarım"
+msgstr "Nur Freunde"
+
+msgid "Sadece davetliler"
+msgstr "Nur Eingeladene"
+
+msgid "Oda kodunu bilen herkes girebilir."
+msgstr "Jeder mit dem Raumcode kann rein."
+
+msgid "Oda sahibinin arkadaşları ve davet edilenler girebilir."
+msgstr "Freunde des Hosts und Eingeladene können rein."
+
+msgid "Yalnızca oda sahibinin davet ettiği kişiler girebilir."
+msgstr "Nur vom Host Eingeladene können rein."
+
+msgid "Taciz"
+msgstr "Belästigung"
+
+msgid "Hile"
+msgstr "Schummeln"
+
+msgid "Arkadaşlarınla son böcek sen ol!"
+msgstr "Sei der letzte Käfer in der Luft mit deinen Freunden!"
+
+msgid "Annem Geldi! Küçül ve saklan"
+msgstr "Mama kommt! Schrumpf und versteck dich"
+
+msgid "13 komik böcek, hepsinin yeteneği farklı"
+msgstr "13 lustige Käfer, jeder mit eigener Fähigkeit"
+
+msgid "Sinirlen, paylaş, rövanş iste"
+msgstr "Ärger dich, teil es, fordere Revanche"
+
+msgid "Sesli sohbetle mahalle toplantısı"
+msgstr "Nachbarschaftstreffen mit Sprachchat"
+
+msgid "Her gün yeni görevler"
+msgstr "Jeden Tag neue Aufgaben"
+
+msgid "Klasik Böcek"
+msgstr "Klassischer Käfer"
+
+msgid "Mutfağın eskisi"
+msgstr "Küchenveteran"
+
+msgid "Pasif: Çevik Kanatlar (Hitbox %20 küçük)"
+msgstr "Passiv: Flinke Flügel (Hitbox 20 Prozent kleiner)"
+
+msgid "Ani Fren"
+msgstr "Vollbremsung"
+
+msgid "Düşüşü durdurur, 0.5 sn havada asılı kalır."
+msgstr "Stoppt den Fall und schwebt 0.5 s in der Luft."
+
+msgid "Kaç, kaç, kaç!"
+msgstr "Lauf, lauf, lauf!"
+
+msgid "Ben bu mutfağın eskisiyim, çömez!"
+msgstr "Ich bin der Veteran dieser Küche, Grünschnabel!"
+
+msgid "Efendim?"
+msgstr "Ja bitte?"
+
+msgid "Ben buranın eskisiyim lan."
+msgstr "Ich bin hier der Alteingesessene, Kumpel."
+
+msgid "Işığı kapat, utanıyorum."
+msgstr "Mach das Licht aus, ich bin schüchtern."
+
+msgid "Dürtme beni, hıyar!"
+msgstr "Hör auf zu stupsen, du Gurke!"
+
+msgid "Tamam, ben kaçtım!"
+msgstr "Okay, ich bin weg!"
+
+msgid "Çevik Kanatlar"
+msgstr "Flinke Flügel"
+
+msgid "PASİF"
+msgstr "PASSIV"
+
+msgid "Hitbox %20 küçük, kanat çırpması biraz daha keskin."
+msgstr "Hitbox 20 Prozent kleiner und ein etwas knackigerer Flügelschlag."
+
+msgid "AKTİF"
+msgstr "AKTIV"
+
+msgid "Düşüşü anında durdurur, 0.5 sn havada asılı kalır."
+msgstr "Stoppt den Fall sofort und schwebt 0.5 s in der Luft."
+
+msgid "Kanat Toplama"
+msgstr "Flügel einziehen"
+
+msgid "KÜÇÜLME"
+msgstr "SCHRUMPFEN"
+
+msgid "Hafif (%70 boyut) ama sık kullanılabilen küçülme."
+msgstr "Leichtes Schrumpfen (70 Prozent Größe), oft nutzbar."
+
+msgid "Kendimi topluyorum."
+msgstr "Ich reiß mich zusammen."
+
+msgid "Kaybettin lan g.t!!!"
+msgstr "Verloren, du Pfeife!!!"
+
+msgid "Ulan @#% yine mi terlik?!"
+msgstr "Was zum @#%, schon wieder ein Pantoffel?!"
+
+msgid "Böcek gibi ezildin lan!"
+msgstr "Zerquetscht wie ein Käfer, Mann!"
+
+msgid "Ah be #@%& gitti maç!"
+msgstr "Ach #@%&, das Match ist futsch!"
+
+msgid "Gahpe oğlu gahpe!"
+msgstr "Du Halunke, Sohn eines Halunken!"
+
+msgid "Aaaa duktur yok mu duktur!"
+msgstr "Aaah, gibt's hier keinen Arzt, einen ARZT!"
+
+msgid "Kim tutar beni!"
+msgstr "Mich hält keiner auf!"
+
+msgid "Mutfağın kralı benim!"
+msgstr "Ich bin der König der Küche!"
+
+msgid "Makara abi bunlar!"
+msgstr "Die Typen sind ein Witz, Bruder!"
+
+msgid "Makarayız abiiii!"
+msgstr "Wir machen nur Spaß, Brudiii!"
+
+msgid "Diva Böcek"
+msgstr "Diva-Käfer"
+
+msgid "Gözlüklü, süslü, alıngan"
+msgstr "Brille, Glamour, schnell beleidigt"
+
+msgid "Pasif: Işıltı (Karanlıkta %50 geniş ışık)"
+msgstr "Passiv: Funkeln (50 Prozent mehr Licht im Dunkeln)"
+
+msgid "Ayy Terlik Geliyor!"
+msgstr "Iiih, Pantoffel im Anflug!"
+
+msgid "2.5 sn pembe kalkan; çarptığı engeli parçalar."
+msgstr "2.5 s pinker Schild; zerschmettert jedes Hindernis, das er trifft."
+
+msgid "Ayyy terlik geliyor!"
+msgstr "Iiiih, Pantoffel im Anflug!"
+
+msgid "Ayy ne bakıyorsun, hıyar?!"
+msgstr "Bäh, was glotzt du, du Gurke?!"
+
+msgid "Aaaay dokunmaaa, ojem yeni!"
+msgstr "Aaah, nicht anfassen, meine Nägel sind frisch!"
+
+msgid "Fotoğrafım çekilecekse... önce haber verin canım."
+msgstr "Falls es Fotos gibt... sagt mir vorher Bescheid, Schätzchen."
+
+msgid "Iııyyy... Bu mutfak bana çok küçük!"
+msgstr "Iiih... diese Küche ist viel zu klein für mich!"
+
+msgid "Ben divayım aşkım!"
+msgstr "Ich bin eine Diva, Schatz!"
+
+msgid "Dürtme beni ayol, terbiyesiz!"
+msgstr "Stups mich nicht, du Flegel!"
+
+msgid "Işıltı"
+msgstr "Funkeln"
+
+msgid "Füze evresinde ışığı %50 geniş; uyarı çizgilerini 0.2 sn erken görür."
+msgstr "Bei Raketenschauern 50 Prozent mehr Licht; sieht Warnlinien 0.2 s früher."
+
+msgid "2.5 sn pembe kalkan; çarptığı terlik, füze ve engeli parçalar."
+msgstr "2.5 s pinker Schild; zerschmettert jeden Pantoffel, jede Rakete und jedes Hindernis, das er trifft."
+
+msgid "Kendimi Küçük Hissettim"
+msgstr "Ich fühl mich so klein"
+
+msgid "%60 boyuta küçülür, küçükken düşüş hızı %20 yavaşlar."
+msgstr "Schrumpft auf 60 Prozent und fällt dabei 20 Prozent langsamer."
+
+msgid "Kimse beni anlamıyor..."
+msgstr "Niemand versteht mich..."
+
+msgid "Gözlüğüm kırıldı @#%!"
+msgstr "Meine Brille ist kaputt, @#%!"
+
+msgid "Bu ne biçim terlik be ★★★!"
+msgstr "Was ist das für ein Pantoffel, ★★★!"
+
+msgid "Makyajım aktı lan!"
+msgstr "Mein Make-up verläuft, bäh!"
+
+msgid "Terlik mi? Hı hı, kesin!"
+msgstr "Ein Pantoffel? Na klar, ganz bestimmt!"
+
+msgid "Sahne benim canım!"
+msgstr "Die Bühne gehört mir, Schätzchen!"
+
+msgid "Duktur Böcek"
+msgstr "Doktor Käfer"
+
+msgid "Önlüklü, reçeteli"
+msgstr "Kittel, Rezeptblock"
+
+msgid "Pasif: Bağışıklık Sistemi (Sataşmalar %40 kısa)"
+msgstr "Passiv: Immunsystem (Streiche 40 Prozent kürzer)"
+
+msgid "Serum Takviyesi"
+msgstr "Infusion"
+
+msgid "4 sn boyunca kontrollü süzülme (yerçekimi ×0.55)."
+msgstr "4 s kontrolliertes Gleiten (Schwerkraft ×0.55)."
+
+msgid "Serumu taktım, rahatım."
+msgstr "Infusion läuft, mir geht's blendend."
+
+msgid "Reçeteni yazdım bile, dangalak."
+msgstr "Dein Rezept hab ich schon geschrieben, du Dussel."
+
+msgid "Ağzını aç, aaaa de."
+msgstr "Mund auf, sag Aaah."
+
+msgid "Bu kırıntı çok yağlı."
+msgstr "Dieser Krümel ist viel zu fettig."
+
+msgid "Randevun var mıydı?"
+msgstr "Hatten Sie einen Termin?"
+
+msgid "Dürtme, hastayım lan!"
+msgstr "Nicht stupsen, ich bin krank, Mann!"
+
+msgid "Bağışıklık Sistemi"
+msgstr "Immunsystem"
+
+msgid "Rakiplerden gelen sataşmaların süresi %40 kısa sürer."
+msgstr "Streiche von Gegnern halten 40 Prozent kürzer."
+
+msgid "4 sn boyunca yerçekimi ×0.55 ve maksimum düşüş hızı ×0.6."
+msgstr "4 s lang Schwerkraft ×0.55 und max. Fallgeschwindigkeit ×0.6."
+
+msgid "Duktur Müdahalesi"
+msgstr "Ärztliche Anordnung"
+
+msgid "%50 boyuta (en güçlü küçülme) iner, yerçekimi ×0.7."
+msgstr "Schrumpft auf 50 Prozent (stärkstes Schrumpfen), Schwerkraft ×0.7."
+
+msgid "Duktur müdahalesi!"
+msgstr "Ärztliche Anordnung!"
+
+msgid "Reçeteyi yanlış yazdık @#%!"
+msgstr "Falsches Rezept, @#%!"
+
+msgid "Yandık anam, müdahale yetmedi!"
+msgstr "Wir sind erledigt, die Behandlung hat nicht gewirkt!"
+
+msgid "Bu nasıl refleks lan?!"
+msgstr "Was sind das für Reflexe, Mann?!"
+
+msgid "Tıbben kanıtlandı!"
+msgstr "Medizinisch bewiesen!"
+
+msgid "Hepinizi yedim lan!"
+msgstr "Euch hab ich alle zum Frühstück verputzt!"
+
+msgid "Halay Başı Böcek"
+msgstr "Vortänzer-Käfer"
+
+msgid "Mendil elde, omuz omuza"
+msgstr "Tuch in der Hand, Schulter an Schulter"
+
+msgid "Pasif: Davul Zurna (5 Yakın Kaçışta -2 sn CD)"
+msgstr "Passiv: Trommel & Flöte (-2 s Abklingzeit alle 5 knappen Ausweicher)"
+
+msgid "Mendil Sallama"
+msgstr "Tuchschwenken"
+
+msgid "2 sn hayalet fazı; engellerden geçer + konfeti."
+msgstr "2 s Geistermodus; durch Hindernisse + Konfetti."
+
+msgid "Hadi bakalım halaya!"
+msgstr "Auf geht's, alle tanzen!"
+
+msgid "Halaya gel lan, halaya!"
+msgstr "Rein in die Tanzreihe, Kumpel, los!"
+
+msgid "Hadi kalk, halaya!"
+msgstr "Steh auf, tanz mit!"
+
+msgid "Mendil nerde mendil?!"
+msgstr "Wo ist mein Tuch, mein Tuch?!"
+
+msgid "Davulcu nerde kaldı lan?!"
+msgstr "Wo zum Kuckuck bleibt der Trommler?!"
+
+msgid "Dürtme, sırayı bozma eşşek!"
+msgstr "Nicht stupsen, bring die Reihe nicht durcheinander, du Esel!"
+
+msgid "Davul Zurna"
+msgstr "Trommel & Flöte"
+
+msgid "Her 5 Yakın Kaçışta iki aktif yeteneğinin beklemesi 2 sn kısalır."
+msgstr "Alle 5 knappen Ausweicher sinkt die Abklingzeit beider Aktiv-Fähigkeiten um 2 s."
+
+msgid "2 sn hayalet fazı; rakiplerin ekran kenarlarında konfeti uçar."
+msgstr "2 s Geistermodus; Konfetti fliegt über die Bildschirmränder der Gegner."
+
+msgid "Omuz Omuza"
+msgstr "Schulter an Schulter"
+
+msgid "%65 boyuta küçülür, halay adımıyla sağa sola sallanır."
+msgstr "Schrumpft auf 65 Prozent und wiegt sich im Tanzschritt hin und her."
+
+msgid "Sıkışın biraz, sıkışın!"
+msgstr "Rückt zusammen, Leute, rückt zusammen!"
+
+msgid "Mendil düştü @#%!"
+msgstr "Tuch fallen gelassen, @#%!"
+
+msgid "Annem bunu duymasın… kaybettin!"
+msgstr "Sag's bloß nicht meiner Mama… du hast verloren!"
+
+msgid "Halay bozuldu lan!"
+msgstr "Die Tanzreihe ist hin, Mann!"
+
+msgid "Çek halayı!"
+msgstr "Weitertanzen!"
+
+msgid "Plaza Böceği"
+msgstr "Büro-Käfer"
+
+msgid "Gömlek, kravat, yaka kartı"
+msgstr "Hemd, Krawatte, Ausweis"
+
+msgid "Pasif: Excel Gözü (Mıknatıs menzili +%30)"
+msgstr "Passiv: Excel-Blick (+30 Prozent Magnetreichweite)"
+
+msgid "Hücreyi Genişlet"
+msgstr "Zelle verbreitern"
+
+msgid "Önündeki ilk engelin aralığını %30 açar."
+msgstr "Weitet die Lücke des nächsten Hindernisses um 30 Prozent."
+
+msgid "Bunu Excel'e sığdırırız."
+msgstr "Das kriegen wir in eine Tabelle."
+
+msgid "Toplantıya yetişmem lazım, çekil hıyar."
+msgstr "Ich muss ins Meeting, weg da, du Gurke."
+
+msgid "Toplantıdayım, sonra dönerim."
+msgstr "Bin im Meeting, ich melde mich."
+
+msgid "Bunu mail atar mısın?"
+msgstr "Kannst du mir das mailen?"
+
+msgid "Cuma'ya yetiştiririz."
+msgstr "Bis Freitag haben wir das."
+
+msgid "Mesai saatindeyim, salak!"
+msgstr "Ich bin im Dienst, du Trottel!"
+
+msgid "Excel Gözü"
+msgstr "Excel-Blick"
+
+msgid "Güçlendirmeleri daha uzaktan çeker (Mıknatıs +%30)."
+msgstr "Zieht Power-ups aus größerer Entfernung an (Magnet +30 Prozent)."
+
+msgid "Önündeki ilk engel çiftinin aralığını yerelde %30 genişletir."
+msgstr "Weitet lokal die Lücke des nächsten Hindernispaars um 30 Prozent."
+
+msgid "Kompakt Mod"
+msgstr "Kompaktmodus"
+
+msgid "%65 boyuta küçülür."
+msgstr "Schrumpft auf 65 Prozent."
+
+msgid "Toplantıya sığarım."
+msgstr "Ich pass noch ins Meeting."
+
+msgid "Deadline kaçtı!"
+msgstr "Deadline verpasst!"
+
+msgid "Sunum harikaydı!"
+msgstr "Tolle Präsentation!"
+
+msgid "Sanayi Ustası"
+msgstr "Werkstattmeister"
+
+msgid "Baret, yelek, usta eli"
+msgstr "Helm, Weste, goldene Hände"
+
+msgid "Pasif: Usta Eli (2 Yedek Bacak taşır)"
+msgstr "Passiv: Goldene Hände (trägt 2 Ersatzbeine)"
+
+msgid "Motor İnecek"
+msgstr "Der Motor muss raus"
+
+msgid "Önündeki ilk engeli anahtarla söker."
+msgstr "Reißt das nächste Hindernis mit dem Schraubenschlüssel raus."
+
+msgid "Abi motor inecek."
+msgstr "Bruder, der Motor muss raus."
+
+msgid "Bu orijinal parça değil, dangalak."
+msgstr "Das ist kein Originalteil, du Dussel."
+
+msgid "Bir kahve koy, bakarız."
+msgstr "Mach mir 'nen Kaffee, dann schauen wir mal."
+
+msgid "Bu orijinal parça değil."
+msgstr "Das ist kein Originalteil."
+
+msgid "Çırak mısın lan sen?"
+msgstr "Was bist du, der Lehrling?"
+
+msgid "Usta Eli"
+msgstr "Goldene Hände"
+
+msgid "Yedek Bacak sigortasından 2 tane taşıyabilir."
+msgstr "Kann 2 Ersatzbein-Versicherungen tragen."
+
+msgid "Önündeki ilk engeli İngiliz anahtarıyla söker."
+msgstr "Reißt das nächste Hindernis mit dem Schraubenschlüssel raus."
+
+msgid "Kaportanın Altı"
+msgstr "Unter der Haube"
+
+msgid "%60 boyuta küçülür."
+msgstr "Schrumpft auf 60 Prozent."
+
+msgid "Altına bi bakayım."
+msgstr "Ich schau mal drunter."
+
+msgid "Conta yaktık!"
+msgstr "Zylinderkopfdichtung durch!"
+
+msgid "Sıfır hata!"
+msgstr "Null Fehler!"
+
+msgid "Emlakçı Böcek"
+msgstr "Makler-Käfer"
+
+msgid "Takım elbise, anahtar demeti"
+msgstr "Anzug und ein Schlüsselbund"
+
+msgid "Pasif: Komisyon (+%20 Kırıntı)"
+msgstr "Passiv: Provision (+20 Prozent Krümel)"
+
+msgid "Daireyi Gezdir"
+msgstr "Besichtigung"
+
+msgid "En yakın aralığın ortasına ışınlanır."
+msgstr "Teleportiert in die Mitte der nächsten Lücke."
+
+msgid "Bakın burası güney cephe."
+msgstr "Und hier: Südlage."
+
+msgid "Depozito iki kira, beğenmeyen siktirsin gitsin."
+msgstr "Kaution zwei Monatsmieten, wem's nicht passt, der kann gehen."
+
+msgid "Depozito iki kira."
+msgstr "Kaution zwei Monatsmieten."
+
+msgid "Metroya yürüme mesafesi."
+msgstr "Fußläufig zur U-Bahn."
+
+msgid "Lavabo altı, ferah daire."
+msgstr "Unterm Spülbecken, sehr geräumig."
+
+msgid "Komisyonsuz olmaz, hıyar!"
+msgstr "Ohne Provision läuft nichts, du Gurke!"
+
+msgid "Komisyon"
+msgstr "Provision"
+
+msgid "Maç sonu Kırıntı kazancı +%20 artar."
+msgstr "+20 Prozent Krümel am Ende jeder Runde."
+
+msgid "En yakın gap'in ortasına 0.3 sn ışınlanma efektiyle geçer."
+msgstr "Teleportiert mit 0.3-s-Effekt in die Mitte der nächsten Lücke."
+
+msgid "Stüdyo Daire"
+msgstr "Einzimmerwohnung"
+
+msgid "%55 boyuta küçülür."
+msgstr "Schrumpft auf 55 Prozent."
+
+msgid "1+0'a da sığarım."
+msgstr "Ich pass auch in ein Apartment."
+
+msgid "Kira arttı!"
+msgstr "Die Miete ist gestiegen!"
+
+msgid "Satıldı!"
+msgstr "Verkauft!"
+
+msgid "Siber Böcek"
+msgstr "Cyber-Käfer"
+
+msgid "Sırt pili, LED antenler"
+msgstr "Rückenakku, LED-Fühler"
+
+msgid "Pasif: Pil Tasarrufu (%15 kısa bekleme)"
+msgstr "Passiv: Energiesparen (15 Prozent kürzere Abklingzeit)"
+
+msgid "Uzaktan Kumanda"
+msgstr "Fernbedienung"
+
+msgid "3 sn yumuşak süzülme modu."
+msgstr "3 s sanfter Gleitmodus."
+
+msgid "Bağlantı kuruldu."
+msgstr "Verbindung hergestellt."
+
+msgid "Kullanıcı tespit edildi. Seviye: dangalak."
+msgstr "Benutzer erkannt. Stufe: Dussel."
+
+msgid "Sistem başlatıldı."
+msgstr "System gestartet."
+
+msgid "Şarjım yüzde on beş."
+msgstr "Akku bei fünfzehn Prozent."
+
+msgid "Güncelleme var, yükleyeyim mi?"
+msgstr "Update verfügbar, jetzt installieren?"
+
+msgid "Hata kodu dört yüz dört! Dürtme lan!"
+msgstr "Fehlercode vier-null-vier! Hör auf zu stupsen!"
+
+msgid "Pil Tasarrufu"
+msgstr "Energiesparen"
+
+msgid "Tüm bekleme süreleri %15 kısa sürer."
+msgstr "Alle Abklingzeiten sind 15 Prozent kürzer."
+
+msgid "3 sn boyunca kontrollü yumuşak süzülme sağlar."
+msgstr "3 s kontrolliertes, sanftes Gleiten."
+
+msgid "Mikro Mod"
+msgstr "Mikromodus"
+
+msgid "%50 boyuta küçülür."
+msgstr "Schrumpft auf 50 Prozent."
+
+msgid "Boyut optimize edildi."
+msgstr "Größe optimiert."
+
+msgid "Mavi ekran!"
+msgstr "Bluescreen!"
+
+msgid "%100 verimlilik!"
+msgstr "100 Prozent Effizienz!"
+
+msgid "Yurt Böceği"
+msgstr "Wohnheim-Käfer"
+
+msgid "Pijama, kulaklık"
+msgstr "Schlafanzug, Kopfhörer"
+
+msgid "Pasif: Alıştık (Sprey/Çorap işlemez)"
+msgstr "Passiv: Gewöhnt (immun gegen Spray/Socke)"
+
+msgid "Oda Arkadaşı"
+msgstr "Mitbewohner"
+
+msgid "4 sn kalkan; ilk çarpışmayı üstlenir."
+msgstr "4 s Schild; fängt den ersten Treffer ab."
+
+msgid "Kanka sen al bunu."
+msgstr "Kumpel, den übernimmst du."
+
+msgid "Yoklamaya beni de yaz, hıyar."
+msgstr "Trag mich mit in die Anwesenheitsliste ein, du Gurke."
+
+msgid "Yemekhane açık mı?"
+msgstr "Hat die Mensa offen?"
+
+msgid "Oda arkadaşım yine yok."
+msgstr "Mein Mitbewohner ist schon wieder weg."
+
+msgid "Yoklamaya beni de yaz."
+msgstr "Trag mich mit in die Anwesenheitsliste ein."
+
+msgid "Etüt saatindeyim lan!"
+msgstr "Es ist Lernzeit, Mann!"
+
+msgid "Alıştık"
+msgstr "Gewöhnt"
+
+msgid "Böcek ilacı bulutu ve Kirli Çorap ona etki etmez."
+msgstr "Sprühwolken und Dreckige Socken wirken nicht auf ihn."
+
+msgid "4 sn yanında minik böcek uçar; ilk ölümcül çarpışmayı üstlenir."
+msgstr "Ein Mini-Käfer fliegt 4 s neben dir und fängt den ersten tödlichen Treffer ab."
+
+msgid "Ranzaya Saklan"
+msgstr "Ab ins Stockbett"
+
+msgid "Yoklama mı var?"
+msgstr "Wird die Anwesenheit kontrolliert?"
+
+msgid "Yemekhane kapanmış!"
+msgstr "Die Mensa ist zu!"
+
+msgid "İzin kağıdı onaylandı!"
+msgstr "Ausgangsschein genehmigt!"
+
+msgid "Kahvehane Dayısı"
+msgstr "Onkel aus dem Teehaus"
+
+msgid "Atlet, bıyık, telefon elde"
+msgstr "Unterhemd, Schnurrbart, Handy in der Hand"
+
+msgid "Pasif: Tecrübe (+6 px yakın kaçış)"
+msgstr "Passiv: Erfahrung (+6 px für knappe Ausweicher)"
+
+msgid "Çay Molası"
+msgstr "Teepause"
+
+msgid "2 sn olduğu yükseklikte sabit süzülür."
+msgstr "Schwebt 2 s auf derselben Höhe."
+
+msgid "Bi çay söyle evladım."
+msgstr "Bestell mir 'nen Tee, Junge."
+
+msgid "Okey dördüncüsü lazım, gel lan buraya."
+msgstr "Uns fehlt ein Vierter zum Spielen, komm her."
+
+msgid "Bir çay söyle evladım."
+msgstr "Bestell mir einen Tee, Junge."
+
+msgid "Bizim zamanımızda terlik yoktu."
+msgstr "Zu meiner Zeit gab's keine Pantoffeln."
+
+msgid "Okey dördüncüsü lazım."
+msgstr "Uns fehlt ein Vierter zum Spielen."
+
+msgid "Saygısızlık etme yeğen, eşşoğlueşek!"
+msgstr "Zeig mal Respekt, Neffe, du Esel!"
+
+msgid "Tecrübe"
+msgstr "Erfahrung"
+
+msgid "Yakın kaçış mesafesi +6 px geniş sayılır."
+msgstr "Knappe Ausweicher zählen 6 px weiter."
+
+msgid "2 sn boyunca olduğu yükseklikte sabit süzülür."
+msgstr "Schwebt 2 s lang auf derselben Höhe."
+
+msgid "Tabureye Sığ"
+msgstr "Auf den Hocker"
+
+msgid "Yer var, yer var."
+msgstr "Platz ist genug, Platz ist genug."
+
+msgid "Çay soğudu!"
+msgstr "Der Tee ist kalt!"
+
+msgid "Okey döndü!"
+msgstr "Gewinnstein!"
+
+msgid "Taraftar Böcek"
+msgstr "Fan-Käfer"
+
+msgid "Forma, atkı (sadece renkler)"
+msgstr "Trikot, Schal (nur Vereinsfarben)"
+
+msgid "Pasif: Tribün (Elenen rakipte -3 sn CD)"
+msgstr "Passiv: Tribüne (-3 s Abklingzeit pro ausgeschiedenem Gegner)"
+
+msgid "Frikik"
+msgstr "Freistoß"
+
+msgid "1.2 sn ileri şutlanır, ilk engeli deler."
+msgstr "Schießt 1.2 s nach vorn und durchbricht das erste Hindernis."
+
+msgid "Doksana!"
+msgstr "Ins Kreuzeck!"
+
+msgid "Bu sene bizim sene, ezik!"
+msgstr "Dieses Jahr gehört uns, du Lusche!"
+
+msgid "Bu sene bizim sene!"
+msgstr "Dieses Jahr gehört uns!"
+
+msgid "Hakem kör mü lan?!"
+msgstr "Ist der Schiri blind?!"
+
+msgid "Doksana takarım!"
+msgstr "Ins Kreuzeck, pass auf!"
+
+msgid "Sarı kart mı o, şerefsiz?!"
+msgstr "Gelbe Karte? Im Ernst, du Mistkerl?!"
+
+msgid "Tribün"
+msgstr "Tribüne"
+
+msgid "Her elenen rakip için bekleme süreleri 3 sn kısalır."
+msgstr "Für jeden ausgeschiedenen Gegner sinken die Abklingzeiten um 3 s."
+
+msgid "1.2 sn top gibi ileri şutlanır, ilk engeli delip geçer."
+msgstr "Schießt 1.2 s wie ein Ball nach vorn und bricht durch das erste Hindernis."
+
+msgid "Baraj"
+msgstr "Die Mauer"
+
+msgid "Barajı kurdum."
+msgstr "Mauer steht."
+
+msgid "Ofsayt var!"
+msgstr "Abseits!"
+
+msgid "Şampiyon!"
+msgstr "Meister!"
+
+msgid "Saftirik Böcek"
+msgstr "Dussel-Käfer"
+
+msgid "İki dişli, şaşkın otobüs yolcusu"
+msgstr "Zwei Zähne, verirrter Busfahrgast"
+
+msgid "Pasif: Şaşkın Bakış (Hitbox %10 küçük)"
+msgstr "Passiv: Verdutzter Blick (Hitbox 10 Prozent kleiner)"
+
+msgid "Otobüsü Kaçırdım!"
+msgstr "Bus verpasst!"
+
+msgid "1.8 sn şaşkınlık kalkanı; çarptığı engeli savurur."
+msgstr "1.8 s Verwirrungsschild; schleudert jedes Hindernis weg, das er trifft."
+
+msgid "Abi durak burası mı?!"
+msgstr "Bruder, ist das meine Haltestelle?!"
+
+msgid "Akbil basmadı galiba."
+msgstr "Ich glaub, meine Buskarte hat nicht gepiept."
+
+msgid "Abi bu otobüs Taksim'e gider mi?"
+msgstr "Bruder, fährt dieser Bus in die Innenstadt?"
+
+msgid "Akbilim bitmiş ya..."
+msgstr "Meine Buskarte ist leer..."
+
+msgid "Bana mı baktın abi?"
+msgstr "Hast du mich angeschaut, Bruder?"
+
+msgid "Dürtme, koltuktan düşecem!"
+msgstr "Nicht stupsen, ich fall vom Sitz!"
+
+msgid "Şaşkın Bakış"
+msgstr "Verdutzter Blick"
+
+msgid "Hitbox %10 küçük, masum bakışlarla sıyrılır."
+msgstr "Hitbox 10 Prozent kleiner; kommt mit Unschuldsblick davon."
+
+msgid "1.8 sn şaşkınlık kalkanı açar."
+msgstr "Hebt 1.8 s einen Verwirrungsschild."
+
+msgid "Koltuk Arası"
+msgstr "Zwischen den Sitzen"
+
+msgid "Ben şuraya sıkışırım."
+msgstr "Ich quetsch mich hier rein."
+
+msgid "İnecek var!"
+msgstr "Nächster Halt, bitte!"
+
+msgid "Koltuk buldum!"
+msgstr "Ich hab einen Sitz!"
+
+msgid "Deli Böcek"
+msgstr "Verrückter Käfer"
+
+msgid "Beyaz önlük, sıfır fren"
+msgstr "Weißer Kittel, null Bremsen"
+
+msgid "Pasif: Deli Cesareti (Kanat %8 keskin)"
+msgstr "Passiv: Wahnsinnsmut (8 Prozent knackigerer Flügelschlag)"
+
+msgid "Tımarhane Firarı"
+msgstr "Die große Flucht"
+
+msgid "2 sn deli kalkanı; önündeki engeli parçalar."
+msgstr "2 s verrückter Schild; zerschmettert das Hindernis vor dir."
+
+msgid "Benim raporum var!"
+msgstr "Ich hab ein Attest!"
+
+msgid "Gömleği arkadan bağlamışlar, şerefsizler."
+msgstr "Die haben mir die Ärmel hinten zugebunden, die Mistkerle."
+
+msgid "Terlikler uçuyor mu?"
+msgstr "Fliegen die Pantoffeln?"
+
+msgid "Doktor bey kapıyı aç!"
+msgstr "Herr Doktor, mach die Tür auf!"
+
+msgid "Bana iğne yapma lan!"
+msgstr "Keine Spritzen, Mann!"
+
+msgid "Deli Cesareti"
+msgstr "Wahnsinnsmut"
+
+msgid "Kanat çırpması %8 daha keskindir."
+msgstr "Flügelschläge sind 8 Prozent knackiger."
+
+msgid "2 sn koruma kalkanı; çarptığı engeli parçalar."
+msgstr "2 s Schutzschild; zerschmettert jedes Hindernis, das er trifft."
+
+msgid "Deli Gömleği"
+msgstr "Zwangsjacke"
+
+msgid "%55 boyuta sıkışıp küçülür."
+msgstr "Quetscht sich auf 55 Prozent zusammen."
+
+msgid "Kollarım bağlı ama sığarım!"
+msgstr "Arme gefesselt, aber ich pass durch!"
+
+msgid "Rapor bitti!"
+msgstr "Attest abgelaufen!"
+
+msgid "Firar tamam!"
+msgstr "Flucht geglückt!"
+
+msgid "Oçuz abi, piçiz abi!"
+msgstr "Oçuz, Bruder, wir sind Schlingel, Bruder!"
+
+msgid "Oçuz abi!"
+msgstr "Oçuz, Bruder!"
+
+msgid "Ayy terlik!"
+msgstr "Iiih, ein Pantoffel!"
+
+msgid "Az kalmıştı…"
+msgstr "So knapp…"
+
+msgid "Bu mutfakta bir daha görüşeceğiz!"
+msgstr "Wir sehen uns wieder in dieser Küche!"
+
+msgid "Işığı kim açtı lan?!"
+msgstr "Wer hat das Licht angemacht?!"
+
+msgid "Eski böceğe bu yapılır mı?"
+msgstr "So behandelt man einen alten Käfer?"
+
+msgid "Bu terlik bana mı fırlatıldı?! Avukatım arayacak!"
+msgstr "Wurde dieser Pantoffel nach MIR geworfen?! Mein Anwalt meldet sich!"
+
+msgid "Ayy makyajım aktı, bakmayın!"
+msgstr "Iiih, mein Make-up verläuft, nicht hinsehen!"
+
+msgid "Bu mutfak beni hak etmiyor!"
+msgstr "Diese Küche hat mich nicht verdient!"
+
+msgid "Bu bir tıbbi hataydı, rapor yazıyorum!"
+msgstr "Das war ein Behandlungsfehler, ich schreibe einen Bericht!"
+
+msgid "Teşhis: terlik. Tedavi: intikam!"
+msgstr "Diagnose: Pantoffel. Therapie: Rache!"
+
+msgid "Randevusuz terlik atılmaz!"
+msgstr "Keine Pantoffeln ohne Termin!"
+
+msgid "Halayı bozdunuz ya, halayı!"
+msgstr "Ihr habt den Tanz ruiniert, den ganzen Tanz!"
+
+msgid "Davulcu nerede, ritim kaçtı!"
+msgstr "Wo ist der Trommler, der Takt ist weg!"
+
+msgid "Mendilimi geri verin!"
+msgstr "Gebt mir mein Tuch zurück!"
+
+msgid "Bunu İK'ya bildiriyorum!"
+msgstr "Das melde ich der Personalabteilung!"
+
+msgid "Toplantı iptal, herkes dağılsın!"
+msgstr "Meeting abgesagt, alle raus!"
+
+msgid "Bu performans değerlendirmeme yazılmasın!"
+msgstr "Das kommt hoffentlich nicht in meine Leistungsbeurteilung!"
+
+msgid "Abi bu parça orijinal değildi!"
+msgstr "Bruder, das Teil war nicht original!"
+
+msgid "Kaporta gitti abi, kaporta!"
+msgstr "Die Karosserie ist hin, Bruder, total hin!"
+
+msgid "Bunu sanayide konuşuruz!"
+msgstr "Das klären wir in der Werkstatt!"
+
+msgid "Depozitonu yaktım, haberin olsun!"
+msgstr "Deine Kaution kannst du vergessen!"
+
+msgid "Bu daire kiralık değil artık!"
+msgstr "Diese Wohnung ist vom Markt!"
+
+msgid "Komisyonumu kim ödeyecek?!"
+msgstr "Wer zahlt meine Provision?!"
+
+msgid "HATA 404: Hayat bulunamadı."
+msgstr "FEHLER 404: Leben nicht gefunden."
+
+msgid "Sistem çöktü, yeniden başlatılıyor…"
+msgstr "System abgestürzt, Neustart…"
+
+msgid "Pilim bitmeden intikam alacağım!"
+msgstr "Ich räche mich, bevor mein Akku leer ist!"
+
+msgid "Yurttan atılmak bundan iyiydi!"
+msgstr "Aus dem Wohnheim fliegen war besser als das!"
+
+msgid "Oda arkadaşım nerede kaldı?!"
+msgstr "Wo zum Kuckuck bleibt mein Mitbewohner?!"
+
+msgid "Yoklamayı da kaçırdım şimdi!"
+msgstr "Und jetzt hab ich auch noch die Anwesenheit verpasst!"
+
+msgid "Bizim zamanımızda böyle terlik yoktu!"
+msgstr "Zu meiner Zeit gab's solche Pantoffeln nicht!"
+
+msgid "Çayım soğudu, sinirim değil!"
+msgstr "Mein Tee ist kalt, meine Wut nicht!"
+
+msgid "Okeyde de böyle yenilmedim!"
+msgstr "So hab ich nicht mal im Teehaus verloren!"
+
+msgid "Hakem! Penaltı bu, penaltı!"
+msgstr "Schiri! Das ist Elfmeter, ELFMETER!"
+
+msgid "VAR'a gidin, VAR'a!"
+msgstr "Ab zum VAR, zum VAR!"
+
+msgid "Bu maç tekrar oynanacak!"
+msgstr "Dieses Spiel wird wiederholt!"
+
+msgid "Ama ben bir şey yapmadım ki!"
+msgstr "Aber ich hab doch gar nichts gemacht!"
+
+msgid "Neden herkes bana terlik atıyor?"
+msgstr "Warum wirft jeder Pantoffeln nach mir?"
+
+msgid "Bu çok ayıp oldu ama…"
+msgstr "Das war aber echt unhöflich…"
+
+msgid "Hahaha… şaka şaka. ÇOK SİNİRLİYİM!"
+msgstr "Hahaha… Spaß, Spaß. ICH BIN STINKSAUER!"
+
+msgid "Terliği yiyeceğim, bak yiyeceğim!"
+msgstr "Ich fress den Pantoffel, ich schwör's!"
+
+msgid "Kimse durduramaz beni… ah dur!"
+msgstr "Mich hält keiner auf… oh, Moment!"
+
+msgid "Ulan hıyar, taşı da yanlış attın!"
+msgstr "Du Gurke, du hast den falschen Stein gelegt!"
+
+msgid "Anasını satayım böyle gençliğin!"
+msgstr "Die Jugend von heute, meine Güte!"
+
+msgid "Bizim zamanımızda böyle terlik yoktu, terbiyesiz!"
+msgstr "Zu meiner Zeit gab's solche Pantoffeln nicht, du Rotzlöffel!"
+
+msgid "Çayım soğudu, sinirim değil! Hassiktir!"
+msgstr "Mein Tee ist kalt, meine Wut nicht! Himmeldonnerwetter!"
+
+msgid "Okeyde de böyle yenilmedim, it oğlu it!"
+msgstr "So hab ich nicht mal im Teehaus verloren, du Hundesohn!"
+
+msgid "Siktir git lan, saygısız pezevenk!"
+msgstr "Hau ab, du respektloser Lump!"
+
+msgid "Amına koduğumun veledi, okeyi bozdun!"
+msgstr "Du kleiner Bengel, du hast das Spiel versaut!"
+
+msgid "Böyle düzenin amına koyim evladım!"
+msgstr "Zum Kuckuck mit diesem ganzen Laden, Junge!"
+
+msgid "Hahaha! Hassiktir! Hahaha!"
+msgstr "Hahaha! Himmeldonnerwetter! Hahaha!"
+
+msgid "Raporum var lan, sövebilirim! Dangalak! Hıyar! Eşşek!"
+msgstr "Ich hab ein Attest, ich darf schimpfen! Dussel! Gurke! Esel!"
+
+msgid "Hahaha... şaka şaka. ÇOK SİNİRLİYİM LAN!"
+msgstr "Hahaha... Spaß, Spaß. ICH BIN STINKSAUER, MANN!"
+
+msgid "Terliği yiyeceğim, bak yiyeceğim, gahpe!"
+msgstr "Ich fress den Pantoffel, ich schwör's, du Halunke!"
+
+msgid "Kimse durduramaz beni... ah dur!"
+msgstr "Mich hält keiner auf... oh, Moment!"
+
+msgid "Kaybettin lan, salak!"
+msgstr "Verloren, du Trottel!"
+
+msgid "Ayyy gözlüğüm kırıldı, Allah belanı versin!"
+msgstr "Iiih, meine Brille ist kaputt, verflixt sollst du sein!"
+
+msgid "Bu ne biçim terlik ayol! Makyajım aktı, eşşoğlueşek!"
+msgstr "Was ist das für ein Pantoffel! Mein Make-up verläuft, du Esel!"
+
+msgid "Ayy siktir git be varoş!"
+msgstr "Bäh, verzieh dich, du Prolet!"
+
+msgid "Kezban mısın ayol, o terlik ne?!"
+msgstr "Wer hat dich denn angezogen, Schätzchen? Was ist das für ein Pantoffel?!"
+
+msgid "Sikerim mutfağını da seni de, gidiyorum ben!"
+msgstr "Pfeif auf deine Küche und auf dich, ich bin weg!"
+
+msgid "Götüme baka baka terlik attı şerefsiz!"
+msgstr "Hat mir den Pantoffel direkt auf den Hintern geworfen, der Lump!"
+
+msgid "Terbiyesiz! Görgüsüz! Köylü!"
+msgstr "Flegel! Banause! Bauerntrampel!"
+
+msgid "Hassiktir ayol, tırnağım kırıldı!"
+msgstr "Mist, Schätzchen, mein Nagel ist abgebrochen!"
+
+msgid "Terlik mi? Hı hı, kesin canım!"
+msgstr "Ein Pantoffel? Na klar, ganz bestimmt, Schätzchen!"
+
+msgid "Sahne benim! Kim tutar beni!"
+msgstr "Die Bühne gehört mir! Mich hält keiner auf!"
+
+msgid "Bu terlik bana mı fırlatıldı?! Avukatım arayacak seni, gahpe!"
+msgstr "Wurde dieser Pantoffel nach MIR geworfen?! Mein Anwalt meldet sich bei dir, du Biest!"
+
+msgid "Ayy makyajım aktı, bakmayın lan!"
+msgstr "Iiih, mein Make-up verläuft, nicht hinsehen!"
+
+msgid "Bu mutfak beni hak etmiyor, hepiniz köylüsünüz!"
+msgstr "Diese Küche hat mich nicht verdient, ihr seid alle Bauerntrampel!"
+
+msgid "Teşhis koydum: sen tam bir eşşeksin!"
+msgstr "Diagnose: Du bist ein Vollesel!"
+
+msgid "Hassiktir, steteskobum kırıldı!"
+msgstr "Mist, mein Stethoskop ist kaputt!"
+
+msgid "Bu bir tıbbi hataydı, rapor yazıyorum, şerefsiz!"
+msgstr "Das war ein Behandlungsfehler, ich schreibe einen Bericht, du Lump!"
+
+msgid "Randevusuz terlik atılmaz, hıyar!"
+msgstr "Keine Pantoffeln ohne Termin, du Gurke!"
+
+msgid "Hassiktir, kiracı da terlik atar mı?!"
+msgstr "Himmel, seit wann werfen Mieter Pantoffeln?!"
+
+msgid "Ulan dangalak, burası lüks daire!"
+msgstr "Du Dussel, das ist eine Luxuswohnung!"
+
+msgid "Depozitonu yaktım, haberin olsun, şerefsiz!"
+msgstr "Deine Kaution kannst du vergessen, du Lump!"
+
+msgid "Bu daire kiralık değil artık lan!"
+msgstr "Diese Wohnung ist vom Markt, Kumpel!"
+
+msgid "Komisyonumu kim ödeyecek, gahpe?!"
+msgstr "Wer zahlt meine Provision, du Halunke?!"
+
+msgid "Ulan düğünü mahvettin, it oğlu it!"
+msgstr "Du hast die Hochzeit ruiniert, du Hundesohn!"
+
+msgid "Hassiktir, omuz atmayı bilmiyor bunlar!"
+msgstr "Himmel, die können nicht mal mit den Schultern wackeln!"
+
+msgid "Halayı bozdunuz ya, halayı! Anasını satayım!"
+msgstr "Ihr habt den Tanz ruiniert, den ganzen Tanz! Meine Güte!"
+
+msgid "Davulcu nerede, ritim kaçtı, gahpe!"
+msgstr "Wo ist der Trommler, der Takt ist weg, du Halunke!"
+
+msgid "Mendilimi geri verin lan, şerefsizler!"
+msgstr "Gebt mir mein Tuch zurück, ihr Lumpen!"
+
+msgid "Davulcu ananı sikeyim ritim kaçtı!"
+msgstr "Trommler, du Schlafmütze, der Takt ist weg!"
+
+msgid "Siktirin gidin lan, halayı bozdunuz!"
+msgstr "Verzieht euch alle, ihr habt den Tanz ruiniert!"
+
+msgid "Kırk yıllık böceğim, böyle terlik görmedim, hassiktir!"
+msgstr "Vierzig Jahre Käfer und so einen Pantoffel hab ich nie gesehen, Himmeldonnerwetter!"
+
+msgid "Ulan dangalak, lavabonun altını bile bilmiyorsun!"
+msgstr "Du Dussel, du weißt nicht mal, was unterm Spülbecken ist!"
+
+msgid "Bu mutfakta bir daha görüşeceğiz, şerefsiz!"
+msgstr "Wir sehen uns wieder in dieser Küche, du Lump!"
+
+msgid "Eski böceğe bu yapılır mı, it herif?"
+msgstr "So behandelt man einen alten Käfer, du Köter?"
+
+msgid "Hay böyle şirketin de, müdürün de!"
+msgstr "Zum Kuckuck mit dieser Firma und ihrem Chef!"
+
+msgid "Bilgin olsun, sen bir dangalaksın. Saygılarımla."
+msgstr "Zu Ihrer Information: Sie sind ein Dussel. Mit freundlichen Grüßen."
+
+msgid "Bunu İK'ya bildiriyorum, şerefsiz!"
+msgstr "Das melde ich der Personalabteilung, du Lump!"
+
+msgid "Toplantı iptal, herkes dağılsın! Hassiktir!"
+msgstr "Meeting abgesagt, alle raus! Himmeldonnerwetter!"
+
+msgid "Bu performans değerlendirmeme yazılmasın lan!"
+msgstr "Das kommt hoffentlich nicht in meine Leistungsbeurteilung, Mann!"
+
+msgid "Böyle KPI'ın da terliğin de amına koyim!"
+msgstr "Zum Teufel mit diesen KPIs und diesem Pantoffel!"
+
+msgid "Siktir et toplantıyı, can derdine düştük!"
+msgstr "Vergiss das Meeting, wir rennen um unser Leben!"
+
+msgid "Abi küfür etmek istemem ama... hassiktir!"
+msgstr "Bruder, ich fluche ja ungern, aber... Himmeldonnerwetter!"
+
+msgid "Annem lan demeyi yasakladı... lan!"
+msgstr "Mama hat mir \"Mann\" verboten... MANN!"
+
+msgid "Ama ben bir şey yapmadım ki, hıyar!"
+msgstr "Aber ich hab doch gar nichts gemacht, du Gurke!"
+
+msgid "Neden herkes bana terlik atıyor lan?"
+msgstr "Warum wirft jeder Pantoffeln nach mir, Mann?"
+
+msgid "Bu çok ayıp oldu ama... eşşek."
+msgstr "Das war aber echt unhöflich... Esel."
+
+msgid "Analiz tamamlandı. Sonuç: eşşoğlueşek."
+msgstr "Analyse abgeschlossen. Ergebnis: Sohn eines Esels."
+
+msgid "Küfür modülü aktif. Gahpe. Gahpe. Gahpe."
+msgstr "Schimpfmodul aktiv. Halunke. Halunke. Halunke."
+
+msgid "HATA DÖRT YÜZ DÖRT: Hayat bulunamadı."
+msgstr "FEHLER VIER-NULL-VIER: Leben nicht gefunden."
+
+msgid "Sistem çöktü, yeniden başlatılıyor... hassiktir."
+msgstr "System abgestürzt, Neustart... Mist."
+
+msgid "Pilim bitmeden intikam alacağım, şerefsiz!"
+msgstr "Ich räche mich, bevor mein Akku leer ist, du Lump!"
+
+msgid "Hakem istifa! Hakem şerefsiz!"
+msgstr "Schiri, tritt zurück! Der Schiri ist ein Lump!"
+
+msgid "Ulan dangalak, ofsayt bu ofsayt!"
+msgstr "Du Dussel, das ist Abseits, ABSEITS!"
+
+msgid "Hakem! Penaltı bu, penaltı! Gahpe hakem!"
+msgstr "Schiri! Das ist Elfmeter, ELFMETER! Halunken-Schiri!"
+
+msgid "VAR'a gidin lan, VAR'a!"
+msgstr "Ab zum VAR, Mann, zum VAR!"
+
+msgid "Bu maç tekrar oynanacak, hassiktir!"
+msgstr "Dieses Spiel wird wiederholt, Himmeldonnerwetter!"
+
+msgid "Hakem senin ananı avradını sikeyim!"
+msgstr "Schiri, du Blindfisch, du und deine ganze Sippe!"
+
+msgid "İbne hakem, terliği görmüyor musun?!"
+msgstr "Mensch, Schiri, siehst du den Pantoffel nicht?!"
+
+msgid "Siktir git lan, ofsayt yok orada!"
+msgstr "Hau ab, das war kein Abseits!"
+
+msgid "Ulan eşşoğlueşek, on yedilik anahtarı ver!"
+msgstr "Du Eselssohn, gib mir den 17er-Schlüssel!"
+
+msgid "Hay senin terliğini de, kaportanı da!"
+msgstr "Zum Kuckuck mit deinem Pantoffel und deiner Karosserie!"
+
+msgid "Abi bu parça orijinal değildi! Hassiktir!"
+msgstr "Bruder, das Teil war nicht original! Himmeldonnerwetter!"
+
+msgid "Kaporta gitti abi, kaporta! Anasını satayım!"
+msgstr "Die Karosserie ist hin, Bruder, total hin! Meine Güte!"
+
+msgid "Bunu sanayide konuşuruz, it herif!"
+msgstr "Das klären wir in der Werkstatt, du Köter!"
+
+msgid "Ebesinin amı ama abi, bu kaçıncı terlik?!"
+msgstr "Heiliger Bimbam, Bruder, der wievielte Pantoffel ist das?!"
+
+msgid "Sikerim böyle işi, dükkanı kapatıp gidiyoruz!"
+msgstr "Pfeif auf den Job, wir machen den Laden dicht!"
+
+msgid "Amına koyim orijinal anteni kırdın!"
+msgstr "Verflixt, du hast meine Original-Antenne abgebrochen!"
+
+msgid "Kanka sen tam bir dangalaksın ya..."
+msgstr "Kumpel, du bist echt ein Volldussel..."
+
+msgid "Hay böyle yurdun da, yemekhanenin de!"
+msgstr "Zum Kuckuck mit diesem Wohnheim und seiner Mensa!"
+
+msgid "Yurttan atılmak bundan iyiydi, hassiktir!"
+msgstr "Aus dem Wohnheim fliegen war besser als das, Himmeldonnerwetter!"
+
+msgid "Oda arkadaşım nerede kaldı lan?!"
+msgstr "Wo zum Kuckuck bleibt mein Mitbewohner, Mann?!"
+
+msgid "Yoklamayı da kaçırdım şimdi, anasını satayım!"
+msgstr "Und jetzt hab ich auch noch die Anwesenheit verpasst, meine Güte!"
+
+msgid "Kaybettin lan!"
+msgstr "Verloren, Mann!"
+
+msgid "Ulan! Yine mi terlik?! Hassiktir!"
+msgstr "Oh Mann! Schon wieder ein Pantoffel?! Himmeldonnerwetter!"
+
+msgid "Bu ne biçim refleks be, dangalak!"
+msgstr "Was sind das für Reflexe, du Dussel!"
+
+msgid "Böcek gibi ezildin lan, salak!"
+msgstr "Zerquetscht wie ein Käfer, du Trottel!"
+
+msgid "Ah be! Gitti maç! Anasını satayım!"
+msgstr "Oh Mann! Das Match ist futsch! Meine Güte!"
+
+msgid "Yine mi çaktın duvara, eşşek!"
+msgstr "Schon wieder gegen die Wand, du Esel!"
+
+msgid "Annem bunu duymasın... hassiktir!"
+msgstr "Sag's bloß nicht meiner Mama... Himmeldonnerwetter!"
+
+msgid "Terliği kim attı lan, şerefsiz?!"
+msgstr "Wer hat den Pantoffel geworfen, du Lump?!"
+
+msgid "Ulan amına koyim ya, yine mi sen?!"
+msgstr "Ach verflixt, schon wieder du?!"
+
+msgid "Siktir git laaan buradan, ev bizim!"
+msgstr "Verzieh dich, Maaann, das Haus gehört uns!"
+
+msgid "Oğlum bak siktir git, terliği kafana yersin!"
+msgstr "Junge, verzieh dich, sonst kriegst du den Pantoffel an den Kopf!"
+
+msgid "Amına koduğumun mutfağında bir rahat vermediniz!"
+msgstr "Keine Ruhe in dieser verflixten Küche, nicht eine Sekunde!"
+
+msgid "Lan siktir git, kırıntı mı bıraktın da bakıyorsun?!"
+msgstr "Hau ab, Mann, hast du hier Krümel liegen lassen, oder was?!"
+
+msgid "Götün yiyorsa ışığı yakma lan!"
+msgstr "Hältst dich für mutig, du Schlaumeier? Dann lass das Licht aus!"
+
+msgid "Ananı sikeyim terlik geliyor, kaçın!"
+msgstr "Verflixt nochmal, Pantoffel im Anflug, lauft!"
+
+msgid "Orospu çocuğu yine ilaç sıkmış, nefes alamıyoruz!"
+msgstr "Der Mistkerl hat schon wieder gesprüht, wir kriegen keine Luft!"
+
+msgid "Yavşak herif, gece gece mutfağa inmiş!"
+msgstr "Mieser Kerl, schleicht sich mitten in der Nacht in die Küche!"
+
+msgid "Beni mi ezicen lan amcık?!"
+msgstr "Willst du mich zerquetschen, du Blödmann?!"
+
+msgid "Hay senin terliğine de, atana da!"
+msgstr "Zum Kuckuck mit deinem Pantoffel und dem, der ihn geworfen hat!"
+
+msgid "İt oğlu it! Arkadan attı terliği!"
+msgstr "Hundesohn! Hat den Pantoffel von hinten geworfen!"
+
+msgid "Hay ben böyle oyunun içine!"
+msgstr "Bäh, verflixtes Spiel!"
+
+msgid "Oha lan! Oha!"
+msgstr "Wow, Mann! WOW!"
+
+msgid "Kim tutar beni! Mutfağın kralı benim lan!"
+msgstr "Mich hält keiner auf! Ich bin der König der Küche, Mann!"
+
+msgid "Hepinizi yedim lan! Terlik mi? Hı hı, kesin!"
+msgstr "Euch hab ich alle verputzt! Ein Pantoffel? Na klar, ganz bestimmt!"
+
+msgid "Mutfağın kralı geldi, çekilin ezikler!"
+msgstr "Der König der Küche ist da, Platz da, ihr Luschen!"
+
+msgid "Halaya gelin lan!"
+msgstr "Alle mittanzen, los!"
+
+msgid "Yediniz mi lan terliği? Yediniz!"
+msgstr "Habt ihr den Pantoffel gefressen? Und wie!"
