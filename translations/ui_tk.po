@@ -51,7 +51,9 @@ msgid "%d / %d komşu  ·  1 Bronz · 10 Gümüş · 50 Altın"
 msgstr "%d / %d goňşy  ·  1 Bürünç · 10 Kümüş · 50 Altyn"
 
 msgid "%d Kırıntı"
-msgstr "%d Owuntyk"
+msgid_plural "%d Kırıntı"
+msgstr[0] "%d Owuntyk"
+msgstr[1] "%d Owuntyk"
 
 msgid "%d kez korkuttun%s"
 msgstr "%d gezek gorkuzdyň%s"
@@ -90,10 +92,14 @@ msgid "%s KAZANDI!"
 msgstr "%s ÝEŇDI!"
 
 msgid "%s Kırıntı"
-msgstr "%s Owuntyk"
+msgid_plural "%s Kırıntı"
+msgstr[0] "%s Owuntyk"
+msgstr[1] "%s Owuntyk"
 
 msgid "%s Kırıntı eksik. Bir kese al, hemen aç."
-msgstr "%s Owuntyk ýetenok. Bir halta al, şu wagt aç."
+msgid_plural "%s Kırıntı eksik. Bir kese al, hemen aç."
+msgstr[0] "%s Owuntyk ýetenok. Bir halta al, şu wagt aç."
+msgstr[1] "%s Owuntyk ýetenok. Bir halta al, şu wagt aç."
 
 msgid "%s SANA %s ATTI!"
 msgstr "%s SAŇA %s ZYŇDY!"
@@ -159,10 +165,14 @@ msgid "%s: Yeteneklerin"
 msgstr "%s: Ukyplaryň"
 
 msgid "+%d Kırıntı"
-msgstr "+%d Owuntyk"
+msgid_plural "+%d Kırıntı"
+msgstr[0] "+%d Owuntyk"
+msgstr[1] "+%d Owuntyk"
 
 msgid "+%d Kırıntı eklendi!"
-msgstr "+%d Owuntyk goşuldy!"
+msgid_plural "+%d Kırıntı eklendi!"
+msgstr[0] "+%d Owuntyk goşuldy!"
+msgstr[1] "+%d Owuntyk goşuldy!"
 
 msgid "+%d kostüm parçası"
 msgstr "+%d kostýum bölegi"
@@ -234,13 +244,17 @@ msgid "Albüm Altın: \"%s\" unvanı senin!"
 msgstr "Albom Altyn: \"%s\" ady seniňki!"
 
 msgid "Albüm Gümüş: dolap dolu, +%d Kırıntı!"
-msgstr "Albom Kümüş: şkaf doly, +%d Owuntyk!"
+msgid_plural "Albüm Gümüş: dolap dolu, +%d Kırıntı!"
+msgstr[0] "Albom Kümüş: şkaf doly, +%d Owuntyk!"
+msgstr[1] "Albom Kümüş: şkaf doly, +%d Owuntyk!"
 
 msgid "Albüm Gümüş: özel kostüm dolapta!"
 msgstr "Albom Kümüş: ýörite kostýum şkafda!"
 
 msgid "Albüm tamam (Bronz): +%d Kırıntı!"
-msgstr "Albom doldy (Bürünç): +%d Owuntyk!"
+msgid_plural "Albüm tamam (Bronz): +%d Kırıntı!"
+msgstr[0] "Albom doldy (Bürünç): +%d Owuntyk!"
+msgstr[1] "Albom doldy (Bürünç): +%d Owuntyk!"
 
 msgid "Alttaki tepsiden dokunup kullan. Dondurma, Turbo, Mıknatıs seni kurtarır."
 msgstr "Aşakdaky gapdan basyp ulan. Doňdurma, Turbo, Magnit seni halas eder."
@@ -700,7 +714,9 @@ msgid "Dinle"
 msgstr "Diňle"
 
 msgid "Diril · %d Kırıntı"
-msgstr "Direl · %d Owuntyk"
+msgid_plural "Diril · %d Kırıntı"
+msgstr[0] "Direl · %d Owuntyk"
+msgstr[1] "Direl · %d Owuntyk"
 
 msgid "Dokun = uç, yukarı kaydır = Aktif 1, aşağı kaydır = küçül, iki parmak = güçlendirme! Alttaki alanda kaydırmayı dene."
 msgstr "Bas = uç, ýokary süýşür = Işjeň 1, aşak süýşür = kiçel, iki barmak = güýçlendiriji! Aşakdaky meýdanda süýşürip gör."
@@ -709,7 +725,9 @@ msgid "Dokununca oyun türünü seçersin. Basılı tutarsan son oynadığın mo
 msgstr "Bassaň oýun görnüşini saýlaýarsyň. Basyp saklasaň, soňky oýnan tertibiň derrew başlaýar."
 
 msgid "Dolap dolu: +%d Kırıntı"
-msgstr "Şkaf doly: +%d Owuntyk"
+msgid_plural "Dolap dolu: +%d Kırıntı"
+msgstr[0] "Şkaf doly: +%d Owuntyk"
+msgstr[1] "Şkaf doly: +%d Owuntyk"
 
 msgid "Dolapta"
 msgstr "Şkafda"
@@ -778,7 +796,9 @@ msgid "Emeği Geçenler"
 msgstr "Döredijiler"
 
 msgid "En iyi maçın sayılır · Ödül: %d Kırıntı"
-msgstr "Iň gowy oýnuň hasaplanýar · Sylag: %d Owuntyk"
+msgid_plural "En iyi maçın sayılır · Ödül: %d Kırıntı"
+msgstr[0] "Iň gowy oýnuň hasaplanýar · Sylag: %d Owuntyk"
+msgstr[1] "Iň gowy oýnuň hasaplanýar · Sylag: %d Owuntyk"
 
 msgid "Engel geçtikçe mahalle ayaklanır: hız artar, aralıklar daralır, yeni sürprizler gelir."
 msgstr "Päsgelçiliklerden geçdigiçe mähelle gozgalýar: tizlik artýar, aralyklar daralýar, täze garaşylmadyk zatlar gelýär."
@@ -2058,10 +2078,14 @@ msgid "Ödü Kopan İnsan"
 msgstr "Gorkudan ýüregi ýarylanlar"
 
 msgid "Ödül alındı: %d Kırıntı. Yarın yeni görev."
-msgstr "Sylag alyndy: %d Owuntyk. Ertir täze tabşyryk."
+msgid_plural "Ödül alındı: %d Kırıntı. Yarın yeni görev."
+msgstr[0] "Sylag alyndy: %d Owuntyk. Ertir täze tabşyryk."
+msgstr[1] "Sylag alyndy: %d Owuntyk. Ertir täze tabşyryk."
 
 msgid "Ödül: %d Kırıntı"
-msgstr "Sylag: %d Owuntyk"
+msgid_plural "Ödül: %d Kırıntı"
+msgstr[0] "Sylag: %d Owuntyk"
+msgstr[1] "Sylag: %d Owuntyk"
 
 msgid "Ölmedim, buradayım!"
 msgstr "Ölmedim, şu ýerde!"
@@ -2167,3 +2191,43 @@ msgstr "Nunito taslamasynyň awtorlary. SIL Open Font License 1.1 boýunça ulan
 
 msgid "Arap yazı tipi: Baloo Bhaijaan 2"
 msgstr "Arap şrifti: Baloo Bhaijaan 2"
+
+msgctxt "short_name"
+msgid "Klasik"
+msgstr "Klassyk"
+
+msgctxt "short_name"
+msgid "Diva"
+msgstr "Diwa"
+
+msgctxt "short_name"
+msgid "Duktur"
+msgstr "Dohtur"
+
+msgctxt "short_name"
+msgid "Plaza"
+msgstr "Ofis"
+
+msgctxt "short_name"
+msgid "Emlakçı"
+msgstr "Makler"
+
+msgctxt "short_name"
+msgid "Siber"
+msgstr "Kiber"
+
+msgctxt "short_name"
+msgid "Yurt"
+msgstr "Talyp"
+
+msgctxt "short_name"
+msgid "Taraftar"
+msgstr "Janköýer"
+
+msgctxt "short_name"
+msgid "Saftirik"
+msgstr "Sada"
+
+msgctxt "short_name"
+msgid "Deli"
+msgstr "Däli"

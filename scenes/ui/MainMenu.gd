@@ -17,7 +17,12 @@ const MENU_CFG_SECTION: String = "menu"
 const ICON_LINE_W: float = 4.0
 const NAV_ICON_SIZE: float = 44.0
 const NAV_HOME_ICON: float = 56.0
+## Yazı ölçeğinde etiketin her büyüyen pikseli için ikondan düşülen pay (alt gezinme yüksekliği sabit)
+const NAV_ICON_FONT_SHRINK: float = 2.0
 const AVATAR_SIZE: float = 60.0
+## Profil kartı (üst çubuk) yazılarının en büyük boyu: iki satır çubuğa sığsın
+const PROFILE_NAME_FS_MAX: int = 26
+const PROFILE_ID_FS_MAX: int = 19
 const PILL_ICON: float = 36.0
 const MODE_CARD_H: float = 104.0
 const PLAY_FONT: int = 54
@@ -525,14 +530,19 @@ func _build_top_bar(font: Font) -> void:
 	_profile_name.name = "ProfileName"
 	_profile_name.clip_text = true
 	_profile_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	ComicUiHelper.style_label(_profile_name, GameConfig.FS_BODY, GameConfig.COLOR_INK, true)
+	# Üst çubuk yüksekliği sabit: iki satır büyük yazıda da çubuğun içinde kalsın diye boylar sınırlı
+	var name_fs: int = mini(GameConfig.FS_BODY, PROFILE_NAME_FS_MAX)
+	ComicUiHelper.style_label(_profile_name, name_fs, GameConfig.COLOR_INK, true)
 	pv.add_child(_profile_name)
+	ComicUiHelper.fit_text(_profile_name, name_fs, 1, GameConfig.FS_BASE_TINY)
 	_profile_id = Label.new()
 	_profile_id.name = "ProfileId"
 	_profile_id.clip_text = true
 	_profile_id.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	ComicUiHelper.style_label(_profile_id, GameConfig.FS_TINY, GameConfig.COLOR_BROWN, false)
+	var id_fs: int = mini(GameConfig.FS_TINY, PROFILE_ID_FS_MAX)
+	ComicUiHelper.style_label(_profile_id, id_fs, GameConfig.COLOR_BROWN, false)
 	pv.add_child(_profile_id)
+	ComicUiHelper.fit_text(_profile_id, id_fs, 1, GameConfig.FS_BASE_TINY)
 
 	_crumb_btn = _make_icon_button("crumb", "0", GameConfig.FS_BODY, false, PILL_ICON)
 	_crumb_btn.name = "CrumbPill"
@@ -676,7 +686,9 @@ func _build_nav() -> void:
 	var icons: Dictionary = {"shop": "shop", "bugs": "bugs", "home": "home", "quests": "quests", "friends": "friends"}
 	for t: String in TAB_ORDER:
 		var is_home: bool = t == "home"
-		var nb: Button = _make_icon_button(str(icons[t]), str(TAB_NAMES[t]), GameConfig.FS_TINY, true, NAV_HOME_ICON if is_home else NAV_ICON_SIZE)
+		# Büyük yazıda etiket uzar; ikon o kadar küçülür ki seçili sekme çubuğun altına inmesin
+		var grow: float = float(GameConfig.FS_TINY - GameConfig.FS_BASE_TINY) * NAV_ICON_FONT_SHRINK
+		var nb: Button = _make_icon_button(str(icons[t]), str(TAB_NAMES[t]), GameConfig.FS_TINY, true, (NAV_HOME_ICON if is_home else NAV_ICON_SIZE) - grow)
 		nb.name = "Nav_%s" % t
 		nb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		nb.size_flags_stretch_ratio = 1.25 if is_home else 1.0
@@ -710,6 +722,8 @@ func _style_nav() -> void:
 		nb.add_theme_stylebox_override("hover_pressed", on_sb)
 		var lbl: Label = nb.get_node("Box/Label") as Label
 		ComicUiHelper.style_label(lbl, GameConfig.FS_TINY, GameConfig.COLOR_INK if active else GameConfig.COLOR_BROWN, active)
+		# Uzun dillerde / büyük yazıda dar sekmeye sığsın (en az 18)
+		ComicUiHelper.fit_text(lbl, GameConfig.FS_TINY, 1, GameConfig.FS_BASE_TINY)
 
 
 ## Görünür alan ve güvenli alana göre üst çubuk, sayfalar, alt gezinme ve Ana Sayfa öğelerinin yeri.
@@ -963,6 +977,7 @@ func _build_bugs_page(page: Control) -> void:
 		ComicUiHelper.style_bitten_button(more, GameConfig.COLOR_PEACH, AssetHelper.get_ui_font(), GameConfig.FS_TINY, 140)
 		more.pressed.connect(_switch_tab.bind("shop"))
 		grid.add_child(more)
+		ComicUiHelper.fit_text(more.get_node("Box/Label") as Label, GameConfig.FS_TINY, 2, GameConfig.FS_BASE_TINY)
 	_refresh_card_selection(NetworkManager.selected_char_id)
 
 	var skills_btn: Button = _modal_button("Yeteneklerine Bak", GameConfig.COLOR_GOLD, 72.0)
@@ -1101,7 +1116,7 @@ func _refresh_profile() -> void:
 	if _profile_name == null:
 		return
 	var nm: String = NetworkManager.local_player_name.strip_edges()
-	_profile_name.text = nm if not nm.is_empty() else "Böcek"
+	_profile_name.text = GameConfig.shown_name(nm if not nm.is_empty() else GameConfig.DEFAULT_PLAYER_NAME)
 	(_avatar as Avatar).set_char(NetworkManager.selected_char_id)
 	if _kitchen != null:
 		_kitchen.set_actor(NetworkManager.selected_char_id)
@@ -1561,6 +1576,7 @@ func _open_mode_sheet() -> void:
 	var daily: Button = _modal_button("Günün Mutfağı · bugün herkes aynı parkurda", GameConfig.COLOR_DUST_BLUE, 56.0, GameConfig.FS_SMALL)
 	daily.name = "Mode_daily"
 	daily.clip_text = true
+	ComicUiHelper.fit_text(daily, GameConfig.FS_SMALL, 1, GameConfig.FS_BASE_TINY)
 	daily.pressed.connect(func() -> void:
 		ComicUiHelper.close_modal(root)
 		_on_daily_pressed()
@@ -1606,7 +1622,7 @@ func _difficulty_row() -> HBoxContainer:
 	return row
 
 
-## Mod kartı: solda küçük çizim, sağda başlık ve tek satır açıklama. Son mod vurgulu.
+## Mod kartı: solda küçük çizim, sağda başlık ve açıklama (sarılır; kart içerikle uzar). Son mod vurgulu.
 func _mode_card(root: Control, mode: String, title: String, desc: String, is_last: bool, action: Callable) -> PanelContainer:
 	var card: PanelContainer = PanelContainer.new()
 	card.name = "Card_%s" % mode
@@ -1683,6 +1699,13 @@ func _mode_card(root: Control, mode: String, title: String, desc: String, is_las
 		ComicUiHelper.style_label(tag, GameConfig.FS_TINY, GameConfig.COLOR_INK, true)
 		tag.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 		h.add_child(tag)
+	# İçerik (sarılan başlık + iki satır açıklama) MODE_CARD_H'yi aşarsa kart büyür.
+	# h düğmeye çapalı (kap değil), bu yüzden düğmenin en küçük boyu elle izlenir.
+	var grow: Callable = func() -> void:
+		if is_instance_valid(btn) and is_instance_valid(h):
+			btn.custom_minimum_size.y = maxf(MODE_CARD_H, h.get_combined_minimum_size().y)
+	tv.minimum_size_changed.connect(grow)
+	tv.resized.connect(grow)
 	btn.pressed.connect(func() -> void:
 		ComicUiHelper.close_modal(root)
 		action.call()
@@ -1855,6 +1878,7 @@ func _open_bots_modal() -> void:
 			ComicUiHelper.style_tab(count_btns[i], i + 1 == int(state["count"]), GameConfig.FS_BODY)
 		for i: int in range(skill_btns.size()):
 			ComicUiHelper.style_tab(skill_btns[i], GameConfig.BOT_SKILLS[i] == str(state["skill"]), GameConfig.FS_SMALL)
+			ComicUiHelper.fit_text(skill_btns[i], GameConfig.FS_SMALL, 2)
 		var tips: Dictionary = {
 			"acemi": "Acemi: çoğu ilk iki seviyede pes eder.",
 			"mahalleli": "Mahalleli: 2. ile 4. seviye arası, tam kıvamında.",
@@ -2388,6 +2412,8 @@ func _make_theme_item(theme: Dictionary, thumb_h: float, title_lbl: Label = null
 	lbl.custom_minimum_size = Vector2(0.0, 48.0)
 	ComicUiHelper.style_label(lbl, GameConfig.FS_TINY, GameConfig.COLOR_DARK_TEXT, false)
 	v.add_child(lbl)
+	# Tek uzun sözcük (Autowerkstatt, Автосервис) bölünmesin: önce küçülür, sonra iki satır
+	ComicUiHelper.fit_text(lbl, GameConfig.FS_TINY, 2, GameConfig.FS_BASE_TINY)
 
 	item.pressed.connect(func() -> void:
 		NetworkManager.save_selected_bg(tid)
@@ -2529,7 +2555,7 @@ func _build_streak_card() -> PanelContainer:
 
 	if Monetization.can_claim_streak_reward():
 		var amt: int = GameConfig.STREAK_REWARDS[today_idx]
-		var claim: Button = _modal_button(tr("Bugünün ödülünü al: %s") % ((tr("+%d Kırıntı") % amt) if amt > 0 else tr("Kostüm parçası")), GameConfig.COLOR_GREEN_GO, 60.0, GameConfig.FS_BODY)
+		var claim: Button = _modal_button(tr("Bugünün ödülünü al: %s") % (GameConfig.crumbs_text("+%d Kırıntı", amt) if amt > 0 else tr("Kostüm parçası")), GameConfig.COLOR_GREEN_GO, 60.0, GameConfig.FS_BODY)
 		claim.pressed.connect(func() -> void:
 			var got: Dictionary = Monetization.claim_streak_reward()
 			if not got.is_empty():
@@ -2597,6 +2623,7 @@ func _build_calendar_cell(idx: int, state: int) -> PanelContainer:
 	r.clip_text = true
 	ComicUiHelper.style_label(r, GameConfig.FS_TINY, GameConfig.COLOR_INK, true)
 	cv.add_child(r)
+	ComicUiHelper.fit_text(r, GameConfig.FS_TINY, 1, GameConfig.FS_BASE_TINY)
 	return cell
 
 
@@ -2657,12 +2684,12 @@ func _build_quest_row(q: Dictionary) -> PanelContainer:
 	var reward_lbl: Label = Label.new()
 	reward_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	if claimed:
-		reward_lbl.text = tr("Ödül alındı: %d Kırıntı. Yarın yeni görev.") % int(q["reward"])
+		reward_lbl.text = GameConfig.crumbs_text("Ödül alındı: %d Kırıntı. Yarın yeni görev.", int(q["reward"]))
 	elif str(q.get("mode", "sum")) == "match" and not done:
 		# Bu görevler maçlar arasında toplanmaz: çubuk en iyi maçı gösterir
-		reward_lbl.text = tr("En iyi maçın sayılır · Ödül: %d Kırıntı") % int(q["reward"])
+		reward_lbl.text = GameConfig.crumbs_text("En iyi maçın sayılır · Ödül: %d Kırıntı", int(q["reward"]))
 	else:
-		reward_lbl.text = tr("Ödül: %d Kırıntı") % int(q["reward"])
+		reward_lbl.text = GameConfig.crumbs_text("Ödül: %d Kırıntı", int(q["reward"]))
 	ComicUiHelper.style_label(reward_lbl, GameConfig.FS_SMALL, GameConfig.COLOR_BROWN, false)
 	info.add_child(reward_lbl)
 

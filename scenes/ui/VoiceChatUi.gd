@@ -357,7 +357,7 @@ static func build_settings_section(body: VBoxContainer, host: Node) -> void:
 
 ## Kişiye özel: sesli sohbette sustur + ses seviyesi. Engellenen kişi otomatik susturulur.
 static func open_peer_modal(parent: Node, pid: int) -> Control:
-	var p_name: String = str((NetworkManager.players.get(pid, {}) as Dictionary).get("name", "Böcek"))
+	var p_name: String = GameConfig.shown_name(str((NetworkManager.players.get(pid, {}) as Dictionary).get("name", "Böcek")))
 	var m: Dictionary = ComicUiHelper.build_modal(parent, "SES", GameConfig.COLOR_CREAM, 0.0, true)
 	var root: Control = m["root"] as Control
 	root.name = "ModalVoicePeer"

@@ -76,6 +76,7 @@ func _run_smoke_test() -> void:
 	_l10n_po_checks()
 	await _l10n_infra_checks()
 	await _rtl_align_checks()
+	await _audit64_checks()
 	get_tree().quit(0)
 
 
@@ -1375,14 +1376,19 @@ func _ui_translation_checks() -> void:
 	var old_locale: String = TranslationServer.get_locale()
 	TranslationServer.add_translation(po)
 	L10n.apply(L10n.LANG_EN)
-	var expect: Dictionary = {"Ayarlar": "Settings", "Pazar": "Market", "Görevler": "Quests", "+%d Kırıntı": "+%d Crumbs", "Tek Başına": "Solo"}
+	var expect: Dictionary = {"Ayarlar": "Settings", "Pazar": "Market", "Görevler": "Quests", "Tek Başına": "Solo"}
 	for k: String in expect.keys():
 		if L10n.t(k) != str(expect[k]):
 			push_error("Arayüz çevirisi hatalı: %s -> %s" % [k, L10n.t(k)])
 	if String(TranslationServer.translate("Usta", "short_name")) != "Mechanic":
 		push_error("Bağlamlı çeviri (short_name) çalışmıyor")
-	if L10n.t("+%d Kırıntı") % 5 != "+5 Crumbs":
+	if L10n.t("+%d Kırıntı") % 5 != "+5 Crumb":
 		push_error("Biçimli çeviri hatalı")
+	# #64: Kırıntı sayısı dilin çoğul kuralıyla
+	if GameConfig.crumbs_text("+%d Kırıntı", 1) != "+1 Crumb" or GameConfig.crumbs_text("+%d Kırıntı", 5) != "+5 Crumbs":
+		push_error("İngilizce Kırıntı çoğulu hatalı: " + GameConfig.crumbs_text("+%d Kırıntı", 1))
+	if GameConfig.crumbs_text("%s Kırıntı", 2500, "2.500") != "2.500 Crumbs":
+		push_error("Fiyat biçimli Kırıntı çoğulu hatalı")
 	L10n.apply(L10n.LANG_TR)
 	if L10n.t("Ayarlar") != "Ayarlar":
 		push_error("Türkçede kaynak metin görünmeli (fallback)")
@@ -1716,3 +1722,81 @@ func _rtl_align_checks() -> void:
 	host.free()
 	L10n.apply(old_lang)
 	print("RTL hizalama kontrolleri bitti")
+
+
+## #64: denetim düzeltmeleri — kısa adlar, sığdırma, Kırıntı çoğulu, varsayılan ad
+func _audit64_checks() -> void:
+	var old_lang: String = L10n.current()
+	var old_scale: int = GameConfig.font_scale_level
+	var font: Font = AssetHelper.get_title_font()
+	# Lobi kısa adları: 13 böceğin hepsi, her dilde boş değil, Normal yazıda şeride (128 px) sığar
+	var lobby: Script = load("res://scenes/ui/Lobby.gd") as Script
+	var shorts: Dictionary = lobby.get_script_constant_map().get("SHORT_NAMES", {}) as Dictionary
+	var chip_w: float = (lobby.get_script_constant_map().get("CHIP_SIZE", Vector2(128.0, 0.0)) as Vector2).x
+	for cid: String in CharacterData.ALL_ORDER:
+		if not shorts.has(cid):
+			push_error("Lobi kısa adı eksik: " + cid)
+	GameConfig.apply_font_scale(GameConfig.FONT_SCALE_NORMAL)
+	for code: String in L10n.codes():
+		L10n.apply(code)
+		for cid: String in shorts.keys():
+			var s: String = String(TranslationServer.translate(str(shorts[cid]), "short_name"))
+			var w: float = font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, GameConfig.FS_SMALL).x
+			if s.strip_edges().is_empty() or w > chip_w - 4.0:
+				push_error("Kısa ad sığmıyor (%s): %s %.0f px" % [code, s, w])
+	# Kırıntı çoğulu: Rusça 1 / 3 / 5 / 21, Arapça 6 biçimli kural çökmeden
+	L10n.apply("ru")
+	var ru_expect: Dictionary = {1: "+1 крошка", 3: "+3 крошки", 5: "+5 крошек", 21: "+21 крошка", 12: "+12 крошек"}
+	for n: int in ru_expect.keys():
+		if GameConfig.crumbs_text("+%d Kırıntı", n) != str(ru_expect[n]):
+			push_error("Rusça Kırıntı çoğulu hatalı: %d -> %s" % [n, GameConfig.crumbs_text("+%d Kırıntı", n)])
+	L10n.apply("ar")
+	for n: int in [0, 1, 2, 5, 11, 100]:
+		if not GameConfig.crumbs_text("Ödül: %d Kırıntı", n).contains(str(n)):
+			push_error("Arapça Kırıntı çoğulu hatalı: %d" % n)
+	# Varsayılan ad yerelde çevrilir, başka ad olduğu gibi kalır; ağa giden ad Türkçe
+	L10n.apply("ru")
+	if GameConfig.shown_name(GameConfig.DEFAULT_PLAYER_NAME) == GameConfig.DEFAULT_PLAYER_NAME or GameConfig.shown_name("Aykut") != "Aykut":
+		push_error("Varsayılan oyuncu adı çevrilmiyor")
+	if NetworkManager.NAME_FILTER.DEFAULT_NAME != GameConfig.DEFAULT_PLAYER_NAME:
+		push_error("Varsayılan ad sabitleri ayrıştı")
+	if GameConfig.get_random_death_cause_line("terlik", GameConfig.DEFAULT_PLAYER_NAME).contains(GameConfig.DEFAULT_PLAYER_NAME):
+		push_error("Ölüm cümlesinde varsayılan ad Türkçe kaldı")
+	# Sığdırma: dar etikette yazı küçülür (en az 18), genişleyince geri büyür; iki satır izni
+	L10n.apply(L10n.LANG_TR)
+	GameConfig.apply_font_scale(GameConfig.FONT_SCALE_XLARGE)
+	var host: Control = Control.new()
+	get_tree().root.add_child(host)
+	# Kap dışı denetim en küçük boyuna (yazı genişliği) büyür; önce kısaltma açılır, sonra boyut verilir
+	var lbl: Label = Label.new()
+	lbl.text = "Autowerkstatt"
+	lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	host.add_child(lbl)
+	lbl.size = Vector2(110.0, 40.0)
+	ComicUiHelper.style_label(lbl, GameConfig.FS_TINY, GameConfig.COLOR_INK)
+	ComicUiHelper.fit_text(lbl, GameConfig.FS_TINY, 2, GameConfig.FS_BASE_TINY)
+	var fs1: int = lbl.get_theme_font_size("font_size")
+	if fs1 >= GameConfig.FS_TINY or fs1 < GameConfig.FS_BASE_TINY:
+		push_error("fit_text dar etikette küçültmedi: %d" % fs1)
+	lbl.size = Vector2(400.0, 40.0)
+	await get_tree().process_frame
+	if lbl.get_theme_font_size("font_size") != GameConfig.FS_TINY:
+		push_error("fit_text genişleyince taban boyuta dönmedi")
+	var two: Button = Button.new()
+	two.text = "Bot Ekle Bot Ekle Bot Ekle"
+	two.clip_text = true
+	host.add_child(two)
+	two.size = Vector2(150.0, 70.0)
+	ComicUiHelper.fit_text(two, GameConfig.FS_SMALL, 2)
+	if two.autowrap_mode == TextServer.AUTOWRAP_OFF:
+		push_error("fit_text iki satıra bölmedi")
+	host.free()
+	# Böcek replikleri fontta olmayan yıldız içermez
+	for d: String in ["★", "☆"]:
+		for lines: Variant in CharacterData.CHARACTERS.values():
+			if str(lines).contains(d):
+				push_error("Fontta olmayan yıldız karakteri böcek repliğinde")
+				break
+	GameConfig.apply_font_scale(old_scale)
+	L10n.apply(old_lang)
+	print("Denetim (#64) kontrolleri bitti: %d kısa ad" % shorts.size())

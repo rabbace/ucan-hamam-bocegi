@@ -101,6 +101,8 @@ const COLOR_BADGE_RED: Color = Color("#D9483F")
 const BUTTON_PRESS_SCALE: float = 0.95
 const BUTTON_PRESS_DURATION: float = 0.08
 const MAX_NAME_LENGTH: int = 12
+## Varsayılan oyuncu adı (ağa/kayda Türkçe gider; ekranda shown_name ile çevrilir)
+const DEFAULT_PLAYER_NAME: String = "Böcek"
 const SETTINGS_PATH: String = "user://settings.cfg"
 
 # Oyuncu fiziği
@@ -648,7 +650,21 @@ static func get_random_death_cause_line(cause: String, player_name: String) -> S
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.randomize()
 	var tmpl: String = translated(str(pool[rng.randi_range(0, pool.size() - 1)]))
-	return tmpl.replace("{isim}", player_name)
+	return tmpl.replace("{isim}", shown_name(player_name))
+
+
+## Varsayılan oyuncu adı ("Böcek") ekranda etkin dile çevrilir; ağa ve kayda hep Türkçe ad gider.
+static func shown_name(player_name: String) -> String:
+	return translated(DEFAULT_PLAYER_NAME) if player_name == DEFAULT_PLAYER_NAME else player_name
+
+
+## Sayılı Kırıntı metni dilin çoğul kuralıyla (PO'da msgid_plural; ru "+1 крошка / +5 крошек").
+## Türkçede tekil/çoğul aynı. shown verilirse biçimde sayı yerine o yazılır (binlik ayraçlı fiyat).
+static func crumbs_text(msgid: String, n: int, shown: String = "") -> String:
+	var t: String = String(TranslationServer.translate_plural(msgid, msgid, n))
+	if shown.is_empty():
+		return t % n
+	return t % shown
 
 
 ## Kombo sayısına göre unvan metnini döner (yoksa boş string).

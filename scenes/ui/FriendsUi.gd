@@ -258,7 +258,7 @@ static func _person_row(p_name: String, uid: String, char_id: String, state: Str
 	info.add_theme_constant_override("separation", 0)
 	h.add_child(info)
 	var n_lbl: Label = Label.new()
-	n_lbl.text = p_name
+	n_lbl.text = GameConfig.shown_name(p_name)
 	n_lbl.clip_text = true
 	n_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	ComicUiHelper.style_label(n_lbl, GameConfig.FS_BODY, GameConfig.COLOR_INK, true)
@@ -321,7 +321,7 @@ static func _attach_press(ctrl: Control, on_tap: Callable, on_long: Callable) ->
 
 
 static func _open_friend_menu(parent: Node, uid: String, p_name: String, p_char: String) -> void:
-	var m: Dictionary = ComicUiHelper.build_modal(parent, p_name, GameConfig.COLOR_CREAM, 0.0, true)
+	var m: Dictionary = ComicUiHelper.build_modal(parent, GameConfig.shown_name(p_name), GameConfig.COLOR_CREAM, 0.0, true)
 	var root: Control = m["root"] as Control
 	root.name = "ModalFriendMenu"
 	var body: VBoxContainer = m["body"] as VBoxContainer
@@ -455,7 +455,7 @@ static func open_profile(parent: Node, uid: String, fallback_name: String = "Bö
 
 	var name_lbl: Label = Label.new()
 	name_lbl.name = "Name"
-	name_lbl.text = fallback_name
+	name_lbl.text = GameConfig.shown_name(fallback_name)
 	name_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	name_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	ComicUiHelper.style_label(name_lbl, GameConfig.FS_H2, GameConfig.COLOR_DARK_TEXT, true)
@@ -517,7 +517,7 @@ static func open_profile(parent: Node, uid: String, fallback_name: String = "Bö
 			info_lbl.text = str(res.get("reason", "Profil alınamadı."))
 			return
 		info_lbl.visible = false
-		name_lbl.text = str(res.get("name", fallback_name))
+		name_lbl.text = GameConfig.shown_name(str(res.get("name", fallback_name)))
 		# Engellenmişse düğme "Engeli Kaldır" olur
 		var blk: Button = action_box.find_child("BlockButton", true, false) as Button
 		if blk != null and bool(res.get("blocked", false)):
@@ -840,7 +840,7 @@ static func _join_button(root: Control, uid: String, p_name: String) -> Button:
 			if bool(res.get("in_match", false)):
 				_open_wait_offer(root, func() -> void:
 					Mahalle.join_friend(uid, true, func(r2: Dictionary) -> void:
-						_toast_result(root, r2, L10n.t("Maç bitince %s'in odasına otomatik katılacaksın.") % p_name))
+						_toast_result(root, r2, L10n.t("Maç bitince %s'in odasına otomatik katılacaksın.") % GameConfig.shown_name(p_name)))
 				)
 			else:
 				_toast_result(root, res, "")
@@ -944,7 +944,7 @@ static func open_offline_share(parent: Node, p_name: String) -> Control:
 	var root: Control = m["root"] as Control
 	root.name = "ModalOfflineShare"
 	var body: VBoxContainer = m["body"] as VBoxContainer
-	body.add_child(_center(L10n.t("%s çevrimdışı. Davetin 10 dk saklanacak.") % p_name, GameConfig.FS_BODY, GameConfig.COLOR_INK))
+	body.add_child(_center(L10n.t("%s çevrimdışı. Davetin 10 dk saklanacak.") % GameConfig.shown_name(p_name), GameConfig.FS_BODY, GameConfig.COLOR_INK))
 	body.add_child(_center("Arkadaşın çevrimdışı. Bağlantıyı WhatsApp'tan gönder?", GameConfig.FS_SMALL, GameConfig.COLOR_BROWN))
 	var res_lbl: Label = _hint("")
 	res_lbl.visible = false
@@ -982,7 +982,7 @@ static func open_block_confirm(parent: Node, uid: String, p_name: String) -> Con
 	var root: Control = m["root"] as Control
 	root.name = "ModalBlock"
 	var body: VBoxContainer = m["body"] as VBoxContainer
-	body.add_child(_center(L10n.t("%s (%s) engellensin mi?") % [p_name, GameConfig.format_account_id(uid)], GameConfig.FS_BODY, GameConfig.COLOR_INK))
+	body.add_child(_center(L10n.t("%s (%s) engellensin mi?") % [GameConfig.shown_name(p_name), GameConfig.format_account_id(uid)], GameConfig.FS_BODY, GameConfig.COLOR_INK))
 	body.add_child(_hint("Arkadaşlığınız ve istekler silinir. Seni listesinde göremez, istek ve davet gönderemez, aynı odaya giremez; Hızlı Oyun'da aynı odaya düşmezsiniz. Hesabım → Engellenenler'den kaldırabilirsin."))
 	var res_lbl: Label = _hint("")
 	res_lbl.visible = false
@@ -1012,7 +1012,7 @@ static func open_report_profile(parent: Node, uid: String, p_name: String) -> Co
 	root.name = "ModalReportProfile"
 	root.process_mode = Node.PROCESS_MODE_ALWAYS
 	var body: VBoxContainer = m["body"] as VBoxContainer
-	body.add_child(_hint(L10n.t("%s (%s) neden bildiriliyor? Kimlik, ad ve sebep iletilir.") % [p_name, GameConfig.format_account_id(uid)]))
+	body.add_child(_hint(L10n.t("%s (%s) neden bildiriliyor? Kimlik, ad ve sebep iletilir.") % [GameConfig.shown_name(p_name), GameConfig.format_account_id(uid)]))
 	var res_lbl: Label = _hint("")
 	res_lbl.visible = false
 	var font: Font = AssetHelper.get_ui_font()

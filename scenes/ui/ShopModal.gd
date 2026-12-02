@@ -204,7 +204,7 @@ func _relayout() -> void:
 
 
 func _kirinti_text(val: int) -> String:
-	return tr("%s Kırıntı") % _fmt_num(val)
+	return GameConfig.crumbs_text("%s Kırıntı", val, _fmt_num(val))
 
 
 ## 2500 -> "2.500" (Türkçe binlik ayıracı)
@@ -233,6 +233,8 @@ func _open_tab(t_id: String) -> void:
 func _refresh_tabs() -> void:
 	for t_id: String in _tab_buttons.keys():
 		ComicUiHelper.style_tab(_tab_buttons[t_id] as Button, t_id == _tab, GameConfig.FS_BODY)
+		# Uzun dilde sekme yazısı satırı ekrandan taşırmasın (Kazakça, Çok büyük)
+		ComicUiHelper.fit_text(_tab_buttons[t_id] as Button, GameConfig.FS_BODY)
 
 
 func _show_status(msg: String, warn: bool = false) -> void:
@@ -337,7 +339,7 @@ func _add_buy_button(box: HBoxContainer, price: int, on_buy: Callable) -> Button
 			if Monetization.is_store_available():
 				# Kırıntı bitti: doğrudan keselere götür
 				_open_tab("paketler")
-				_show_status(tr("%s Kırıntı eksik. Bir kese al, hemen aç.") % _fmt_num(missing), true)
+				_show_status(GameConfig.crumbs_text("%s Kırıntı eksik. Bir kese al, hemen aç.", missing, _fmt_num(missing)), true)
 			else:
 				_show_status(tr("Kırıntın yetmedi, biraz daha uç bakalım. (%s eksik)") % _fmt_num(missing), true)
 			return

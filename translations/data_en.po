@@ -1558,7 +1558,7 @@ msgid "Gözlüğüm kırıldı @#%!"
 msgstr "My glasses broke, @#%!"
 
 #: data/CharacterData.gd:77
-msgid "Bu ne biçim terlik be ★★★!"
+msgid "Bu ne biçim terlik be ***!"
 msgstr "What kind of slipper is that, ***!"
 
 #: data/CharacterData.gd:78

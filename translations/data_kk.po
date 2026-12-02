@@ -1169,7 +1169,7 @@ msgstr "Мені ешкім түсінбейді..."
 msgid "Gözlüğüm kırıldı @#%!"
 msgstr "Көзілдірігім сынды, @#%!"
 
-msgid "Bu ne biçim terlik be ★★★!"
+msgid "Bu ne biçim terlik be ***!"
 msgstr "Бұл не деген тәпішке, ***!"
 
 msgid "Makyajım aktı lan!"

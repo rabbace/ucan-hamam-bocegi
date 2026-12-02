@@ -51,7 +51,9 @@ msgid "%d / %d komşu  ·  1 Bronz · 10 Gümüş · 50 Altın"
 msgstr "%d / %d qoʻshni  ·  1 Bronza · 10 Kumush · 50 Oltin"
 
 msgid "%d Kırıntı"
-msgstr "%d Ushoq"
+msgid_plural "%d Kırıntı"
+msgstr[0] "%d Ushoq"
+msgstr[1] "%d Ushoq"
 
 msgid "%d kez korkuttun%s"
 msgstr "%d marta qoʻrqitding%s"
@@ -90,10 +92,14 @@ msgid "%s KAZANDI!"
 msgstr "%s YUTDI!"
 
 msgid "%s Kırıntı"
-msgstr "%s Ushoq"
+msgid_plural "%s Kırıntı"
+msgstr[0] "%s Ushoq"
+msgstr[1] "%s Ushoq"
 
 msgid "%s Kırıntı eksik. Bir kese al, hemen aç."
-msgstr "%s Ushoq yetmayapti. Bir xalta ol, hoziroq och."
+msgid_plural "%s Kırıntı eksik. Bir kese al, hemen aç."
+msgstr[0] "%s Ushoq yetmayapti. Bir xalta ol, hoziroq och."
+msgstr[1] "%s Ushoq yetmayapti. Bir xalta ol, hoziroq och."
 
 msgid "%s SANA %s ATTI!"
 msgstr "%s SENGA %s OTDI!"
@@ -159,10 +165,14 @@ msgid "%s: Yeteneklerin"
 msgstr "%s: Qobiliyatlaring"
 
 msgid "+%d Kırıntı"
-msgstr "+%d Ushoq"
+msgid_plural "+%d Kırıntı"
+msgstr[0] "+%d Ushoq"
+msgstr[1] "+%d Ushoq"
 
 msgid "+%d Kırıntı eklendi!"
-msgstr "+%d Ushoq qoʻshildi!"
+msgid_plural "+%d Kırıntı eklendi!"
+msgstr[0] "+%d Ushoq qoʻshildi!"
+msgstr[1] "+%d Ushoq qoʻshildi!"
 
 msgid "+%d kostüm parçası"
 msgstr "+%d kostyum boʻlagi"
@@ -234,13 +244,17 @@ msgid "Albüm Altın: \"%s\" unvanı senin!"
 msgstr "Albom Oltin: \"%s\" unvoni seniki!"
 
 msgid "Albüm Gümüş: dolap dolu, +%d Kırıntı!"
-msgstr "Albom Kumush: shkaf toʻla, +%d Ushoq!"
+msgid_plural "Albüm Gümüş: dolap dolu, +%d Kırıntı!"
+msgstr[0] "Albom Kumush: shkaf toʻla, +%d Ushoq!"
+msgstr[1] "Albom Kumush: shkaf toʻla, +%d Ushoq!"
 
 msgid "Albüm Gümüş: özel kostüm dolapta!"
 msgstr "Albom Kumush: maxsus kostyum shkafda!"
 
 msgid "Albüm tamam (Bronz): +%d Kırıntı!"
-msgstr "Albom toʻldi (Bronza): +%d Ushoq!"
+msgid_plural "Albüm tamam (Bronz): +%d Kırıntı!"
+msgstr[0] "Albom toʻldi (Bronza): +%d Ushoq!"
+msgstr[1] "Albom toʻldi (Bronza): +%d Ushoq!"
 
 msgid "Alttaki tepsiden dokunup kullan. Dondurma, Turbo, Mıknatıs seni kurtarır."
 msgstr "Pastdagi patnisdan bosib ishlat. Muzqaymoq, Turbo, Magnit seni qutqaradi."
@@ -700,7 +714,9 @@ msgid "Dinle"
 msgstr "Tingla"
 
 msgid "Diril · %d Kırıntı"
-msgstr "Tiril · %d Ushoq"
+msgid_plural "Diril · %d Kırıntı"
+msgstr[0] "Tiril · %d Ushoq"
+msgstr[1] "Tiril · %d Ushoq"
 
 msgid "Dokun = uç, yukarı kaydır = Aktif 1, aşağı kaydır = küçül, iki parmak = güçlendirme! Alttaki alanda kaydırmayı dene."
 msgstr "Bos = uch, tepaga sur = Faol 1, pastga sur = kichray, ikki barmoq = kuchaytirgich! Pastdagi maydonda surib koʻr."
@@ -709,7 +725,9 @@ msgid "Dokununca oyun türünü seçersin. Basılı tutarsan son oynadığın mo
 msgstr "Bossang oʻyin turini tanlaysan. Bosib tursang, oxirgi rejim darhol boshlanadi."
 
 msgid "Dolap dolu: +%d Kırıntı"
-msgstr "Shkaf toʻla: +%d Ushoq"
+msgid_plural "Dolap dolu: +%d Kırıntı"
+msgstr[0] "Shkaf toʻla: +%d Ushoq"
+msgstr[1] "Shkaf toʻla: +%d Ushoq"
 
 msgid "Dolapta"
 msgstr "Shkafda"
@@ -778,7 +796,9 @@ msgid "Emeği Geçenler"
 msgstr "Mualliflar"
 
 msgid "En iyi maçın sayılır · Ödül: %d Kırıntı"
-msgstr "Eng yaxshi oʻyining hisoblanadi · Sovgʻa: %d Ushoq"
+msgid_plural "En iyi maçın sayılır · Ödül: %d Kırıntı"
+msgstr[0] "Eng yaxshi oʻyining hisoblanadi · Sovgʻa: %d Ushoq"
+msgstr[1] "Eng yaxshi oʻyining hisoblanadi · Sovgʻa: %d Ushoq"
 
 msgid "Engel geçtikçe mahalle ayaklanır: hız artar, aralıklar daralır, yeni sürprizler gelir."
 msgstr "Toʻsiqlardan oʻtgan sari mahalla gʻazablanadi: tezlik oshadi, oraliqlar torayadi, yangi syurprizlar keladi."
@@ -1790,13 +1810,13 @@ msgid "Sunucuya ulaşılamadı. İnternetini kontrol et."
 msgstr "Serverga ulanib boʻlmadi. Internetingni tekshir."
 
 msgid "Sustur"
-msgstr "Oʻchirish"
+msgstr "Ovozsiz qilish"
 
 msgid "Susturma bu oturum boyunca geçerli: o kişinin sesli sohbeti, özel sesleri ve lafları çalmaz, görünmez."
 msgstr "Oʻchirish shu sessiya davomida amal qiladi: u odamning ovozli chati, maxsus ovozlari va gaplari yangramaydi, koʻrinmaydi."
 
 msgid "Susturuldu"
-msgstr "Oʻchirilgan"
+msgstr "Ovozsiz"
 
 msgid "Susturuldu (aç)"
 msgstr "Oʻchirilgan (yoqish)"
@@ -2058,10 +2078,14 @@ msgid "Ödü Kopan İnsan"
 msgstr "Qoʻrqib ketganlar"
 
 msgid "Ödül alındı: %d Kırıntı. Yarın yeni görev."
-msgstr "Sovgʻa olindi: %d Ushoq. Ertaga yangi vazifa."
+msgid_plural "Ödül alındı: %d Kırıntı. Yarın yeni görev."
+msgstr[0] "Sovgʻa olindi: %d Ushoq. Ertaga yangi vazifa."
+msgstr[1] "Sovgʻa olindi: %d Ushoq. Ertaga yangi vazifa."
 
 msgid "Ödül: %d Kırıntı"
-msgstr "Sovgʻa: %d Ushoq"
+msgid_plural "Ödül: %d Kırıntı"
+msgstr[0] "Sovgʻa: %d Ushoq"
+msgstr[1] "Sovgʻa: %d Ushoq"
 
 msgid "Ölmedim, buradayım!"
 msgstr "Oʻlmadim, shu yerdaman!"
@@ -2167,3 +2191,43 @@ msgstr "Nunito loyihasi mualliflari. SIL Open Font License 1.1 asosida foydalani
 
 msgid "Arap yazı tipi: Baloo Bhaijaan 2"
 msgstr "Arab shrifti: Baloo Bhaijaan 2"
+
+msgctxt "short_name"
+msgid "Klasik"
+msgstr "Klassik"
+
+msgctxt "short_name"
+msgid "Diva"
+msgstr "Diva"
+
+msgctxt "short_name"
+msgid "Duktur"
+msgstr "Duxtir"
+
+msgctxt "short_name"
+msgid "Plaza"
+msgstr "Ofis"
+
+msgctxt "short_name"
+msgid "Emlakçı"
+msgstr "Makler"
+
+msgctxt "short_name"
+msgid "Siber"
+msgstr "Kiber"
+
+msgctxt "short_name"
+msgid "Yurt"
+msgstr "Talaba"
+
+msgctxt "short_name"
+msgid "Taraftar"
+msgstr "Muxlis"
+
+msgctxt "short_name"
+msgid "Saftirik"
+msgstr "Lapashang"
+
+msgctxt "short_name"
+msgid "Deli"
+msgstr "Telba"

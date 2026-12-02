@@ -151,7 +151,7 @@ func configure_network(p_peer_id: int, p_name: String, p_char_id: String) -> voi
 	set_multiplayer_authority(peer_id)
 	is_local_player = (peer_id == multiplayer.get_unique_id())
 	load_character(p_char_id)
-	name_label.text = p_name
+	name_label.text = GameConfig.shown_name(p_name)
 
 	if is_local_player:
 		z_index = 10
@@ -175,7 +175,7 @@ func configure_bot(p_peer_id: int, p_name: String, p_char_id: String) -> void:
 	is_bot = true
 	is_local_player = false
 	load_character(p_char_id)
-	name_label.text = p_name
+	name_label.text = GameConfig.shown_name(p_name)
 	z_index = 5
 	modulate.a = GameConfig.REMOTE_PLAYER_ALPHA
 	name_label.visible = true

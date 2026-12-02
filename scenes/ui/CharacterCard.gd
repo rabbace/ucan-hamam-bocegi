@@ -147,6 +147,9 @@ func _apply_style() -> void:
 	if name_label == null:
 		return
 	ComicUiHelper.style_label(name_label, GameConfig.FS_SMALL if _compact_mode else GameConfig.FS_BODY, GameConfig.COLOR_DARK_TEXT, false)
+	if _compact_mode:
+		# Dar kartta uzun ad (Vortänzer-Käfer) sözcük ortasından bölünmesin: küçülür, en çok üç satır
+		ComicUiHelper.fit_text(name_label, GameConfig.FS_SMALL, 3, GameConfig.FS_BASE_TINY)
 	ComicUiHelper.style_label(desc_label, GameConfig.FS_SMALL, GameConfig.COLOR_BROWN, false)
 
 	var bg: Color = Color("#C4E2BA") if _is_selected else GameConfig.COLOR_CREAM

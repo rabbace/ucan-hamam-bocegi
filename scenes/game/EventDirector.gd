@@ -209,13 +209,13 @@ func _belediye_survivors() -> void:
 	var lp: Area2D = world.local_player
 	if lp != null and is_instance_valid(lp) and lp.state == lp.State.ACTIVE:
 		Monetization.add_kirinti(GameConfig.EVENT_FOG_REWARD)
-		world.hud.show_event_banner(tr("BELEDİYEYİ ATLATTIN!"), tr("+%d Kırıntı") % GameConfig.EVENT_FOG_REWARD, 1.8, GameConfig.COLOR_SAGE)
+		world.hud.show_event_banner(tr("BELEDİYEYİ ATLATTIN!"), GameConfig.crumbs_text("+%d Kırıntı", GameConfig.EVENT_FOG_REWARD), 1.8, GameConfig.COLOR_SAGE)
 	for pid_v: Variant in world.players_by_id.keys():
 		var pid: int = int(pid_v)
 		var p: Area2D = world.players_by_id[pid] as Area2D
 		if not is_instance_valid(p) or p.state != p.State.ACTIVE:
 			continue
-		var pname: String = NetworkManager.local_player_name if not NetworkManager.is_multiplayer_match else str(NetworkManager.players.get(pid, {}).get("name", "Böcek"))
+		var pname: String = GameConfig.shown_name(NetworkManager.local_player_name if not NetworkManager.is_multiplayer_match else str(NetworkManager.players.get(pid, {}).get("name", "Böcek")))
 		world.hud.push_event_feed(tr("%s belediyeyi atlattı!") % pname)
 
 

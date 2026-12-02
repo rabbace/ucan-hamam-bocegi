@@ -51,7 +51,9 @@ msgid "%d / %d komşu  ·  1 Bronz · 10 Gümüş · 50 Altın"
 msgstr "%d / %d vizinhos  ·  1 Bronze · 10 Prata · 50 Ouro"
 
 msgid "%d Kırıntı"
-msgstr "%d Migalhas"
+msgid_plural "%d Kırıntı"
+msgstr[0] "%d Migalha"
+msgstr[1] "%d Migalhas"
 
 msgid "%d kez korkuttun%s"
 msgstr "Assustou %d vezes%s"
@@ -90,10 +92,14 @@ msgid "%s KAZANDI!"
 msgstr "%s VENCEU!"
 
 msgid "%s Kırıntı"
-msgstr "%s Migalhas"
+msgid_plural "%s Kırıntı"
+msgstr[0] "%s Migalha"
+msgstr[1] "%s Migalhas"
 
 msgid "%s Kırıntı eksik. Bir kese al, hemen aç."
-msgstr "Faltam %s Migalhas. Pegue um saquinho e desbloqueie agora."
+msgid_plural "%s Kırıntı eksik. Bir kese al, hemen aç."
+msgstr[0] "Falta %s Migalha. Pegue um saquinho e desbloqueie agora."
+msgstr[1] "Faltam %s Migalhas. Pegue um saquinho e desbloqueie agora."
 
 msgid "%s SANA %s ATTI!"
 msgstr "%s JOGOU %s EM VOCÊ!"
@@ -159,10 +165,14 @@ msgid "%s: Yeteneklerin"
 msgstr "%s: Suas habilidades"
 
 msgid "+%d Kırıntı"
-msgstr "+%d Migalhas"
+msgid_plural "+%d Kırıntı"
+msgstr[0] "+%d Migalha"
+msgstr[1] "+%d Migalhas"
 
 msgid "+%d Kırıntı eklendi!"
-msgstr "+%d Migalhas adicionadas!"
+msgid_plural "+%d Kırıntı eklendi!"
+msgstr[0] "+%d Migalha adicionada!"
+msgstr[1] "+%d Migalhas adicionadas!"
 
 msgid "+%d kostüm parçası"
 msgstr "+%d peças de fantasia"
@@ -234,13 +244,17 @@ msgid "Albüm Altın: \"%s\" unvanı senin!"
 msgstr "Álbum Ouro: o título \"%s\" é seu!"
 
 msgid "Albüm Gümüş: dolap dolu, +%d Kırıntı!"
-msgstr "Álbum Prata: armário cheio, +%d Migalhas!"
+msgid_plural "Albüm Gümüş: dolap dolu, +%d Kırıntı!"
+msgstr[0] "Álbum Prata: armário cheio, +%d Migalha!"
+msgstr[1] "Álbum Prata: armário cheio, +%d Migalhas!"
 
 msgid "Albüm Gümüş: özel kostüm dolapta!"
 msgstr "Álbum Prata: fantasia especial no armário!"
 
 msgid "Albüm tamam (Bronz): +%d Kırıntı!"
-msgstr "Álbum completo (Bronze): +%d Migalhas!"
+msgid_plural "Albüm tamam (Bronz): +%d Kırıntı!"
+msgstr[0] "Álbum completo (Bronze): +%d Migalha!"
+msgstr[1] "Álbum completo (Bronze): +%d Migalhas!"
 
 msgid "Alttaki tepsiden dokunup kullan. Dondurma, Turbo, Mıknatıs seni kurtarır."
 msgstr "Toque na bandeja de baixo para usar. Sorvete, Turbo e Ímã salvam você."
@@ -708,7 +722,9 @@ msgid "Dinle"
 msgstr "Tocar"
 
 msgid "Diril · %d Kırıntı"
-msgstr "Reviver · %d Migalhas"
+msgid_plural "Diril · %d Kırıntı"
+msgstr[0] "Reviver · %d Migalha"
+msgstr[1] "Reviver · %d Migalhas"
 
 msgid "Dokun = uç, yukarı kaydır = Aktif 1, aşağı kaydır = küçül, iki parmak = güçlendirme! Alttaki alanda kaydırmayı dene."
 msgstr "Toque = voar, deslize para cima = Ativa 1, deslize para baixo = encolher, dois dedos = poder! Teste deslizar na área de baixo."
@@ -717,7 +733,9 @@ msgid "Dokununca oyun türünü seçersin. Basılı tutarsan son oynadığın mo
 msgstr "Toque para escolher o modo de jogo. Segure e o seu último modo começa na hora."
 
 msgid "Dolap dolu: +%d Kırıntı"
-msgstr "Armário cheio: +%d Migalhas"
+msgid_plural "Dolap dolu: +%d Kırıntı"
+msgstr[0] "Armário cheio: +%d Migalha"
+msgstr[1] "Armário cheio: +%d Migalhas"
 
 msgid "Dolapta"
 msgstr "No armário"
@@ -786,7 +804,9 @@ msgid "Emeği Geçenler"
 msgstr "Créditos"
 
 msgid "En iyi maçın sayılır · Ödül: %d Kırıntı"
-msgstr "Vale sua melhor partida · Prêmio: %d Migalhas"
+msgid_plural "En iyi maçın sayılır · Ödül: %d Kırıntı"
+msgstr[0] "Vale sua melhor partida · Prêmio: %d Migalha"
+msgstr[1] "Vale sua melhor partida · Prêmio: %d Migalhas"
 
 msgid "Engel geçtikçe mahalle ayaklanır: hız artar, aralıklar daralır, yeni sürprizler gelir."
 msgstr "Quanto mais você avança, mais o bairro se revolta: a velocidade sobe, os vãos apertam e surgem novas surpresas."
@@ -2074,10 +2094,14 @@ msgid "Ödü Kopan İnsan"
 msgstr "Humanos assustados"
 
 msgid "Ödül alındı: %d Kırıntı. Yarın yeni görev."
-msgstr "Prêmio pego: %d Migalhas. Amanhã tem missão nova."
+msgid_plural "Ödül alındı: %d Kırıntı. Yarın yeni görev."
+msgstr[0] "Prêmio pego: %d Migalha. Amanhã tem missão nova."
+msgstr[1] "Prêmio pego: %d Migalhas. Amanhã tem missão nova."
 
 msgid "Ödül: %d Kırıntı"
-msgstr "Prêmio: %d Migalhas"
+msgid_plural "Ödül: %d Kırıntı"
+msgstr[0] "Prêmio: %d Migalha"
+msgstr[1] "Prêmio: %d Migalhas"
 
 msgid "Ölmedim, buradayım!"
 msgstr "Não morri, tô aqui!"
@@ -2183,3 +2207,43 @@ msgstr "Autores do projeto Nunito. Usada sob a SIL Open Font License 1.1."
 
 msgid "Arap yazı tipi: Baloo Bhaijaan 2"
 msgstr "Fonte árabe: Baloo Bhaijaan 2"
+
+msgctxt "short_name"
+msgid "Klasik"
+msgstr "Clássica"
+
+msgctxt "short_name"
+msgid "Diva"
+msgstr "Diva"
+
+msgctxt "short_name"
+msgid "Duktur"
+msgstr "Doutor"
+
+msgctxt "short_name"
+msgid "Plaza"
+msgstr "Escritório"
+
+msgctxt "short_name"
+msgid "Emlakçı"
+msgstr "Corretora"
+
+msgctxt "short_name"
+msgid "Siber"
+msgstr "Ciber"
+
+msgctxt "short_name"
+msgid "Yurt"
+msgstr "Estudante"
+
+msgctxt "short_name"
+msgid "Taraftar"
+msgstr "Torcedora"
+
+msgctxt "short_name"
+msgid "Saftirik"
+msgstr "Tonta"
+
+msgctxt "short_name"
+msgid "Deli"
+msgstr "Pirada"

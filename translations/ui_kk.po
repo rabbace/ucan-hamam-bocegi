@@ -51,7 +51,9 @@ msgid "%d / %d komşu  ·  1 Bronz · 10 Gümüş · 50 Altın"
 msgstr "%d / %d көрші  ·  1 Қола · 10 Күміс · 50 Алтын"
 
 msgid "%d Kırıntı"
-msgstr "%d үгінді"
+msgid_plural "%d Kırıntı"
+msgstr[0] "%d үгінді"
+msgstr[1] "%d үгінді"
 
 msgid "%d kez korkuttun%s"
 msgstr "%d рет қорқыттың%s"
@@ -90,10 +92,14 @@ msgid "%s KAZANDI!"
 msgstr "%s ЖЕҢДІ!"
 
 msgid "%s Kırıntı"
-msgstr "%s үгінді"
+msgid_plural "%s Kırıntı"
+msgstr[0] "%s үгінді"
+msgstr[1] "%s үгінді"
 
 msgid "%s Kırıntı eksik. Bir kese al, hemen aç."
-msgstr "%s үгінді жетпейді. Қапшық алып, қазір аш."
+msgid_plural "%s Kırıntı eksik. Bir kese al, hemen aç."
+msgstr[0] "%s үгінді жетпейді. Қапшық алып, қазір аш."
+msgstr[1] "%s үгінді жетпейді. Қапшық алып, қазір аш."
 
 msgid "%s SANA %s ATTI!"
 msgstr "%s САҒАН %s ЛАҚТЫРДЫ!"
@@ -159,10 +165,14 @@ msgid "%s: Yeteneklerin"
 msgstr "%s: Қабілеттерің"
 
 msgid "+%d Kırıntı"
-msgstr "+%d үгінді"
+msgid_plural "+%d Kırıntı"
+msgstr[0] "+%d үгінді"
+msgstr[1] "+%d үгінді"
 
 msgid "+%d Kırıntı eklendi!"
-msgstr "+%d үгінді қосылды!"
+msgid_plural "+%d Kırıntı eklendi!"
+msgstr[0] "+%d үгінді қосылды!"
+msgstr[1] "+%d үгінді қосылды!"
 
 msgid "+%d kostüm parçası"
 msgstr "+%d костюм бөлшегі"
@@ -234,13 +244,17 @@ msgid "Albüm Altın: \"%s\" unvanı senin!"
 msgstr "Альбом Алтын: «%s» атағы сенікі!"
 
 msgid "Albüm Gümüş: dolap dolu, +%d Kırıntı!"
-msgstr "Альбом Күміс: шкаф толы, +%d үгінді!"
+msgid_plural "Albüm Gümüş: dolap dolu, +%d Kırıntı!"
+msgstr[0] "Альбом Күміс: шкаф толы, +%d үгінді!"
+msgstr[1] "Альбом Күміс: шкаф толы, +%d үгінді!"
 
 msgid "Albüm Gümüş: özel kostüm dolapta!"
 msgstr "Альбом Күміс: ерекше костюм шкафта!"
 
 msgid "Albüm tamam (Bronz): +%d Kırıntı!"
-msgstr "Альбом толды (Қола): +%d үгінді!"
+msgid_plural "Albüm tamam (Bronz): +%d Kırıntı!"
+msgstr[0] "Альбом толды (Қола): +%d үгінді!"
+msgstr[1] "Альбом толды (Қола): +%d үгінді!"
 
 msgid "Alttaki tepsiden dokunup kullan. Dondurma, Turbo, Mıknatıs seni kurtarır."
 msgstr "Төмендегі науадан басып қолдан. Балмұздақ, Турбо, Магнит сені құтқарады."
@@ -700,7 +714,9 @@ msgid "Dinle"
 msgstr "Тыңдау"
 
 msgid "Diril · %d Kırıntı"
-msgstr "Тірілу · %d үгінді"
+msgid_plural "Diril · %d Kırıntı"
+msgstr[0] "Тірілу · %d үгінді"
+msgstr[1] "Тірілу · %d үгінді"
 
 msgid "Dokun = uç, yukarı kaydır = Aktif 1, aşağı kaydır = küçül, iki parmak = güçlendirme! Alttaki alanda kaydırmayı dene."
 msgstr "Басу = ұшу, жоғары сырғыту = Белсенді 1, төмен сырғыту = кішірею, екі саусақ = бонус! Төмендегі аймақта сырғытып көр."
@@ -709,7 +725,9 @@ msgid "Dokununca oyun türünü seçersin. Basılı tutarsan son oynadığın mo
 msgstr "Басқанда ойын түрін таңдайсың. Басып тұрсаң, соңғы режим бірден басталады."
 
 msgid "Dolap dolu: +%d Kırıntı"
-msgstr "Шкаф толы: +%d үгінді"
+msgid_plural "Dolap dolu: +%d Kırıntı"
+msgstr[0] "Шкаф толы: +%d үгінді"
+msgstr[1] "Шкаф толы: +%d үгінді"
 
 msgid "Dolapta"
 msgstr "Шкафта"
@@ -778,7 +796,9 @@ msgid "Emeği Geçenler"
 msgstr "Жасағандар"
 
 msgid "En iyi maçın sayılır · Ödül: %d Kırıntı"
-msgstr "Ең жақсы ойының саналады · Сыйлық: %d үгінді"
+msgid_plural "En iyi maçın sayılır · Ödül: %d Kırıntı"
+msgstr[0] "Ең жақсы ойының саналады · Сыйлық: %d үгінді"
+msgstr[1] "Ең жақсы ойының саналады · Сыйлық: %d үгінді"
 
 msgid "Engel geçtikçe mahalle ayaklanır: hız artar, aralıklar daralır, yeni sürprizler gelir."
 msgstr "Кедергі өткен сайын аудан дүрлігеді: жылдамдық артады, саңылаулар тарылады, жаңа тосынсыйлар келеді."
@@ -886,7 +906,7 @@ msgid "Görev: %s  %d/%d"
 msgstr "Тапсырма: %s  %d/%d"
 
 msgid "Görevler"
-msgstr "Тапсырмалар"
+msgstr "Тапсырма"
 
 msgid "Günün Mutfağı"
 msgstr "Күннің ас үйі"
@@ -2058,10 +2078,14 @@ msgid "Ödü Kopan İnsan"
 msgstr "Зәресі ұшқан адам"
 
 msgid "Ödül alındı: %d Kırıntı. Yarın yeni görev."
-msgstr "Сыйлық алынды: %d үгінді. Ертең жаңа тапсырма."
+msgid_plural "Ödül alındı: %d Kırıntı. Yarın yeni görev."
+msgstr[0] "Сыйлық алынды: %d үгінді. Ертең жаңа тапсырма."
+msgstr[1] "Сыйлық алынды: %d үгінді. Ертең жаңа тапсырма."
 
 msgid "Ödül: %d Kırıntı"
-msgstr "Сыйлық: %d үгінді"
+msgid_plural "Ödül: %d Kırıntı"
+msgstr[0] "Сыйлық: %d үгінді"
+msgstr[1] "Сыйлық: %d үгінді"
 
 msgid "Ölmedim, buradayım!"
 msgstr "Өлгенім жоқ, осындамын!"
@@ -2167,3 +2191,43 @@ msgstr "Nunito жобасының авторлары. SIL Open Font License 1.1 
 
 msgid "Arap yazı tipi: Baloo Bhaijaan 2"
 msgstr "Араб қарпі: Baloo Bhaijaan 2"
+
+msgctxt "short_name"
+msgid "Klasik"
+msgstr "Классик"
+
+msgctxt "short_name"
+msgid "Diva"
+msgstr "Дива"
+
+msgctxt "short_name"
+msgid "Duktur"
+msgstr "Дәрігер"
+
+msgctxt "short_name"
+msgid "Plaza"
+msgstr "Офис"
+
+msgctxt "short_name"
+msgid "Emlakçı"
+msgstr "Риелтор"
+
+msgctxt "short_name"
+msgid "Siber"
+msgstr "Кибер"
+
+msgctxt "short_name"
+msgid "Yurt"
+msgstr "Студент"
+
+msgctxt "short_name"
+msgid "Taraftar"
+msgstr "Жанкүйер"
+
+msgctxt "short_name"
+msgid "Saftirik"
+msgstr "Аңқау"
+
+msgctxt "short_name"
+msgid "Deli"
+msgstr "Есуас"

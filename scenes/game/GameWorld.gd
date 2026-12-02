@@ -1039,8 +1039,8 @@ func _on_item_fx_received(sender_id: int, item_id: String) -> void:
 
 
 func _on_taunt_applied(sender_id: int, target_id: int, item_id: String) -> void:
-	var sender_name: String = str(NetworkManager.players.get(sender_id, {}).get("name", "Böcek"))
-	var target_name: String = str(NetworkManager.players.get(target_id, {}).get("name", "Böcek"))
+	var sender_name: String = GameConfig.shown_name(str(NetworkManager.players.get(sender_id, {}).get("name", "Böcek")))
+	var target_name: String = GameConfig.shown_name(str(NetworkManager.players.get(target_id, {}).get("name", "Böcek")))
 	# Bot sataşırken o da "Özür dilerim pıttığım" der
 	if NetworkManager.is_bot_id(sender_id) and players_by_id.has(sender_id):
 		var bp: Area2D = players_by_id[sender_id] as Area2D
@@ -1156,7 +1156,7 @@ func _spawn_ghost_slipper_projectile(thrower_id: int, y: float) -> void:
 	area.add_child(vis)
 
 	var lbl: Label = Label.new()
-	var t_name: String = str(NetworkManager.players.get(thrower_id, {}).get("name", "Böcek"))
+	var t_name: String = GameConfig.shown_name(str(NetworkManager.players.get(thrower_id, {}).get("name", "Böcek")))
 	lbl.text = tr("%s'ten sevgilerle") % t_name
 	lbl.position = Vector2(-80.0, -44.0)
 	lbl.add_theme_font_override("font", AssetHelper.get_ui_font())
@@ -1209,7 +1209,7 @@ func _on_network_player_left(pid: int) -> void:
 func _on_victory_lap_started(winner_id: int) -> void:
 	AudioManager.stop_death_music()
 	_victory_lap_remaining = GameConfig.VICTORY_LAP_DURATION
-	var w_name: String = str(NetworkManager.players.get(winner_id, {}).get("name", "Böcek"))
+	var w_name: String = GameConfig.shown_name(str(NetworkManager.players.get(winner_id, {}).get("name", "Böcek")))
 	var local_uid: int = multiplayer.get_unique_id() if multiplayer.multiplayer_peer != null else 1
 	hud.show_victory_lap_banner(winner_id == local_uid, w_name)
 	_announce_muhtar_toppled(winner_id)
@@ -1262,7 +1262,7 @@ func _on_winner_announced(winner_id: int, is_draw: bool) -> void:
 
 	var title_text: String = "BERABERE!"
 	if not is_draw and NetworkManager.players.has(winner_id):
-		var w_name: String = str(NetworkManager.players[winner_id].get("name", "Böcek"))
+		var w_name: String = GameConfig.shown_name(str(NetworkManager.players[winner_id].get("name", "Böcek")))
 		title_text = tr("%s KAZANDI!") % w_name
 
 	# Kazanan / hayatta kalan böcekler tüm ekranlarda aynı anda halay çeker
@@ -1406,7 +1406,7 @@ func _show_crown_banner() -> void:
 	if _crown_holder_id == 0 or not NetworkManager.is_multiplayer_match:
 		return
 	var local_uid: int = multiplayer.get_unique_id() if multiplayer.multiplayer_peer != null else 1
-	var c_name: String = str(NetworkManager.players.get(_crown_holder_id, {}).get("name", "Böcek"))
+	var c_name: String = GameConfig.shown_name(str(NetworkManager.players.get(_crown_holder_id, {}).get("name", "Böcek")))
 	if _crown_holder_id == local_uid:
 		hud.show_phase_banner("Tahtını koru!" if _crown_streak < GameConfig.CROWN_MUHTAR_STREAK else "Muhtarlığını koru!")
 	else:
@@ -1428,7 +1428,7 @@ func _announce_muhtar_toppled(winner_id: int) -> void:
 	if winner_id == 0 or winner_id == _crown_holder_id:
 		return
 	_muhtar_toppled_shown = true
-	var w_name: String = str(NetworkManager.players.get(winner_id, {}).get("name", "Böcek"))
+	var w_name: String = GameConfig.shown_name(str(NetworkManager.players.get(winner_id, {}).get("name", "Böcek")))
 	hud.push_event_feed(tr("%s muhtarı devirdi!") % w_name)
 
 

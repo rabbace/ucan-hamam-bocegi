@@ -15,11 +15,21 @@ const COLOR_CHIP: Color = Color("#FBF6EE")
 const COLOR_CHIP_SELECTED: Color = Color("#5A4436")
 const COLOR_START: Color = Color("#9CD48C")
 const COLOR_LEAVE: Color = Color("#F09A7E")
-## Kısa adlar: şeritte yer kaplamasın diye.
+## Kısa adlar: şeritte yer kaplamasın diye (çevirileri PO'da msgctxt "short_name").
 const SHORT_NAMES: Dictionary = {
+	"klasik": "Klasik",
+	"diva": "Diva",
+	"duktur": "Duktur",
 	"halaybasi": "Halaybaşı",
+	"plaza": "Plaza",
 	"usta": "Usta",
+	"emlakci": "Emlakçı",
+	"siber": "Siber",
+	"yurt": "Yurt",
 	"dayi": "Dayı",
+	"taraftar": "Taraftar",
+	"saftirik": "Saftirik",
+	"deli": "Deli",
 }
 
 @onready var bg_rect: TextureRect = $BgRect
@@ -148,6 +158,8 @@ func _build_char_buttons() -> void:
 
 		var lbl: Label = Label.new()
 		lbl.name = "Name"
+		# Zaten bağlamıyla çevrildi; etiket bağlamsız yeniden çevirmesin
+		lbl.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		lbl.text = _short_name(cid)
 		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -188,6 +200,7 @@ func _refresh_char_buttons() -> void:
 		var trial_lbl: Label = _find_child_label(btn, "Trial")
 		if lbl != null:
 			ComicUiHelper.style_label(lbl, GameConfig.FS_SMALL, GameConfig.COLOR_CREAM if on else GameConfig.COLOR_DARK_TEXT, true)
+			ComicUiHelper.fit_text(lbl, GameConfig.FS_SMALL)
 		if trial_lbl != null:
 			ComicUiHelper.style_label(trial_lbl, GameConfig.FS_TINY, GameConfig.COLOR_GOLD if on else GameConfig.COLOR_BROWN)
 
@@ -408,6 +421,9 @@ func _build_bot_row() -> void:
 	ComicUiHelper.style_bitten_button(_bot_remove_btn, GameConfig.COLOR_DUST_PINK, font, GameConfig.FS_SMALL, 330)
 	ComicUiHelper.style_bitten_button(_bot_add_btn, GameConfig.COLOR_SAGE, font, GameConfig.FS_SMALL, 331)
 	ComicUiHelper.style_bitten_button(_bot_skill_btn, GameConfig.COLOR_GOLD, font, GameConfig.FS_SMALL, 332)
+	# Uzun dillerde / büyük yazıda küçülür, gerekirse iki satır
+	for b: Button in [_bot_remove_btn, _bot_add_btn, _bot_skill_btn]:
+		ComicUiHelper.fit_text(b, GameConfig.FS_SMALL, 2)
 	_bot_add_btn.pressed.connect(func() -> void:
 		NetworkManager.request_bot_change.rpc_id(1, true, NetworkManager.room_bot_skill)
 	)

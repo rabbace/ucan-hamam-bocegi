@@ -51,7 +51,9 @@ msgid "%d / %d komşu  ·  1 Bronz · 10 Gümüş · 50 Altın"
 msgstr "%d / %d коңшу  ·  1 Коло · 10 Күмүш · 50 Алтын"
 
 msgid "%d Kırıntı"
-msgstr "%d күкүм"
+msgid_plural "%d Kırıntı"
+msgstr[0] "%d күкүм"
+msgstr[1] "%d күкүм"
 
 msgid "%d kez korkuttun%s"
 msgstr "%d жолу коркуттуң%s"
@@ -90,10 +92,14 @@ msgid "%s KAZANDI!"
 msgstr "%s ЖЕҢДИ!"
 
 msgid "%s Kırıntı"
-msgstr "%s күкүм"
+msgid_plural "%s Kırıntı"
+msgstr[0] "%s күкүм"
+msgstr[1] "%s күкүм"
 
 msgid "%s Kırıntı eksik. Bir kese al, hemen aç."
-msgstr "%s күкүм жетпейт. Баштык алып, азыр ач."
+msgid_plural "%s Kırıntı eksik. Bir kese al, hemen aç."
+msgstr[0] "%s күкүм жетпейт. Баштык алып, азыр ач."
+msgstr[1] "%s күкүм жетпейт. Баштык алып, азыр ач."
 
 msgid "%s SANA %s ATTI!"
 msgstr "%s САГА %s ЫРГЫТТЫ!"
@@ -159,10 +165,14 @@ msgid "%s: Yeteneklerin"
 msgstr "%s: Жөндөмдөрүң"
 
 msgid "+%d Kırıntı"
-msgstr "+%d күкүм"
+msgid_plural "+%d Kırıntı"
+msgstr[0] "+%d күкүм"
+msgstr[1] "+%d күкүм"
 
 msgid "+%d Kırıntı eklendi!"
-msgstr "+%d күкүм кошулду!"
+msgid_plural "+%d Kırıntı eklendi!"
+msgstr[0] "+%d күкүм кошулду!"
+msgstr[1] "+%d күкүм кошулду!"
 
 msgid "+%d kostüm parçası"
 msgstr "+%d костюм бөлүгү"
@@ -234,13 +244,17 @@ msgid "Albüm Altın: \"%s\" unvanı senin!"
 msgstr "Альбом Алтын: «%s» наамы сеники!"
 
 msgid "Albüm Gümüş: dolap dolu, +%d Kırıntı!"
-msgstr "Альбом Күмүш: шкаф толук, +%d күкүм!"
+msgid_plural "Albüm Gümüş: dolap dolu, +%d Kırıntı!"
+msgstr[0] "Альбом Күмүш: шкаф толук, +%d күкүм!"
+msgstr[1] "Альбом Күмүш: шкаф толук, +%d күкүм!"
 
 msgid "Albüm Gümüş: özel kostüm dolapta!"
 msgstr "Альбом Күмүш: өзгөчө костюм шкафта!"
 
 msgid "Albüm tamam (Bronz): +%d Kırıntı!"
-msgstr "Альбом толду (Коло): +%d күкүм!"
+msgid_plural "Albüm tamam (Bronz): +%d Kırıntı!"
+msgstr[0] "Альбом толду (Коло): +%d күкүм!"
+msgstr[1] "Альбом толду (Коло): +%d күкүм!"
 
 msgid "Alttaki tepsiden dokunup kullan. Dondurma, Turbo, Mıknatıs seni kurtarır."
 msgstr "Төмөнкү науадан басып колдон. Балмуздак, Турбо, Магнит сени куткарат."
@@ -700,7 +714,9 @@ msgid "Dinle"
 msgstr "Угуу"
 
 msgid "Diril · %d Kırıntı"
-msgstr "Тирилүү · %d күкүм"
+msgid_plural "Diril · %d Kırıntı"
+msgstr[0] "Тирилүү · %d күкүм"
+msgstr[1] "Тирилүү · %d күкүм"
 
 msgid "Dokun = uç, yukarı kaydır = Aktif 1, aşağı kaydır = küçül, iki parmak = güçlendirme! Alttaki alanda kaydırmayı dene."
 msgstr "Басуу = учуу, өйдө сүрүү = Активдүү 1, ылдый сүрүү = кичирейүү, эки манжа = бонус! Төмөнкү аймакта сүрүп көр."
@@ -709,7 +725,9 @@ msgid "Dokununca oyun türünü seçersin. Basılı tutarsan son oynadığın mo
 msgstr "Басканда оюн түрүн тандайсың. Басып турсаң, акыркы режим дароо башталат."
 
 msgid "Dolap dolu: +%d Kırıntı"
-msgstr "Шкаф толук: +%d күкүм"
+msgid_plural "Dolap dolu: +%d Kırıntı"
+msgstr[0] "Шкаф толук: +%d күкүм"
+msgstr[1] "Шкаф толук: +%d күкүм"
 
 msgid "Dolapta"
 msgstr "Шкафта"
@@ -778,7 +796,9 @@ msgid "Emeği Geçenler"
 msgstr "Жасагандар"
 
 msgid "En iyi maçın sayılır · Ödül: %d Kırıntı"
-msgstr "Эң жакшы оюнуң эсептелет · Сыйлык: %d күкүм"
+msgid_plural "En iyi maçın sayılır · Ödül: %d Kırıntı"
+msgstr[0] "Эң жакшы оюнуң эсептелет · Сыйлык: %d күкүм"
+msgstr[1] "Эң жакшы оюнуң эсептелет · Сыйлык: %d күкүм"
 
 msgid "Engel geçtikçe mahalle ayaklanır: hız artar, aralıklar daralır, yeni sürprizler gelir."
 msgstr "Тоскоолдуктан өткөн сайын район дүрбөйт: ылдамдык өсөт, жылчыктар тарылат, жаңы сюрприздер келет."
@@ -2058,10 +2078,14 @@ msgid "Ödü Kopan İnsan"
 msgstr "Үрөйү учкан адам"
 
 msgid "Ödül alındı: %d Kırıntı. Yarın yeni görev."
-msgstr "Сыйлык алынды: %d күкүм. Эртең жаңы тапшырма."
+msgid_plural "Ödül alındı: %d Kırıntı. Yarın yeni görev."
+msgstr[0] "Сыйлык алынды: %d күкүм. Эртең жаңы тапшырма."
+msgstr[1] "Сыйлык алынды: %d күкүм. Эртең жаңы тапшырма."
 
 msgid "Ödül: %d Kırıntı"
-msgstr "Сыйлык: %d күкүм"
+msgid_plural "Ödül: %d Kırıntı"
+msgstr[0] "Сыйлык: %d күкүм"
+msgstr[1] "Сыйлык: %d күкүм"
 
 msgid "Ölmedim, buradayım!"
 msgstr "Өлгөн жокмун, ушундамын!"
@@ -2167,3 +2191,43 @@ msgstr "Nunito долбоорунун авторлору. SIL Open Font License 
 
 msgid "Arap yazı tipi: Baloo Bhaijaan 2"
 msgstr "Араб арибы: Baloo Bhaijaan 2"
+
+msgctxt "short_name"
+msgid "Klasik"
+msgstr "Классик"
+
+msgctxt "short_name"
+msgid "Diva"
+msgstr "Дива"
+
+msgctxt "short_name"
+msgid "Duktur"
+msgstr "Доктур"
+
+msgctxt "short_name"
+msgid "Plaza"
+msgstr "Офис"
+
+msgctxt "short_name"
+msgid "Emlakçı"
+msgstr "Риелтор"
+
+msgctxt "short_name"
+msgid "Siber"
+msgstr "Кибер"
+
+msgctxt "short_name"
+msgid "Yurt"
+msgstr "Студент"
+
+msgctxt "short_name"
+msgid "Taraftar"
+msgstr "Күйөрман"
+
+msgctxt "short_name"
+msgid "Saftirik"
+msgstr "Аңкоо"
+
+msgctxt "short_name"
+msgid "Deli"
+msgstr "Жинди"

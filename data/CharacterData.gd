@@ -74,7 +74,7 @@ const CHARACTERS: Dictionary = {
 		"death_lines": [
 			"Kaybettin lan g.t!!!",
 			"Gözlüğüm kırıldı @#%!",
-			"Bu ne biçim terlik be ★★★!",
+			"Bu ne biçim terlik be ***!",
 			"Makyajım aktı lan!",
 			"Gahpe oğlu gahpe!",
 			"Aaaa duktur yok mu duktur!",

@@ -72,7 +72,7 @@ static func open_players_modal(parent: Node) -> Control:
 			continue
 		any = true
 		var name_lbl: Label = Label.new()
-		name_lbl.text = str((NetworkManager.players[pid] as Dictionary).get("name", "Böcek"))
+		name_lbl.text = GameConfig.shown_name(str((NetworkManager.players[pid] as Dictionary).get("name", "Böcek")))
 		name_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		ComicUiHelper.style_label(name_lbl, GameConfig.FS_BODY, GameConfig.COLOR_INK, true)
 		body.add_child(name_lbl)
@@ -87,7 +87,7 @@ static func open_players_modal(parent: Node) -> Control:
 
 ## Bildirim sebebi seçimi. Ses verisi gönderilmez; yalnızca isim, oda kodu ve sebep.
 static func open_report_modal(parent: Node, pid: int) -> Control:
-	var p_name: String = str((NetworkManager.players.get(pid, {}) as Dictionary).get("name", "Böcek"))
+	var p_name: String = GameConfig.shown_name(str((NetworkManager.players.get(pid, {}) as Dictionary).get("name", "Böcek")))
 	var m: Dictionary = ComicUiHelper.build_modal(parent, "BİLDİR", GameConfig.COLOR_CREAM, 0.0, true)
 	var root: Control = m["root"] as Control
 	root.name = "ModalReport"

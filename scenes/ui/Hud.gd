@@ -292,7 +292,11 @@ func set_seed_text(seed_val: int) -> void:
 
 ## Oynanan oyuncu ve karakter adını sol üst blokta gösterir.
 func set_character_badge(player_name: String, char_name: String) -> void:
-	char_badge_label.text = "%s (%s)" % [player_name, tr(char_name)]
+	# Ad varsayılansa ("Böcek") "Böcek (Klasik Böcek)" tekrarı yerine yalnız böceğin adı
+	if player_name == GameConfig.DEFAULT_PLAYER_NAME:
+		char_badge_label.text = tr(char_name)
+	else:
+		char_badge_label.text = "%s (%s)" % [player_name, tr(char_name)]
 
 
 ## Füze evresi başlangıç yazısını pop animasyonuyla gösterir.
@@ -424,7 +428,7 @@ func show_death_panel(final_score: int, char_id: String = "klasik", death_cause:
 	if earned_kirinti > 0:
 		var target: float = float(earned_kirinti)
 		tw.tween_method(func(v: float) -> void:
-			_kirinti_label.text = tr("+%d Kırıntı") % int(roundf(v))
+			_kirinti_label.text = GameConfig.crumbs_text("+%d Kırıntı", int(roundf(v)))
 		, 0.0, target, KIRINTI_COUNT_SEC).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		tw.tween_callback(func() -> void:
 			_kirinti_label.pivot_offset = _kirinti_label.size * 0.5
@@ -721,6 +725,8 @@ func _build_top_bar() -> void:
 	char_badge_label.reparent(lv, false)
 	char_badge_label.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	char_badge_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	# "Ad (Böcek adı)" uzun dillerde kesilmesin: önce küçülür (en az 18)
+	ComicUiHelper.fit_text(char_badge_label, mini(GameConfig.FS_SMALL, GameConfig.FS_BASE_BODY), 1, GameConfig.FS_BASE_TINY)
 
 	var row: HBoxContainer = HBoxContainer.new()
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1214,6 +1220,11 @@ func _build_death_extras() -> void:
 	move_child(_death_dim, death_panel.get_index())
 	_death_host = _make_center_host(death_panel, 60)
 	_winner_host = _make_center_host(winner_panel, 60)
+	# #64: yazılar sonradan uzayınca (uzun dil, büyük yazı, görev satırı) panel ekrana yeniden sığdırılır
+	death_panel.minimum_size_changed.connect(func() -> void:
+		if death_panel.visible:
+			_fit_death_portrait.call_deferred()
+	)
 
 	var insert_at: int = final_score_label.get_index() + 1
 
@@ -1758,7 +1769,7 @@ func open_taunt_target_picker(slot_idx: int) -> void:
 		has_any = true
 		var immune: bool = NetworkManager.is_player_immune(pid)
 		var btn: Button = Button.new()
-		btn.text = str(pdata.get("name", "Böcek"))
+		btn.text = GameConfig.shown_name(str(pdata.get("name", "Böcek")))
 		btn.disabled = immune
 		btn.custom_minimum_size = Vector2(120.0, 56.0)
 		ComicUiHelper.style_bitten_button(btn, GameConfig.COLOR_DEAD_GRAY if immune else GameConfig.COLOR_PEACH, font, GameConfig.FS_BODY, 650)
@@ -2194,7 +2205,7 @@ func show_revive_offer(cost: int, can_afford: bool, ad_available: bool) -> void:
 
 	var k_btn: Button = Button.new()
 	k_btn.name = "ReviveKirinti"
-	k_btn.text = (tr("Diril · %d Kırıntı") % cost) if can_afford else (tr("Kırıntın yetmiyor (%d / %d)") % [Monetization.kirinti, cost])
+	k_btn.text = GameConfig.crumbs_text("Diril · %d Kırıntı", cost) if can_afford else (tr("Kırıntın yetmiyor (%d / %d)") % [Monetization.kirinti, cost])
 	k_btn.disabled = not can_afford
 	k_btn.custom_minimum_size = Vector2(0.0, 68.0)
 	ComicUiHelper.style_bitten_button(k_btn, GameConfig.COLOR_GOLD if can_afford else GameConfig.COLOR_CREAM.darkened(0.08), AssetHelper.get_title_font(), GameConfig.FS_BUTTON, 621)
@@ -2555,7 +2566,7 @@ func update_rematch(accepted: Array, total: int, state: int, seconds_left: float
 func _build_result_row(row: Dictionary, local_pid: int, font: Font) -> PanelContainer:
 	var rank: int = int(row.get("rank", 1))
 	var pid: int = int(row.get("peer_id", 0))
-	var p_name: String = str(row.get("name", "Böcek"))
+	var p_name: String = GameConfig.shown_name(str(row.get("name", "Böcek")))
 	var row_is_bot: bool = bool(row.get("is_bot", false))
 	if row_is_bot:
 		p_name += tr(" · BOT")

@@ -386,7 +386,7 @@ func _handle(msg: Dictionary) -> void:
 				requests_in.append(info)
 				friends_changed.emit()
 				friend_request_received.emit(info)
-				_queue_notice(tr("%s (%s) arkadaş olmak istiyor") % [str(info.get("name", tr("Böcek"))), GameConfig.format_account_id(fid)], fid)
+				_queue_notice(tr("%s (%s) arkadaş olmak istiyor") % [GameConfig.shown_name(str(info.get("name", GameConfig.DEFAULT_PLAYER_NAME))), GameConfig.format_account_id(fid)], fid)
 		"friend_added":
 			var fe: Dictionary = msg.get("friend", {}) as Dictionary
 			var aid: String = str(fe.get("id", ""))
@@ -397,7 +397,7 @@ func _handle(msg: Dictionary) -> void:
 				_remove_from(requests_out, aid)
 				friends_changed.emit()
 				if was_out:
-					_queue_notice(tr("%s artık arkadaşın!") % str(fe.get("name", tr("Böcek"))), "")
+					_queue_notice(tr("%s artık arkadaşın!") % GameConfig.shown_name(str(fe.get("name", GameConfig.DEFAULT_PLAYER_NAME))), "")
 		"friend_removed":
 			friends.erase(str(msg.get("id", "")))
 			friends_changed.emit()
@@ -913,7 +913,7 @@ func _remove_invite(from_id: String, emit: bool = true) -> void:
 static func invite_text(inv: Dictionary) -> String:
 	var from: Dictionary = inv.get("from", {}) as Dictionary
 	return L10n.t("%s seni mutfağa çağırıyor! (Oda: %s, %d/%d)") % [
-		str(from.get("name", "Böcek")), str(inv.get("code", "")), int(inv.get("n", 1)), int(inv.get("max", GameConfig.NET_MAX_CLIENTS + 1))]
+		GameConfig.shown_name(str(from.get("name", "Böcek"))), str(inv.get("code", "")), int(inv.get("n", 1)), int(inv.get("max", GameConfig.NET_MAX_CLIENTS + 1))]
 
 
 ## Bileti alınmış odaya bağlanır; bağlanınca sahne Lobi'ye geçer (ana menü bunu kendisi yapar).

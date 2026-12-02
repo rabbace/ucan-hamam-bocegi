@@ -6,6 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "  - farklı sürüm"
 msgstr "  - different version"
@@ -50,7 +51,9 @@ msgid "%d / %d komşu  ·  1 Bronz · 10 Gümüş · 50 Altın"
 msgstr "%d / %d neighbours  ·  1 Bronze · 10 Silver · 50 Gold"
 
 msgid "%d Kırıntı"
-msgstr "%d Crumbs"
+msgid_plural "%d Kırıntı"
+msgstr[0] "%d Crumb"
+msgstr[1] "%d Crumbs"
 
 msgid "%d kez korkuttun%s"
 msgstr "Scared %d times%s"
@@ -89,10 +92,14 @@ msgid "%s KAZANDI!"
 msgstr "%s WINS!"
 
 msgid "%s Kırıntı"
-msgstr "%s Crumbs"
+msgid_plural "%s Kırıntı"
+msgstr[0] "%s Crumb"
+msgstr[1] "%s Crumbs"
 
 msgid "%s Kırıntı eksik. Bir kese al, hemen aç."
-msgstr "%s Crumbs short. Grab a pack and unlock it now."
+msgid_plural "%s Kırıntı eksik. Bir kese al, hemen aç."
+msgstr[0] "%s Crumb short. Grab a pack and unlock it now."
+msgstr[1] "%s Crumbs short. Grab a pack and unlock it now."
 
 msgid "%s SANA %s ATTI!"
 msgstr "%s THREW %s AT YOU!"
@@ -158,10 +165,14 @@ msgid "%s: Yeteneklerin"
 msgstr "%s: Your abilities"
 
 msgid "+%d Kırıntı"
-msgstr "+%d Crumbs"
+msgid_plural "+%d Kırıntı"
+msgstr[0] "+%d Crumb"
+msgstr[1] "+%d Crumbs"
 
 msgid "+%d Kırıntı eklendi!"
-msgstr "+%d Crumbs added!"
+msgid_plural "+%d Kırıntı eklendi!"
+msgstr[0] "+%d Crumb added!"
+msgstr[1] "+%d Crumbs added!"
 
 msgid "+%d kostüm parçası"
 msgstr "+%d costume pieces"
@@ -233,13 +244,17 @@ msgid "Albüm Altın: \"%s\" unvanı senin!"
 msgstr "Album Gold: the \"%s\" title is yours!"
 
 msgid "Albüm Gümüş: dolap dolu, +%d Kırıntı!"
-msgstr "Album Silver: wardrobe full, +%d Crumbs!"
+msgid_plural "Albüm Gümüş: dolap dolu, +%d Kırıntı!"
+msgstr[0] "Album Silver: wardrobe full, +%d Crumb!"
+msgstr[1] "Album Silver: wardrobe full, +%d Crumbs!"
 
 msgid "Albüm Gümüş: özel kostüm dolapta!"
 msgstr "Album Silver: special costume in the wardrobe!"
 
 msgid "Albüm tamam (Bronz): +%d Kırıntı!"
-msgstr "Album complete (Bronze): +%d Crumbs!"
+msgid_plural "Albüm tamam (Bronz): +%d Kırıntı!"
+msgstr[0] "Album complete (Bronze): +%d Crumb!"
+msgstr[1] "Album complete (Bronze): +%d Crumbs!"
 
 msgid "Alttaki tepsiden dokunup kullan. Dondurma, Turbo, Mıknatıs seni kurtarır."
 msgstr "Tap it in the tray below to use it. Ice Cream, Turbo and Magnet will save you."
@@ -699,7 +714,9 @@ msgid "Dinle"
 msgstr "Play"
 
 msgid "Diril · %d Kırıntı"
-msgstr "Revive · %d Crumbs"
+msgid_plural "Diril · %d Kırıntı"
+msgstr[0] "Revive · %d Crumb"
+msgstr[1] "Revive · %d Crumbs"
 
 msgid "Dokun = uç, yukarı kaydır = Aktif 1, aşağı kaydır = küçül, iki parmak = güçlendirme! Alttaki alanda kaydırmayı dene."
 msgstr "Tap = fly, swipe up = Active 1, swipe down = shrink, two fingers = power-up! Try swiping in the area below."
@@ -708,7 +725,9 @@ msgid "Dokununca oyun türünü seçersin. Basılı tutarsan son oynadığın mo
 msgstr "Tap to pick a game mode. Hold it and your last mode starts right away."
 
 msgid "Dolap dolu: +%d Kırıntı"
-msgstr "Wardrobe full: +%d Crumbs"
+msgid_plural "Dolap dolu: +%d Kırıntı"
+msgstr[0] "Wardrobe full: +%d Crumb"
+msgstr[1] "Wardrobe full: +%d Crumbs"
 
 msgid "Dolapta"
 msgstr "Owned"
@@ -777,7 +796,9 @@ msgid "Emeği Geçenler"
 msgstr "Credits"
 
 msgid "En iyi maçın sayılır · Ödül: %d Kırıntı"
-msgstr "Your best match counts · Reward: %d Crumbs"
+msgid_plural "En iyi maçın sayılır · Ödül: %d Kırıntı"
+msgstr[0] "Your best match counts · Reward: %d Crumb"
+msgstr[1] "Your best match counts · Reward: %d Crumbs"
 
 msgid "Engel geçtikçe mahalle ayaklanır: hız artar, aralıklar daralır, yeni sürprizler gelir."
 msgstr "The more you get past, the angrier the neighbourhood gets: speed goes up, gaps get tighter, new surprises appear."
@@ -2057,10 +2078,14 @@ msgid "Ödü Kopan İnsan"
 msgstr "Scared Humans"
 
 msgid "Ödül alındı: %d Kırıntı. Yarın yeni görev."
-msgstr "Reward claimed: %d Crumbs. New quest tomorrow."
+msgid_plural "Ödül alındı: %d Kırıntı. Yarın yeni görev."
+msgstr[0] "Reward claimed: %d Crumb. New quest tomorrow."
+msgstr[1] "Reward claimed: %d Crumbs. New quest tomorrow."
 
 msgid "Ödül: %d Kırıntı"
-msgstr "Reward: %d Crumbs"
+msgid_plural "Ödül: %d Kırıntı"
+msgstr[0] "Reward: %d Crumb"
+msgstr[1] "Reward: %d Crumbs"
 
 msgid "Ölmedim, buradayım!"
 msgstr "Not dead, still here!"
@@ -2167,3 +2192,43 @@ msgstr "The Nunito Project authors. Used under the SIL Open Font License 1.1."
 
 msgid "Arap yazı tipi: Baloo Bhaijaan 2"
 msgstr "Arabic font: Baloo Bhaijaan 2"
+
+msgctxt "short_name"
+msgid "Klasik"
+msgstr "Classic"
+
+msgctxt "short_name"
+msgid "Diva"
+msgstr "Diva"
+
+msgctxt "short_name"
+msgid "Duktur"
+msgstr "Doctor"
+
+msgctxt "short_name"
+msgid "Plaza"
+msgstr "Office"
+
+msgctxt "short_name"
+msgid "Emlakçı"
+msgstr "Realtor"
+
+msgctxt "short_name"
+msgid "Siber"
+msgstr "Cyber"
+
+msgctxt "short_name"
+msgid "Yurt"
+msgstr "Dorm"
+
+msgctxt "short_name"
+msgid "Taraftar"
+msgstr "Fan"
+
+msgctxt "short_name"
+msgid "Saftirik"
+msgstr "Silly"
+
+msgctxt "short_name"
+msgid "Deli"
+msgstr "Nutty"

@@ -51,7 +51,9 @@ msgid "%d / %d komşu  ·  1 Bronz · 10 Gümüş · 50 Altın"
 msgstr "%d / %d همسایه  ·  1 برنز · 10 نقره · 50 طلا"
 
 msgid "%d Kırıntı"
-msgstr "%d خرده‌نان"
+msgid_plural "%d Kırıntı"
+msgstr[0] "%d خرده‌نان"
+msgstr[1] "%d خرده‌نان"
 
 msgid "%d kez korkuttun%s"
 msgstr "%d بار ترساندی%s"
@@ -90,10 +92,14 @@ msgid "%s KAZANDI!"
 msgstr "%s برنده شد!"
 
 msgid "%s Kırıntı"
-msgstr "%s خرده‌نان"
+msgid_plural "%s Kırıntı"
+msgstr[0] "%s خرده‌نان"
+msgstr[1] "%s خرده‌نان"
 
 msgid "%s Kırıntı eksik. Bir kese al, hemen aç."
-msgstr "%s خرده‌نان کم داری. یک کیسه بگیر و همین حالا بازش کن."
+msgid_plural "%s Kırıntı eksik. Bir kese al, hemen aç."
+msgstr[0] "%s خرده‌نان کم داری. یک کیسه بگیر و همین حالا بازش کن."
+msgstr[1] "%s خرده‌نان کم داری. یک کیسه بگیر و همین حالا بازش کن."
 
 msgid "%s SANA %s ATTI!"
 msgstr "%s به طرفت %s پرت کرد!"
@@ -159,10 +165,14 @@ msgid "%s: Yeteneklerin"
 msgstr "%s: توانایی‌هایت"
 
 msgid "+%d Kırıntı"
-msgstr "+%d خرده‌نان"
+msgid_plural "+%d Kırıntı"
+msgstr[0] "+%d خرده‌نان"
+msgstr[1] "+%d خرده‌نان"
 
 msgid "+%d Kırıntı eklendi!"
-msgstr "+%d خرده‌نان اضافه شد!"
+msgid_plural "+%d Kırıntı eklendi!"
+msgstr[0] "+%d خرده‌نان اضافه شد!"
+msgstr[1] "+%d خرده‌نان اضافه شد!"
 
 msgid "+%d kostüm parçası"
 msgstr "+%d تکه لباس"
@@ -234,13 +244,17 @@ msgid "Albüm Altın: \"%s\" unvanı senin!"
 msgstr "طلای آلبوم: لقب «%s» مال توست!"
 
 msgid "Albüm Gümüş: dolap dolu, +%d Kırıntı!"
-msgstr "نقره آلبوم: کمد پر است، +%d خرده‌نان!"
+msgid_plural "Albüm Gümüş: dolap dolu, +%d Kırıntı!"
+msgstr[0] "نقره آلبوم: کمد پر است، +%d خرده‌نان!"
+msgstr[1] "نقره آلبوم: کمد پر است، +%d خرده‌نان!"
 
 msgid "Albüm Gümüş: özel kostüm dolapta!"
 msgstr "نقره آلبوم: لباس ویژه در کمد!"
 
 msgid "Albüm tamam (Bronz): +%d Kırıntı!"
-msgstr "آلبوم کامل شد (برنز): +%d خرده‌نان!"
+msgid_plural "Albüm tamam (Bronz): +%d Kırıntı!"
+msgstr[0] "آلبوم کامل شد (برنز): +%d خرده‌نان!"
+msgstr[1] "آلبوم کامل شد (برنز): +%d خرده‌نان!"
 
 msgid "Alttaki tepsiden dokunup kullan. Dondurma, Turbo, Mıknatıs seni kurtarır."
 msgstr "در سینی پایین لمسش کن تا استفاده شود. بستنی، توربو و آهنربا نجاتت می‌دهند."
@@ -336,7 +350,7 @@ msgid "Artık arkadaşsınız!"
 msgstr "حالا دوست هستید!"
 
 msgid "Atla"
-msgstr "رد کن"
+msgstr "پرش"
 
 msgid "Ayarlar"
 msgstr "تنظیمات"
@@ -708,7 +722,9 @@ msgid "Dinle"
 msgstr "پخش"
 
 msgid "Diril · %d Kırıntı"
-msgstr "زنده شو · %d خرده‌نان"
+msgid_plural "Diril · %d Kırıntı"
+msgstr[0] "زنده شو · %d خرده‌نان"
+msgstr[1] "زنده شو · %d خرده‌نان"
 
 msgid "Dokun = uç, yukarı kaydır = Aktif 1, aşağı kaydır = küçül, iki parmak = güçlendirme! Alttaki alanda kaydırmayı dene."
 msgstr "لمس = پرواز، بالا کشیدن = فعال 1، پایین کشیدن = کوچک شدن، دو انگشت = قدرت! در ناحیه پایین کشیدن را امتحان کن."
@@ -717,7 +733,9 @@ msgid "Dokununca oyun türünü seçersin. Basılı tutarsan son oynadığın mo
 msgstr "لمس کن تا نوع بازی را انتخاب کنی. نگه داری، آخرین حالتی که بازی کردی فوری شروع می‌شود."
 
 msgid "Dolap dolu: +%d Kırıntı"
-msgstr "کمد پر است: +%d خرده‌نان"
+msgid_plural "Dolap dolu: +%d Kırıntı"
+msgstr[0] "کمد پر است: +%d خرده‌نان"
+msgstr[1] "کمد پر است: +%d خرده‌نان"
 
 msgid "Dolapta"
 msgstr "داری"
@@ -786,7 +804,9 @@ msgid "Emeği Geçenler"
 msgstr "سازندگان"
 
 msgid "En iyi maçın sayılır · Ödül: %d Kırıntı"
-msgstr "بهترین مسابقه‌ات حساب می‌شود · جایزه: %d خرده‌نان"
+msgid_plural "En iyi maçın sayılır · Ödül: %d Kırıntı"
+msgstr[0] "بهترین مسابقه‌ات حساب می‌شود · جایزه: %d خرده‌نان"
+msgstr[1] "بهترین مسابقه‌ات حساب می‌شود · جایزه: %d خرده‌نان"
 
 msgid "Engel geçtikçe mahalle ayaklanır: hız artar, aralıklar daralır, yeni sürprizler gelir."
 msgstr "هرچه از موانع بیشتری بگذری، محله بیشتر شلوغ می‌کند: سرعت بالا می‌رود، فاصله‌ها تنگ می‌شود و سورپرایزهای تازه می‌آید."
@@ -849,7 +869,7 @@ msgid "Geri yüklenemedi."
 msgstr "بازیابی نشد."
 
 msgid "Geç"
-msgstr "رد کن"
+msgstr "پرش"
 
 msgid "Geçerli bir IP adresi girin."
 msgstr "یک آدرس IP معتبر وارد کن."
@@ -1637,7 +1657,7 @@ msgid "Replik!"
 msgstr "تیکه!"
 
 msgid "RÖVANŞ!"
-msgstr "انتقام!"
+msgstr "یه دست دیگه!"
 
 msgid "Rövanş seni beklemeden başladı."
 msgstr "انتقام بدون منتظر ماندن برای تو شروع شد."
@@ -2074,10 +2094,14 @@ msgid "Ödü Kopan İnsan"
 msgstr "آدم‌های زهره‌ترک‌شده"
 
 msgid "Ödül alındı: %d Kırıntı. Yarın yeni görev."
-msgstr "جایزه گرفته شد: %d خرده‌نان. فردا مأموریت جدید."
+msgid_plural "Ödül alındı: %d Kırıntı. Yarın yeni görev."
+msgstr[0] "جایزه گرفته شد: %d خرده‌نان. فردا مأموریت جدید."
+msgstr[1] "جایزه گرفته شد: %d خرده‌نان. فردا مأموریت جدید."
 
 msgid "Ödül: %d Kırıntı"
-msgstr "جایزه: %d خرده‌نان"
+msgid_plural "Ödül: %d Kırıntı"
+msgstr[0] "جایزه: %d خرده‌نان"
+msgstr[1] "جایزه: %d خرده‌نان"
 
 msgid "Ölmedim, buradayım!"
 msgstr "نمردم، اینجام!"
@@ -2183,3 +2207,43 @@ msgstr "نویسندگان پروژه Nunito. با مجوز SIL Open Font Licens
 
 msgid "Arap yazı tipi: Baloo Bhaijaan 2"
 msgstr "قلم عربی: Baloo Bhaijaan 2"
+
+msgctxt "short_name"
+msgid "Klasik"
+msgstr "کلاسیک"
+
+msgctxt "short_name"
+msgid "Diva"
+msgstr "دیوا"
+
+msgctxt "short_name"
+msgid "Duktur"
+msgstr "دکتر"
+
+msgctxt "short_name"
+msgid "Plaza"
+msgstr "اداری"
+
+msgctxt "short_name"
+msgid "Emlakçı"
+msgstr "بنگاهی"
+
+msgctxt "short_name"
+msgid "Siber"
+msgstr "سایبری"
+
+msgctxt "short_name"
+msgid "Yurt"
+msgstr "خوابگاهی"
+
+msgctxt "short_name"
+msgid "Taraftar"
+msgstr "هوادار"
+
+msgctxt "short_name"
+msgid "Saftirik"
+msgstr "ساده‌لوح"
+
+msgctxt "short_name"
+msgid "Deli"
+msgstr "دیوانه"

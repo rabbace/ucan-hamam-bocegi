@@ -51,7 +51,10 @@ msgid "%d / %d komşu  ·  1 Bronz · 10 Gümüş · 50 Altın"
 msgstr "%d / %d соседей  ·  1 Бронза · 10 Серебро · 50 Золото"
 
 msgid "%d Kırıntı"
-msgstr "Крошки: %d"
+msgid_plural "%d Kırıntı"
+msgstr[0] "Крошки: %d"
+msgstr[1] "Крошки: %d"
+msgstr[2] "Крошки: %d"
 
 msgid "%d kez korkuttun%s"
 msgstr "Напугано раз: %d%s"
@@ -90,10 +93,16 @@ msgid "%s KAZANDI!"
 msgstr "%s ПОБЕЖДАЕТ!"
 
 msgid "%s Kırıntı"
-msgstr "Крошки: %s"
+msgid_plural "%s Kırıntı"
+msgstr[0] "Крошки: %s"
+msgstr[1] "Крошки: %s"
+msgstr[2] "Крошки: %s"
 
 msgid "%s Kırıntı eksik. Bir kese al, hemen aç."
-msgstr "Не хватает крошек: %s. Возьми мешок и открой сразу."
+msgid_plural "%s Kırıntı eksik. Bir kese al, hemen aç."
+msgstr[0] "Не хватает крошек: %s. Возьми мешок и открой сразу."
+msgstr[1] "Не хватает крошек: %s. Возьми мешок и открой сразу."
+msgstr[2] "Не хватает крошек: %s. Возьми мешок и открой сразу."
 
 msgid "%s SANA %s ATTI!"
 msgstr "%s БРОСИЛ В ТЕБЯ: %s!"
@@ -159,10 +168,16 @@ msgid "%s: Yeteneklerin"
 msgstr "%s: Твои способности"
 
 msgid "+%d Kırıntı"
-msgstr "+%d крошек"
+msgid_plural "+%d Kırıntı"
+msgstr[0] "+%d крошка"
+msgstr[1] "+%d крошки"
+msgstr[2] "+%d крошек"
 
 msgid "+%d Kırıntı eklendi!"
-msgstr "Добавлено крошек: +%d!"
+msgid_plural "+%d Kırıntı eklendi!"
+msgstr[0] "Добавлено крошек: +%d!"
+msgstr[1] "Добавлено крошек: +%d!"
+msgstr[2] "Добавлено крошек: +%d!"
 
 msgid "+%d kostüm parçası"
 msgstr "Части костюма: +%d"
@@ -234,13 +249,19 @@ msgid "Albüm Altın: \"%s\" unvanı senin!"
 msgstr "Альбом — Золото: титул «%s» твой!"
 
 msgid "Albüm Gümüş: dolap dolu, +%d Kırıntı!"
-msgstr "Альбом — Серебро: шкаф полон, +%d крошек!"
+msgid_plural "Albüm Gümüş: dolap dolu, +%d Kırıntı!"
+msgstr[0] "Альбом — Серебро: шкаф полон, +%d крошка!"
+msgstr[1] "Альбом — Серебро: шкаф полон, +%d крошки!"
+msgstr[2] "Альбом — Серебро: шкаф полон, +%d крошек!"
 
 msgid "Albüm Gümüş: özel kostüm dolapta!"
 msgstr "Альбом — Серебро: особый костюм в шкафу!"
 
 msgid "Albüm tamam (Bronz): +%d Kırıntı!"
-msgstr "Альбом собран (Бронза): +%d крошек!"
+msgid_plural "Albüm tamam (Bronz): +%d Kırıntı!"
+msgstr[0] "Альбом собран (Бронза): +%d крошка!"
+msgstr[1] "Альбом собран (Бронза): +%d крошки!"
+msgstr[2] "Альбом собран (Бронза): +%d крошек!"
 
 msgid "Alttaki tepsiden dokunup kullan. Dondurma, Turbo, Mıknatıs seni kurtarır."
 msgstr "Нажми на него в лотке внизу. Мороженое, Турбо и Магнит тебя спасут."
@@ -700,7 +721,10 @@ msgid "Dinle"
 msgstr "Слушать"
 
 msgid "Diril · %d Kırıntı"
-msgstr "Ожить · %d крошек"
+msgid_plural "Diril · %d Kırıntı"
+msgstr[0] "Ожить · %d крошка"
+msgstr[1] "Ожить · %d крошки"
+msgstr[2] "Ожить · %d крошек"
 
 msgid "Dokun = uç, yukarı kaydır = Aktif 1, aşağı kaydır = küçül, iki parmak = güçlendirme! Alttaki alanda kaydırmayı dene."
 msgstr "Тап = лететь, свайп вверх = Активка 1, свайп вниз = уменьшиться, два пальца = бонус! Попробуй свайпы в зоне ниже."
@@ -709,7 +733,10 @@ msgid "Dokununca oyun türünü seçersin. Basılı tutarsan son oynadığın mo
 msgstr "Нажми, чтобы выбрать режим. Удерживай — и сразу начнётся последний режим."
 
 msgid "Dolap dolu: +%d Kırıntı"
-msgstr "Шкаф полон: +%d крошек"
+msgid_plural "Dolap dolu: +%d Kırıntı"
+msgstr[0] "Шкаф полон: +%d крошка"
+msgstr[1] "Шкаф полон: +%d крошки"
+msgstr[2] "Шкаф полон: +%d крошек"
 
 msgid "Dolapta"
 msgstr "В шкафу"
@@ -778,7 +805,10 @@ msgid "Emeği Geçenler"
 msgstr "Авторы"
 
 msgid "En iyi maçın sayılır · Ödül: %d Kırıntı"
-msgstr "Засчитывается лучший матч · Награда: %d крошек"
+msgid_plural "En iyi maçın sayılır · Ödül: %d Kırıntı"
+msgstr[0] "Засчитывается лучший матч · Награда: %d крошка"
+msgstr[1] "Засчитывается лучший матч · Награда: %d крошки"
+msgstr[2] "Засчитывается лучший матч · Награда: %d крошек"
 
 msgid "Engel geçtikçe mahalle ayaklanır: hız artar, aralıklar daralır, yeni sürprizler gelir."
 msgstr "Чем больше препятствий позади, тем злее район: скорость растёт, проходы сужаются, появляются новые сюрпризы."
@@ -2058,10 +2088,16 @@ msgid "Ödü Kopan İnsan"
 msgstr "Напуганные люди"
 
 msgid "Ödül alındı: %d Kırıntı. Yarın yeni görev."
-msgstr "Награда получена: %d крошек. Завтра новое задание."
+msgid_plural "Ödül alındı: %d Kırıntı. Yarın yeni görev."
+msgstr[0] "Награда получена: %d крошка. Завтра новое задание."
+msgstr[1] "Награда получена: %d крошки. Завтра новое задание."
+msgstr[2] "Награда получена: %d крошек. Завтра новое задание."
 
 msgid "Ödül: %d Kırıntı"
-msgstr "Награда: %d крошек"
+msgid_plural "Ödül: %d Kırıntı"
+msgstr[0] "Награда: %d крошка"
+msgstr[1] "Награда: %d крошки"
+msgstr[2] "Награда: %d крошек"
 
 msgid "Ölmedim, buradayım!"
 msgstr "Я не умер, я здесь!"
@@ -2167,3 +2203,43 @@ msgstr "Авторы проекта Nunito. Используется по лиц
 
 msgid "Arap yazı tipi: Baloo Bhaijaan 2"
 msgstr "Арабский шрифт: Baloo Bhaijaan 2"
+
+msgctxt "short_name"
+msgid "Klasik"
+msgstr "Классик"
+
+msgctxt "short_name"
+msgid "Diva"
+msgstr "Дива"
+
+msgctxt "short_name"
+msgid "Duktur"
+msgstr "Дохтур"
+
+msgctxt "short_name"
+msgid "Plaza"
+msgstr "Офисный"
+
+msgctxt "short_name"
+msgid "Emlakçı"
+msgstr "Риелтор"
+
+msgctxt "short_name"
+msgid "Siber"
+msgstr "Кибер"
+
+msgctxt "short_name"
+msgid "Yurt"
+msgstr "Студент"
+
+msgctxt "short_name"
+msgid "Taraftar"
+msgstr "Фанат"
+
+msgctxt "short_name"
+msgid "Saftirik"
+msgstr "Простачок"
+
+msgctxt "short_name"
+msgid "Deli"
+msgstr "Чокнутый"

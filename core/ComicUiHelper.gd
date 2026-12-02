@@ -330,14 +330,22 @@ static func build_modal(
 		var grab_h: float = grab.get_combined_minimum_size().y + float(GameConfig.SP_S) if grab != null else 0.0
 		var chrome_h: float = title.get_combined_minimum_size().y + footer.get_combined_minimum_size().y \
 			+ float(GameConfig.SP_S * 2) + float(GameConfig.SP_L * 2) + 8.0 + grab_h
+		# #64: tahmin yerine ölçülen çerçeve (panel kenar boşlukları, sarılan başlık) daha büyükse o
+		# (büyük yazıda Albüm'ün Kapat düğmesi ekranın altından taşıyordu)
+		var measured: float = panel.get_combined_minimum_size().y - scroll.get_combined_minimum_size().y
+		chrome_h = maxf(chrome_h, measured)
 		var content_h: float = body.get_combined_minimum_size().y
 		var cap_h: float = avail_h - chrome_h
 		if max_height > 0.0:
 			cap_h = minf(cap_h, max_height - chrome_h)
 		scroll.custom_minimum_size = Vector2(0.0, clampf(content_h, 0.0, maxf(cap_h, 120.0)))
+		# İlk kurulumda (kaydırma sınırı verilmeden) uzun içerik kenar boşluğunu ekrandan büyütmüş
+		# olabilir; çapalı düğüm en küçük boy küçülünce kendiliğinden daralmaz, pencere aşağı kayar.
+		margin.set_deferred("size", Vector2(margin.size.x, root.size.y))
 	root.get_viewport().size_changed.connect(relayout)
 	body.resized.connect(relayout)
 	footer.resized.connect(relayout)
+	title.resized.connect(relayout)
 	relayout.call_deferred()
 
 	_animate_open(root, dim, margin)
@@ -502,4 +510,132 @@ static func _make_scroll_children_pass(node: Node) -> void:
 		if child is Control and (child as Control).mouse_filter == Control.MOUSE_FILTER_STOP:
 			(child as Control).mouse_filter = Control.MOUSE_FILTER_PASS
 		_make_scroll_children_pass(child)
+
+
+# --- Sığdırma: uzun çeviri ya da büyük yazı ayarında yazı kutusuna sığsın ---
+const FIT_META: String = "_fit_text"
+## Tek satır için bundan fazla piksel küçülmek gerekiyorsa satıra bölmek tercih edilir
+const FIT_WRAP_GAIN: int = 2
+
+
+## Yazı denetimin genişliğine sığmazsa font boyutunu base_size'dan adım adım küçültür (en az
+## min_size; verilmezse FS_TINY, hiçbir zaman 18'in altı değil), yine sığmazsa max_lines kadar
+## satıra böler; o da yetmezse "…". Boyut ya da metin (çeviri) değişince kendini yeniden hesaplar.
+## Label ve Button için; denetimin genişliği kabından gelmeli (yazı kısaltma açılır, en küçük
+## genişlik yazıya bağlı kalmaz).
+static func fit_text(c: Control, base_size: int, max_lines: int = 1, min_size: int = -1) -> void:
+	if not (c is Label or c is Button):
+		return
+	var floor_size: int = maxi(mini(base_size, GameConfig.FS_TINY if min_size < 0 else min_size), GameConfig.FS_BASE_TINY)
+	var first: bool = not c.has_meta(FIT_META)
+	c.set_meta(FIT_META, {"base": base_size, "lines": maxi(max_lines, 1), "floor": floor_size, "key": ""})
+	if c is Label:
+		var l: Label = c as Label
+		if l.text_overrun_behavior == TextServer.OVERRUN_NO_TRIMMING:
+			l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	else:
+		var b: Button = c as Button
+		if b.text_overrun_behavior == TextServer.OVERRUN_NO_TRIMMING:
+			b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	if first:
+		c.resized.connect(func() -> void: _refit(c))
+		# Metin sonradan değişirse (sinyali yok) çizimde yakalanır; anahtar aynıysa iş yapmaz
+		c.draw.connect(func() -> void: _refit.call_deferred(c))
+	_refit(c)
+
+
+## Kaydedilmiş sığdırma ayarı varsa yazıyı hemen yeniden ölçer (metin kodla değiştiğinde).
+static func refit(c: Control) -> void:
+	if is_instance_valid(c) and c.has_meta(FIT_META):
+		(c.get_meta(FIT_META) as Dictionary)["key"] = ""
+		_refit(c)
+
+
+## Sığdırma için kullanılabilir yazı genişliği (kutu iç boşlukları ve ikon düşülmüş).
+static func _fit_avail(c: Control) -> float:
+	var sb: StyleBox = c.get_theme_stylebox("normal")
+	var w: float = c.size.x
+	if sb != null:
+		w -= sb.get_margin(SIDE_LEFT) + sb.get_margin(SIDE_RIGHT)
+	if c is Button and (c as Button).icon != null:
+		var b: Button = c as Button
+		var iw: float = float(b.icon.get_width())
+		if b.expand_icon:
+			iw = minf(iw, b.size.y)
+		w -= iw + float(b.get_theme_constant("h_separation"))
+	return w
+
+
+## Sözcük sözcük yerleştirince kaç satır gerektiğini döner (tek başına sığmayan sözcük varsa 99).
+static func _fit_lines_needed(font: Font, fs: int, text: String, avail: float) -> int:
+	var lines: int = 0
+	var space_w: float = font.get_string_size(" ", HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	for para: String in text.split("\n"):
+		lines += 1
+		if font.get_string_size(para, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= avail:
+			continue
+		var cur: float = -1.0
+		# Tireden sonra da satır kırılabilir (Таракан-классик); ölçüde tire bir boşluk gibi sayılır
+		for word: String in para.replace("-", "- ").split(" ", false):
+			var ww: float = font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+			if ww > avail:
+				return 99
+			if cur < 0.0:
+				cur = ww
+			elif cur + space_w + ww > avail:
+				lines += 1
+				cur = ww
+			else:
+				cur += space_w + ww
+	return lines
+
+
+static func _refit(c: Control) -> void:
+	if not is_instance_valid(c) or not c.has_meta(FIT_META) or not c.is_inside_tree():
+		return
+	var cfg: Dictionary = c.get_meta(FIT_META) as Dictionary
+	var raw: String = str(c.get("text"))
+	var text: String = c.atr(raw) if c.can_auto_translate() else raw
+	if c is Label and (c as Label).uppercase:
+		text = text.to_upper()
+	var avail: float = _fit_avail(c)
+	var key: String = "%s|%d|%d|%d" % [text, int(cfg["base"]), int(cfg["lines"]), roundi(avail)]
+	# Aynı yazı/genişlik ve boyut başka yerden (ör. style_label) değiştirilmemişse iş yok
+	if str(cfg["key"]) == key and c.get_theme_font_size("font_size") == int(cfg.get("applied", -1)):
+		return
+	cfg["key"] = key
+	if avail < 8.0 or text.strip_edges().is_empty():
+		return
+	var font: Font = c.get_theme_font("font")
+	var base: int = int(cfg["base"])
+	var floor_size: int = mini(int(cfg["floor"]), base)
+	var max_lines: int = int(cfg["lines"])
+	var chosen: int = -1
+	var lines: int = 1
+	# Önce tek satırda küçült; çok satıra izin varsa ve tek satır için yazı belirgin biçimde
+	# (FIT_WRAP_GAIN pikselden fazla) küçülecekse satıra bölmek seçilir
+	for fs: int in range(base, floor_size - 1, -1):
+		if _fit_lines_needed(font, fs, text, avail) <= 1:
+			chosen = fs
+			break
+	if max_lines > 1 and chosen < base:
+		for fs: int in range(base, floor_size - 1, -1):
+			var n: int = _fit_lines_needed(font, fs, text, avail)
+			if n <= max_lines:
+				if chosen < 0 or fs > chosen + FIT_WRAP_GAIN:
+					chosen = fs
+					lines = n
+				break
+	if chosen < 0:
+		chosen = floor_size
+		lines = max_lines
+	c.add_theme_font_size_override("font_size", chosen)
+	cfg["applied"] = chosen
+	if max_lines > 1:
+		var wrap: TextServer.AutowrapMode = TextServer.AUTOWRAP_WORD_SMART if lines > 1 else TextServer.AUTOWRAP_OFF
+		if c is Label:
+			(c as Label).autowrap_mode = wrap
+			(c as Label).max_lines_visible = max_lines if lines > 1 else -1
+		else:
+			(c as Button).autowrap_mode = wrap
 

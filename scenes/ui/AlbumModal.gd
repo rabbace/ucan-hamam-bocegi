@@ -134,7 +134,10 @@ static func _build_card(root: Control, type_id: String) -> PanelContainer:
 		v.add_child(_label("???", GameConfig.FS_TINY, GameConfig.COLOR_INK, true))
 		v.add_child(_label(L10n.t(GameConfig.level_hint_text(int(p["level"]))), GameConfig.FS_TINY, GameConfig.COLOR_BROWN, false))
 	else:
-		v.add_child(_label(str(p["name"]), GameConfig.FS_TINY, GameConfig.COLOR_INK, true))
+		var name_lbl: Label = _label(str(p["name"]), GameConfig.FS_TINY, GameConfig.COLOR_INK, true)
+		v.add_child(name_lbl)
+		# Uzun tek sözcük (Орындықтағы) bölünmesin: küçülür, en çok iki satır
+		ComicUiHelper.fit_text(name_lbl, GameConfig.FS_TINY, 2, GameConfig.FS_BASE_TINY)
 		v.add_child(_label("%s · %d" % [L10n.t(GameConfig.ALBUM_TIER_NAMES[tier - 1]), cnt], GameConfig.FS_TINY, GameConfig.COLOR_BROWN, false))
 	card.gui_input.connect(func(ev: InputEvent) -> void:
 		if ev is InputEventMouseButton and (ev as InputEventMouseButton).pressed and (ev as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
@@ -155,7 +158,7 @@ static func _build_rewards() -> PanelContainer:
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	v.add_child(head)
 	var rows: Array[Array] = [
-		[1, "bronz", L10n.t("Hepsi Bronz"), L10n.t("%d Kırıntı") % GameConfig.ALBUM_BRONZE_REWARD],
+		[1, "bronz", L10n.t("Hepsi Bronz"), GameConfig.crumbs_text("%d Kırıntı", GameConfig.ALBUM_BRONZE_REWARD)],
 		[2, "gumus", L10n.t("Hepsi Gümüş"), L10n.t("Özel kostüm")],
 		[3, "altin", L10n.t("Hepsi Altın"), L10n.t("\"%s\" unvanı") % GameConfig.title_text(GameConfig.ALBUM_GOLD_TITLE_ID)],
 	]
