@@ -1,0 +1,2271 @@
+# Uçan Hamam Böceği: oyun verisi çevirisi (Türkçe kaynak -> Arabic). msgid = koddaki Türkçe metin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Ucan Hamam Bocegi\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+msgid "Normal"
+msgstr "عادي"
+
+msgid "Büyük"
+msgstr "كبير"
+
+msgid "Çok büyük"
+msgstr "كبير جدًا"
+
+msgid "Mutfak"
+msgstr "المطبخ"
+
+msgid "Pavyon"
+msgstr "صالة الحفلات"
+
+msgid "Banyo"
+msgstr "الحمّام"
+
+msgid "Gece Sokağı"
+msgstr "شارع الليل"
+
+msgid "Kahvehane"
+msgstr "المقهى"
+
+msgid "Belediye Otobüsü"
+msgstr "باص البلدية"
+
+msgid "Oto Sanayi"
+msgstr "ورشة السيارات"
+
+msgid "Kır Düğünü"
+msgstr "عرس القرية"
+
+msgid "İKİ GÖZÜM ŞURALARI BİR AYDINLAT HELE!"
+msgstr "يا عيوني، نوّروا المكان شوي!"
+
+msgid "Çevrimiçi mod yakında!"
+msgstr "وضع الإنترنت قريبًا!"
+
+msgid "Uzaktaki kankalarla oynamak için mutfağı hazırlıyoruz. Şimdilik botlarla ya da aynı Wi-Fi'deki arkadaşlarınla oynayabilirsin."
+msgstr "نجهّز المطبخ للعب مع الأصحاب البعيدين. حاليًا يمكنك اللعب مع البوتات أو مع أصدقائك على نفس Wi-Fi."
+
+msgid "Küçük Kırıntı Kesesi"
+msgstr "كيس فتات صغير"
+
+msgid "+1.500 Kırıntı · 3 kostüm eder"
+msgstr "+1,500 فتات · يكفي 3 أزياء"
+
+msgid "Orta Kırıntı Kesesi"
+msgstr "كيس فتات متوسط"
+
+msgid "+4.000 Kırıntı · bir böcek ve fazlası"
+msgstr "+4,000 فتات · صرصور وأكثر"
+
+msgid "Büyük Kırıntı Kesesi"
+msgstr "كيس فتات كبير"
+
+msgid "+10.000 Kırıntı · en avantajlısı"
+msgstr "+10,000 فتات · الأوفر"
+
+msgid "Reklamsız"
+msgstr "بدون إعلانات"
+
+msgid "Maç arası reklamlar kalkar (ödüllü reklamlar isteğe bağlı kalır)"
+msgstr "تختفي الإعلانات بين الجولات (الإعلانات بمكافأة تبقى اختيارية)"
+
+msgid "Uçan Hamam Böceği geri bildirim"
+msgstr "ملاحظات الصرصور الطائر"
+
+msgid "Mahallenin Kralı oldum! {n} kişiyi sandalyeye çıkardım. Sıra sende: {link}"
+msgstr "صرت ملك الحي! جعلتُ {n} شخصًا يقفزون على الكراسي صارخين. دورك: {link}"
+
+msgid "Uçan Hamam Böceği'nde {skor} puan yaptım! Sen kaç geçersin? {link}"
+msgstr "سجّلتُ {skor} نقطة في الصرصور الطائر! هل تتغلب عليّ؟ {link}"
+
+msgid "Mutfak Turu"
+msgstr "جولة المطبخ"
+
+msgid "Salon Paniği"
+msgstr "ذعر في الصالون"
+
+msgid "Anne Uyandı"
+msgstr "الأم استيقظت"
+
+msgid "Komşular Toplandı"
+msgstr "اجتمع الجيران"
+
+msgid "Belediye İlaçlıyor"
+msgstr "يوم رشّ البلدية"
+
+msgid "Efsane Böcek"
+msgstr "الصرصور الأسطوري"
+
+msgid "Kolay"
+msgstr "سهل"
+
+msgid "Zor"
+msgstr "صعب"
+
+msgid "YENİ: Böcek İlacı Bulutu! Sis bulutuna girme, yavaşlatır."
+msgstr "جديد: سحابة المبيد! ابتعد عن الضباب، فهو يبطئك."
+
+msgid "YENİ: Açılan Dolap Kapağı! Kapak açılmadan aralığı yakala."
+msgstr "جديد: باب الخزانة المتأرجح! انسلّ قبل أن يُفتح."
+
+msgid "YENİ: Fırlayan Terlik! Uyarıyı görünce yön değiştir."
+msgstr "جديد: النعال الطائر! غيّر اتجاهك حين ترى التحذير."
+
+msgid "YENİ: Süpürge Sapı! Altından ya da üstünden geç."
+msgstr "جديد: عصا المكنسة! مُرّ من فوقها أو من تحتها."
+
+msgid "Kapalıyken küfürler bip'lenir, yazılar yıldızlanır"
+msgstr "عند الإيقاف تُصفَّر الشتائم وتُخفى الكتابة بالنجوم"
+
+msgid "Terlikler bilendi."
+msgstr "النعال شُحذت."
+
+msgid "Mahallede söylenti yayıldı."
+msgstr "انتشرت الإشاعة في الحي."
+
+msgid "Biri 'Ayyy!' dedi."
+msgstr "أحدهم صرخ 'آيييي!'."
+
+msgid "Böcek ilacı stokları tükeniyor."
+msgstr "مخزون المبيد ينفد."
+
+msgid "Bu böcek ruhsatlı mı?"
+msgstr "هل لدى هذا الصرصور رخصة؟"
+
+msgid "BELEDİYE SENİ ARIYOR"
+msgstr "البلدية تبحث عنك"
+
+msgid "Mahallenin Korkulu Rüyası"
+msgstr "كابوس الحي"
+
+msgid "Böcek Lord"
+msgstr "لورد الصراصير"
+
+msgid "Kanatlar ısındı"
+msgstr "الأجنحة سخنت"
+
+msgid "Fena değil"
+msgstr "ليس سيئًا"
+
+msgid "Dondurma"
+msgstr "آيس كريم"
+
+msgid "Beyin dondu ama değdi."
+msgstr "تجمّد الدماغ لكنه يستحق."
+
+msgid "Turbo Kanat"
+msgstr "أجنحة توربو"
+
+msgid "Turbo"
+msgstr "توربو"
+
+msgid "Bas bas kökle amk kökleeee"
+msgstr "دوس دوس، دوس للآخر يا رجل، دووووس!"
+
+msgid "Yedek Bacak"
+msgstr "ساق احتياطية"
+
+msgid "Bacak"
+msgstr "ساق"
+
+msgid "Altı tane var zaten."
+msgstr "عندي ست سيقان أصلًا."
+
+msgid "Kırıntı Mıknatısı"
+msgstr "مغناطيس الفتات"
+
+msgid "Mıknatıs"
+msgstr "مغناطيس"
+
+msgid "Kırıntılar bana gelsin!"
+msgstr "تعال يا فتات، تعال لحضني!"
+
+msgid "Kum Saati"
+msgstr "ساعة رملية"
+
+msgid "Kum saati döndü, yetenek hazır!"
+msgstr "انقلبت الساعة الرملية، القدرة جاهزة!"
+
+msgid "{isim} uçan terliği göremedi, terlik onu gördü."
+msgstr "{isim} لم يرَ النعال الطائر، لكن النعال رآه."
+
+msgid "{isim} havadan gelen terliğe yakalandı."
+msgstr "{isim} أمسكه نعال قادم من السماء."
+
+msgid "{isim} annenin terliğine kafa attı."
+msgstr "{isim} نطح نعال الأم."
+
+msgid "{isim} terliğin altını öptü."
+msgstr "{isim} قبّل أسفل النعال."
+
+msgid "{isim} sandalyedeki amcanın çorabına daldı."
+msgstr "{isim} غطس في جوارب العم الجالس على الكرسي."
+
+msgid "{isim} çığlık atan teyzeye tosladı."
+msgstr "{isim} اصطدم بالخالة الصارخة."
+
+msgid "{isim} süpürge sapına takıldı."
+msgstr "{isim} تعثّر بعصا المكنسة."
+
+msgid "{isim} mutfak kazasına kurban gitti."
+msgstr "{isim} راح ضحية حادث في المطبخ."
+
+msgid "{isim} aydınlandı. Hem de çok."
+msgstr "{isim} رأى النور. وبكثرة."
+
+msgid "{isim} füze ile yakın temas kurdu."
+msgstr "{isim} احتكّ عن قرب بصاروخ."
+
+msgid "{isim} tezgâha yapıştı."
+msgstr "{isim} التصق بطاولة المطبخ."
+
+msgid "{isim} mutfak mermerini test etti."
+msgstr "{isim} اختبر رخام المطبخ."
+
+msgid "{isim} tavanda lambayla tanıştı."
+msgstr "{isim} تعرّف على مصباح السقف."
+
+msgid "{isim} avizeye kafa attı."
+msgstr "{isim} نطح الثريا."
+
+msgid "{isim}, intikam terliğine kurban gitti."
+msgstr "{isim} سقط بنعال الانتقام."
+
+msgid "{isim} belediyenin sisine daldı."
+msgstr "{isim} طار في ضباب البلدية."
+
+msgid "{isim} ilaçlamaya yakalandı."
+msgstr "{isim} وقع في الرشّ."
+
+msgid "Efsane Böcek +%d"
+msgstr "الصرصور الأسطوري +%d"
+
+msgid "{isim} talihsiz bir kaza geçirdi."
+msgstr "{isim} تعرّض لحادث مؤسف."
+
+msgid "Uç bakalım uç!"
+msgstr "هيا طِر، طِر!"
+
+msgid "Terliği yedin mi?"
+msgstr "أكلت النعال؟"
+
+msgid "Annen çağırıyor!"
+msgstr "أمك تناديك!"
+
+msgid "Bu ne hız ya?"
+msgstr "ما هذه السرعة؟"
+
+msgid "Hadi ordan böcek!"
+msgstr "روح من هنا يا صرصور!"
+
+msgid "Kahve ısmarlarım, yeter ki öl."
+msgstr "القهوة على حسابي، بس مُت وخلّصنا."
+
+msgid "Buz Kalıbı"
+msgstr "قالب ثلج"
+
+msgid "Buz"
+msgstr "ثلج"
+
+msgid "Şeker Bombası"
+msgstr "قنبلة السكر"
+
+msgid "Şeker"
+msgstr "سكر"
+
+msgid "Kirli Çorap"
+msgstr "جورب وسخ"
+
+msgid "Çorap"
+msgstr "جورب"
+
+msgid "Komşu Teyze"
+msgstr "الخالة الفضولية"
+
+msgid "Teyze"
+msgstr "الخالة"
+
+msgid "Ayna"
+msgstr "مرآة"
+
+msgid "Gizemli Kutu"
+msgstr "صندوق غامض"
+
+msgid "Sürpriz"
+msgstr "مفاجأة"
+
+msgid "Bayat Ekmek"
+msgstr "خبز يابس"
+
+msgid "Ekmek"
+msgstr "خبز"
+
+msgid "5 sn boyunca hitbox ayrıca %15 küçülür ve yakın kaçış puanı ikiye katlanır."
+msgstr "لمدة 5 ث يتقلّص صندوق الإصابة 15% إضافية وتتضاعف نقاط النجاة القريبة."
+
+msgid "Eski dost, eski ekmek."
+msgstr "صديق قديم، وخبز قديم."
+
+msgid "Ruj Tazeleme"
+msgstr "تجديد أحمر الشفاه"
+
+msgid "Ruj"
+msgstr "أحمر شفاه"
+
+msgid "Kalkan bekleme süresini anında sıfırlar; bir sonraki kalkan 1 sn uzun sürer."
+msgstr "يصفّر فترة انتظار الدرع فورًا؛ والدرع التالي يدوم ثانية أطول."
+
+msgid "Önce makyaj, sonra kaçış."
+msgstr "المكياج أولًا، ثم الهروب."
+
+msgid "Aşı"
+msgstr "لقاح"
+
+msgid "8 sn boyunca tüm sataşmalara ve böcek ilacı bulutuna bağışıklık."
+msgstr "مناعة من كل المشاكسات وسحب المبيد لمدة 8 ث."
+
+msgid "Aşını oldun mu?"
+msgstr "أخذت لقاحك؟"
+
+msgid "Davul"
+msgstr "طبل"
+
+msgid "4 sn boyunca insan engelleri aynı ritimde, yavaş ve öngörülebilir sallanır. Rakiplere kısa konfeti."
+msgstr "لمدة 4 ث يتمايل البشر بنفس الإيقاع، ببطء وبشكل متوقع. والمنافسون يتلقون رشة قصاصات ملوّنة."
+
+msgid "Davulcu geldi, halay başlasın!"
+msgstr "وصل الطبّال، لتبدأ الدبكة!"
+
+msgid "Filtre Kahve"
+msgstr "قهوة مفلترة"
+
+msgid "Kahve"
+msgstr "قهوة"
+
+msgid "6 sn boyunca iki yeteneğin bekleme süresi 2 kat hızlı dolar."
+msgstr "لمدة 6 ث تمتلئ فترة انتظار القدرتين أسرع مرتين."
+
+msgid "Üçüncü kahve, toplantıya hazırım."
+msgstr "القهوة الثالثة، جاهز للاجتماع."
+
+msgid "İngiliz Anahtarı"
+msgstr "مفتاح إنجليزي"
+
+msgid "Anahtar"
+msgstr "مفتاح"
+
+msgid "Önündeki ilk engel çiftini anında söker."
+msgstr "يقتلع زوج العقبات التالي أمامه فورًا."
+
+msgid "Söktüm abi, hayırlı olsun."
+msgstr "قلعتها يا أخي، بالعافية."
+
+msgid "Yedek Anahtar"
+msgstr "مفتاح احتياطي"
+
+msgid "5 sn boyunca engellerin kapısı açılır: aralıklar %25 genişler."
+msgstr "لمدة 5 ث تنفتح أبواب العقبات: الفجوات تتسع 25%."
+
+msgid "Anahtar teslim, buyrun."
+msgstr "المفاتيح سُلّمت، تفضّل."
+
+msgid "Pil"
+msgstr "بطارية"
+
+msgid "İki yeteneğin bekleme süresini anında doldurur."
+msgstr "يملأ فترة انتظار القدرتين فورًا."
+
+msgid "Şarj yüzde yüz."
+msgstr "الشحن مئة بالمئة."
+
+msgid "Gece Eriştesi"
+msgstr "نودلز منتصف الليل"
+
+msgid "Erişte"
+msgstr "نودلز"
+
+msgid "Oda Arkadaşı'nı bekleme süresine bakmadan anında çağırır."
+msgstr "يستدعي رفيق السكن فورًا بغض النظر عن فترة الانتظار."
+
+msgid "Erişte kokusuna geldi."
+msgstr "جاء على ريحة النودلز."
+
+msgid "Demlik Çay"
+msgstr "إبريق شاي"
+
+msgid "Çay"
+msgstr "شاي"
+
+msgid "6 sn boyunca yakın kaçış mesafesi +10 px ve her yakın kaçışa +1 Kırıntı."
+msgstr "لمدة 6 ث مدى النجاة القريبة +10 px وكل نجاة قريبة تمنح +1 فتات."
+
+msgid "Tavşan kanı, tam kıvamında."
+msgstr "شاي ثقيل، مضبوط تمامًا."
+
+msgid "Top"
+msgstr "كرة"
+
+msgid "Frikik'i bekleme süresine bakmadan bir kez kullanır."
+msgstr "يستخدم الضربة الحرة مرة واحدة بغض النظر عن فترة الانتظار."
+
+msgid "Ver topu bana!"
+msgstr "مرّر الكرة لي!"
+
+msgid "Balon"
+msgstr "بالون"
+
+msgid "3 sn boyunca balona tutunur: yerçekimi çok azalır, yavaşça süzülür."
+msgstr "يتمسك ببالون لمدة 3 ث: تقل الجاذبية كثيرًا وينزلق ببطء."
+
+msgid "Balonla uçuyorum, bakın!"
+msgstr "انظروا، أطير ببالون!"
+
+msgid "Acı Biber"
+msgstr "فلفل حار"
+
+msgid "Biber"
+msgstr "فلفل"
+
+msgid "4 sn kıpkırmızı olur, antenlerinden duman çıkar; zıplama gücü ×1.2 ve ilk çarptığı engeli yakıp geçer. Kontrol biraz çılgınlaşır."
+msgstr "يصبح أحمر قانيًا لمدة 4 ث ويتصاعد الدخان من قرنيه؛ قوة القفز ×1.2 ويحرق أول عقبة يصطدم بها. التحكم يجنّ قليلًا."
+
+msgid "Acı mı? Ben acıyı yerim!"
+msgstr "حار؟ أنا آكل الحار فطورًا!"
+
+msgid "Komşu Remzi"
+msgstr "الجار رمزي"
+
+msgid "Kapıcı Böcek"
+msgstr "صرصور البوّاب"
+
+msgid "Lavabo Altı Ferit"
+msgstr "فريد تحت المغسلة"
+
+msgid "Bakkal Şükrü'nün Böceği"
+msgstr "صرصور البقّال شكري"
+
+msgid "Gece Vardiyası"
+msgstr "المناوبة الليلية"
+
+msgid "Kırıntı Avcısı"
+msgstr "صيّاد الفتات"
+
+msgid "Kalorifer Kaçkını"
+msgstr "هارب المدفأة"
+
+msgid "Buzdolabı Arkası"
+msgstr "خلف الثلاجة"
+
+msgid "Çöp Kovası Sakini"
+msgstr "ساكن سلة المهملات"
+
+msgid "Teyze'nin Kâbusu"
+msgstr "كابوس الخالة"
+
+msgid "Acemi"
+msgstr "مبتدئ"
+
+msgid "Mahalleli"
+msgstr "ابن الحي"
+
+msgid "Usta"
+msgstr "محترف"
+
+msgid "Böyle öldüm. Sen daha iyisini yapabilir misin? {link}"
+msgstr "هكذا سقطت. هل تستطيع أفضل؟ {link}"
+
+msgid "ŞAPP!"
+msgstr "طاخ!"
+
+msgid "BUMM!"
+msgstr "بووم!"
+
+msgid "PIRT!"
+msgstr "فطس!"
+
+msgid "DONK!"
+msgstr "دونك!"
+
+msgid "FIŞŞŞ!"
+msgstr "فششش!"
+
+msgid "İNTİKAM!"
+msgstr "انتقام!"
+
+msgid "Gece {saat}. Mutfak sessiz…"
+msgstr "الساعة {saat} ليلًا. المطبخ هادئ…"
+
+msgid "Sabah {saat}. Çaydanlık fokurduyor…"
+msgstr "الساعة {saat} صباحًا. الإبريق يغلي…"
+
+msgid "Öğlen {saat}. Kimse mutfakta yok sanıyordu…"
+msgstr "الساعة {saat} ظهرًا. ظنّ ألّا أحد في المطبخ…"
+
+msgid "Akşam {saat}. Annem bulaşıkta…"
+msgstr "الساعة {saat} مساءً. أمي تغسل الصحون…"
+
+msgid "Rekor kapıdaydı…"
+msgstr "الرقم القياسي كان على الباب…"
+
+msgid "Her şey yolunda gidiyordu…"
+msgstr "كان كل شيء يسير على ما يرام…"
+
+msgid "Bir maçta {n} kişiyi korkut"
+msgstr "أخِف {n} شخصًا في جولة واحدة"
+
+msgid "{p}/{n} kişi korkutuldu"
+msgstr "{p}/{n} أشخاص أُخيفوا"
+
+msgid "Bugün toplam {n} kişiyi korkut"
+msgstr "أخِف {n} شخصًا اليوم"
+
+msgid "{n} engel geç"
+msgstr "تجاوز {n} عقبة"
+
+msgid "{p}/{n} engel geçildi"
+msgstr "{p}/{n} عقبة تم تجاوزها"
+
+msgid "Bir maçta {n} engel geç"
+msgstr "تجاوز {n} عقبة في جولة واحدة"
+
+msgid "{n} yakın kaçış yap"
+msgstr "حقق {n} نجاة قريبة"
+
+msgid "{p}/{n} yakın kaçış"
+msgstr "{p}/{n} نجاة قريبة"
+
+msgid "Bir maçta {n} yakın kaçış yap"
+msgstr "حقق {n} نجاة قريبة في جولة واحدة"
+
+msgid "Yakın kaçışla x{n} kombo yap"
+msgstr "حقق كومبو نجاة قريبة x{n}"
+
+msgid "Kombo x{p}/{n}"
+msgstr "كومبو x{p}/{n}"
+
+msgid "{karakter} ile {n} kez küçül"
+msgstr "مع {karakter} تقلّص {n} مرات"
+
+msgid "{p}/{n} kez küçüldün"
+msgstr "تقلّصت {p}/{n} مرات"
+
+msgid "{n} gizemli kutu topla"
+msgstr "اجمع {n} صناديق غامضة"
+
+msgid "{p}/{n} gizemli kutu"
+msgstr "{p}/{n} صناديق غامضة"
+
+msgid "{n} kutu topla"
+msgstr "اجمع {n} صناديق"
+
+msgid "{p}/{n} kutu toplandı"
+msgstr "{p}/{n} صناديق جُمعت"
+
+msgid "Füze yağmurundan {n} kez sağ çık"
+msgstr "انجُ من {n} زخات صواريخ"
+
+msgid "{p}/{n} füze yağmuru atlatıldı"
+msgstr "{p}/{n} زخات صواريخ نجوت منها"
+
+msgid "Seviye {n}'e ulaş"
+msgstr "بلّغ المستوى {n}"
+
+msgid "Seviye {p}/{n}"
+msgstr "المستوى {p}/{n}"
+
+msgid "Bir maçta {n} kez sataşma gönder"
+msgstr "أرسل {n} مشاكسات في مباراة واحدة"
+
+msgid "{p}/{n} sataşma"
+msgstr "{p}/{n} مشاكسات"
+
+msgid "Bir arkadaşını davet et"
+msgstr "ادعُ صديقًا"
+
+msgid "Davet gönderildi"
+msgstr "أُرسلت الدعوة"
+
+msgid "Ölüm Kareni paylaş"
+msgstr "شارك بطاقة سقوطك"
+
+msgid "Ölüm Karesi paylaşıldı"
+msgstr "تمت مشاركة بطاقة السقوط"
+
+msgid "{n} maç oyna"
+msgstr "العب {n} جولات"
+
+msgid "{p}/{n} maç oynandı"
+msgstr "{p}/{n} جولات لُعبت"
+
+msgid "{n} çok oyunculu maç oyna"
+msgstr "العب {n} مباريات جماعية"
+
+msgid "{p}/{n} çok oyunculu maç"
+msgstr "{p}/{n} مباريات جماعية"
+
+msgid "Çok oyunculu {n} maç kazan"
+msgstr "افز بـ{n} مباريات جماعية"
+
+msgid "{p}/{n} galibiyet"
+msgstr "{p}/{n} انتصارات"
+
+msgid "Yeteneğini {n} kez kullan"
+msgstr "استخدم قدرتك {n} مرات"
+
+msgid "{p}/{n} yetenek"
+msgstr "{p}/{n} قدرات"
+
+msgid "{karakter} ile {n} maç oyna"
+msgstr "مع {karakter} العب {n} جولات"
+
+msgid "{p}/{n} maç"
+msgstr "{p}/{n} جولات"
+
+msgid "Bir maçta {n} saniye hayatta kal"
+msgstr "ابقَ حيًا {n} ثانية في جولة واحدة"
+
+msgid "{p}/{n} saniye"
+msgstr "{p}/{n} ثانية"
+
+msgid "{n} güçlendirme kullan"
+msgstr "استخدم {n} تقويات"
+
+msgid "{p}/{n} güçlendirme"
+msgstr "{p}/{n} تقويات"
+
+msgid "İmza ödülünü {n} kez kullan"
+msgstr "استخدم جائزتك المميزة {n} مرات"
+
+msgid "{p}/{n} imza ödülü"
+msgstr "{p}/{n} جوائز مميزة"
+
+msgid "Günün Mutfağı'nda {n} kez uç"
+msgstr "طِر {n} مرات في مطبخ اليوم"
+
+msgid "{p}/{n} Günün Mutfağı"
+msgstr "{p}/{n} مطبخ اليوم"
+
+msgid "Aynı Parkur'da {n} deneme yap"
+msgstr "قم بـ{n} محاولات في نفس المسار"
+
+msgid "{p}/{n} Aynı Parkur"
+msgstr "{p}/{n} نفس المسار"
+
+msgid "{n} kez rövanş iste"
+msgstr "اطلب مباراة ثأر {n} مرات"
+
+msgid "{p}/{n} rövanş"
+msgstr "{p}/{n} مباريات ثأر"
+
+msgid "Maçta {n} kez laf at"
+msgstr "ناكف {n} مرات في المباريات"
+
+msgid "{p}/{n} laf"
+msgstr "{p}/{n} عبارات"
+
+msgid "Elendikten sonra {n} hayalet terlik fırlat"
+msgstr "ارمِ {n} نعال شبح بعد خروجك"
+
+msgid "{p}/{n} hayalet terlik"
+msgstr "{p}/{n} نعال شبح"
+
+msgid "Annem Geldi olayında {n} kez yakalanma"
+msgstr "لا تُمسك {n} مرات في حدث الأم وصلت"
+
+msgid "{p}/{n} kez sıvıştın"
+msgstr "انسللتَ {p}/{n} مرات"
+
+msgid "Olası içerik: 100, 150 ya da 200 Kırıntı veya 1 kostüm parçası"
+msgstr "المحتوى المحتمل: 100 أو 150 أو 200 فتات، أو قطعة زي واحدة"
+
+msgid "Terlikli Anne"
+msgstr "الأم صاحبة النعال"
+
+msgid "Terliği fırlatmadan önce üç kez uyarır. Üçüncüde nişan alır."
+msgstr "تحذّرك ثلاث مرات قبل أن ترمي النعال. وعند الثالثة تصوّب."
+
+msgid "Gel buraya!"
+msgstr "تعال هنا!"
+
+msgid "Terlik nerede?!"
+msgstr "وين النعال؟!"
+
+msgid "Üç diyorum, üç!"
+msgstr "أعدّ للثلاثة، للثلاثة!"
+
+msgid "Sandalyedeki Amca"
+msgstr "العم على الكرسي"
+
+msgid "Kırk yıldır bu sandalyede. Böcek görünce ilk kez kalktı."
+msgstr "أربعون سنة على هذا الكرسي. وأول مرة يقوم عنه بسبب صرصور."
+
+msgid "Hanıım!"
+msgstr "يا مرااااه!"
+
+msgid "Gözlüğüm nerede?!"
+msgstr "وين نظارتي؟!"
+
+msgid "Ayy belim!"
+msgstr "آخ ظهري!"
+
+msgid "Çığlıkçı Teyze"
+msgstr "الخالة الصرّاخة"
+
+msgid "Sesi üç apartman öteden duyulur."
+msgstr "صوتها يُسمع من ثلاث عمارات."
+
+msgid "AAAAAAA!"
+msgstr "آآآآآآآ!"
+
+msgid "Kurtarın beni!"
+msgstr "أنقذوني!"
+
+msgid "Komşulaaar!"
+msgstr "يا جيراااان!"
+
+msgid "Kapıcı Efendi"
+msgstr "السيد البوّاب"
+
+msgid "Ekmekleri bırakır, böceği kovalar."
+msgstr "يرمي الخبز ويطارد الصرصور."
+
+msgid "Ekmekler düştü!"
+msgstr "طاح الخبز!"
+
+msgid "Yönetime söylicem!"
+msgstr "راح أشتكي للإدارة!"
+
+msgid "Hop hop hop!"
+msgstr "هوب هوب هوب!"
+
+msgid "Misafir Teyze"
+msgstr "الخالة الضيفة"
+
+msgid "Tam kek yerken gördü. Kek de uçtu."
+msgstr "رأته وهي تأكل الكيك. فطار الكيك أيضًا."
+
+msgid "Kekim!"
+msgstr "كيكتي!"
+
+msgid "Bu evde böcek mi var?!"
+msgstr "في هذا البيت صراصير؟!"
+
+msgid "Hemen kalkalım!"
+msgstr "لنمشِ فورًا!"
+
+msgid "Ev Arkadaşı"
+msgstr "رفيق السكن"
+
+msgid "Bulaşığı o yıkamadı, böcek de oradan geldi."
+msgstr "لم يغسل الصحون، ومن هناك جاء الصرصور."
+
+msgid "Bulaşık senindi!"
+msgstr "كان دورك في الصحون!"
+
+msgid "Ev sahibine yazma!"
+msgstr "لا تراسل صاحب البيت!"
+
+msgid "Kanka kaç!"
+msgstr "اهرب يا صاحبي!"
+
+msgid "Kapıdaki Kurye"
+msgstr "عامل التوصيل عند الباب"
+
+msgid "Siparişi bıraktı, koşarak kaçtı."
+msgstr "ترك الطلب وهرب ركضًا."
+
+msgid "Afiyet olsun!"
+msgstr "بالعافية!"
+
+msgid "Puan verin ama!"
+msgstr "لا تنسوا التقييم!"
+
+msgid "Ben kaçtım!"
+msgstr "أنا هربت!"
+
+msgid "Apartman Yöneticisi"
+msgstr "مدير العمارة"
+
+msgid "Aidatı ödemeyen böceklere karşı."
+msgstr "ضد الصراصير التي لا تدفع الاشتراك."
+
+msgid "Aidat!"
+msgstr "الاشتراك!"
+
+msgid "Toplantı var!"
+msgstr "عندنا اجتماع!"
+
+msgid "Karar defterine yaz!"
+msgstr "سجّلها في المحضر!"
+
+msgid "Bakkal Amca"
+msgstr "عمو البقّال"
+
+msgid "Veresiye defterine böceği de yazdı."
+msgstr "كتب الصرصور أيضًا في دفتر الديون."
+
+msgid "Veresiye yok!"
+msgstr "ما في دين!"
+
+msgid "Defter nerede?!"
+msgstr "وين الدفتر؟!"
+
+msgid "Kapatıyoruz!"
+msgstr "سنُغلق!"
+
+msgid "Kayınvalide"
+msgstr "الحماة"
+
+msgid "Böceği görünce gelinine baktı."
+msgstr "رأت الصرصور ثم نظرت إلى كنّتها."
+
+msgid "Gelin hanım!"
+msgstr "يا كنّتي العزيزة!"
+
+msgid "Bizim evde olmazdı!"
+msgstr "هذا ما كان يصير في بيتي!"
+
+msgid "Tövbe tövbe!"
+msgstr "يا للمصيبة!"
+
+msgid "Belediye Görevlisi"
+msgstr "موظف البلدية"
+
+msgid "Elinde ilaç, gözünde intikam."
+msgstr "المبيد في يده، والانتقام في عينيه."
+
+msgid "İlaçlıyoruz!"
+msgstr "نرشّ الآن!"
+
+msgid "Kaçamazsın!"
+msgstr "لن تهرب!"
+
+msgid "Maskemi takayım!"
+msgstr "دعني ألبس الكمامة!"
+
+msgid "Mahalle Muhtarı"
+msgstr "مختار الحي"
+
+msgid "Mahalleyi böcekten temizleme sözü verdi. Seçim yakın."
+msgstr "وعد بتنظيف الحي من الصراصير. الانتخابات قريبة."
+
+msgid "Oylarınızı bekliyorum!"
+msgstr "أنتظر أصواتكم!"
+
+msgid "Muhtarlığa gel!"
+msgstr "تعال إلى مكتب المختار!"
+
+msgid "Söz verdim!"
+msgstr "وعدتُ!"
+
+msgid "Bronz"
+msgstr "برونزي"
+
+msgid "Gümüş"
+msgstr "فضي"
+
+msgid "Altın"
+msgstr "ذهبي"
+
+msgid "Mahallenin Kâbusu"
+msgstr "كابوس الحي"
+
+msgid "Seviye {n}{ek} ortaya çıkar"
+msgstr "يظهر في المستوى {n}{ek}"
+
+msgid "Annem Geldi!"
+msgstr "الأم وصلت!"
+
+msgid "Anahtar sesi gelince küçül! Işık yanınca büyüksen yakalanırsın."
+msgstr "تقلّص حين تسمع المفاتيح! إن كنت كبيرًا حين يُضاء النور، تُمسك."
+
+msgid "Anahtar sesi gelince küçül; ışık yandığında büyüksen 1 sn donarsın."
+msgstr "تقلّص حين تسمع المفاتيح؛ إن كنت كبيرًا حين يُضاء النور تتجمّد ثانية."
+
+msgid "Belediye İlaçlıyor!"
+msgstr "يوم رشّ البلدية!"
+
+msgid "Sis duvarlarındaki delikten geç! Ok, deliğin yerini gösterir."
+msgstr "مُرّ من الفتحة في جدران الضباب! السهم يدلّك على مكانها."
+
+msgid "Seviye 5'te ve her 3 seviyede sis duvarları gelir; oka bak, delikten geç, +40 Kırıntı kap."
+msgstr "في المستوى 5 وكل 3 مستويات بعده تأتي جدران الضباب؛ اتبع السهم، مُرّ من الفتحة، واخطف +40 فتات."
+
+msgid "Elektrik Kesildi!"
+msgstr "انقطعت الكهرباء!"
+
+msgid "Her yer karanlık! Engel konturlarına bak; aralıklar biraz geniş."
+msgstr "الظلام دامس! راقب حدود العقبات؛ الفجوات أوسع قليلًا."
+
+msgid "6 sn zifiri karanlık olur; yalnızca gözler ve engel konturları görünür, aralıklar genişler."
+msgstr "ظلام دامس لمدة 6 ث؛ لا تظهر إلا العيون وحدود العقبات، وتتسع الفجوات."
+
+msgid "Misafir Var!"
+msgstr "الضيوف قادمون!"
+
+msgid "Misafir önünde rezil olma! Korkutma puanı iki katı, kutular sık."
+msgstr "لا تفضحنا أمام الضيوف! نقاط الإخافة مضاعفة والصناديق أكثر."
+
+msgid "8 sn boyunca korkutma puanı iki katı olur ve kutular daha sık çıkar."
+msgstr "لمدة 8 ث تتضاعف نقاط الإخافة وتظهر الصناديق أكثر."
+
+msgid " …hem de misafirin önünde!"
+msgstr " …وأمام الضيوف أيضًا!"
+
+msgid "Laf atma"
+msgstr "مناكفة"
+
+msgid "Sataşma"
+msgstr "مشاكسة"
+
+msgid "Zafer"
+msgstr "النصر"
+
+msgid "Laf menüsünde 8. seçenek olur."
+msgstr "تصبح الخيار الثامن في قائمة المناكفات."
+
+msgid "Sataşınca \"Özür dilerim pıttığım\" yerine çalar."
+msgstr "تُشغَّل بدل \"آسف يا صغيري المسكين\" عندما تشاكس أحدًا."
+
+msgid "Maçı kazanınca çalar."
+msgstr "تُشغَّل عندما تفوز بمباراة."
+
+msgid "Rahatsız edici ses"
+msgstr "صوت مزعج"
+
+msgid "Küfür / hakaret"
+msgstr "شتائم / إهانات"
+
+msgid "Uygunsuz isim"
+msgstr "اسم غير لائق"
+
+msgid "Diğer"
+msgstr "أخرى"
+
+msgid "Benim Lafım (sesli)"
+msgstr "عبارتي (صوتية)"
+
+msgid "(sesli laf)"
+msgstr "(عبارة صوتية)"
+
+msgid "Bu odada sesli sohbet var. Katılmak ister misin? (En iyi deneyim için kulaklık tak.)"
+msgstr "في هذه الغرفة دردشة صوتية. تريد الانضمام؟ (السماعات تمنح أفضل تجربة.)"
+
+msgid "Hoparlörden oynarken yankı olabilir; kulaklık en iyisi."
+msgstr "اللعب عبر مكبّر الصوت قد يسبب صدى؛ السماعات أفضل."
+
+msgid "Uçan Hamam Böceği'nde arkadaş olalım! Kimliğim: {kimlik} {link}"
+msgstr "لنصبح أصدقاء في الصرصور الطائر! معرّفي: {kimlik} {link}"
+
+msgid "Çevrimdışı"
+msgstr "غير متصل"
+
+msgid "Son görülme: az önce"
+msgstr "آخر ظهور: قبل قليل"
+
+msgid "Son görülme: %d dk önce"
+msgstr "آخر ظهور: قبل %d د"
+
+msgid "Son görülme: %d saat önce"
+msgstr "آخر ظهور: قبل %d س"
+
+msgid "Son görülme: %d gün önce"
+msgstr "آخر ظهور: قبل %d يوم"
+
+msgid "Kodla açık"
+msgstr "مفتوح بالرمز"
+
+msgid "Sadece arkadaşlarım"
+msgstr "أصدقائي فقط"
+
+msgid "Sadece davetliler"
+msgstr "المدعوون فقط"
+
+msgid "Oda kodunu bilen herkes girebilir."
+msgstr "يمكن لأي شخص يعرف رمز الغرفة الدخول."
+
+msgid "Oda sahibinin arkadaşları ve davet edilenler girebilir."
+msgstr "يمكن لأصدقاء صاحب الغرفة والمدعوين الدخول."
+
+msgid "Yalnızca oda sahibinin davet ettiği kişiler girebilir."
+msgstr "فقط من يدعوهم صاحب الغرفة يمكنهم الدخول."
+
+msgid "Taciz"
+msgstr "تحرّش"
+
+msgid "Hile"
+msgstr "غش"
+
+msgid "Arkadaşlarınla son böcek sen ol!"
+msgstr "كن آخر صرصور يطير بين أصدقائك!"
+
+msgid "Annem Geldi! Küçül ve saklan"
+msgstr "الأم وصلت! تقلّص واختبئ"
+
+msgid "13 komik böcek, hepsinin yeteneği farklı"
+msgstr "13 صرصورًا مضحكًا، لكل منها قدرة مختلفة"
+
+msgid "Sinirlen, paylaş, rövanş iste"
+msgstr "اغضب، شارك، واطلب الثأر"
+
+msgid "Sesli sohbetle mahalle toplantısı"
+msgstr "اجتماع الحي بالدردشة الصوتية"
+
+msgid "Her gün yeni görevler"
+msgstr "مهام جديدة كل يوم"
+
+msgid "Klasik Böcek"
+msgstr "الصرصور الكلاسيكي"
+
+msgid "Mutfağın eskisi"
+msgstr "قديم المطبخ"
+
+msgid "Pasif: Çevik Kanatlar (Hitbox %20 küçük)"
+msgstr "سلبية: أجنحة رشيقة (صندوق الإصابة أصغر 20%)"
+
+msgid "Ani Fren"
+msgstr "فرملة مفاجئة"
+
+msgid "Düşüşü durdurur, 0.5 sn havada asılı kalır."
+msgstr "يوقف السقوط ويبقى معلّقًا في الهواء 0.5 ث."
+
+msgid "Kaç, kaç, kaç!"
+msgstr "اهرب، اهرب، اهرب!"
+
+msgid "Ben bu mutfağın eskisiyim, çömez!"
+msgstr "أنا قديم هذا المطبخ يا مبتدئ!"
+
+msgid "Efendim?"
+msgstr "نعم؟"
+
+msgid "Ben buranın eskisiyim lan."
+msgstr "أنا قديم المكان يا صاحبي."
+
+msgid "Işığı kapat, utanıyorum."
+msgstr "أطفئ النور، أنا خجول."
+
+msgid "Dürtme beni, hıyar!"
+msgstr "لا تنكزني يا أهبل!"
+
+msgid "Tamam, ben kaçtım!"
+msgstr "طيب، أنا هربت!"
+
+msgid "Çevik Kanatlar"
+msgstr "أجنحة رشيقة"
+
+msgid "PASİF"
+msgstr "سلبية"
+
+msgid "Hitbox %20 küçük, kanat çırpması biraz daha keskin."
+msgstr "صندوق الإصابة أصغر 20% ورفرفة أحدّ قليلًا."
+
+msgid "AKTİF"
+msgstr "نشطة"
+
+msgid "Düşüşü anında durdurur, 0.5 sn havada asılı kalır."
+msgstr "يوقف السقوط فورًا ويبقى معلّقًا في الهواء 0.5 ث."
+
+msgid "Kanat Toplama"
+msgstr "ضمّ الأجنحة"
+
+msgid "KÜÇÜLME"
+msgstr "التقلّص"
+
+msgid "Hafif (%70 boyut) ama sık kullanılabilen küçülme."
+msgstr "تقلّص خفيف (حجم 70%) يمكن استخدامه كثيرًا."
+
+msgid "Kendimi topluyorum."
+msgstr "ألملم نفسي."
+
+msgid "Kaybettin lan g.t!!!"
+msgstr "خسرت يا فاشل!!!"
+
+msgid "Ulan @#% yine mi terlik?!"
+msgstr "يا @#% نعال مرة ثانية؟!"
+
+msgid "Böcek gibi ezildin lan!"
+msgstr "انسحقت مثل الصرصور يا رجل!"
+
+msgid "Ah be #@%& gitti maç!"
+msgstr "آخ #@%& راحت المباراة!"
+
+msgid "Gahpe oğlu gahpe!"
+msgstr "يا محتال يا ابن المحتال!"
+
+msgid "Aaaa duktur yok mu duktur!"
+msgstr "آآآه، ما في دكتور، دكتووور!"
+
+msgid "Kim tutar beni!"
+msgstr "من يقدر يوقفني!"
+
+msgid "Mutfağın kralı benim!"
+msgstr "أنا ملك المطبخ!"
+
+msgid "Makara abi bunlar!"
+msgstr "هؤلاء مجرد مزحة يا أخي!"
+
+msgid "Makarayız abiiii!"
+msgstr "نحن نمزح فقط يا أخييي!"
+
+msgid "Diva Böcek"
+msgstr "الصرصور الدلوع"
+
+msgid "Gözlüklü, süslü, alıngan"
+msgstr "بنظارات، متأنق، حسّاس"
+
+msgid "Pasif: Işıltı (Karanlıkta %50 geniş ışık)"
+msgstr "سلبية: البريق (ضوء أوسع 50% في الظلام)"
+
+msgid "Ayy Terlik Geliyor!"
+msgstr "يا ويلي، النعال قادم!"
+
+msgid "2.5 sn pembe kalkan; çarptığı engeli parçalar."
+msgstr "درع وردي لمدة 2.5 ث؛ يحطّم أي عقبة يصطدم بها."
+
+msgid "Ayyy terlik geliyor!"
+msgstr "يا ويلييي، النعال قادم!"
+
+msgid "Ayy ne bakıyorsun, hıyar?!"
+msgstr "إيه، على شو تتفرج يا أهبل؟!"
+
+msgid "Aaaay dokunmaaa, ojem yeni!"
+msgstr "آآآي لا تلمسني، طلاء أظافري جديد!"
+
+msgid "Fotoğrafım çekilecekse... önce haber verin canım."
+msgstr "إذا في تصوير... نبّهوني أولًا حبيبي."
+
+msgid "Iııyyy... Bu mutfak bana çok küçük!"
+msgstr "إييي... هذا المطبخ صغير جدًا عليّ!"
+
+msgid "Ben divayım aşkım!"
+msgstr "أنا نجمة يا روحي!"
+
+msgid "Dürtme beni ayol, terbiyesiz!"
+msgstr "لا تنكزني يا قليل الأدب!"
+
+msgid "Işıltı"
+msgstr "البريق"
+
+msgid "Füze evresinde ışığı %50 geniş; uyarı çizgilerini 0.2 sn erken görür."
+msgstr "ضوء أوسع 50% أثناء زخات الصواريخ؛ يرى خطوط التحذير قبل 0.2 ث."
+
+msgid "2.5 sn pembe kalkan; çarptığı terlik, füze ve engeli parçalar."
+msgstr "درع وردي لمدة 2.5 ث؛ يحطّم أي نعال أو صاروخ أو عقبة يصطدم بها."
+
+msgid "Kendimi Küçük Hissettim"
+msgstr "أشعر أني صغير جدًا"
+
+msgid "%60 boyuta küçülür, küçükken düşüş hızı %20 yavaşlar."
+msgstr "يتقلّص إلى 60% من حجمه، ويسقط أبطأ 20% وهو صغير."
+
+msgid "Kimse beni anlamıyor..."
+msgstr "لا أحد يفهمني..."
+
+msgid "Gözlüğüm kırıldı @#%!"
+msgstr "انكسرت نظارتي @#%!"
+
+msgid "Bu ne biçim terlik be ★★★!"
+msgstr "أي نعال هذا ★★★!"
+
+msgid "Makyajım aktı lan!"
+msgstr "سال مكياجي، أوف!"
+
+msgid "Terlik mi? Hı hı, kesin!"
+msgstr "نعال؟ إيه إيه، أكيد!"
+
+msgid "Sahne benim canım!"
+msgstr "المسرح لي يا حبيبي!"
+
+msgid "Duktur Böcek"
+msgstr "الصرصور الدكتور"
+
+msgid "Önlüklü, reçeteli"
+msgstr "بالمعطف الأبيض والوصفات"
+
+msgid "Pasif: Bağışıklık Sistemi (Sataşmalar %40 kısa)"
+msgstr "سلبية: جهاز المناعة (المشاكسات أقصر 40%)"
+
+msgid "Serum Takviyesi"
+msgstr "تقوية بالمغذّي"
+
+msgid "4 sn boyunca kontrollü süzülme (yerçekimi ×0.55)."
+msgstr "انزلاق متحكَّم به لمدة 4 ث (الجاذبية ×0.55)."
+
+msgid "Serumu taktım, rahatım."
+msgstr "ركّبتُ المغذّي، أنا مرتاح."
+
+msgid "Reçeteni yazdım bile, dangalak."
+msgstr "كتبتُ وصفتك أصلًا، يا غبي."
+
+msgid "Ağzını aç, aaaa de."
+msgstr "افتح فمك، قل آآآ."
+
+msgid "Bu kırıntı çok yağlı."
+msgstr "هذا الفتات مليء بالدهون."
+
+msgid "Randevun var mıydı?"
+msgstr "عندك موعد؟"
+
+msgid "Dürtme, hastayım lan!"
+msgstr "لا تنكزني، أنا مريض يا رجل!"
+
+msgid "Bağışıklık Sistemi"
+msgstr "جهاز المناعة"
+
+msgid "Rakiplerden gelen sataşmaların süresi %40 kısa sürer."
+msgstr "مشاكسات المنافسين تدوم أقصر بـ40%."
+
+msgid "4 sn boyunca yerçekimi ×0.55 ve maksimum düşüş hızı ×0.6."
+msgstr "لمدة 4 ث الجاذبية ×0.55 وأقصى سرعة سقوط ×0.6."
+
+msgid "Duktur Müdahalesi"
+msgstr "تدخّل الدكتور"
+
+msgid "%50 boyuta (en güçlü küçülme) iner, yerçekimi ×0.7."
+msgstr "يتقلّص إلى 50% من حجمه (أقوى تقلّص)، الجاذبية ×0.7."
+
+msgid "Duktur müdahalesi!"
+msgstr "تدخّل الدكتور!"
+
+msgid "Reçeteyi yanlış yazdık @#%!"
+msgstr "كتبنا الوصفة غلط @#%!"
+
+msgid "Yandık anam, müdahale yetmedi!"
+msgstr "ضعنا يا أمي، العلاج ما نفع!"
+
+msgid "Bu nasıl refleks lan?!"
+msgstr "أي ردود فعل هذه يا رجل؟!"
+
+msgid "Tıbben kanıtlandı!"
+msgstr "مثبت طبيًا!"
+
+msgid "Hepinizi yedim lan!"
+msgstr "أكلتكم كلكم على الفطور!"
+
+msgid "Halay Başı Böcek"
+msgstr "صرصور قائد الدبكة"
+
+msgid "Mendil elde, omuz omuza"
+msgstr "المنديل باليد، والكتف بالكتف"
+
+msgid "Pasif: Davul Zurna (5 Yakın Kaçışta -2 sn CD)"
+msgstr "سلبية: طبل ومزمار (-2 ث انتظار كل 5 نجاة قريبة)"
+
+msgid "Mendil Sallama"
+msgstr "تلويح المنديل"
+
+msgid "2 sn hayalet fazı; engellerden geçer + konfeti."
+msgstr "وضع الشبح لمدة 2 ث؛ يعبر العقبات + قصاصات ملوّنة."
+
+msgid "Hadi bakalım halaya!"
+msgstr "يلا، الكل إلى الدبكة!"
+
+msgid "Halaya gel lan, halaya!"
+msgstr "تعال للدبكة يا صاحبي، تعال!"
+
+msgid "Hadi kalk, halaya!"
+msgstr "قوم، تعال للدبكة!"
+
+msgid "Mendil nerde mendil?!"
+msgstr "وين المنديل، وين؟!"
+
+msgid "Davulcu nerde kaldı lan?!"
+msgstr "وين صار الطبّال يا جماعة؟!"
+
+msgid "Dürtme, sırayı bozma eşşek!"
+msgstr "لا تنكز، لا تخرّب الصف يا حمار!"
+
+msgid "Davul Zurna"
+msgstr "طبل ومزمار"
+
+msgid "Her 5 Yakın Kaçışta iki aktif yeteneğinin beklemesi 2 sn kısalır."
+msgstr "كل 5 نجاة قريبة تُنقص انتظار القدرتين النشطتين ثانيتين."
+
+msgid "2 sn hayalet fazı; rakiplerin ekran kenarlarında konfeti uçar."
+msgstr "وضع الشبح لمدة 2 ث؛ تتطاير القصاصات الملوّنة على أطراف شاشات المنافسين."
+
+msgid "Omuz Omuza"
+msgstr "كتفًا بكتف"
+
+msgid "%65 boyuta küçülür, halay adımıyla sağa sola sallanır."
+msgstr "يتقلّص إلى 65% من حجمه ويتمايل يمينًا ويسارًا على خطوة الدبكة."
+
+msgid "Sıkışın biraz, sıkışın!"
+msgstr "تزاحموا شوي، تزاحموا!"
+
+msgid "Mendil düştü @#%!"
+msgstr "طاح المنديل @#%!"
+
+msgid "Annem bunu duymasın… kaybettin!"
+msgstr "لا تسمع أمي… خسرت!"
+
+msgid "Halay bozuldu lan!"
+msgstr "خربت الدبكة يا رجل!"
+
+msgid "Çek halayı!"
+msgstr "كمّل الدبكة!"
+
+msgid "Plaza Böceği"
+msgstr "صرصور المكتب"
+
+msgid "Gömlek, kravat, yaka kartı"
+msgstr "قميص، ربطة عنق، بطاقة تعريف"
+
+msgid "Pasif: Excel Gözü (Mıknatıs menzili +%30)"
+msgstr "سلبية: عين الإكسل (مدى المغناطيس +30%)"
+
+msgid "Hücreyi Genişlet"
+msgstr "وسّع الخلية"
+
+msgid "Önündeki ilk engelin aralığını %30 açar."
+msgstr "يوسّع فجوة العقبة التالية بنسبة 30%."
+
+msgid "Bunu Excel'e sığdırırız."
+msgstr "ندخلها في جدول إكسل."
+
+msgid "Toplantıya yetişmem lazım, çekil hıyar."
+msgstr "لازم ألحق الاجتماع، وخّر يا أهبل."
+
+msgid "Toplantıdayım, sonra dönerim."
+msgstr "أنا في اجتماع، أرجع لك بعدين."
+
+msgid "Bunu mail atar mısın?"
+msgstr "ممكن ترسلها بالإيميل؟"
+
+msgid "Cuma'ya yetiştiririz."
+msgstr "نخلّصها قبل الجمعة."
+
+msgid "Mesai saatindeyim, salak!"
+msgstr "أنا في الدوام يا غبي!"
+
+msgid "Excel Gözü"
+msgstr "عين الإكسل"
+
+msgid "Güçlendirmeleri daha uzaktan çeker (Mıknatıs +%30)."
+msgstr "يجذب التقويات من مسافة أبعد (مغناطيس +30%)."
+
+msgid "Önündeki ilk engel çiftinin aralığını yerelde %30 genişletir."
+msgstr "يوسّع محليًا فجوة زوج العقبات التالي بنسبة 30%."
+
+msgid "Kompakt Mod"
+msgstr "الوضع المضغوط"
+
+msgid "%65 boyuta küçülür."
+msgstr "يتقلّص إلى 65% من حجمه."
+
+msgid "Toplantıya sığarım."
+msgstr "أقدر أحشر نفسي في الاجتماع."
+
+msgid "Deadline kaçtı!"
+msgstr "فاتنا الموعد النهائي!"
+
+msgid "Sunum harikaydı!"
+msgstr "عرض تقديمي رائع!"
+
+msgid "Sanayi Ustası"
+msgstr "أسطة الورشة"
+
+msgid "Baret, yelek, usta eli"
+msgstr "خوذة، سترة، وإيد ذهبية"
+
+msgid "Pasif: Usta Eli (2 Yedek Bacak taşır)"
+msgstr "سلبية: الإيد الذهبية (يحمل ساقين احتياطيتين)"
+
+msgid "Motor İnecek"
+msgstr "لازم ننزّل المكينة"
+
+msgid "Önündeki ilk engeli anahtarla söker."
+msgstr "يقتلع العقبة التالية بالمفتاح."
+
+msgid "Abi motor inecek."
+msgstr "أخي، المكينة لازم تنزل."
+
+msgid "Bu orijinal parça değil, dangalak."
+msgstr "هذي مو قطعة أصلية، يا غبي."
+
+msgid "Bir kahve koy, bakarız."
+msgstr "صب لي قهوة، ونشوف."
+
+msgid "Bu orijinal parça değil."
+msgstr "هذي مو قطعة أصلية."
+
+msgid "Çırak mısın lan sen?"
+msgstr "إنت صانع ولا شنو؟"
+
+msgid "Usta Eli"
+msgstr "الإيد الذهبية"
+
+msgid "Yedek Bacak sigortasından 2 tane taşıyabilir."
+msgstr "يمكنه حمل ساقين احتياطيتين كتأمين."
+
+msgid "Önündeki ilk engeli İngiliz anahtarıyla söker."
+msgstr "يقتلع العقبة التالية بالمفتاح الإنجليزي."
+
+msgid "Kaportanın Altı"
+msgstr "تحت الكبوت"
+
+msgid "%60 boyuta küçülür."
+msgstr "يتقلّص إلى 60% من حجمه."
+
+msgid "Altına bi bakayım."
+msgstr "خلّيني أشوف من تحت."
+
+msgid "Conta yaktık!"
+msgstr "احترقت الكاسكيتة!"
+
+msgid "Sıfır hata!"
+msgstr "صفر أخطاء!"
+
+msgid "Emlakçı Böcek"
+msgstr "صرصور العقارات"
+
+msgid "Takım elbise, anahtar demeti"
+msgstr "بدلة رسمية وحزمة مفاتيح"
+
+msgid "Pasif: Komisyon (+%20 Kırıntı)"
+msgstr "سلبية: العمولة (+20% فتات)"
+
+msgid "Daireyi Gezdir"
+msgstr "جولة في الشقة"
+
+msgid "En yakın aralığın ortasına ışınlanır."
+msgstr "ينتقل فورًا إلى منتصف أقرب فجوة."
+
+msgid "Bakın burası güney cephe."
+msgstr "شوفوا، هذي الواجهة جنوبية."
+
+msgid "Depozito iki kira, beğenmeyen siktirsin gitsin."
+msgstr "التأمين إيجار شهرين، واللي ما يعجبه الباب مفتوح."
+
+msgid "Depozito iki kira."
+msgstr "التأمين إيجار شهرين."
+
+msgid "Metroya yürüme mesafesi."
+msgstr "على مسافة مشي من المترو."
+
+msgid "Lavabo altı, ferah daire."
+msgstr "تحت المغسلة، شقة واسعة."
+
+msgid "Komisyonsuz olmaz, hıyar!"
+msgstr "ما في شغل بلا عمولة، يا أهبل!"
+
+msgid "Komisyon"
+msgstr "العمولة"
+
+msgid "Maç sonu Kırıntı kazancı +%20 artar."
+msgstr "+20% فتات في نهاية كل جولة."
+
+msgid "En yakın gap'in ortasına 0.3 sn ışınlanma efektiyle geçer."
+msgstr "ينتقل إلى منتصف أقرب فجوة بتأثير انتقال لمدة 0.3 ث."
+
+msgid "Stüdyo Daire"
+msgstr "شقة استوديو"
+
+msgid "%55 boyuta küçülür."
+msgstr "يتقلّص إلى 55% من حجمه."
+
+msgid "1+0'a da sığarım."
+msgstr "أدخل حتى في استوديو."
+
+msgid "Kira arttı!"
+msgstr "زاد الإيجار!"
+
+msgid "Satıldı!"
+msgstr "تم البيع!"
+
+msgid "Siber Böcek"
+msgstr "الصرصور السايبر"
+
+msgid "Sırt pili, LED antenler"
+msgstr "بطارية على الظهر، وقرون LED"
+
+msgid "Pasif: Pil Tasarrufu (%15 kısa bekleme)"
+msgstr "سلبية: توفير البطارية (انتظار أقصر 15%)"
+
+msgid "Uzaktan Kumanda"
+msgstr "التحكم عن بعد"
+
+msgid "3 sn yumuşak süzülme modu."
+msgstr "وضع انزلاق ناعم لمدة 3 ث."
+
+msgid "Bağlantı kuruldu."
+msgstr "تم الاتصال."
+
+msgid "Kullanıcı tespit edildi. Seviye: dangalak."
+msgstr "تم رصد مستخدم. المستوى: غبي."
+
+msgid "Sistem başlatıldı."
+msgstr "تم تشغيل النظام."
+
+msgid "Şarjım yüzde on beş."
+msgstr "البطارية خمسة عشر بالمئة."
+
+msgid "Güncelleme var, yükleyeyim mi?"
+msgstr "يوجد تحديث، أثبّته؟"
+
+msgid "Hata kodu dört yüz dört! Dürtme lan!"
+msgstr "رمز الخطأ أربعمئة وأربعة! لا تنكزني!"
+
+msgid "Pil Tasarrufu"
+msgstr "توفير البطارية"
+
+msgid "Tüm bekleme süreleri %15 kısa sürer."
+msgstr "كل فترات الانتظار أقصر 15%."
+
+msgid "3 sn boyunca kontrollü yumuşak süzülme sağlar."
+msgstr "انزلاق ناعم متحكَّم به لمدة 3 ث."
+
+msgid "Mikro Mod"
+msgstr "الوضع المصغّر"
+
+msgid "%50 boyuta küçülür."
+msgstr "يتقلّص إلى 50% من حجمه."
+
+msgid "Boyut optimize edildi."
+msgstr "تم تحسين الحجم."
+
+msgid "Mavi ekran!"
+msgstr "الشاشة الزرقاء!"
+
+msgid "%100 verimlilik!"
+msgstr "كفاءة 100%!"
+
+msgid "Yurt Böceği"
+msgstr "صرصور السكن الجامعي"
+
+msgid "Pijama, kulaklık"
+msgstr "بيجاما وسماعات"
+
+msgid "Pasif: Alıştık (Sprey/Çorap işlemez)"
+msgstr "سلبية: تعوّدنا (المبيد والجورب لا يؤثران)"
+
+msgid "Oda Arkadaşı"
+msgstr "رفيق السكن"
+
+msgid "4 sn kalkan; ilk çarpışmayı üstlenir."
+msgstr "درع لمدة 4 ث؛ يتلقى الضربة الأولى عنك."
+
+msgid "Kanka sen al bunu."
+msgstr "خذها أنت يا صاحبي."
+
+msgid "Yoklamaya beni de yaz, hıyar."
+msgstr "سجّلني بالحضور، يا أهبل."
+
+msgid "Yemekhane açık mı?"
+msgstr "المطعم مفتوح؟"
+
+msgid "Oda arkadaşım yine yok."
+msgstr "رفيق سكني غائب مرة ثانية."
+
+msgid "Yoklamaya beni de yaz."
+msgstr "سجّلني بالحضور."
+
+msgid "Etüt saatindeyim lan!"
+msgstr "إنها ساعة المذاكرة يا رجل!"
+
+msgid "Alıştık"
+msgstr "تعوّدنا"
+
+msgid "Böcek ilacı bulutu ve Kirli Çorap ona etki etmez."
+msgstr "سحب المبيد والجوارب الوسخة لا تؤثر فيه."
+
+msgid "4 sn yanında minik böcek uçar; ilk ölümcül çarpışmayı üstlenir."
+msgstr "يطير بجانبك صرصور صغير لمدة 4 ث ويتلقى الضربة القاتلة الأولى."
+
+msgid "Ranzaya Saklan"
+msgstr "اختبئ في السرير"
+
+msgid "Yoklama mı var?"
+msgstr "في حضور وغياب؟"
+
+msgid "Yemekhane kapanmış!"
+msgstr "المطعم سكّر!"
+
+msgid "İzin kağıdı onaylandı!"
+msgstr "تمت الموافقة على الإجازة!"
+
+msgid "Kahvehane Dayısı"
+msgstr "عمو المقهى"
+
+msgid "Atlet, bıyık, telefon elde"
+msgstr "فانيلة، شوارب، والهاتف باليد"
+
+msgid "Pasif: Tecrübe (+6 px yakın kaçış)"
+msgstr "سلبية: الخبرة (+6 px نجاة قريبة)"
+
+msgid "Çay Molası"
+msgstr "استراحة شاي"
+
+msgid "2 sn olduğu yükseklikte sabit süzülür."
+msgstr "يحوم على نفس الارتفاع لمدة 2 ث."
+
+msgid "Bi çay söyle evladım."
+msgstr "اطلب لي استكان شاي يا ابني."
+
+msgid "Okey dördüncüsü lazım, gel lan buraya."
+msgstr "نحتاج رابعًا للدومينو، تعال هنا."
+
+msgid "Bir çay söyle evladım."
+msgstr "اطلب لي استكان شاي يا ابني."
+
+msgid "Bizim zamanımızda terlik yoktu."
+msgstr "بزماننا ما كان في نعال."
+
+msgid "Okey dördüncüsü lazım."
+msgstr "نحتاج رابعًا للدومينو."
+
+msgid "Saygısızlık etme yeğen, eşşoğlueşek!"
+msgstr "احترم نفسك يا ابن أخي، يا ابن الحمار!"
+
+msgid "Tecrübe"
+msgstr "الخبرة"
+
+msgid "Yakın kaçış mesafesi +6 px geniş sayılır."
+msgstr "مدى النجاة القريبة يُحتسب أوسع بـ6 px."
+
+msgid "2 sn boyunca olduğu yükseklikte sabit süzülür."
+msgstr "يحوم على نفس الارتفاع لمدة 2 ث."
+
+msgid "Tabureye Sığ"
+msgstr "على الكرسي الصغير"
+
+msgid "Yer var, yer var."
+msgstr "في مكان، في مكان."
+
+msgid "Çay soğudu!"
+msgstr "برد الشاي!"
+
+msgid "Okey döndü!"
+msgstr "دومينو! فزت!"
+
+msgid "Taraftar Böcek"
+msgstr "الصرصور المشجّع"
+
+msgid "Forma, atkı (sadece renkler)"
+msgstr "قميص الفريق ووشاح (ألوان فقط)"
+
+msgid "Pasif: Tribün (Elenen rakipte -3 sn CD)"
+msgstr "سلبية: المدرّجات (-3 ث انتظار لكل منافس يخرج)"
+
+msgid "Frikik"
+msgstr "ضربة حرة"
+
+msgid "1.2 sn ileri şutlanır, ilk engeli deler."
+msgstr "ينطلق للأمام لمدة 1.2 ث ويخترق أول عقبة."
+
+msgid "Doksana!"
+msgstr "في الزاوية!"
+
+msgid "Bu sene bizim sene, ezik!"
+msgstr "هذي السنة سنتنا يا خسران!"
+
+msgid "Bu sene bizim sene!"
+msgstr "هذي السنة سنتنا!"
+
+msgid "Hakem kör mü lan?!"
+msgstr "الحكم أعمى ولا شنو؟!"
+
+msgid "Doksana takarım!"
+msgstr "راح أحطها بالزاوية!"
+
+msgid "Sarı kart mı o, şerefsiz?!"
+msgstr "بطاقة صفراء؟ جد؟ يا قليل الذوق!"
+
+msgid "Tribün"
+msgstr "المدرّجات"
+
+msgid "Her elenen rakip için bekleme süreleri 3 sn kısalır."
+msgstr "تقل فترات الانتظار 3 ث مع خروج كل منافس."
+
+msgid "1.2 sn top gibi ileri şutlanır, ilk engeli delip geçer."
+msgstr "ينطلق للأمام مثل الكرة لمدة 1.2 ث ويخترق أول عقبة."
+
+msgid "Baraj"
+msgstr "الحائط"
+
+msgid "Barajı kurdum."
+msgstr "الحائط جاهز."
+
+msgid "Ofsayt var!"
+msgstr "تسلل!"
+
+msgid "Şampiyon!"
+msgstr "أبطال!"
+
+msgid "Saftirik Böcek"
+msgstr "الصرصور الدرويش"
+
+msgid "İki dişli, şaşkın otobüs yolcusu"
+msgstr "بسنّين، راكب باص تايه"
+
+msgid "Pasif: Şaşkın Bakış (Hitbox %10 küçük)"
+msgstr "سلبية: النظرة الحائرة (صندوق الإصابة أصغر 10%)"
+
+msgid "Otobüsü Kaçırdım!"
+msgstr "فاتني الباص!"
+
+msgid "1.8 sn şaşkınlık kalkanı; çarptığı engeli savurur."
+msgstr "درع الحيرة لمدة 1.8 ث؛ يقذف أي عقبة يصطدم بها."
+
+msgid "Abi durak burası mı?!"
+msgstr "أخي، هذي محطتي؟!"
+
+msgid "Akbil basmadı galiba."
+msgstr "أظن بطاقة الباص ما صفّرت."
+
+msgid "Abi bu otobüs Taksim'e gider mi?"
+msgstr "أخي، هذا الباص يروح لوسط البلد؟"
+
+msgid "Akbilim bitmiş ya..."
+msgstr "خلص رصيد بطاقة الباص..."
+
+msgid "Bana mı baktın abi?"
+msgstr "كنت تباوع عليّ أخي؟"
+
+msgid "Dürtme, koltuktan düşecem!"
+msgstr "لا تنكزني، راح أطيح من الكرسي!"
+
+msgid "Şaşkın Bakış"
+msgstr "النظرة الحائرة"
+
+msgid "Hitbox %10 küçük, masum bakışlarla sıyrılır."
+msgstr "صندوق الإصابة أصغر 10%؛ ينجو بنظرة بريئة."
+
+msgid "1.8 sn şaşkınlık kalkanı açar."
+msgstr "يرفع درع الحيرة لمدة 1.8 ث."
+
+msgid "Koltuk Arası"
+msgstr "بين المقاعد"
+
+msgid "Ben şuraya sıkışırım."
+msgstr "راح أنحشر هنا."
+
+msgid "İnecek var!"
+msgstr "نازل، لو سمحت!"
+
+msgid "Koltuk buldum!"
+msgstr "لقيت مقعد!"
+
+msgid "Deli Böcek"
+msgstr "الصرصور المجنون"
+
+msgid "Beyaz önlük, sıfır fren"
+msgstr "رداء أبيض، صفر فرامل"
+
+msgid "Pasif: Deli Cesareti (Kanat %8 keskin)"
+msgstr "سلبية: شجاعة المجانين (رفرفة أحدّ 8%)"
+
+msgid "Tımarhane Firarı"
+msgstr "الهروب الكبير"
+
+msgid "2 sn deli kalkanı; önündeki engeli parçalar."
+msgstr "درع جنوني لمدة 2 ث؛ يحطّم العقبة التي أمامه."
+
+msgid "Benim raporum var!"
+msgstr "عندي تقرير طبي!"
+
+msgid "Gömleği arkadan bağlamışlar, şerefsizler."
+msgstr "ربطوا القميص من الخلف، يا قليلين الأدب."
+
+msgid "Terlikler uçuyor mu?"
+msgstr "النعال تطير؟"
+
+msgid "Doktor bey kapıyı aç!"
+msgstr "يا دكتور افتح الباب!"
+
+msgid "Bana iğne yapma lan!"
+msgstr "لا إبر يا رجل!"
+
+msgid "Deli Cesareti"
+msgstr "شجاعة المجانين"
+
+msgid "Kanat çırpması %8 daha keskindir."
+msgstr "رفرفة الأجنحة أحدّ بـ8%."
+
+msgid "2 sn koruma kalkanı; çarptığı engeli parçalar."
+msgstr "درع حماية لمدة 2 ث؛ يحطّم أي عقبة يصطدم بها."
+
+msgid "Deli Gömleği"
+msgstr "القميص المقيِّد"
+
+msgid "%55 boyuta sıkışıp küçülür."
+msgstr "ينضغط ويتقلّص إلى 55% من حجمه."
+
+msgid "Kollarım bağlı ama sığarım!"
+msgstr "يداي مربوطتان، لكني أدخل!"
+
+msgid "Rapor bitti!"
+msgstr "انتهى التقرير الطبي!"
+
+msgid "Firar tamam!"
+msgstr "تم الهروب!"
+
+msgid "Oçuz abi, piçiz abi!"
+msgstr "إحنا رخاص يا أخي، إحنا أشقياء يا أخي!"
+
+msgid "Oçuz abi!"
+msgstr "إحنا رخاص يا أخي!"
+
+msgid "Ayy terlik!"
+msgstr "يا ويلي، نعال!"
+
+msgid "Az kalmıştı…"
+msgstr "كدت تنجح…"
+
+msgid "Bu mutfakta bir daha görüşeceğiz!"
+msgstr "سنلتقي مجددًا في هذا المطبخ!"
+
+msgid "Işığı kim açtı lan?!"
+msgstr "مين شغّل الضوء؟!"
+
+msgid "Eski böceğe bu yapılır mı?"
+msgstr "هكذا تعاملون الصرصور القديم؟"
+
+msgid "Bu terlik bana mı fırlatıldı?! Avukatım arayacak!"
+msgstr "هذا النعال رُمي عليّ أنا؟! محاميّ سيتصل!"
+
+msgid "Ayy makyajım aktı, bakmayın!"
+msgstr "أوف، سال مكياجي، لا تتفرجوا!"
+
+msgid "Bu mutfak beni hak etmiyor!"
+msgstr "هذا المطبخ لا يستحقني!"
+
+msgid "Bu bir tıbbi hataydı, rapor yazıyorum!"
+msgstr "كان هذا خطأً طبيًا، سأكتب تقريرًا!"
+
+msgid "Teşhis: terlik. Tedavi: intikam!"
+msgstr "التشخيص: نعال. العلاج: انتقام!"
+
+msgid "Randevusuz terlik atılmaz!"
+msgstr "لا رمي نعال بدون موعد!"
+
+msgid "Halayı bozdunuz ya, halayı!"
+msgstr "خرّبتم الدبكة، الدبكة كلها!"
+
+msgid "Davulcu nerede, ritim kaçtı!"
+msgstr "وين الطبّال، ضاع الإيقاع!"
+
+msgid "Mendilimi geri verin!"
+msgstr "رجّعوا لي منديلي!"
+
+msgid "Bunu İK'ya bildiriyorum!"
+msgstr "سأبلّغ الموارد البشرية!"
+
+msgid "Toplantı iptal, herkes dağılsın!"
+msgstr "الاجتماع ملغى، الكل برّا!"
+
+msgid "Bu performans değerlendirmeme yazılmasın!"
+msgstr "لا تكتبوها في تقييم أدائي!"
+
+msgid "Abi bu parça orijinal değildi!"
+msgstr "أخي هذي القطعة ما كانت أصلية!"
+
+msgid "Kaporta gitti abi, kaporta!"
+msgstr "راحت الكبوت يا أخي، راحت!"
+
+msgid "Bunu sanayide konuşuruz!"
+msgstr "نتفاهم بالورشة!"
+
+msgid "Depozitonu yaktım, haberin olsun!"
+msgstr "ودّع تأمينك، صار من الماضي!"
+
+msgid "Bu daire kiralık değil artık!"
+msgstr "هذي الشقة ما عادت للإيجار!"
+
+msgid "Komisyonumu kim ödeyecek?!"
+msgstr "مين راح يدفع عمولتي؟!"
+
+msgid "HATA 404: Hayat bulunamadı."
+msgstr "خطأ 404: الحياة غير موجودة."
+
+msgid "Sistem çöktü, yeniden başlatılıyor…"
+msgstr "انهار النظام، جارٍ إعادة التشغيل…"
+
+msgid "Pilim bitmeden intikam alacağım!"
+msgstr "سأنتقم قبل أن تفرغ بطاريتي!"
+
+msgid "Yurttan atılmak bundan iyiydi!"
+msgstr "الطرد من السكن كان أرحم من هذا!"
+
+msgid "Oda arkadaşım nerede kaldı?!"
+msgstr "وين صار رفيق سكني؟!"
+
+msgid "Yoklamayı da kaçırdım şimdi!"
+msgstr "وفاتني الحضور والغياب كمان!"
+
+msgid "Bizim zamanımızda böyle terlik yoktu!"
+msgstr "بزماننا ما كان في نعال مثل هذا!"
+
+msgid "Çayım soğudu, sinirim değil!"
+msgstr "برد الشاي، بس أعصابي ما بردت!"
+
+msgid "Okeyde de böyle yenilmedim!"
+msgstr "حتى بالدومينو ما انغلبت هيك!"
+
+msgid "Hakem! Penaltı bu, penaltı!"
+msgstr "حكم! ضربة جزاء، ضربة جزاء!"
+
+msgid "VAR'a gidin, VAR'a!"
+msgstr "روحوا للـVAR، للـVAR!"
+
+msgid "Bu maç tekrar oynanacak!"
+msgstr "هذي المباراة لازم تنعاد!"
+
+msgid "Ama ben bir şey yapmadım ki!"
+msgstr "بس أنا ما سويت شي!"
+
+msgid "Neden herkes bana terlik atıyor?"
+msgstr "ليش الكل يرميني بالنعال؟"
+
+msgid "Bu çok ayıp oldu ama…"
+msgstr "هذا كان عيب كثير، بس…"
+
+msgid "Hahaha… şaka şaka. ÇOK SİNİRLİYİM!"
+msgstr "هاهاها… أمزح أمزح. أنا معصّب جدًا!"
+
+msgid "Terliği yiyeceğim, bak yiyeceğim!"
+msgstr "راح آكل النعال، صدقني راح آكله!"
+
+msgid "Kimse durduramaz beni… ah dur!"
+msgstr "محد يقدر يوقفني… آه، استنى!"
+
+msgid "Ulan hıyar, taşı da yanlış attın!"
+msgstr "يا أهبل، حتى الحجر لعبته غلط!"
+
+msgid "Anasını satayım böyle gençliğin!"
+msgstr "شباب هالأيام، يا للهول!"
+
+msgid "Bizim zamanımızda böyle terlik yoktu, terbiyesiz!"
+msgstr "بزماننا ما كان في نعال مثل هذا، يا قليل الأدب!"
+
+msgid "Çayım soğudu, sinirim değil! Hassiktir!"
+msgstr "برد الشاي، بس أعصابي ما بردت! يا للهول!"
+
+msgid "Okeyde de böyle yenilmedim, it oğlu it!"
+msgstr "حتى بالدومينو ما انغلبت هيك، يا ابن الكلب!"
+
+msgid "Siktir git lan, saygısız pezevenk!"
+msgstr "انقلع من هنا، يا قليل الاحترام!"
+
+msgid "Amına koduğumun veledi, okeyi bozdun!"
+msgstr "يا ولد يا مشكلجي، خرّبت اللعبة!"
+
+msgid "Böyle düzenin amına koyim evladım!"
+msgstr "طز بهذا النظام كله يا ابني!"
+
+msgid "Hahaha! Hassiktir! Hahaha!"
+msgstr "هاهاها! يا للهول! هاهاها!"
+
+msgid "Raporum var lan, sövebilirim! Dangalak! Hıyar! Eşşek!"
+msgstr "عندي تقرير طبي، يحق لي أسب! يا غبي! يا أهبل! يا حمار!"
+
+msgid "Hahaha... şaka şaka. ÇOK SİNİRLİYİM LAN!"
+msgstr "هاهاها... أمزح أمزح. أنا معصّب جدًا يا رجل!"
+
+msgid "Terliği yiyeceğim, bak yiyeceğim, gahpe!"
+msgstr "راح آكل النعال، صدقني راح آكله، يا محتال!"
+
+msgid "Kimse durduramaz beni... ah dur!"
+msgstr "محد يقدر يوقفني... آه، استنى!"
+
+msgid "Kaybettin lan, salak!"
+msgstr "خسرت يا غبي!"
+
+msgid "Ayyy gözlüğüm kırıldı, Allah belanı versin!"
+msgstr "آيي انكسرت نظارتي، تبًّا لك!"
+
+msgid "Bu ne biçim terlik ayol! Makyajım aktı, eşşoğlueşek!"
+msgstr "أي نعال هذا! سال مكياجي، يا ابن الحمار!"
+
+msgid "Ayy siktir git be varoş!"
+msgstr "أوف، انقلع يا بلا ذوق!"
+
+msgid "Kezban mısın ayol, o terlik ne?!"
+msgstr "مين لبّسك يا حلو؟ شو هالنعال؟!"
+
+msgid "Sikerim mutfağını da seni de, gidiyorum ben!"
+msgstr "طز بمطبخك وطز فيك، أنا ماشي!"
+
+msgid "Götüme baka baka terlik attı şerefsiz!"
+msgstr "رمى النعال على قفاي عمدًا، يا عديم الأخلاق!"
+
+msgid "Terbiyesiz! Görgüsüz! Köylü!"
+msgstr "قليل أدب! بلا ذوق! فلّاح!"
+
+msgid "Hassiktir ayol, tırnağım kırıldı!"
+msgstr "يا للهول حبيبي، انكسر ظفري!"
+
+msgid "Terlik mi? Hı hı, kesin canım!"
+msgstr "نعال؟ إيه إيه، أكيد حبيبي!"
+
+msgid "Sahne benim! Kim tutar beni!"
+msgstr "المسرح لي! من يقدر يوقفني!"
+
+msgid "Bu terlik bana mı fırlatıldı?! Avukatım arayacak seni, gahpe!"
+msgstr "هذا النعال رُمي عليّ أنا؟! محاميّ سيتصل بك، يا محتال!"
+
+msgid "Ayy makyajım aktı, bakmayın lan!"
+msgstr "أوف، سال مكياجي، لا تتفرجوا يا جماعة!"
+
+msgid "Bu mutfak beni hak etmiyor, hepiniz köylüsünüz!"
+msgstr "هذا المطبخ لا يستحقني، كلكم فلاحين!"
+
+msgid "Teşhis koydum: sen tam bir eşşeksin!"
+msgstr "وضعتُ التشخيص: أنت حمار كامل!"
+
+msgid "Hassiktir, steteskobum kırıldı!"
+msgstr "يا للهول، انكسرت سماعتي الطبية!"
+
+msgid "Bu bir tıbbi hataydı, rapor yazıyorum, şerefsiz!"
+msgstr "كان هذا خطأً طبيًا، سأكتب تقريرًا، يا عديم الأخلاق!"
+
+msgid "Randevusuz terlik atılmaz, hıyar!"
+msgstr "لا رمي نعال بدون موعد، يا أهبل!"
+
+msgid "Hassiktir, kiracı da terlik atar mı?!"
+msgstr "يا للهول، من متى المستأجر يرمي نعال؟!"
+
+msgid "Ulan dangalak, burası lüks daire!"
+msgstr "يا غبي، هذي شقة فاخرة!"
+
+msgid "Depozitonu yaktım, haberin olsun, şerefsiz!"
+msgstr "ودّع تأمينك، يا عديم الأخلاق!"
+
+msgid "Bu daire kiralık değil artık lan!"
+msgstr "هذي الشقة ما عادت للإيجار يا صاحبي!"
+
+msgid "Komisyonumu kim ödeyecek, gahpe?!"
+msgstr "مين راح يدفع عمولتي، يا محتال؟!"
+
+msgid "Ulan düğünü mahvettin, it oğlu it!"
+msgstr "خرّبت العرس، يا ابن الكلب!"
+
+msgid "Hassiktir, omuz atmayı bilmiyor bunlar!"
+msgstr "يا للهول، هؤلاء ما يعرفون يهزّون أكتافهم!"
+
+msgid "Halayı bozdunuz ya, halayı! Anasını satayım!"
+msgstr "خرّبتم الدبكة، الدبكة كلها! يا للهول!"
+
+msgid "Davulcu nerede, ritim kaçtı, gahpe!"
+msgstr "وين الطبّال، ضاع الإيقاع، يا محتال!"
+
+msgid "Mendilimi geri verin lan, şerefsizler!"
+msgstr "رجّعوا لي منديلي، يا عديمي الأخلاق!"
+
+msgid "Davulcu ananı sikeyim ritim kaçtı!"
+msgstr "يا طبّال يا فاشل، ضاع الإيقاع!"
+
+msgid "Siktirin gidin lan, halayı bozdunuz!"
+msgstr "انقلعوا كلكم، خرّبتم الدبكة!"
+
+msgid "Kırk yıllık böceğim, böyle terlik görmedim, hassiktir!"
+msgstr "أربعون سنة صرصور وما شفت نعال مثل هذا، يا للهول!"
+
+msgid "Ulan dangalak, lavabonun altını bile bilmiyorsun!"
+msgstr "يا غبي، ما تعرف حتى شو تحت المغسلة!"
+
+msgid "Bu mutfakta bir daha görüşeceğiz, şerefsiz!"
+msgstr "سنلتقي مجددًا في هذا المطبخ، يا عديم الأخلاق!"
+
+msgid "Eski böceğe bu yapılır mı, it herif?"
+msgstr "هكذا تعاملون الصرصور القديم، يا كلب؟"
+
+msgid "Hay böyle şirketin de, müdürün de!"
+msgstr "تبًّا لهذه الشركة ولمديرها!"
+
+msgid "Bilgin olsun, sen bir dangalaksın. Saygılarımla."
+msgstr "للعلم، أنت غبي. مع خالص التحيات."
+
+msgid "Bunu İK'ya bildiriyorum, şerefsiz!"
+msgstr "سأبلّغ الموارد البشرية، يا عديم الأخلاق!"
+
+msgid "Toplantı iptal, herkes dağılsın! Hassiktir!"
+msgstr "الاجتماع ملغى، الكل برّا! يا للهول!"
+
+msgid "Bu performans değerlendirmeme yazılmasın lan!"
+msgstr "لا تكتبوها في تقييم أدائي يا جماعة!"
+
+msgid "Böyle KPI'ın da terliğin de amına koyim!"
+msgstr "طز بهذه المؤشرات وطز بهذا النعال!"
+
+msgid "Siktir et toplantıyı, can derdine düştük!"
+msgstr "طز بالاجتماع، نحن نهرب لننجو!"
+
+msgid "Abi küfür etmek istemem ama... hassiktir!"
+msgstr "أخي ما أحب أسب، بس... يا للهول!"
+
+msgid "Annem lan demeyi yasakladı... lan!"
+msgstr "أمي منعتني أقول \"يا رجل\"... يا رجل!"
+
+msgid "Ama ben bir şey yapmadım ki, hıyar!"
+msgstr "بس أنا ما سويت شي، يا أهبل!"
+
+msgid "Neden herkes bana terlik atıyor lan?"
+msgstr "ليش الكل يرميني بالنعال يا رجل؟"
+
+msgid "Bu çok ayıp oldu ama... eşşek."
+msgstr "هذا كان عيب كثير، بس... حمار."
+
+msgid "Analiz tamamlandı. Sonuç: eşşoğlueşek."
+msgstr "اكتمل التحليل. النتيجة: ابن حمار."
+
+msgid "Küfür modülü aktif. Gahpe. Gahpe. Gahpe."
+msgstr "وحدة الشتائم مفعّلة. محتال. محتال. محتال."
+
+msgid "HATA DÖRT YÜZ DÖRT: Hayat bulunamadı."
+msgstr "خطأ أربعمئة وأربعة: الحياة غير موجودة."
+
+msgid "Sistem çöktü, yeniden başlatılıyor... hassiktir."
+msgstr "انهار النظام، جارٍ إعادة التشغيل... يا للهول."
+
+msgid "Pilim bitmeden intikam alacağım, şerefsiz!"
+msgstr "سأنتقم قبل أن تفرغ بطاريتي، يا عديم الأخلاق!"
+
+msgid "Hakem istifa! Hakem şerefsiz!"
+msgstr "الحكم يستقيل! الحكم بلا ضمير!"
+
+msgid "Ulan dangalak, ofsayt bu ofsayt!"
+msgstr "يا غبي، هذا تسلل، تسلل!"
+
+msgid "Hakem! Penaltı bu, penaltı! Gahpe hakem!"
+msgstr "حكم! ضربة جزاء، ضربة جزاء! يا حكم يا محتال!"
+
+msgid "VAR'a gidin lan, VAR'a!"
+msgstr "روحوا للـVAR يا رجل، للـVAR!"
+
+msgid "Bu maç tekrar oynanacak, hassiktir!"
+msgstr "هذي المباراة لازم تنعاد، يا للهول!"
+
+msgid "Hakem senin ananı avradını sikeyim!"
+msgstr "يا حكم، أنت وعائلتك كلها فاشلين!"
+
+msgid "İbne hakem, terliği görmüyor musun?!"
+msgstr "يا حكم يا أعمى، ما تشوف النعال؟!"
+
+msgid "Siktir git lan, ofsayt yok orada!"
+msgstr "انقلع، ما في تسلل هناك!"
+
+msgid "Ulan eşşoğlueşek, on yedilik anahtarı ver!"
+msgstr "يا ابن الحمار، ناولني مفتاح سبعطعش!"
+
+msgid "Hay senin terliğini de, kaportanı da!"
+msgstr "تبًّا لنعالك ولكبوتك كمان!"
+
+msgid "Abi bu parça orijinal değildi! Hassiktir!"
+msgstr "أخي هذي القطعة ما كانت أصلية! يا للهول!"
+
+msgid "Kaporta gitti abi, kaporta! Anasını satayım!"
+msgstr "راحت الكبوت يا أخي، راحت! يا للهول!"
+
+msgid "Bunu sanayide konuşuruz, it herif!"
+msgstr "نتفاهم بالورشة، يا كلب!"
+
+msgid "Ebesinin amı ama abi, bu kaçıncı terlik?!"
+msgstr "يا ويلي يا أخي، هذا كم نعال صار؟!"
+
+msgid "Sikerim böyle işi, dükkanı kapatıp gidiyoruz!"
+msgstr "طز بهالشغلة، نسكّر المحل ونمشي!"
+
+msgid "Amına koyim orijinal anteni kırdın!"
+msgstr "تبًّا، كسرت الأنتين الأصلي!"
+
+msgid "Kanka sen tam bir dangalaksın ya..."
+msgstr "يا صاحبي، أنت غبي تمامًا..."
+
+msgid "Hay böyle yurdun da, yemekhanenin de!"
+msgstr "تبًّا لهذا السكن ولمطعمه!"
+
+msgid "Yurttan atılmak bundan iyiydi, hassiktir!"
+msgstr "الطرد من السكن كان أرحم من هذا، يا للهول!"
+
+msgid "Oda arkadaşım nerede kaldı lan?!"
+msgstr "وين صار رفيق سكني يا رجل؟!"
+
+msgid "Yoklamayı da kaçırdım şimdi, anasını satayım!"
+msgstr "وفاتني الحضور والغياب كمان، يا للهول!"
+
+msgid "Kaybettin lan!"
+msgstr "خسرت يا رجل!"
+
+msgid "Ulan! Yine mi terlik?! Hassiktir!"
+msgstr "يا رجل! نعال مرة ثانية؟! يا للهول!"
+
+msgid "Bu ne biçim refleks be, dangalak!"
+msgstr "أي ردود فعل هذه، يا غبي!"
+
+msgid "Böcek gibi ezildin lan, salak!"
+msgstr "انسحقت مثل الصرصور، يا غبي!"
+
+msgid "Ah be! Gitti maç! Anasını satayım!"
+msgstr "آخ! راحت المباراة! يا للهول!"
+
+msgid "Yine mi çaktın duvara, eşşek!"
+msgstr "دخلت بالحيط مرة ثانية، يا حمار!"
+
+msgid "Annem bunu duymasın... hassiktir!"
+msgstr "لا تسمع أمي... يا للهول!"
+
+msgid "Terliği kim attı lan, şerefsiz?!"
+msgstr "مين رمى النعال، يا عديم الأخلاق؟!"
+
+msgid "Ulan amına koyim ya, yine mi sen?!"
+msgstr "أوف تبًّا، أنت مرة ثانية؟!"
+
+msgid "Siktir git laaan buradan, ev bizim!"
+msgstr "انقلع من هنااا، البيت بيتنا!"
+
+msgid "Oğlum bak siktir git, terliği kafana yersin!"
+msgstr "يا ولد انقلع، وإلا تاكل نعال على راسك!"
+
+msgid "Amına koduğumun mutfağında bir rahat vermediniz!"
+msgstr "ما في راحة بهالمطبخ ولا ثانية!"
+
+msgid "Lan siktir git, kırıntı mı bıraktın da bakıyorsun?!"
+msgstr "انقلع يا رجل، تارك فتات هنا ولا شنو؟!"
+
+msgid "Götün yiyorsa ışığı yakma lan!"
+msgstr "إذا أنت شجاع يا فهلوي، لا تشغّل الضوء!"
+
+msgid "Ananı sikeyim terlik geliyor, kaçın!"
+msgstr "يا ويلي النعال جاي، اهربوا!"
+
+msgid "Orospu çocuğu yine ilaç sıkmış, nefes alamıyoruz!"
+msgstr "ذاك النذل رشّ المبيد مرة ثانية، ما نقدر نتنفس!"
+
+msgid "Yavşak herif, gece gece mutfağa inmiş!"
+msgstr "يا لئيم، نازل للمطبخ بنص الليل!"
+
+msgid "Beni mi ezicen lan amcık?!"
+msgstr "تبغى تسحقني يا سخيف؟!"
+
+msgid "Hay senin terliğine de, atana da!"
+msgstr "تبًّا لنعالك وللي رماه!"
+
+msgid "İt oğlu it! Arkadan attı terliği!"
+msgstr "يا ابن الكلب! رمى النعال من ورا!"
+
+msgid "Hay ben böyle oyunun içine!"
+msgstr "أوف، تبًّا لهذه اللعبة!"
+
+msgid "Oha lan! Oha!"
+msgstr "واو يا رجل! واااو!"
+
+msgid "Kim tutar beni! Mutfağın kralı benim lan!"
+msgstr "من يقدر يوقفني! أنا ملك المطبخ يا رجل!"
+
+msgid "Hepinizi yedim lan! Terlik mi? Hı hı, kesin!"
+msgstr "أكلتكم كلكم على الفطور! نعال؟ إيه إيه، أكيد!"
+
+msgid "Mutfağın kralı geldi, çekilin ezikler!"
+msgstr "ملك المطبخ وصل، وخّروا يا خسرانين!"
+
+msgid "Halaya gelin lan!"
+msgstr "تعالوا للدبكة يا جماعة!"
+
+msgid "Yediniz mi lan terliği? Yediniz!"
+msgstr "أكلتوا النعال؟ أكلتوه!"

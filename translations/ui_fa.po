@@ -1,0 +1,2173 @@
+# Uçan Hamam Böceği: arayüz çevirisi (Türkçe kaynak -> Persian). msgid = koddaki Türkçe metin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Ucan Hamam Bocegi\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "  - farklı sürüm"
+msgstr "  - نسخه متفاوت"
+
+msgid "  - maçta"
+msgstr "  - در مسابقه"
+
+msgid "  Tamam!"
+msgstr "  تمام!"
+
+msgid "  ·  %d sn"
+msgstr "  ·  %d ثانیه"
+
+msgid "  ·  %s karta %d kaldı"
+msgstr "  ·  کارت %s، %d تای دیگر"
+
+msgid "  ·  Herkes gelmedi"
+msgstr "  ·  همه نیامدند"
+
+msgid "  ·  Yeni maç başlıyor!"
+msgstr "  ·  مسابقه جدید شروع می‌شود!"
+
+msgid " (Teşekkürler %s!)"
+msgstr " (ممنون %s!)"
+
+msgid " (kaçtı)"
+msgstr " (فرار کرد)"
+
+msgid " · BOT"
+msgstr " · BOT"
+
+msgid " · Kurtarma Kodu, Kimliğimi Geri Yükle"
+msgstr " · کد بازیابی، بازگردانی شناسه‌ام"
+
+msgid " · Maç bitince katılabilirsin"
+msgstr " · بعد از پایان مسابقه می‌توانی وارد شوی"
+
+msgid " · Özel sesler kapalı"
+msgstr " · صداهای سفارشی خاموش"
+
+msgid "%d / %d komşu  ·  1 Bronz · 10 Gümüş · 50 Altın"
+msgstr "%d / %d همسایه  ·  1 برنز · 10 نقره · 50 طلا"
+
+msgid "%d Kırıntı"
+msgstr "%d خرده‌نان"
+
+msgid "%d kez korkuttun%s"
+msgstr "%d بار ترساندی%s"
+
+msgid "%d kişiyi korkuttu"
+msgstr "%d نفر را ترساند"
+
+msgid "%d kişiyi sandalyeye çıkardım"
+msgstr "کاری کردم %d نفر بپرند روی صندلی"
+
+msgid "%d sn"
+msgstr "%d ثانیه"
+
+msgid "%d sn bekleme · %.1f sn sürer"
+msgstr "%d ثانیه انتظار · %.1f ثانیه طول می‌کشد"
+
+msgid "%d. oldum · %d kişiyi korkuttum"
+msgstr "نفر %d شدم · %d نفر را ترساندم"
+
+msgid "%s  (+%d Puan)"
+msgstr "%s  (+%d امتیاز)"
+
+msgid "%s (%s) arkadaş olmak istiyor"
+msgstr "%s (%s) می‌خواهد دوستت شود"
+
+msgid "%s (%s) engellensin mi?"
+msgstr "%s (%s) مسدود شود؟"
+
+msgid "%s (%s) neden bildiriliyor? Kimlik, ad ve sebep iletilir."
+msgstr "چرا %s (%s) را گزارش می‌کنی؟ شناسه، نام و دلیل ارسال می‌شود."
+
+msgid "%s 1 maçlığına senin!"
+msgstr "%s برای یک مسابقه مال توست!"
+
+msgid "%s KAZANDI!"
+msgstr "%s برنده شد!"
+
+msgid "%s Kırıntı"
+msgstr "%s خرده‌نان"
+
+msgid "%s Kırıntı eksik. Bir kese al, hemen aç."
+msgstr "%s خرده‌نان کم داری. یک کیسه بگیر و همین حالا بازش کن."
+
+msgid "%s SANA %s ATTI!"
+msgstr "%s به طرفت %s پرت کرد!"
+
+msgid "%s adresine bağlanılıyor..."
+msgstr "در حال اتصال به %s..."
+
+msgid "%s artık arkadaşın!"
+msgstr "%s حالا دوستت است!"
+
+msgid "%s artık seninle uçuyor."
+msgstr "%s حالا با تو پرواز می‌کند."
+
+msgid "%s açıldı, hayırlı uçuşlar!"
+msgstr "%s باز شد، پرواز خوش!"
+
+msgid "%s belediyeyi atlattı!"
+msgstr "%s از سم‌پاشی شهرداری جان به در برد!"
+
+msgid "%s kart"
+msgstr "کارت %s"
+
+msgid "%s kart: %s!"
+msgstr "کارت %s: %s!"
+
+msgid "%s kazandı! Zafer turu izleniyor..."
+msgstr "%s برد! در حال تماشای دور پیروزی..."
+
+msgid "%s kimlikli böceğe arkadaşlık isteği gönderilsin mi?"
+msgstr "درخواست دوستی برای سوسک با شناسه %s فرستاده شود؟"
+
+msgid "%s muhtarı devirdi!"
+msgstr "%s کدخدا را سرنگون کرد!"
+
+msgid "%s neden bildiriliyor? Oyuncu adı, oda kodu ve sebep iletilir; ses kaydı gönderilmez."
+msgstr "چرا %s را گزارش می‌کنی؟ نام بازیکن، کد اتاق و دلیل ارسال می‌شود؛ هیچ صدایی ارسال نمی‌شود."
+
+msgid "%s seni mutfağa çağırıyor! (Oda: %s, %d/%d)"
+msgstr "%s تو را به آشپزخانه دعوت می‌کند! (اتاق: %s، %d/%d)"
+
+msgid "%s zaten seninle, keyfine bak."
+msgstr "%s همین حالا با توست، حالش را ببر."
+
+msgid "%s · Davet 10 dk geçerli"
+msgstr "%s · دعوت تا 10 دقیقه معتبر است"
+
+msgid "%s çevrimdışı. Davetin 10 dk saklanacak."
+msgstr "%s آفلاین است. دعوتت 10 دقیقه نگه داشته می‌شود."
+
+msgid "%s%s · Puan: %d · Birincilik: %d"
+msgstr "%s%s · امتیاز: %d · مقام اول: %d"
+
+msgid "%s'i tahtından indirin!"
+msgstr "%s را از تخت پایین بکشید!"
+
+msgid "%s'ten sevgilerle"
+msgstr "با عشق، از طرف %s"
+
+msgid "%s: Ayna kalkanı!"
+msgstr "%s: سپر آینه‌ای!"
+
+msgid "%s: Yeteneklerin"
+msgstr "%s: توانایی‌هایت"
+
+msgid "+%d Kırıntı"
+msgstr "+%d خرده‌نان"
+
+msgid "+%d Kırıntı eklendi!"
+msgstr "+%d خرده‌نان اضافه شد!"
+
+msgid "+%d kostüm parçası"
+msgstr "+%d تکه لباس"
+
+msgid "+0 Kırıntı"
+msgstr "+0 خرده‌نان"
+
+msgid ". Satın alınamaz, yalnızca görevle açılır."
+msgstr ". خریدنی نیست، فقط با مأموریت باز می‌شود."
+
+msgid "1 Maç Dene"
+msgstr "امتحان در 1 مسابقه"
+
+msgid "1 maçlık deneme hakkın var. "
+msgstr "یک مسابقه فرصت امتحان داری. "
+
+msgid "100 gün! Terlikler artık senden korkuyor."
+msgstr "100 روز! دمپایی‌ها حالا از تو می‌ترسند."
+
+msgid "3 görevi bitir, kutu açılsın"
+msgstr "3 مأموریت را تمام کن تا جعبه باز شود"
+
+msgid "AAAA!"
+msgstr "آآآآ!"
+
+msgid "AAAAAA!!!"
+msgstr "آآآآآآ!!!"
+
+msgid "AKTİF"
+msgstr "فعال"
+
+msgid "ANAHTAR SESİ! KÜÇÜL!"
+msgstr "صدای کلید! کوچک شو!"
+
+msgid "ARANIYOR"
+msgstr "تحت تعقیب"
+
+msgid "ARKADAŞ DAVET ET"
+msgstr "دعوت از دوست"
+
+msgid "ARKADAŞ EKLE"
+msgstr "افزودن دوست"
+
+msgid "ARKADAŞ OLALIM MI?"
+msgstr "دوست شویم؟"
+
+msgid "ARKADAŞLAR"
+msgstr "دوستان"
+
+msgid "AYARLAR"
+msgstr "تنظیمات"
+
+msgid "AYNI WI-FI'DE"
+msgstr "همان شبکه WI-FI"
+
+msgid "Acemi: çoğu ilk iki seviyede pes eder."
+msgstr "تازه‌کار: بیشترشان در دو مرحله اول کم می‌آورند."
+
+msgid "Adres boş kalmasın, bir şey yaz."
+msgstr "آدرس خالی نماند، چیزی بنویس."
+
+msgid "Al!"
+msgstr "بگیر!"
+
+msgid "Albüm"
+msgstr "آلبوم"
+
+msgid "Albüm Altın: \"%s\" unvanı senin!"
+msgstr "طلای آلبوم: لقب «%s» مال توست!"
+
+msgid "Albüm Gümüş: dolap dolu, +%d Kırıntı!"
+msgstr "نقره آلبوم: کمد پر است، +%d خرده‌نان!"
+
+msgid "Albüm Gümüş: özel kostüm dolapta!"
+msgstr "نقره آلبوم: لباس ویژه در کمد!"
+
+msgid "Albüm tamam (Bronz): +%d Kırıntı!"
+msgstr "آلبوم کامل شد (برنز): +%d خرده‌نان!"
+
+msgid "Alttaki tepsiden dokunup kullan. Dondurma, Turbo, Mıknatıs seni kurtarır."
+msgstr "در سینی پایین لمسش کن تا استفاده شود. بستنی، توربو و آهنربا نجاتت می‌دهند."
+
+msgid "Alımlar okunamadı, birazdan tekrar dene."
+msgstr "خریدهایت خوانده نشد، کمی بعد دوباره امتحان کن."
+
+msgid "Alımları Geri Yükle"
+msgstr "بازیابی خریدها"
+
+msgid "Alımların geri yüklendi."
+msgstr "خریدهایت بازیابی شد."
+
+msgid "Alındı"
+msgstr "دریافت شد"
+
+msgid "Alıştık, yurtta her gün ilaçlıyorlar."
+msgstr "عادت کردیم، توی خوابگاه هر روز سم‌پاشی می‌کنند."
+
+msgid "Ana Menü"
+msgstr "منوی اصلی"
+
+msgid "Ana Sayfa"
+msgstr "خانه"
+
+msgid "Ani Olaylar"
+msgstr "رویدادهای ناگهانی"
+
+msgid "Arasından geç!"
+msgstr "از بینشان رد شو!"
+
+msgid "Argo Modu"
+msgstr "حالت کوچه‌بازاری"
+
+msgid "Argo modu"
+msgstr "حالت کوچه‌بازاری"
+
+msgid "Argo modu: "
+msgstr "حالت کوچه‌بازاری: "
+
+msgid "Arkadaş"
+msgstr "دوست"
+
+msgid "Arkadaş Davet Et"
+msgstr "دعوت از دوست"
+
+msgid "Arkadaş Ekle"
+msgstr "افزودن دوست"
+
+msgid "Arkadaş olmak istiyor"
+msgstr "می‌خواهد دوستت شود"
+
+msgid "Arkadaşlar"
+msgstr "دوستان"
+
+msgid "Arkadaşlar (%d)"
+msgstr "دوستان (%d)"
+
+msgid "Arkadaşlarla"
+msgstr "با دوستان"
+
+msgid "Arkadaşlarla (Aynı Wi-Fi)"
+msgstr "با دوستان (همان Wi-Fi)"
+
+msgid "Arkadaşları böcek sesiyle duy"
+msgstr "صدای دوستانت را با صدای سوسک بشنو"
+
+msgid "Arkadaşların"
+msgstr "دوستانت"
+
+msgid "Arkadaşların özel seslerini çal"
+msgstr "پخش صداهای سفارشی دوستان"
+
+msgid "Arkadaşlıktan Çıkar"
+msgstr "حذف از دوستان"
+
+msgid "Arkadaşlığınız ve istekler silinir. Seni listesinde göremez, istek ve davet gönderemez, aynı odaya giremez; Hızlı Oyun'da aynı odaya düşmezsiniz. Hesabım → Engellenenler'den kaldırabilirsin."
+msgstr "دوستی و درخواست‌هایتان پاک می‌شود. تو را در فهرستش نمی‌بیند، نمی‌تواند درخواست یا دعوت بفرستد یا وارد اتاقت شود و در بازی سریع با هم نمی‌افتید. می‌توانی از حساب من ← مسدودشده‌ها برش داری."
+
+msgid "Arkadaşsınız"
+msgstr "دوست هستید"
+
+msgid "Arkadaşın çevrimdışı. Bağlantıyı WhatsApp'tan gönder?"
+msgstr "دوستت آفلاین است. لینک را در واتس‌اپ بفرستی؟"
+
+msgid "Arkadaşın şu an maçta. Maç bitince seni lobiye alalım mı? (Rövanş başlamadan önce)"
+msgstr "دوستت الان در مسابقه است. وقتی تمام شد تو را به لابی ببریم؟ (قبل از شروع انتقام)"
+
+msgid "Arkadaşının Böcek Kimliğini yaz (# ve tire şart değil, küçük harf de olur). Paylaşım bağlantısını da yapıştırabilirsin."
+msgstr "شناسه سوسک دوستت را بنویس (# و خط تیره لازم نیست، حروف کوچک هم قبول است). لینک اشتراک را هم می‌توانی بچسبانی."
+
+msgid "Artık arkadaşsınız!"
+msgstr "حالا دوست هستید!"
+
+msgid "Atla"
+msgstr "رد کن"
+
+msgid "Ayarlar"
+msgstr "تنظیمات"
+
+msgid "Ayarlar (ses, solak modu, kontroller), Albüm ve Nasıl Oynanır burada. Bu turu Ayarlar'dan yeniden izleyebilirsin."
+msgstr "تنظیمات (صدا، حالت چپ‌دست، کنترل‌ها)، آلبوم و راهنمای بازی اینجاست. این تور را می‌توانی از تنظیمات دوباره ببینی."
+
+msgid "Ayarlar ve Rehber"
+msgstr "تنظیمات و راهنما"
+
+msgid "Ayarlar ve daha fazlası"
+msgstr "تنظیمات و بیشتر"
+
+msgid "Ayna kalkanı!"
+msgstr "سپر آینه‌ای!"
+
+msgid "Aynı Parkur"
+msgstr "همان مسیر"
+
+msgid "Aynı Wi-Fi'de Oyna"
+msgstr "بازی در همان Wi-Fi"
+
+msgid "Aynı Wi-Fi'de oda kur ya da katıl. Son kalan kazanır. Sataşma güçlendirmeleri, laf atma, Hayalet Terlik ve maç sonu sıralama!"
+msgstr "در همان Wi-Fi اتاق بساز یا وارد شو. آخرین سوسکی که پرواز می‌کند برنده است. قدرت‌های مزاحمت، تیکه‌پرانی، دمپایی شبح و رده‌بندی آخر مسابقه!"
+
+msgid "Aynı Wi-Fi'deki odalar aranıyor..."
+msgstr "در حال جستجوی اتاق‌ها در همان Wi-Fi..."
+
+msgid "Aynı Wi-Fi'deki odalarda arkadaşlarının kaydettiği sesler çalar."
+msgstr "در اتاق‌های همان Wi-Fi صداهایی که دوستانت ضبط کرده‌اند پخش می‌شود."
+
+msgid "Aynı Wi-Fi'ye bağlan, 'Arkadaşlarla' ekranında odamı göreceksin."
+msgstr "به همان Wi-Fi وصل شو، اتاقم را در صفحه 'با دوستان' می‌بینی."
+
+msgid "Aynı modemdeyseniz biri oda kursun."
+msgstr "روی همان مودم هستید؟ یکی‌تان اتاق بسازد."
+
+msgid "Ayy terlik!"
+msgstr "وای دمپایی!"
+
+msgid "Ayyy bu ne böcek!"
+msgstr "ایییی، این دیگه چه سوسکیه!"
+
+msgid "Az kalmıştı…"
+msgstr "چیزی نمانده بود…"
+
+msgid "Aç"
+msgstr "باز کن"
+
+msgid "Açık"
+msgstr "روشن"
+
+msgid "Açılış animasyonunu göster"
+msgstr "نمایش انیمیشن شروع"
+
+msgid "Aşağı kaydır"
+msgstr "به پایین بکش"
+
+msgid "Aşılıyım, etkilemez!"
+msgstr "واکسن زده‌ام، اثر نمی‌کند!"
+
+msgid "BELEDİYEYİ ATLATTIN!"
+msgstr "از سم‌پاشی شهرداری جان به در بردی!"
+
+msgid "BENİM LAFIM"
+msgstr "تیکه من"
+
+msgid "BERABERE!"
+msgstr "مساوی!"
+
+msgid "BOT · %s · %s · Puan: %d"
+msgstr "BOT · %s · %s · امتیاز: %d"
+
+msgid "BOTLARLA OYNA"
+msgstr "بازی با ربات‌ها"
+
+msgid "Bas-Konuş"
+msgstr "فشار بده و حرف بزن"
+
+msgid "Basılı tut, konuş"
+msgstr "نگه دار و حرف بزن"
+
+msgid "Basılı tut: %s"
+msgstr "نگه دار: %s"
+
+msgid "Bağlan"
+msgstr "اتصال"
+
+msgid "Bağlantı başlatılamadı."
+msgstr "اتصال شروع نشد."
+
+msgid "Bağlantı koptu, satın alma olmadı. Tekrar dene."
+msgstr "اتصال قطع شد، خرید انجام نشد. دوباره امتحان کن."
+
+msgid "Bağlantı koptu."
+msgstr "اتصال قطع شد."
+
+msgid "Bağlantı reddedildi."
+msgstr "اتصال رد شد."
+
+msgid "Bağlantı yok, tekrar denenecek. %s"
+msgstr "اتصال نیست، دوباره امتحان می‌شود. %s"
+
+msgid "Bağlantı zaman aşımına uğradı (6 sn)."
+msgstr "زمان اتصال تمام شد (6 ثانیه)."
+
+msgid "Bağlantıyı Gönder"
+msgstr "ارسال لینک"
+
+msgid "Bağlanılamadı."
+msgstr "وصل نشد."
+
+msgid "Bağışık"
+msgstr "مصون"
+
+msgid "Baş Belası"
+msgstr "دردسرساز"
+
+msgid "Başla!"
+msgstr "شروع!"
+
+msgid ""
+"Bekle\n"
+"%ds"
+msgstr ""
+"صبر کن\n"
+"%d ثانیه"
+
+msgid "Bekleyen davetler"
+msgstr "دعوت‌های در انتظار"
+
+msgid "Bekleyen istek yok."
+msgstr "درخواستی در انتظار نیست."
+
+msgid "Benim Lafım"
+msgstr "تیکه من"
+
+msgid "Bi daha!"
+msgstr "یه بار دیگه!"
+
+msgid "Bildir"
+msgstr "گزارش"
+
+msgid "Bildirimin iletildi. Teşekkürler!"
+msgstr "گزارشت ارسال شد. ممنون!"
+
+msgid "Bildirimin kaydedildi; çevrimiçi bir odaya girince iletilecek."
+msgstr "گزارشت ذخیره شد؛ وقتی وارد یک اتاق آنلاین شوی ارسال می‌شود."
+
+msgid "Bir ay! Mahallede adın efsane oldu."
+msgstr "یک ماه! اسمت در محله افسانه شد."
+
+msgid "Bir hafta boyunca mutfağı birbirine kattın!"
+msgstr "یک هفته تمام آشپزخانه را به هم ریختی!"
+
+msgid "Bir insanın ne kadar yakınından geçersen o kadar büyük çığlık atar ve o kadar çok puan alırsın. Art arda yakın geçişler kombo yapar."
+msgstr "هرچه از نزدیک‌تر از کنار آدم‌ها رد شوی، بلندتر جیغ می‌کشند و امتیاز بیشتری می‌گیری. رد شدن‌های نزدیک پشت سر هم کمبو می‌سازد."
+
+msgid "Bir kişi daha lazım"
+msgstr "یک نفر دیگر لازم است"
+
+msgid "Bir komşunun yanından kıl payı geç, kartı açılsın!"
+msgstr "مو به مو از کنار یک همسایه رد شو تا کارتش باز شود!"
+
+msgid "Bir pasif, iki aktif yetenek. Ne işe yaradıklarını burada oku, oyunda düğmeyle kullan."
+msgstr "یک توانایی غیرفعال، دو توانایی فعال. کارشان را اینجا بخوان و در بازی با دکمه استفاده کن."
+
+msgid "Bitir"
+msgstr "پایان"
+
+msgid "Bizi değerlendir"
+msgstr "به ما امتیاز بده"
+
+msgid "Bot Ekle"
+msgstr "افزودن ربات"
+
+msgid "Bot Çıkar"
+msgstr "حذف ربات"
+
+msgid "Bot%d"
+msgstr "ربات%d"
+
+msgid "Botlarla Oyna"
+msgstr "بازی با ربات‌ها"
+
+msgid "Bu böceği seç"
+msgstr "این سوسک را انتخاب کن"
+
+msgid "Bu cihaza yeni kimlik al"
+msgstr "گرفتن شناسه جدید برای این دستگاه"
+
+msgid "Bu cihazda Google Play ödemesi kullanılamıyor."
+msgstr "پرداخت Google Play روی این دستگاه در دسترس نیست."
+
+msgid "Bu cihazda kart çizilemedi."
+msgstr "کارت روی این دستگاه کشیده نشد."
+
+msgid "Bu kimlik zaten odada."
+msgstr "این شناسه همین حالا در اتاق است."
+
+msgid "Bu kişinin sesi: %%%d"
+msgstr "صدای این شخص: %%%d"
+
+msgid "Bu kişiyi engelledin: sesi hiç çalınmaz."
+msgstr "این شخص را مسدود کردی: صدایش هرگز پخش نمی‌شود."
+
+msgid "Bu kodu bir yere yaz. Telefon değiştirirsen veya oyunu silersen kimliğini ve arkadaşlarını bununla geri alırsın."
+msgstr "این کد را جایی بنویس. اگر گوشی عوض کنی یا بازی را پاک کنی، با آن شناسه و دوستانت را پس می‌گیری."
+
+msgid "Bu komşunun yanından kıl payı geçince kartı açılır."
+msgstr "مو به مو از کنار این همسایه رد شو تا کارتش باز شود."
+
+msgid "Bu oturum boyunca sesi, lafları ve özel sesleri çalmaz."
+msgstr "در این جلسه صدا، تیکه‌ها و صداهای سفارشی‌اش پخش نمی‌شود."
+
+msgid "Bu oturumda daha fazla bildirim gönderemezsin."
+msgstr "در این جلسه دیگر نمی‌توانی گزارش بفرستی."
+
+msgid "Bu oyuncu bildirilemez."
+msgstr "این بازیکن را نمی‌شود گزارش کرد."
+
+msgid "Bu oyuncuyu sustur"
+msgstr "بی‌صدا کردن این بازیکن"
+
+msgid "Bu oyuncuyu zaten bildirdin."
+msgstr "این بازیکن را قبلاً گزارش کرده‌ای."
+
+msgid "Bu paket şu an kasada yok, birazdan tekrar dene."
+msgstr "این بسته الان پشت صندوق نیست، کمی بعد دوباره امتحان کن."
+
+msgid "Bu paket şu an satışta değil."
+msgstr "این بسته الان فروشی نیست."
+
+msgid "Bu senin kendi kimliğin."
+msgstr "این شناسه خودت است."
+
+msgid "Bu yuva boş."
+msgstr "این جایگاه خالی است."
+
+msgid "Bu zaten sende. Alımlar geri yükleniyor."
+msgstr "این را داری. در حال بازیابی خریدها."
+
+msgid "Bugün %d kişiyi sandalyeye çıkardın!"
+msgstr "امروز کاری کردی %d نفر بپرند روی صندلی!"
+
+msgid "Bugün 0 kişiyi sandalyeye çıkardın!"
+msgstr "امروز کاری کردی 0 نفر بپرند روی صندلی!"
+
+msgid "Bugün bir maç oyna, takvimdeki ödül açılsın."
+msgstr "امروز یک مسابقه بازی کن تا جایزه تقویم باز شود."
+
+msgid "Bugünün görevleri"
+msgstr "مأموریت‌های امروز"
+
+msgid "Bugünün sürprizi açıldı"
+msgstr "سورپرایز امروز باز شد"
+
+msgid "Bugünün ödülünü al: %s"
+msgstr "جایزه امروز را بگیر: %s"
+
+msgid "Buton boyutu: %%%d"
+msgstr "اندازه دکمه‌ها: %%%d"
+
+msgid "Buton tık ve titreşimi"
+msgstr "صدای کلیک و لرزش دکمه"
+
+msgid "Butona basınca hafif tık sesi ve kısa titreşim"
+msgstr "با زدن دکمه، صدای کلیک آرام و لرزش کوتاه"
+
+msgid "Butonlar"
+msgstr "دکمه‌ها"
+
+msgid "Butonlar sol tarafa geçer"
+msgstr "دکمه‌ها به سمت چپ می‌روند"
+
+msgid "BÖCEK PAZARI"
+msgstr "بازار سوسک‌ها"
+
+msgid "BÖCEKLERİN"
+msgstr "سوسک‌هایت"
+
+msgid ""
+"BÖCEK\n"
+"İLACI"
+msgstr ""
+"سم\n"
+"حشره‌کش"
+
+msgid "Böcek"
+msgstr "سوسک"
+
+msgid "Böcek Kimliği"
+msgstr "شناسه سوسک"
+
+msgid "Böcek Kimliğin"
+msgstr "شناسه سوسکت"
+
+msgid "Böcek Kimliğin çevrimiçi ilk girişte verilir"
+msgstr "شناسه سوسکت در اولین ورود آنلاین داده می‌شود"
+
+msgid "Böcek Kimliğin: %s"
+msgstr "شناسه سوسکت: %s"
+
+msgid "Böcek Sesiyle Dinle"
+msgstr "پخش با صدای سوسک"
+
+msgid "Böcek adın (en fazla %d harf)"
+msgstr "اسم سوسکت (حداکثر %d حرف)"
+
+msgid "Böcek gibi devam!"
+msgstr "سوسک‌وار ادامه بده!"
+
+msgid "Böcekler"
+msgstr "سوسک‌ها"
+
+msgid "Böceklerin"
+msgstr "سوسک‌هایت"
+
+msgid "Böceğini seç"
+msgstr "سوسکت را انتخاب کن"
+
+msgid "BİLDİR"
+msgstr "گزارش"
+
+msgid "Cihaz: %s"
+msgstr "دستگاه: %s"
+
+msgid "DURAKLATILDI"
+msgstr "مکث"
+
+msgid "Davet Et"
+msgstr "دعوت"
+
+msgid "Davet edilecek arkadaşın yok. Arkadaşlar ekranından kimlikle arkadaş ekleyebilirsin."
+msgstr "دوستی برای دعوت نداری. از صفحه دوستان می‌توانی با شناسه دوست اضافه کنی."
+
+msgid "Davet gitti"
+msgstr "دعوت رفت"
+
+msgid "Davet yazısı panoda, yapıştır gönder."
+msgstr "متن دعوت کپی شد، بچسبان و بفرست."
+
+msgid "Davetliler"
+msgstr "دعوت‌شده‌ها"
+
+msgctxt "short_name"
+msgid "Dayı"
+msgstr "دایی"
+
+msgid "Dene"
+msgstr "امتحان"
+
+msgid "Destek"
+msgstr "پشتیبانی"
+
+msgid "Devam Et"
+msgstr "ادامه"
+
+msgid "Devam ediyor"
+msgstr "در جریان"
+
+msgid "Değiştir (reklam)"
+msgstr "عوض کردن (تبلیغ)"
+
+msgid "Dil: %s"
+msgstr "زبان: %s"
+
+msgid "Dinle"
+msgstr "پخش"
+
+msgid "Diril · %d Kırıntı"
+msgstr "زنده شو · %d خرده‌نان"
+
+msgid "Dokun = uç, yukarı kaydır = Aktif 1, aşağı kaydır = küçül, iki parmak = güçlendirme! Alttaki alanda kaydırmayı dene."
+msgstr "لمس = پرواز، بالا کشیدن = فعال 1، پایین کشیدن = کوچک شدن، دو انگشت = قدرت! در ناحیه پایین کشیدن را امتحان کن."
+
+msgid "Dokununca oyun türünü seçersin. Basılı tutarsan son oynadığın mod hemen başlar."
+msgstr "لمس کن تا نوع بازی را انتخاب کنی. نگه داری، آخرین حالتی که بازی کردی فوری شروع می‌شود."
+
+msgid "Dolap dolu: +%d Kırıntı"
+msgstr "کمد پر است: +%d خرده‌نان"
+
+msgid "Dolapta"
+msgstr "داری"
+
+msgid "Durdur"
+msgstr "توقف"
+
+msgid "Dün uçmadın! %d günlük serin tehlikede."
+msgstr "دیروز پرواز نکردی! رکورد %d روزه‌ات در خطر است."
+
+msgid "Dürtme beni!"
+msgstr "به من سیخونک نزن!"
+
+msgid "Düğmeye dokun ve dene."
+msgstr "دکمه را لمس کن و امتحان کن."
+
+msgid "Düğmeye dokun ya da yukarı kaydır."
+msgstr "دکمه را لمس کن یا به بالا بکش."
+
+msgid "DİRİLMEK İSTER MİSİN?"
+msgstr "می‌خواهی زنده شوی؟"
+
+msgid "E / Sağ"
+msgstr "E / راست"
+
+msgid "E-posta uygulaması açılamadı. Adres: "
+msgstr "برنامه ایمیل باز نشد. آدرس: "
+
+msgid "ELENDİN – Arkadaşlarını İzliyorsun"
+msgstr "حذف شدی – در حال تماشای دوستانت"
+
+msgid "ELENDİN!"
+msgstr "حذف شدی!"
+
+msgid "EMEĞİ GEÇENLER"
+msgstr "سازندگان"
+
+msgid "ENGELLE"
+msgstr "مسدود کن"
+
+msgid "ENGELLENENLER"
+msgstr "مسدودشده‌ها"
+
+msgid "Efendim?"
+msgstr "بله؟"
+
+msgid "Ek Type ve Baloo 2 Projesi yazarları. SIL Open Font License 1.1 ile kullanılıyor."
+msgstr "نویسندگان Ek Type و پروژه Baloo 2. تحت مجوز SIL Open Font License 1.1 استفاده شده."
+
+msgid "Ekle"
+msgstr "افزودن"
+
+msgid "Ekrana dokun, böcek kanat çırpsın. Her dokunuş biraz yukarı; dokunmazsan düşersin."
+msgstr "صفحه را لمس کن تا سوسک بال بزند. هر لمس کمی بالا می‌بردت؛ لمس نکنی می‌افتی."
+
+msgid "Ekrana dokun, böcek kanat çırpsın. İnsanların arasından geç. Tezgâha ya da tavana çarpma."
+msgstr "صفحه را لمس کن تا سوسک بال بزند. از بین آدم‌ها رد شو. به کابینت یا سقف نخور."
+
+msgid "Elektrik geldi!"
+msgstr "برق آمد!"
+
+msgid "Elle bağlan"
+msgstr "اتصال دستی"
+
+msgid "Emeği Geçenler"
+msgstr "سازندگان"
+
+msgid "En iyi maçın sayılır · Ödül: %d Kırıntı"
+msgstr "بهترین مسابقه‌ات حساب می‌شود · جایزه: %d خرده‌نان"
+
+msgid "Engel geçtikçe mahalle ayaklanır: hız artar, aralıklar daralır, yeni sürprizler gelir."
+msgstr "هرچه از موانع بیشتری بگذری، محله بیشتر شلوغ می‌کند: سرعت بالا می‌رود، فاصله‌ها تنگ می‌شود و سورپرایزهای تازه می‌آید."
+
+msgid "Engel kalktı"
+msgstr "رفع مسدودی"
+
+msgid "Engeli Kaldır"
+msgstr "رفع مسدودی"
+
+msgid "Engelle"
+msgstr "مسدود کن"
+
+msgid "Engellediğin kimse yok."
+msgstr "کسی را مسدود نکرده‌ای."
+
+msgid "Engellendi."
+msgstr "مسدود شد."
+
+msgid "Engellenemedi."
+msgstr "مسدود نشد."
+
+msgid "Engellenenler"
+msgstr "مسدودشده‌ها"
+
+msgid "Eski alımlarına bakıyorum, bir saniye..."
+msgstr "دارم خریدهای قبلی‌ات را نگاه می‌کنم، یک لحظه..."
+
+msgid "Eski kimliğini ve kurtarma kodunu gir. Geri yüklenince eski cihazdaki anahtar geçersiz olur."
+msgstr "شناسه قدیمی و کد بازیابی‌ات را وارد کن. بعد از بازیابی، کلید دستگاه قدیمی دیگر کار نمی‌کند."
+
+msgid "Evet, puanlayayım"
+msgstr "آره، امتیاز می‌دهم"
+
+msgid "Eğitimi geç"
+msgstr "رد کردن آموزش"
+
+msgid "Eşya ikonları: Noto Emoji"
+msgstr "آیکون وسایل: Noto Emoji"
+
+msgid "Galibiyet"
+msgstr "بردها"
+
+msgid "Gelen her ses konuşanın böceğinin perdesiyle çalar."
+msgstr "هر صدای ورودی با زیر و بمی سوسک گوینده پخش می‌شود."
+
+msgid "Gelen istekler"
+msgstr "درخواست‌های رسیده"
+
+msgid "Gerek yok"
+msgstr "لازم نیست"
+
+msgid "Geri bildirim gönder"
+msgstr "ارسال بازخورد"
+
+msgid "Geri yüklenecek alım bulunamadı."
+msgstr "خریدی برای بازیابی پیدا نشد."
+
+msgid "Geri yüklenemedi."
+msgstr "بازیابی نشد."
+
+msgid "Geç"
+msgstr "رد کن"
+
+msgid "Geçerli bir IP adresi girin."
+msgstr "یک آدرس IP معتبر وارد کن."
+
+msgid "Geçiş reklamları kaldırıldı!"
+msgstr "تبلیغ‌های میان‌صفحه‌ای حذف شد!"
+
+msgid "Giriş bileti geçersiz. Odaya yeniden katıl."
+msgstr "بلیت ورود نامعتبر است. دوباره وارد اتاق شو."
+
+msgid "Gizlilik"
+msgstr "حریم خصوصی"
+
+msgid "Google LLC. SIL Open Font License 1.1 ile kullanılıyor."
+msgstr "Google LLC. تحت مجوز SIL Open Font License 1.1 استفاده شده."
+
+msgid "Google Play'de puan ver, mahalle büyüsün"
+msgstr "در Google Play امتیاز بده تا محله بزرگ شود"
+
+msgid "Google Play'e bağlanılamadı, birazdan tekrar dene."
+msgstr "به Google Play وصل نشد، کمی بعد دوباره امتحان کن."
+
+msgid "Google Play'e bağlanılamadı. İnterneti kontrol edip tekrar dene."
+msgstr "به Google Play وصل نشد. اینترنت را چک کن و دوباره امتحان کن."
+
+msgid "GÖREVLER"
+msgstr "مأموریت‌ها"
+
+msgid "Gönderdiklerin"
+msgstr "فرستاده‌ها"
+
+msgid "Gönderilemedi."
+msgstr "ارسال نشد."
+
+msgid "Görev tamamlandı! Menüde ödülünü al."
+msgstr "مأموریت تمام شد! جایزه‌ات را از منو بگیر."
+
+msgid "Görev: "
+msgstr "مأموریت: "
+
+msgid "Görev: %s  %d/%d"
+msgstr "مأموریت: %s  %d/%d"
+
+msgid "Görevler"
+msgstr "مأموریت‌ها"
+
+msgid "Günün Mutfağı"
+msgstr "آشپزخانه روز"
+
+msgid "Günün Mutfağı · bugün herkes aynı parkurda"
+msgstr "آشپزخانه روز · امروز همه در یک مسیر"
+
+msgid "Günün Sürprizi"
+msgstr "سورپرایز روز"
+
+msgid "Günün Sürprizi: %s"
+msgstr "سورپرایز روز: %s"
+
+msgid "Güvenli bağlantı kurulamadı."
+msgstr "اتصال امن برقرار نشد."
+
+msgid "Güvenlik"
+msgstr "ایمنی"
+
+msgid "Güçlendirme aldın! Alttaki yuvarlak tepsiden dokun."
+msgstr "قدرت گرفتی! در سینی گرد پایین لمسش کن."
+
+msgid "Güçlendirme kaptın!"
+msgstr "قدرت قاپیدی!"
+
+msgid "Güçlendirmeler"
+msgstr "قدرت‌ها"
+
+msgid "HESABIM"
+msgstr "حساب من"
+
+msgid "HESABIMI SİL"
+msgstr "حذف حسابم"
+
+msgctxt "short_name"
+msgid "Halaybaşı"
+msgstr "سرچوپی"
+
+msgid "Harf testi"
+msgstr "تست حروف"
+
+msgid "Hata, öneri, dert: e-posta taslağı açılır"
+msgstr "باگ، پیشنهاد، درد دل: پیش‌نویس ایمیل باز می‌شود"
+
+msgid "Hayatta Kalan: 1 / 1"
+msgstr "هنوز در پرواز: 1 / 1"
+
+msgid "Hayatta: %d / %d"
+msgstr "زنده: %d / %d"
+
+msgid "Hayır"
+msgstr "نه"
+
+msgid "Hayır, Bitir"
+msgstr "نه، تمامش کن"
+
+msgid "Henüz arkadaşın yok. Kimliğini paylaş ya da \"Arkadaş Ekle\" ile kimlik gir."
+msgstr "هنوز دوستی نداری. شناسه‌ات را به اشتراک بگذار یا با «افزودن دوست» شناسه وارد کن."
+
+msgid "Henüz oda yok. Arkadaşın oda kursun, ya da IP'yi elle yaz."
+msgstr "هنوز اتاقی نیست. دوستت اتاق بسازد، یا IP را دستی بنویس."
+
+msgid "Henüz yok"
+msgstr "هنوز نه"
+
+msgid "Hep açık"
+msgstr "همیشه روشن"
+
+msgid "Hepsi Altın"
+msgstr "همه طلا"
+
+msgid "Hepsi Bronz"
+msgstr "همه برنز"
+
+msgid "Hepsi Gümüş"
+msgstr "همه نقره"
+
+msgid "Her böceğin 1 pasif ve 2 aktif yeteneği var; hepsi küçülebilir. Yetenekler butonuyla detayları incele."
+msgstr "هر سوسک 1 توانایی غیرفعال و 2 توانایی فعال دارد؛ همه می‌توانند کوچک شوند. جزئیات را با دکمه توانایی‌ها ببین."
+
+msgid "Her gün 1 maç oyna, seri büyüsün. En iyi: %d gün"
+msgstr "هر روز 1 مسابقه بازی کن تا رکوردت بزرگ شود. بهترین: %d روز"
+
+msgid "Her gün 3 görev ve seri ödülü var. Her gün bir maç at, serin büyüsün."
+msgstr "هر روز 3 مأموریت و جایزه پشت‌سرهم داری. روزی یک مسابقه بزن تا رکوردت بزرگ شود."
+
+msgid "Herkes Böcek Sesiyle: %s"
+msgstr "همه با صدای سوسک: %s"
+
+msgid "Herkes aynı modemdeyse en hızlısı bu. Biri oda kursun, ötekiler katılsın."
+msgstr "اگر همه روی یک مودم هستید، سریع‌ترین راه همین است. یکی اتاق بسازد، بقیه وارد شوند."
+
+msgid "Herkes bugün aynı 3 görevi alır. Yeni görevler %d sa %d dk sonra."
+msgstr "امروز همه همان 3 مأموریت را می‌گیرند. مأموریت‌های جدید تا %d ساعت %d دقیقه دیگر."
+
+msgid "Herkes böcek sesiyle! "
+msgstr "همه با صدای سوسک! "
+
+msgid "Herkesi aç"
+msgstr "صدای همه را باز کن"
+
+msgid "Herkesi sustur"
+msgstr "همه را بی‌صدا کن"
+
+msgid "Hesabım"
+msgstr "حساب من"
+
+msgid "Hesabımı Sil"
+msgstr "حذف حسابم"
+
+msgid "Hesabın silindi."
+msgstr "حسابت حذف شد."
+
+msgid "Hesabın silindi. Bu cihazdaki kimlik bilgisi de silindi."
+msgstr "حسابت حذف شد. اطلاعات شناسه روی این دستگاه هم پاک شد."
+
+msgid "Hesabını silersen kimliğin, arkadaşların ve istatistiklerin sunucudan kalıcı olarak silinir. Kırıntı, karakterler ve satın alımlar bu cihazda kalır."
+msgstr "اگر حسابت را حذف کنی، شناسه، دوستان و آمارت برای همیشه از سرور پاک می‌شود. خرده‌نان، شخصیت‌ها و خریدها روی این دستگاه می‌مانند."
+
+msgid "Host'un kararı bekleniyor…"
+msgstr "منتظر تصمیم میزبان…"
+
+msgid "Hızlı Oyun"
+msgstr "بازی سریع"
+
+msgid "IP (ör. 192.168.1.42)"
+msgstr "IP (مثلاً 192.168.1.42)"
+
+msgid "IP veya alan adı"
+msgstr "IP یا نام دامنه"
+
+msgid "Juan Linietsky, Ariel Manzur ve Godot katkıcıları. MIT Lisansı."
+msgstr "Juan Linietsky، Ariel Manzur و مشارکت‌کنندگان Godot. مجوز MIT."
+
+msgid "KAZANDI!"
+msgstr "برد!"
+
+msgid "KAZANDIN! Zafer turu: bakalım daha ne kadar gidebilirsin"
+msgstr "بردی! دور پیروزی: ببینیم تا کجا می‌توانی بروی"
+
+msgid "KONTROL AYARLARI"
+msgstr "تنظیمات کنترل"
+
+msgid "Kabul"
+msgstr "قبول"
+
+msgid "Kabul Et"
+msgstr "قبول کن"
+
+msgid "Kabul edenlerle başlat"
+msgstr "شروع با قبول‌کرده‌ها"
+
+msgid "Kaldır"
+msgstr "حذف"
+
+msgid "Kalıcı Olarak Sil"
+msgstr "حذف برای همیشه"
+
+msgid "Kanat çırp!"
+msgstr "بال بزن!"
+
+msgid "Kapalı"
+msgstr "خاموش"
+
+msgid "Kapalıyken açılışta yalnızca logo görünür"
+msgstr "وقتی خاموش است، در شروع فقط لوگو دیده می‌شود"
+
+msgid "Kapat"
+msgstr "بستن"
+
+msgid "Karakterler"
+msgstr "شخصیت‌ها"
+
+msgid "Karanlıkta füzeler çapraz gelir. Kırmızı çizgi füzenin yolu; çizgiden uzak dur."
+msgstr "در تاریکی موشک‌ها اریب می‌آیند. خط قرمز مسیر موشک است؛ از خط دور بمان."
+
+msgid "Kasa şimdilik kapalı"
+msgstr "صندوق فعلاً بسته است"
+
+msgid "Kasaya gidiyoruz..."
+msgstr "داریم می‌رویم پای صندوق..."
+
+msgid "Katıl"
+msgstr "ورود"
+
+msgid "Katıl: konuş ve dinle. Mikrofon izni yalnızca Katıl'da istenir."
+msgstr "ورود: حرف بزن و گوش کن. اجازه میکروفون فقط در ورود خواسته می‌شود."
+
+msgid "Katılamadın."
+msgstr "وارد نشدی."
+
+msgid "Katılım"
+msgstr "مشارکت"
+
+msgid "Kaybettin lan g.t!!!"
+msgstr "باختی بی‌عرضه!!!"
+
+msgid "Kaydedildi! %s yuvası hazır."
+msgstr "ذخیره شد! جایگاه %s آماده است."
+
+msgid "Kaydedildi. Sunucu: %s"
+msgstr "ذخیره شد. سرور: %s"
+
+msgid "Kaydedilemedi (hata %d)."
+msgstr "ذخیره نشد (خطای %d)."
+
+msgid "Kaydediyor %.1f / %.1f"
+msgstr "در حال ضبط %.1f / %.1f"
+
+msgid "Kaydet"
+msgstr "ذخیره"
+
+msgid "Kaydırma"
+msgstr "کشیدن"
+
+msgid "Kaydırma hareketi mi, ekran butonları mı?"
+msgstr "حرکت کشیدنی یا دکمه‌های صفحه؟"
+
+msgid "Kayıtlı: %.1f sn."
+msgstr "ذخیره‌شده: %.1f ثانیه."
+
+msgid "Kaç bot?"
+msgstr "چند ربات؟"
+
+msgid "Kendi sesini kaydet"
+msgstr "صدای خودت را ضبط کن"
+
+msgid "Kendi sesinle 2 saniyelik laf kaydet. Yalnızca arkadaş odalarında (Özel Oda ve LAN) duyulur."
+msgstr "با صدای خودت یک تیکه 2 ثانیه‌ای ضبط کن. فقط در اتاق‌های دوستان (اتاق خصوصی و LAN) شنیده می‌شود."
+
+msgid "Kilitli: Pazar'dan aç"
+msgstr "قفل: از بازار بازش کن"
+
+msgid "Kime atalım?"
+msgstr "به کی پرت کنیم؟"
+
+msgid "Kime dokunursan o uçar. Yeteneklerine aşağıdan bakabilirsin."
+msgstr "هرکس را لمس کنی او پرواز می‌کند. توانایی‌هایش را پایین ببین."
+
+msgid "Kimlik (#7K3M-QX9P)"
+msgstr "شناسه (#7K3M-QX9P)"
+
+msgid "Kimlik 8 karakter olmalı (ör. #7K3M-QX9P)."
+msgstr "شناسه باید 8 کاراکتر باشد (مثلاً #7K3M-QX9P)."
+
+msgid "Kimlik Al"
+msgstr "گرفتن شناسه"
+
+msgid "Kimlik doğrulanamadı."
+msgstr "شناسه تأیید نشد."
+
+msgid "Kimlik çevrimiçi ilk girişte"
+msgstr "شناسه در اولین ورود آنلاین"
+
+msgid "Kimliğimi Geri Yükle"
+msgstr "بازگردانی شناسه‌ام"
+
+msgid "Kimliğin bağlanınca verilecek."
+msgstr "وقتی وصل شوی شناسه‌ات داده می‌شود."
+
+msgid "Kimliğin geri geldi: %s"
+msgstr "شناسه‌ات برگشت: %s"
+
+msgid "Kimliğin panoda: %s"
+msgstr "شناسه‌ات کپی شد: %s"
+
+msgid "Kimliğin, arkadaşların ve istatistiklerin kalıcı olarak silinir. Bu geri alınamaz."
+msgstr "شناسه، دوستان و آمارت برای همیشه پاک می‌شود. برگشت‌پذیر نیست."
+
+msgid "Kimliğin: %s"
+msgstr "شناسه‌ات: %s"
+
+msgid "Kişiselleştirilmiş reklam onayını değiştir"
+msgstr "تغییر رضایت تبلیغات شخصی‌سازی‌شده"
+
+msgid "Klasik Böcek"
+msgstr "سوسک کلاسیک"
+
+msgid "Kod alınamadı."
+msgstr "کد گرفته نشد."
+
+msgid "Kod isteniyor..."
+msgstr "در حال درخواست کد..."
+
+msgid "Kod panoda. Güvenli bir yere yapıştır."
+msgstr "کد کپی شد. جای امنی بچسبانش."
+
+msgid "Kodla açık"
+msgstr "باز با کد"
+
+msgid "Kodla katıl"
+msgstr "ورود با کد"
+
+msgid "Kodu Paylaş"
+msgstr "اشتراک کد"
+
+msgid "Kolay, Normal ya da Zor seç. Günün Mutfağı'nda bugün herkes aynı parkurda uçar."
+msgstr "آسان، معمولی یا سخت را انتخاب کن. در آشپزخانه روز، امروز همه در یک مسیر پرواز می‌کنند."
+
+msgid "Kontrol ediliyor..."
+msgstr "در حال بررسی..."
+
+msgid "Kontrol şekli"
+msgstr "نوع کنترل"
+
+msgid "Kontroller"
+msgstr "کنترل‌ها"
+
+msgid "Konuşma şekli"
+msgstr "حالت صحبت"
+
+msgid "Konuşunca mikrofon açılır."
+msgstr "وقتی حرف بزنی میکروفون باز می‌شود."
+
+msgid "Kopyala"
+msgstr "کپی"
+
+msgid "Kostüm"
+msgstr "لباس"
+
+msgid "Kostüm #%d"
+msgstr "لباس #%d"
+
+msgid "Kostüm parçası"
+msgstr "تکه لباس"
+
+msgid "Kostüm parçası: %d / %d"
+msgstr "تکه‌های لباس: %d / %d"
+
+msgid "Kostümler"
+msgstr "لباس‌ها"
+
+msgid "Kulaklıksız oynarken açık kalsın. Kulaklık takıyorsan kapatabilirsin."
+msgstr "وقتی بدون هدفون بازی می‌کنی روشن بماند. با هدفون می‌توانی خاموشش کنی."
+
+msgid "Kum saati döndü, yetenek hazır!"
+msgstr "ساعت شنی برگشت، توانایی آماده است!"
+
+msgid "Kurtarma Kodu"
+msgstr "کد بازیابی"
+
+msgid "Kurtarma Kodu, Kimliğimi Geri Yükle"
+msgstr "کد بازیابی، بازگردانی شناسه‌ام"
+
+msgid "Kurtarma kodu (16 harf)"
+msgstr "کد بازیابی (16 حرف)"
+
+msgid "Kurtarma kodu 16 karakter olmalı."
+msgstr "کد بازیابی باید 16 کاراکتر باشد."
+
+msgid "Kutuların %%%d'u gizemli kutu; bu ödül oradan çıkar"
+msgstr "%%%d جعبه‌ها جعبه اسرارآمیزند؛ این جایزه از آن‌ها درمی‌آید"
+
+msgid "Kuşanıldı!"
+msgstr "پوشیده شد!"
+
+msgid "KÜÇÜL"
+msgstr "کوچک شو"
+
+msgid "KÜÇÜLME"
+msgstr "کوچک شدن"
+
+msgid "Küçül butonu"
+msgstr "دکمه کوچک شدن"
+
+msgid "Küçülüp dar aralıktan sıyrıl. Düğmeye dokun ve dene."
+msgstr "کوچک شو و از فاصله‌های تنگ سُر بخور. دکمه را لمس کن و امتحان کن."
+
+msgid "Küçülüp dar aralıktan sıyrıl. Düğmeye dokun ya da aşağı kaydır."
+msgstr "کوچک شو و از فاصله‌های تنگ سُر بخور. دکمه را لمس کن یا به پایین بکش."
+
+msgid "Kıl payı!"
+msgstr "مو به مو!"
+
+msgid "Kırıntı bakiyen"
+msgstr "موجودی خرده‌نان"
+
+msgid "Kırıntı biriktir, mahallenin en havalı böceği ol."
+msgstr "خرده‌نان جمع کن و باحال‌ترین سوسک محله شو."
+
+msgid "Kırıntı, açılan karakterler ve satın alımlar bu cihazda kalır (satın alımlar Google hesabına bağlıdır, geri yüklenebilir)."
+msgstr "خرده‌نان، شخصیت‌های بازشده و خریدها روی این دستگاه می‌مانند (خریدها به حساب Google وصل‌اند و قابل بازیابی‌اند)."
+
+msgid "Kırıntın yetmedi, biraz daha uç bakalım."
+msgstr "خرده‌نانت کافی نیست، برو یک کم دیگر پرواز کن."
+
+msgid "Kırıntın yetmedi, biraz daha uç bakalım. (%s eksik)"
+msgstr "خرده‌نانت کافی نیست، برو یک کم دیگر پرواز کن. (%s کم داری)"
+
+msgid "Kırıntın yetmiyor (%d / %d)"
+msgstr "خرده‌نان کافی نیست (%d / %d)"
+
+msgid "Kısa bir reklam, sonra kanatlar senin..."
+msgstr "یک تبلیغ کوتاه، بعد بال‌ها مال تو..."
+
+msgid "Laf At"
+msgstr "تیکه بنداز"
+
+msgid "Laf atma, sataşma ve zafer için 2 sn'lik sesin (%d / 3 dolu)"
+msgstr "صداهای 2 ثانیه‌ای‌ات برای تیکه، مزاحمت و پیروزی (%d / 3 پر)"
+
+msgid "Lisans metnini gizle"
+msgstr "پنهان کردن متن مجوز"
+
+msgid "Lisans metnini göster"
+msgstr "نمایش متن مجوز"
+
+msgid "Liste geliyor..."
+msgstr "فهرست دارد می‌آید..."
+
+msgid "Lobiden Çık"
+msgstr "خروج از لابی"
+
+msgid "Lobiye Dön"
+msgstr "بازگشت به لابی"
+
+msgid "MAHALLE ALBÜMÜ"
+msgstr "آلبوم محله"
+
+msgid "MAHALLE SONUÇLARI"
+msgstr "نتایج محله"
+
+msgid "MAÇ SÜRÜYOR"
+msgstr "مسابقه در جریان است"
+
+msgid "MEKAN SEÇ"
+msgstr "مکان را انتخاب کن"
+
+msgid "MENÜ"
+msgstr "منو"
+
+msgid "Mahalle Albümü'ne eklendi"
+msgstr "به آلبوم محله اضافه شد"
+
+msgid "Mahalle Muhtarı"
+msgstr "کدخدای محله"
+
+msgid "Mahalle ağzı küfürsüz olmaz ama Argo modu başta kapalı: küfürler bip'lenir, yazılar yıldızlanır. Sansürsüz dinlemek istersen aşağıdan ya da Ayarlar'dan aç."
+msgstr "زبان محله بی‌فحش نمی‌شود، ولی حالت کوچه‌بازاری اول خاموش است: فحش‌ها بوق می‌خورند و نوشته‌ها ستاره‌دار می‌شوند. بی‌سانسور می‌خواهی؟ از پایین یا تنظیمات روشنش کن."
+
+msgid "Mahalle'ye bağlanılamadı. İnternetini kontrol et."
+msgstr "به محله وصل نشد. اینترنتت را چک کن."
+
+msgid "Mahalle'ye bağlanılıyor..."
+msgstr "در حال اتصال به محله..."
+
+msgid "Mahalle'ye bağlı"
+msgstr "وصل به محله"
+
+msgid "Mahalle'ye bağlı değilsin. İnternetini kontrol et."
+msgstr "به محله وصل نیستی. اینترنتت را چک کن."
+
+msgid "Mahalleli: 2. ile 4. seviye arası, tam kıvamında."
+msgstr "اهل محل: بین مرحله 2 تا 4، درست اندازه."
+
+msgid "Mahallenin Kralı"
+msgstr "شاه محله"
+
+msgid "Maç bitince %s'in odasına otomatik katılacaksın."
+msgstr "بعد از مسابقه خودکار وارد اتاق %s می‌شوی."
+
+msgid "Maç bitince otomatik katıl"
+msgstr "ورود خودکار بعد از مسابقه"
+
+msgid "Maç bitince otomatik katılacaksın."
+msgstr "بعد از مسابقه خودکار وارد می‌شوی."
+
+msgid "Maç bitti, odaya katılıyorsun (%s)..."
+msgstr "مسابقه تمام شد، داری وارد اتاق می‌شوی (%s)..."
+
+msgid "Maç devam ediyor, daha sonra katılın."
+msgstr "مسابقه در جریان است، بعداً وارد شوید."
+
+msgid "Maçta"
+msgstr "در مسابقه"
+
+msgid "Mağaza şu an kapalı, birazdan tekrar dene."
+msgstr "فروشگاه الان بسته است، کمی بعد دوباره امتحان کن."
+
+msgid "Mekan"
+msgstr "مکان"
+
+msgid "Mekan: %s"
+msgstr "مکان: %s"
+
+msgid "Menü"
+msgstr "منو"
+
+msgid "Menü turu ve ilk oyun ipuçları baştan gösterilir"
+msgstr "تور منو و نکته‌های بازی اول دوباره نشان داده می‌شود"
+
+msgid "Menü ve oyun yazılarını büyütür"
+msgstr "نوشته‌های منو و بازی را بزرگ‌تر می‌کند"
+
+msgid "Menüye Dön"
+msgstr "بازگشت به منو"
+
+msgid "Mikrofon başlatılamadı."
+msgstr "میکروفون راه نیفتاد."
+
+msgid "Mikrofon izni isteniyor..."
+msgstr "در حال درخواست اجازه میکروفون..."
+
+msgid "Mikrofon izni verilmedi. Benim Lafım kapalı kalacak; oyunun geri kalanı etkilenmez. İstersen telefonun Ayarlar > Uygulamalar bölümünden izin verebilirsin."
+msgstr "اجازه میکروفون داده نشد. تیکه من خاموش می‌ماند؛ بقیه بازی اثری نمی‌بیند. اگر خواستی از تنظیمات گوشی > برنامه‌ها اجازه بده."
+
+msgid "Mikrofon kapalı"
+msgstr "میکروفون خاموش"
+
+msgid "Mikrofon yalnızca butonu basılı tuttuğunda açılır. Kayıt bu cihazda saklanır, Hızlı Oyun'da asla gönderilmez."
+msgstr "میکروفون فقط وقتی دکمه را نگه داری باز می‌شود. ضبط روی همین دستگاه می‌ماند و در بازی سریع هرگز ارسال نمی‌شود."
+
+msgid "Mikrofon: dokun = sustur / aç"
+msgstr "میکروفون: لمس = بی‌صدا / باصدا"
+
+msgid "Mikrofonun kapalı. Açmak için ikona dokun."
+msgstr "میکروفونت خاموش است. برای روشن کردن آیکون را لمس کن."
+
+msgid "Muhtarlığını koru!"
+msgstr "کدخدایی‌ات را حفظ کن!"
+
+msgid "Mutfak mı, pavyon mu, banyo mu? Nerede uçacağını buradan seç."
+msgstr "آشپزخانه، تالار یا حمام؟ از اینجا انتخاب کن کجا پرواز کنی."
+
+msgid "Mutfak senin, terlikler senin. Hemen uç."
+msgstr "آشپزخانه مال تو، دمپایی‌ها هم. همین الان پرواز کن."
+
+msgid "Mutfakta Toplanıyoruz"
+msgstr "در آشپزخانه جمع می‌شویم"
+
+msgid "Mutfakta yer açtım! Uçan Hamam Böceği odama gel. Oda kodu: %s  %s"
+msgstr "در آشپزخانه جا باز کردم! بیا به اتاقم در سوسک پرنده. کد اتاق: %s  %s"
+
+msgid "Müzik, çığlık, terlik şaklaması"
+msgstr "موسیقی، جیغ، شترق دمپایی"
+
+msgid "NASIL OYNANIR?"
+msgstr "چطور بازی کنیم؟"
+
+msgid "NASIL OYNAYALIM?"
+msgstr "چطور بازی کنیم؟"
+
+msgid "Nasıl Oynanır"
+msgstr "راهنمای بازی"
+
+msgid "Ne bekliyordun?"
+msgstr "انتظار چی داشتی؟"
+
+msgid "Ne oldu?"
+msgstr "چی شد؟"
+
+msgid "O da seni eklemişti: artık arkadaşsınız!"
+msgstr "او هم تو را اضافه کرده بود: حالا دوست هستید!"
+
+msgid "OYNA"
+msgstr "بازی"
+
+msgid "OYNA!"
+msgstr "بازی!"
+
+msgid "OYUNCULAR"
+msgstr "بازیکنان"
+
+msgid "OYUNU SEVDİN Mİ?"
+msgstr "از بازی خوشت آمد؟"
+
+msgid "Oda"
+msgstr "اتاق"
+
+msgid "Oda Kodu: %s · Oyuncular: %d / %d"
+msgstr "کد اتاق: %s · بازیکنان: %d / %d"
+
+msgid "Oda Kur"
+msgstr "ساخت اتاق"
+
+msgid "Oda aranıyor..."
+msgstr "در حال جستجوی اتاق..."
+
+msgid "Oda açılamadı. Port %d başka bir şeyle meşgul olabilir."
+msgstr "اتاق باز نشد. شاید پورت %d دست برنامه دیگری باشد."
+
+msgid "Oda dolu (en fazla 5 oyuncu)."
+msgstr "اتاق پر است (حداکثر 5 بازیکن)."
+
+msgid "Oda kodu (ör. KTRB)"
+msgstr "کد اتاق (مثلاً KTRB)"
+
+msgid "Oda kuruluyor..."
+msgstr "در حال ساخت اتاق..."
+
+msgid "Oda sahibi ayrıldı."
+msgstr "صاحب اتاق رفت."
+
+msgid "Oda sahibi sesli sohbeti kapattı."
+msgstr "صاحب اتاق گفتگوی صوتی را بست."
+
+msgid "Oda: %s (%d/%d) · %d dk"
+msgstr "اتاق: %s (%d/%d) · %d دقیقه"
+
+msgid "Oda: %s · %s"
+msgstr "اتاق: %s · %s"
+
+msgid "Odada (%d/%d)"
+msgstr "در اتاق (%d/%d)"
+
+msgid "Odada senden başka gerçek oyuncu yok."
+msgstr "جز تو بازیکن واقعی در اتاق نیست."
+
+msgid "Odama Davet Et"
+msgstr "دعوت به اتاقم"
+
+msgid "Odaya Katıl"
+msgstr "ورود به اتاق"
+
+msgid "Odaya bağlanılamadı."
+msgstr "به اتاق وصل نشد."
+
+msgid "Odaya giriliyor (%s)..."
+msgstr "در حال ورود به اتاق (%s)..."
+
+msgid "Odaya katılamadın."
+msgstr "نتوانستی وارد اتاق شوی."
+
+msgid "Okunabilirlik"
+msgstr "خوانایی"
+
+msgid "Onay için kendi kimliğini (%s) yaz."
+msgstr "برای تأیید شناسه خودت (%s) را بنویس."
+
+msgid "Onaylamak için kimliğini yaz: %s"
+msgstr "برای تأیید شناسه‌ات را بنویس: %s"
+
+msgid "Ortam kararınca füzeler çapraz gelir. Kırmızı çizgi füzenin yolunu gösterir; çizgiden uzak dur."
+msgstr "وقتی هوا تاریک شود موشک‌ها اریب می‌آیند. خط قرمز مسیر موشک را نشان می‌دهد؛ از خط دور بمان."
+
+msgid "Otomatik"
+msgstr "خودکار"
+
+msgid "Otomatik: konuşunca açılır. Bas-Konuş: butonu basılı tut."
+msgstr "خودکار: وقتی حرف بزنی باز می‌شود. فشار بده و حرف بزن: دکمه را نگه دار."
+
+msgid "Oynat"
+msgstr "پخش"
+
+msgid "Oyun"
+msgstr "بازی"
+
+msgid "Oyun motoru: Godot Engine"
+msgstr "موتور بازی: Godot Engine"
+
+msgid "Oyuncular: %d / %d"
+msgstr "بازیکنان: %d / %d"
+
+msgid "Oyuncular: 1 / 5"
+msgstr "بازیکنان: 1 / 5"
+
+msgid "Oyunu Başlat"
+msgstr "شروع بازی"
+
+msgid "PASİF"
+msgstr "غیرفعال"
+
+msgid "PROFİLİN"
+msgstr "پروفایلت"
+
+msgid "Paketler"
+msgstr "بسته‌ها"
+
+msgid "Paketler yakında burada olacak. O zamana kadar kırıntılar uçarak toplanıyor."
+msgstr "بسته‌ها به‌زودی اینجا می‌آیند. تا آن موقع خرده‌نان با پرواز جمع می‌شود."
+
+msgid "Panoya kopyalandı"
+msgstr "کپی شد"
+
+msgid "Pasif"
+msgstr "غیرفعال"
+
+msgid "Paylaş"
+msgstr "اشتراک"
+
+msgid "Pazar"
+msgstr "بازار"
+
+msgid ""
+"Pazar'da daha\n"
+"fazla böcek"
+msgstr ""
+"سوسک‌های بیشتر\n"
+"در بازار"
+
+msgid "Pek değil, yazayım"
+msgstr "نه زیاد، برایتان می‌نویسم"
+
+msgid "Profil"
+msgstr "پروفایل"
+
+msgid "Profil alınamadı."
+msgstr "پروفایل گرفته نشد."
+
+msgid "Profil için internet bağlantısı gerekli."
+msgstr "پروفایل به اینترنت نیاز دارد."
+
+msgid "Profil yükleniyor..."
+msgstr "در حال بارگذاری پروفایل..."
+
+msgid "Puanla"
+msgstr "امتیاز بده"
+
+msgid "Q / Küçül"
+msgstr "Q / کوچک شو"
+
+msgid "Reddet"
+msgstr "رد کن"
+
+msgid "Rehberi Aç"
+msgstr "باز کردن راهنما"
+
+msgid "Reklam açılıyor…"
+msgstr "در حال باز کردن تبلیغ…"
+
+msgid "Reklam gizlilik seçenekleri"
+msgstr "گزینه‌های حریم خصوصی تبلیغات"
+
+msgid "Reklam yarıda kaldı, bir daha dener misin?"
+msgstr "تبلیغ نیمه‌کاره ماند، دوباره امتحان می‌کنی؟"
+
+msgid "Reklam yüklenemedi, dirilme olmadı."
+msgstr "تبلیغ بارگذاری نشد، زنده شدن در کار نیست."
+
+msgid "Reklam İzle, Diril"
+msgstr "تبلیغ ببین، زنده شو"
+
+msgid "Rekor kırdın, mahalle seni konuşuyor! Hoşuna gittiyse Play'de bir puan bırakır mısın? Beğenmediysen derdini bize yaz."
+msgstr "رکورد زدی، کل محله درباره‌ات حرف می‌زند! اگر خوشت آمد، در Play یک امتیاز می‌گذاری؟ اگر نه، دردت را برایمان بنویس."
+
+msgid "Rekor%s: %d"
+msgstr "رکورد%s: %d"
+
+msgid "Replik!"
+msgstr "تیکه!"
+
+msgid "RÖVANŞ!"
+msgstr "انتقام!"
+
+msgid "Rövanş seni beklemeden başladı."
+msgstr "انتقام بدون منتظر ماندن برای تو شروع شد."
+
+msgid "Rövanş: %d / %d"
+msgstr "انتقام: %d / %d"
+
+msgid "Rövanş: 0 / %d"
+msgstr "انتقام: 0 / %d"
+
+msgid "SERİ %d!"
+msgstr "پشت‌سرهم %d!"
+
+msgid "SES"
+msgstr "صدا"
+
+msgid "SESLİ SOHBET"
+msgstr "گفتگوی صوتی"
+
+msgid "SEVİYE %d: %s!"
+msgstr "مرحله %d: %s!"
+
+msgid "SEÇİLİ!"
+msgstr "انتخاب شد!"
+
+msgid "Sadece Dinle"
+msgstr "فقط گوش بده"
+
+msgid "Satın Al"
+msgstr "خرید"
+
+msgid "Satın alma tamamlanamadı (%d). Para çekilmediyse tekrar deneyebilirsin."
+msgstr "خرید کامل نشد (%d). اگر پولی کم نشده، می‌توانی دوباره امتحان کنی."
+
+msgid "Satın alımlar kontrol edildi."
+msgstr "خریدها بررسی شد."
+
+msgid "Seed: %d"
+msgstr "Seed: %d"
+
+msgid "Seed: 0"
+msgstr "Seed: 0"
+
+msgid "Seri devam ediyor!"
+msgstr "رکورد ادامه دارد!"
+
+msgid "Seri kurtarıldı! Bugün uçmayı unutma."
+msgstr "رکورد نجات پیدا کرد! یادت نرود امروز پرواز کنی."
+
+msgid "Seri: %d gün"
+msgstr "پشت‌سرهم: %d روز"
+
+msgid "Seri: her gün 1 maç oyna"
+msgstr "پشت‌سرهم: هر روز 1 مسابقه بازی کن"
+
+msgid "Seriyi Kurtar (reklam izle)"
+msgstr "نجات رکورد (تبلیغ ببین)"
+
+msgid "Ses"
+msgstr "صدا"
+
+msgid "Ses duyulmadı ya da çok kısa. Biraz daha yüksek sesle tekrar dene."
+msgstr "صدایی شنیده نشد یا خیلی کوتاه بود. کمی بلندتر دوباره امتحان کن."
+
+msgid "Ses etkinliği eşiği (sarı çizgi): konuşunca çubuk çizgiyi geçmeli."
+msgstr "آستانه صدا (خط زرد): وقتی حرف می‌زنی نوار باید از خط رد شود."
+
+msgid "Ses ve his"
+msgstr "صدا و حس"
+
+msgid "Sesli Sohbet"
+msgstr "گفتگوی صوتی"
+
+msgid "Sesli Sohbet: %s"
+msgstr "گفتگوی صوتی: %s"
+
+msgid "Sesli sohbet ses seviyesi: %%%d"
+msgstr "بلندی گفتگوی صوتی: %%%d"
+
+msgid "Sesli sohbete katılmadın (Ayarlar)."
+msgstr "وارد گفتگوی صوتی نشدی (تنظیمات)."
+
+msgid "Sesli sohbeti dinliyorsun."
+msgstr "داری به گفتگوی صوتی گوش می‌دهی."
+
+msgid "Seviye"
+msgstr "مرحله"
+
+msgid "Seviye: %s"
+msgstr "مرحله: %s"
+
+msgid "Seviyeler"
+msgstr "مرحله‌ها"
+
+msgid "Seç"
+msgstr "انتخاب"
+
+msgid "Seçili"
+msgstr "انتخاب‌شده"
+
+msgid "Seçimini sonra Ayarlar > Sesli Sohbet'ten değiştirebilirsin."
+msgstr "بعداً می‌توانی از تنظیمات > گفتگوی صوتی عوضش کنی."
+
+msgid "Sil"
+msgstr "حذف"
+
+msgid "Silindi."
+msgstr "حذف شد."
+
+msgid "Silinemedi."
+msgstr "حذف نشد."
+
+msgid "Siliniyor..."
+msgstr "در حال حذف..."
+
+msgid "Sistem: %s %s"
+msgstr "سیستم: %s %s"
+
+msgid "Skor: 0"
+msgstr "امتیاز: 0"
+
+msgid "Solak modu"
+msgstr "حالت چپ‌دست"
+
+msgid "Son Oynadıkların"
+msgstr "اخیراً بازی‌شده"
+
+msgid "Son oynadığın"
+msgstr "آخرین بازی‌ات"
+
+msgid "Sonra"
+msgstr "بعداً"
+
+msgid "Sorulsun"
+msgstr "بپرس"
+
+msgid "Sunucu adresi"
+msgstr "آدرس سرور"
+
+msgid "Sunucu modunda kullanılamaz."
+msgstr "در حالت سرور در دسترس نیست."
+
+msgid "Sunucu yanıt vermedi."
+msgstr "سرور جواب نداد."
+
+msgid "Sunucu: %s"
+msgstr "سرور: %s"
+
+msgid "Sunucudan geçersiz veri."
+msgstr "داده نامعتبر از سرور."
+
+msgid "Sunucudan geçersiz yanıt."
+msgstr "پاسخ نامعتبر از سرور."
+
+msgid "Sunucuya bağlanılıyor..."
+msgstr "در حال اتصال به سرور..."
+
+msgid "Sunucuya ulaşılamadı."
+msgstr "به سرور دسترسی نشد."
+
+msgid "Sunucuya ulaşılamadı. İnternetini kontrol et."
+msgstr "به سرور دسترسی نشد. اینترنتت را چک کن."
+
+msgid "Sustur"
+msgstr "بی‌صدا"
+
+msgid "Susturma bu oturum boyunca geçerli: o kişinin sesli sohbeti, özel sesleri ve lafları çalmaz, görünmez."
+msgstr "بی‌صدا کردن در این جلسه معتبر است: گفتگوی صوتی، صداهای سفارشی و تیکه‌های آن شخص پخش و نمایش داده نمی‌شود."
+
+msgid "Susturuldu"
+msgstr "بی‌صدا شد"
+
+msgid "Susturuldu (aç)"
+msgstr "بی‌صدا (باز کن)"
+
+msgid "Sv %d"
+msgstr "م %d"
+
+msgid "Sv 1"
+msgstr "م 1"
+
+msgid "Süre: %02d:%02d  ·  Ödü Kopan: %d"
+msgstr "زمان: %02d:%02d  ·  ترسیده‌ها: %d"
+
+msgid "Sürprizi Aç!"
+msgstr "سورپرایز را باز کن!"
+
+msgid "Sürüm uyuşmazlığı! Oyunu güncelleyin."
+msgstr "نسخه‌ها جور نیست! بازی را به‌روز کنید."
+
+msgid "Sürüm: %s"
+msgstr "نسخه: %s"
+
+msgid "Sıra sende!  "
+msgstr "نوبت توست!  "
+
+msgid "Sıvıştın!"
+msgstr "جیم زدی!"
+
+msgid "Tahtını koru!"
+msgstr "از تختت دفاع کن!"
+
+msgid "Tamam"
+msgstr "باشه"
+
+msgid "Tamam! Bi el daha!"
+msgstr "باشه! یه دست دیگه!"
+
+msgid "Tamam! Maç bitince otomatik katılacaksın."
+msgstr "باشه! بعد از مسابقه خودکار وارد می‌شوی."
+
+msgid "Tamamlama ödülleri"
+msgstr "جایزه‌های تکمیل"
+
+msgid "Tanıtım turunu tekrar oynat"
+msgstr "پخش دوباره تور آموزشی"
+
+msgid "Tek Başına"
+msgstr "تک‌نفره"
+
+msgid "Tek Başına ve zorluk"
+msgstr "تک‌نفره و سختی"
+
+msgid "Tek oyuncuda biraz daha affedici"
+msgstr "در تک‌نفره کمی بخشنده‌تر"
+
+msgid "Tekrar Dene"
+msgstr "دوباره امتحان کن"
+
+msgid "Tekrar Oyna"
+msgstr "دوباره بازی کن"
+
+msgid "Terlik Mıknatısı"
+msgstr "آهنربای دمپایی"
+
+msgid "Terlik de bekliyor, acele etme."
+msgstr "دمپایی هم منتظر است، عجله نکن."
+
+msgid "Terlik seni yakaladı ama mutfak bitmedi. Kaldığın yerden devam et."
+msgstr "دمپایی گیرت انداخت ولی آشپزخانه تمام نشده. از همان‌جا ادامه بده."
+
+msgid "Terlik yiyince telefon da sarsılsın"
+msgstr "وقتی دمپایی می‌خوری گوشی هم بلرزد"
+
+msgid ""
+"Terlik\n"
+"At!"
+msgstr ""
+"دمپایی\n"
+"پرت کن!"
+
+msgid "Terliklerin arasındaki boşluğa denk gel. Ne kadar yakından geçersen o kadar çok puan."
+msgstr "درست بزن به فاصله بین دمپایی‌ها. هرچه نزدیک‌تر رد شوی امتیاز بیشتر."
+
+msgid "Titreşim"
+msgstr "لرزش"
+
+msgid "Topladığın Kırıntılarla yeni böcek ve kostüm al."
+msgstr "با خرده‌نان‌هایی که جمع می‌کنی سوسک و لباس جدید بخر."
+
+msgid "Toplam maç"
+msgstr "کل مسابقه‌ها"
+
+msgctxt "short_name"
+msgid "Usta"
+msgstr "اوستا"
+
+msgid "Usta: 4. seviyeden önce kolay kolay düşmez."
+msgstr "حرفه‌ای: قبل از مرحله 4 به این راحتی نمی‌افتد."
+
+msgid "Uzaktaki kankalarla oynamak için mutfağı hazırlıyoruz."
+msgstr "داریم آشپزخانه را برای بازی با رفقای دور آماده می‌کنیم."
+
+msgid "Uzaktaki kankayla kodla buluş ya da rastgele sataş."
+msgstr "با رفیق دور با کد قرار بگذار یا شانسی با یکی کل‌کل کن."
+
+msgid "UÇ!"
+msgstr "پرواز کن!"
+
+msgid "Uç!"
+msgstr "پرواز کن!"
+
+msgid "Uçacağın böceği buradan seç. Her böceğin yetenekleri farklı."
+msgstr "سوسکی که با آن پرواز می‌کنی را اینجا انتخاب کن. توانایی‌های هر سوسک فرق دارد."
+
+msgid "Uçan Hamam Böceği. Mahallenin bütün terlikleri ve böcekleri bu mutfakta büyüdü."
+msgstr "سوسک پرنده. همه دمپایی‌ها و سوسک‌های محله در این آشپزخانه بزرگ شدند."
+
+msgid "Vazgeç"
+msgstr "بی‌خیال"
+
+msgid "Vazgeçtin, kasa seni bekler."
+msgstr "بی‌خیال شدی، صندوق منتظرت می‌ماند."
+
+msgid "YENİ REKOR%s: %d! Mahalle seni konuşuyor!"
+msgstr "رکورد جدید%s: %d! محله درباره‌ات حرف می‌زند!"
+
+msgid "YEREL AĞ ODALARI"
+msgstr "اتاق‌های شبکه محلی"
+
+msgid "YETENEK"
+msgstr "توانایی"
+
+msgid "Yakalandım!"
+msgstr "گیر افتادم!"
+
+msgid "Yalnızca Özel Oda ve LAN'da. Hızlı Oyun'da hiç çalmaz."
+msgstr "فقط در اتاق خصوصی و LAN. در بازی سریع هرگز پخش نمی‌شود."
+
+msgid "Yalnızca Özel Oda, arkadaş odaları ve LAN'da. Hızlı Oyun'da hiç açılmaz."
+msgstr "فقط در اتاق خصوصی، اتاق دوستان و LAN. در بازی سریع هرگز روشن نمی‌شود."
+
+msgid "Yankı önleme"
+msgstr "حذف اکو"
+
+msgid "Yanıt bekleniyor"
+msgstr "در انتظار پاسخ"
+
+msgid "Yardım"
+msgstr "راهنما"
+
+msgid "Yardımcı mod"
+msgstr "حالت کمکی"
+
+msgid "Yaz"
+msgstr "بنویس"
+
+msgid "Yazı boyutu"
+msgstr "اندازه نوشته"
+
+msgid "Yazı tipi: Baloo 2"
+msgstr "قلم: Baloo 2"
+
+msgid "Yeni kayıt: %.1f sn. Beğendiysen Kaydet'e bas."
+msgstr "ضبط جدید: %.1f ثانیه. خوشت آمد؟ ذخیره را بزن."
+
+msgid "Yeni kod üretince eskisi geçersiz olur. Kod bir kez gösterilir."
+msgstr "با ساخت کد جدید، کد قبلی باطل می‌شود. کد فقط یک بار نشان داده می‌شود."
+
+msgid "Yeni kodun hazır; eski kod artık geçmez."
+msgstr "کد جدیدت آماده است؛ کد قبلی دیگر کار نمی‌کند."
+
+msgid "Yeni komşu: %s!"
+msgstr "همسایه جدید: %s!"
+
+msgid "Yeni kostüm dolapta!"
+msgstr "لباس جدید در کمد!"
+
+msgid "Yeni kostüm dolapta, yakıştı valla!"
+msgstr "لباس جدید در کمد، خیلی بهت میاد!"
+
+msgid "Yerel IP: %s (Port %d)"
+msgstr "IP محلی: %s (پورت %d)"
+
+msgid "Yerel IP: 127.0.0.1"
+msgstr "IP محلی: 127.0.0.1"
+
+msgid "Yetenek açıklaması"
+msgstr "توضیح توانایی"
+
+msgid "Yetenek butonu"
+msgstr "دکمه توانایی"
+
+msgid "Yetenekler"
+msgstr "توانایی‌ها"
+
+msgid "Yeteneklerine Bak"
+msgstr "دیدن توانایی‌ها"
+
+msgid "Yeteneğin hazır!"
+msgstr "توانایی‌ات آماده است!"
+
+msgid "Yolda çıkan kutuları topla, alttaki yuvarlak tepsiden dokunarak kullan. Dondurma, Turbo, Yedek Bacak, Mıknatıs seni kurtarır. Her böceğin kendine özel bir ödülü var. Gizemli kutuları topla!"
+msgstr "جعبه‌های سر راه را جمع کن و در سینی گرد پایین لمسشان کن تا استفاده شوند. بستنی، توربو، پای یدکی و آهنربا نجاتت می‌دهند. هر سوسک جایزه مخصوص خودش را دارد. جعبه‌های اسرارآمیز را جمع کن!"
+
+msgid "Yukarı kaydır"
+msgstr "به بالا بکش"
+
+msgid "Yükleniyor..."
+msgstr "در حال بارگذاری..."
+
+msgid "[Oda sahibi] "
+msgstr "[صاحب اتاق] "
+
+msgid "\"%s\" unvanı"
+msgstr "لقب «%s»"
+
+msgid "dokun ya da E"
+msgstr "لمس یا E"
+
+msgid "dokun ya da Q"
+msgstr "لمس یا Q"
+
+msgid "kendiliğinden"
+msgstr "خودبه‌خود"
+
+msgid "ÇEVRİMİÇİ OYUN"
+msgstr "بازی آنلاین"
+
+msgid "Çevrimdışı"
+msgstr "آفلاین"
+
+msgid "Çevrimiçi"
+msgstr "آنلاین"
+
+msgid "Çevrimiçi mod yakında"
+msgstr "حالت آنلاین به‌زودی"
+
+msgid "Çevrimiçi ya da LAN maçında birlikte oynadığın son %d gerçek oyuncu burada görünür (botlar hariç)."
+msgstr "آخرین %d بازیکن واقعی که آنلاین یا در LAN با آن‌ها بازی کردی اینجا دیده می‌شوند (بدون ربات‌ها)."
+
+msgid "Çevrimiçi · Yakında"
+msgstr "آنلاین · به‌زودی"
+
+msgid "Çizer böcek çiziyor…"
+msgstr "سوسک نقاش دارد می‌کشد…"
+
+msgid "Çığlık Ustası"
+msgstr "استاد جیغ"
+
+msgid "Çığlığını dinle"
+msgstr "جیغش را بشنو"
+
+msgid "ÖHÖ ÖHÖ! BÖCEK İLACI!"
+msgstr "اهوم اهوم! سم حشره‌کش!"
+
+msgid "ÖLÜM KARESİ"
+msgstr "کارت باخت"
+
+msgid "Ödeme onay bekliyor. Onaylanınca Kırıntıların gelecek."
+msgstr "پرداخت در انتظار تأیید است. بعد از تأیید خرده‌نان‌هایت می‌رسد."
+
+msgid "Ödü Kopan İnsan"
+msgstr "آدم‌های زهره‌ترک‌شده"
+
+msgid "Ödül alındı: %d Kırıntı. Yarın yeni görev."
+msgstr "جایزه گرفته شد: %d خرده‌نان. فردا مأموریت جدید."
+
+msgid "Ödül: %d Kırıntı"
+msgstr "جایزه: %d خرده‌نان"
+
+msgid "Ölmedim, buradayım!"
+msgstr "نمردم، اینجام!"
+
+msgid "Ölüm Karesi"
+msgstr "کارت باخت"
+
+msgid "Ölünce 3 kareli çizgi roman. Telefon zorlanırsa kapat."
+msgstr "یک کمیک 3 قابی وقتی می‌بازی. اگر گوشی کم آورد خاموشش کن."
+
+msgid "Önce bir IP yaz bakalım."
+msgstr "اول یک IP بنویس."
+
+msgid "Önceki sen"
+msgstr "خودِ قبلی‌ات"
+
+msgid "Özel Oda Kur"
+msgstr "ساخت اتاق خصوصی"
+
+msgid "Özel Oda, arkadaş odası ve LAN'da: ilk girişte Katıl, Sadece Dinle ya da Hayır seç. Sol üstteki mikrofona dokun, kendini sustur. Oyuncunun Ses düğmesi: sustur ve ses ayarı. Böcek sesi: Ayarlar'dan aç ya da oda sahibi herkese açar. Hızlı Oyun'da kapalı."
+msgstr "در اتاق خصوصی، اتاق دوستان و LAN: در ورود اول، ورود، فقط گوش بده یا نه را انتخاب کن. میکروفون بالا چپ را لمس کن تا خودت را بی‌صدا کنی. دکمه صدای بازیکن: بی‌صدا و تنظیم صدا. صدای سوسک: از تنظیمات روشنش کن یا صاحب اتاق برای همه روشن می‌کند. در بازی سریع خاموش است."
+
+msgid "Özel kostüm"
+msgstr "لباس ویژه"
+
+msgid "Özel oda: kim girebilir?"
+msgstr "اتاق خصوصی: کی می‌تواند وارد شود؟"
+
+msgid "Özel sesler: %s"
+msgstr "صداهای سفارشی: %s"
+
+msgid "Özür dilerim pıttığım"
+msgstr "ببخشید کوچولوی من"
+
+msgid "İLAÇLAMA"
+msgstr "سم‌پاشی"
+
+msgid "İMZA ÖDÜLÜ"
+msgstr "جایزه امضادار"
+
+msgid "İleri"
+msgstr "بعدی"
+
+msgid "İlk kez elendin! İstersen tekrar dene ya da arkadaşlarını izle."
+msgstr "اولین بار حذف شدی! دوباره امتحان کن یا دوستانت را تماشا کن."
+
+msgid "İmza ödülün çıktı! Her böceğin kendine özel bir ödülü var."
+msgstr "جایزه امضادارت درآمد! هر سوسک جایزه مخصوص خودش را دارد."
+
+msgid "İnternet gelince istek gönderilecek."
+msgstr "وقتی اینترنت بیاید درخواست فرستاده می‌شود."
+
+msgid "İnternet yoksa mahallenin botlarıyla yarış."
+msgstr "اینترنت نداری؟ با ربات‌های محله مسابقه بده."
+
+msgid "İntikam Meleği"
+msgstr "شوالیه انتقام"
+
+msgid "İstek Gönder"
+msgstr "ارسال درخواست"
+
+msgid "İstek gitti"
+msgstr "درخواست رفت"
+
+msgid "İstek gönderildi."
+msgstr "درخواست فرستاده شد."
+
+msgid "İstek gönderildi. Kabul edince listende görünür."
+msgstr "درخواست فرستاده شد. وقتی قبول کند در فهرستت دیده می‌شود."
+
+msgid "İstekler"
+msgstr "درخواست‌ها"
+
+msgid "İstekler (%d)"
+msgstr "درخواست‌ها (%d)"
+
+msgid "İzin verildi. Şimdi butonu basılı tutup konuş."
+msgstr "اجازه داده شد. حالا دکمه را نگه دار و حرف بزن."
+
+msgid "ŞURALARI AYDINLAT HELE!"
+msgstr "یه کم این‌جاها رو روشن کن!"
+
+msgid "Şeker komasına girdin!"
+msgstr "رفتی تو کمای قندی!"
+
+msgid "Şifre, e-posta ya da telefon istemiyoruz. Kimliğin sunucuda rastgele bir kod olarak durur."
+msgstr "رمز، ایمیل یا شماره تلفن نمی‌خواهیم. شناسه‌ات فقط یک کد تصادفی روی سرور است."
+
+msgid "Şuraları Aydınlat Hele!"
+msgstr "یه کم این‌جاها رو روشن کن!"
+
+msgid "Şuraları aydınlat hele!"
+msgstr "یه کم این‌جاها رو روشن کن!"
