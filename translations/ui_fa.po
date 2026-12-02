@@ -317,7 +317,7 @@ msgid "Arkadaşlarla"
 msgstr "با دوستان"
 
 msgid "Arkadaşlarla (Aynı Wi-Fi)"
-msgstr "با دوستان (همان Wi-Fi)"
+msgstr "با دوستان (همان وای‌فای)"
 
 msgid "Arkadaşları böcek sesiyle duy"
 msgstr "صدای دوستانت را با صدای سوسک بشنو"
@@ -371,19 +371,19 @@ msgid "Aynı Parkur"
 msgstr "همان مسیر"
 
 msgid "Aynı Wi-Fi'de Oyna"
-msgstr "بازی در همان Wi-Fi"
+msgstr "بازی در همان وای‌فای"
 
 msgid "Aynı Wi-Fi'de oda kur ya da katıl. Son kalan kazanır. Sataşma güçlendirmeleri, laf atma, Hayalet Terlik ve maç sonu sıralama!"
-msgstr "در همان Wi-Fi اتاق بساز یا وارد شو. آخرین سوسکی که پرواز می‌کند برنده است. قدرت‌های مزاحمت، تیکه‌پرانی، دمپایی شبح و رده‌بندی آخر مسابقه!"
+msgstr "در همان وای‌فای اتاق بساز یا وارد شو. آخرین سوسکی که پرواز می‌کند برنده است. قدرت‌های مزاحمت، تیکه‌پرانی، دمپایی شبح و رده‌بندی آخر مسابقه!"
 
 msgid "Aynı Wi-Fi'deki odalar aranıyor..."
-msgstr "در حال جستجوی اتاق‌ها در همان Wi-Fi..."
+msgstr "در حال جستجوی اتاق‌ها در همان وای‌فای..."
 
 msgid "Aynı Wi-Fi'deki odalarda arkadaşlarının kaydettiği sesler çalar."
-msgstr "در اتاق‌های همان Wi-Fi صداهایی که دوستانت ضبط کرده‌اند پخش می‌شود."
+msgstr "در اتاق‌های همان وای‌فای صداهایی که دوستانت ضبط کرده‌اند پخش می‌شود."
 
 msgid "Aynı Wi-Fi'ye bağlan, 'Arkadaşlarla' ekranında odamı göreceksin."
-msgstr "به همان Wi-Fi وصل شو، اتاقم را در صفحه 'با دوستان' می‌بینی."
+msgstr "به همان وای‌فای وصل شو، اتاقم را در صفحه 'با دوستان' می‌بینی."
 
 msgid "Aynı modemdeyseniz biri oda kursun."
 msgstr "روی همان مودم هستید؟ یکی‌تان اتاق بسازد."

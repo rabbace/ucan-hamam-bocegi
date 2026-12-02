@@ -48,7 +48,7 @@ msgid "Çevrimiçi mod yakında!"
 msgstr "حالت آنلاین به‌زودی!"
 
 msgid "Uzaktaki kankalarla oynamak için mutfağı hazırlıyoruz. Şimdilik botlarla ya da aynı Wi-Fi'deki arkadaşlarınla oynayabilirsin."
-msgstr "داریم آشپزخانه را برای بازی با رفقای دور آماده می‌کنیم. فعلاً می‌توانی با ربات‌ها یا دوستانت در همان Wi-Fi بازی کنی."
+msgstr "داریم آشپزخانه را برای بازی با رفقای دور آماده می‌کنیم. فعلاً می‌توانی با ربات‌ها یا دوستانت در همان وای‌فای بازی کنی."
 
 msgid "Küçük Kırıntı Kesesi"
 msgstr "کیسه کوچک خرده‌نان"
