@@ -1,0 +1,2157 @@
+# Uçan Hamam Böceği: arayüz çevirisi (Türkçe kaynak -> Türkmen dili). msgid = koddaki Türkçe metin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Ucan Hamam Bocegi\n"
+"Language: tk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "  - farklı sürüm"
+msgstr "  - başga wersiýa"
+
+msgid "  - maçta"
+msgstr "  - oýunda"
+
+msgid "  Tamam!"
+msgstr "  Taýýar!"
+
+msgid "  ·  %d sn"
+msgstr "  ·  %d sek"
+
+msgid "  ·  %s karta %d kaldı"
+msgstr "  ·  %s kartyna %d galdy"
+
+msgid "  ·  Herkes gelmedi"
+msgstr "  ·  Hemmeler gelmedi"
+
+msgid "  ·  Yeni maç başlıyor!"
+msgstr "  ·  Täze oýun başlaýar!"
+
+msgid " (Teşekkürler %s!)"
+msgstr " (Sag bol, %s!)"
+
+msgid " (kaçtı)"
+msgstr " (gaçdy)"
+
+msgid " · BOT"
+msgstr " · BOT"
+
+msgid " · Kurtarma Kodu, Kimliğimi Geri Yükle"
+msgstr " · Dikeltme kody, ID-ni yzyna al"
+
+msgid " · Maç bitince katılabilirsin"
+msgstr " · Oýun gutaransoň goşulyp bilersiň"
+
+msgid " · Özel sesler kapalı"
+msgstr " · Ýörite sesler öçük"
+
+msgid "%d / %d komşu  ·  1 Bronz · 10 Gümüş · 50 Altın"
+msgstr "%d / %d goňşy  ·  1 Bürünç · 10 Kümüş · 50 Altyn"
+
+msgid "%d Kırıntı"
+msgstr "%d Owuntyk"
+
+msgid "%d kez korkuttun%s"
+msgstr "%d gezek gorkuzdyň%s"
+
+msgid "%d kişiyi korkuttu"
+msgstr "%d adamy gorkuzdy"
+
+msgid "%d kişiyi sandalyeye çıkardım"
+msgstr "%d adamy oturgyjyň üstüne çykardym"
+
+msgid "%d sn"
+msgstr "%d sek"
+
+msgid "%d sn bekleme · %.1f sn sürer"
+msgstr "%d sek garaşmak · %.1f sek dowam edýär"
+
+msgid "%d. oldum · %d kişiyi korkuttum"
+msgstr "%d-nji boldum · %d adamy gorkuzdym"
+
+msgid "%s  (+%d Puan)"
+msgstr "%s  (+%d utuk)"
+
+msgid "%s (%s) arkadaş olmak istiyor"
+msgstr "%s (%s) dost bolmak isleýär"
+
+msgid "%s (%s) engellensin mi?"
+msgstr "%s (%s) bloklansynmy?"
+
+msgid "%s (%s) neden bildiriliyor? Kimlik, ad ve sebep iletilir."
+msgstr "%s (%s) näme üçin şikaýat edilýär? ID, at we sebäp iberilýär."
+
+msgid "%s 1 maçlığına senin!"
+msgstr "%s 1 oýunlyk seniňki!"
+
+msgid "%s KAZANDI!"
+msgstr "%s ÝEŇDI!"
+
+msgid "%s Kırıntı"
+msgstr "%s Owuntyk"
+
+msgid "%s Kırıntı eksik. Bir kese al, hemen aç."
+msgstr "%s Owuntyk ýetenok. Bir halta al, şu wagt aç."
+
+msgid "%s SANA %s ATTI!"
+msgstr "%s SAŇA %s ZYŇDY!"
+
+msgid "%s adresine bağlanılıyor..."
+msgstr "%s salgysyna birikdirilýär..."
+
+msgid "%s artık arkadaşın!"
+msgstr "%s indi dostuň!"
+
+msgid "%s artık seninle uçuyor."
+msgstr "%s indi seniň bilen uçýar."
+
+msgid "%s açıldı, hayırlı uçuşlar!"
+msgstr "%s açyldy, ak ýol!"
+
+msgid "%s belediyeyi atlattı!"
+msgstr "%s derman sepijilerden sypdy!"
+
+msgid "%s kart"
+msgstr "%s kart"
+
+msgid "%s kart: %s!"
+msgstr "%s kart: %s!"
+
+msgid "%s kazandı! Zafer turu izleniyor..."
+msgstr "%s ýeňdi! Ýeňiş aýlawyna tomaşa edilýär..."
+
+msgid "%s kimlikli böceğe arkadaşlık isteği gönderilsin mi?"
+msgstr "%s ID-li tarakana dostluk haýyşy iberilsinmi?"
+
+msgid "%s muhtarı devirdi!"
+msgstr "%s ýaşulyny agdardy!"
+
+msgid "%s neden bildiriliyor? Oyuncu adı, oda kodu ve sebep iletilir; ses kaydı gönderilmez."
+msgstr "%s näme üçin şikaýat edilýär? Oýunçynyň ady, otag kody we sebäp iberilýär; ses ýazgysy iberilmeýär."
+
+msgid "%s seni mutfağa çağırıyor! (Oda: %s, %d/%d)"
+msgstr "%s seni aşhana çagyrýar! (Otag: %s, %d/%d)"
+
+msgid "%s zaten seninle, keyfine bak."
+msgstr "%s eýýäm seniň bilen, keýpiňi çek."
+
+msgid "%s · Davet 10 dk geçerli"
+msgstr "%s · Çakylyk 10 min hereketde"
+
+msgid "%s çevrimdışı. Davetin 10 dk saklanacak."
+msgstr "%s oflaýn. Çakylygyň 10 min saklanar."
+
+msgid "%s%s · Puan: %d · Birincilik: %d"
+msgstr "%s%s · Utuk: %d · Ýeňişler: %d"
+
+msgid "%s'i tahtından indirin!"
+msgstr "%s tagtyndan düşüriň!"
+
+msgid "%s'ten sevgilerle"
+msgstr "%s-dan söýgi bilen"
+
+msgid "%s: Ayna kalkanı!"
+msgstr "%s: Aýna galkany!"
+
+msgid "%s: Yeteneklerin"
+msgstr "%s: Ukyplaryň"
+
+msgid "+%d Kırıntı"
+msgstr "+%d Owuntyk"
+
+msgid "+%d Kırıntı eklendi!"
+msgstr "+%d Owuntyk goşuldy!"
+
+msgid "+%d kostüm parçası"
+msgstr "+%d kostýum bölegi"
+
+msgid "+0 Kırıntı"
+msgstr "+0 Owuntyk"
+
+msgid ". Satın alınamaz, yalnızca görevle açılır."
+msgstr ". Satyn alyp bolmaýar, diňe tabşyryk bilen açylýar."
+
+msgid "1 Maç Dene"
+msgstr "1 oýun synap gör"
+
+msgid "1 maçlık deneme hakkın var. "
+msgstr "1 oýunlyk synag hukugyň bar. "
+
+msgid "100 gün! Terlikler artık senden korkuyor."
+msgstr "100 gün! Şypbyklar indi senden gorkýar."
+
+msgid "3 görevi bitir, kutu açılsın"
+msgstr "3 tabşyrygy tamamla, guty açylsyn"
+
+msgid "AAAA!"
+msgstr "AAAA!"
+
+msgid "AAAAAA!!!"
+msgstr "AAAAAA!!!"
+
+msgid "AKTİF"
+msgstr "IŞJEŇ"
+
+msgid "ANAHTAR SESİ! KÜÇÜL!"
+msgstr "AÇAR SESI! KIÇEL!"
+
+msgid "ARANIYOR"
+msgstr "GÖZLEGDE"
+
+msgid "ARKADAŞ DAVET ET"
+msgstr "DOST ÇAGYR"
+
+msgid "ARKADAŞ EKLE"
+msgstr "DOST GOŞ"
+
+msgid "ARKADAŞ OLALIM MI?"
+msgstr "DOST BOLALYMY?"
+
+msgid "ARKADAŞLAR"
+msgstr "DOSTLAR"
+
+msgid "AYARLAR"
+msgstr "SAZLAMALAR"
+
+msgid "AYNI WI-FI'DE"
+msgstr "ŞOL BIR WI-FI"
+
+msgid "Acemi: çoğu ilk iki seviyede pes eder."
+msgstr "Täze başlaýan: köpüsi ilkinji iki derejede ýeňilýär."
+
+msgid "Adres boş kalmasın, bir şey yaz."
+msgstr "Salgy boş galmasyn, bir zat ýaz."
+
+msgid "Al!"
+msgstr "Al!"
+
+msgid "Albüm"
+msgstr "Albom"
+
+msgid "Albüm Altın: \"%s\" unvanı senin!"
+msgstr "Albom Altyn: \"%s\" ady seniňki!"
+
+msgid "Albüm Gümüş: dolap dolu, +%d Kırıntı!"
+msgstr "Albom Kümüş: şkaf doly, +%d Owuntyk!"
+
+msgid "Albüm Gümüş: özel kostüm dolapta!"
+msgstr "Albom Kümüş: ýörite kostýum şkafda!"
+
+msgid "Albüm tamam (Bronz): +%d Kırıntı!"
+msgstr "Albom doldy (Bürünç): +%d Owuntyk!"
+
+msgid "Alttaki tepsiden dokunup kullan. Dondurma, Turbo, Mıknatıs seni kurtarır."
+msgstr "Aşakdaky gapdan basyp ulan. Doňdurma, Turbo, Magnit seni halas eder."
+
+msgid "Alımlar okunamadı, birazdan tekrar dene."
+msgstr "Satyn alyşlar okalmady, birazdan täzeden synanyş."
+
+msgid "Alımları Geri Yükle"
+msgstr "Satyn alyşlary dikelt"
+
+msgid "Alımların geri yüklendi."
+msgstr "Satyn alyşlaryň dikeldildi."
+
+msgid "Alındı"
+msgstr "Alyndy"
+
+msgid "Alıştık, yurtta her gün ilaçlıyorlar."
+msgstr "Öwrenişdik, umumy ýaşaýyş jaýynda her gün derman sepýärler."
+
+msgid "Ana Menü"
+msgstr "Esasy menýu"
+
+msgid "Ana Sayfa"
+msgstr "Baş sahypa"
+
+msgid "Ani Olaylar"
+msgstr "Garaşylmadyk wakalar"
+
+msgid "Arasından geç!"
+msgstr "Arasyndan geç!"
+
+msgid "Argo Modu"
+msgstr "Žargon režimi"
+
+msgid "Argo modu"
+msgstr "Žargon režimi"
+
+msgid "Argo modu: "
+msgstr "Žargon režimi: "
+
+msgid "Arkadaş"
+msgstr "Dost"
+
+msgid "Arkadaş Davet Et"
+msgstr "Dost çagyr"
+
+msgid "Arkadaş Ekle"
+msgstr "Dost goş"
+
+msgid "Arkadaş olmak istiyor"
+msgstr "Dost bolmak isleýär"
+
+msgid "Arkadaşlar"
+msgstr "Dostlar"
+
+msgid "Arkadaşlar (%d)"
+msgstr "Dostlar (%d)"
+
+msgid "Arkadaşlarla"
+msgstr "Dostlar bilen"
+
+msgid "Arkadaşlarla (Aynı Wi-Fi)"
+msgstr "Dostlar bilen (şol bir Wi-Fi)"
+
+msgid "Arkadaşları böcek sesiyle duy"
+msgstr "Dostlaryňy tarakan sesinde eşit"
+
+msgid "Arkadaşların"
+msgstr "Dostlaryň"
+
+msgid "Arkadaşların özel seslerini çal"
+msgstr "Dostlaryň ýörite seslerini goý"
+
+msgid "Arkadaşlıktan Çıkar"
+msgstr "Dostlukdan aýyr"
+
+msgid "Arkadaşlığınız ve istekler silinir. Seni listesinde göremez, istek ve davet gönderemez, aynı odaya giremez; Hızlı Oyun'da aynı odaya düşmezsiniz. Hesabım → Engellenenler'den kaldırabilirsin."
+msgstr "Dostlugyňyz we haýyşlar pozulýar. Ol seni sanawynda görüp bilmez, haýyş we çakylyk iberip bilmez, otagyňa girip bilmez; Çalt oýunda bir otaga düşmersiňiz. Muny Hasabym → Bloklananlar bölüminden yzyna alyp bilersiň."
+
+msgid "Arkadaşsınız"
+msgstr "Dostsuňyz"
+
+msgid "Arkadaşın çevrimdışı. Bağlantıyı WhatsApp'tan gönder?"
+msgstr "Dostuň oflaýn. Baglanyşygy WhatsApp arkaly ibereýinmi?"
+
+msgid "Arkadaşın şu an maçta. Maç bitince seni lobiye alalım mı? (Rövanş başlamadan önce)"
+msgstr "Dostuň häzir oýunda. Oýun gutaranda seni lobbä alalymy? (Rewanş başlamazdan öň)"
+
+msgid "Arkadaşının Böcek Kimliğini yaz (# ve tire şart değil, küçük harf de olur). Paylaşım bağlantısını da yapıştırabilirsin."
+msgstr "Dostuňyň Tarakan ID-sini ýaz (# we çyzyjyk hökman däl, kiçi harp hem bolýar). Paýlaşma baglanyşygyny hem goýup bilersiň."
+
+msgid "Artık arkadaşsınız!"
+msgstr "Indi dostsuňyz!"
+
+msgid "Atla"
+msgstr "Geç"
+
+msgid "Ayarlar"
+msgstr "Sazlamalar"
+
+msgid "Ayarlar (ses, solak modu, kontroller), Albüm ve Nasıl Oynanır burada. Bu turu Ayarlar'dan yeniden izleyebilirsin."
+msgstr "Sazlamalar (ses, çepbekeý tertibi, dolandyryş), Albom we Nähili oýnamaly şu ýerde. Bu syýahaty Sazlamalardan gaýtadan görüp bilersiň."
+
+msgid "Ayarlar ve Rehber"
+msgstr "Sazlamalar we gollanma"
+
+msgid "Ayarlar ve daha fazlası"
+msgstr "Sazlamalar we başgalar"
+
+msgid "Ayna kalkanı!"
+msgstr "Aýna galkany!"
+
+msgid "Aynı Parkur"
+msgstr "Şol bir ýol"
+
+msgid "Aynı Wi-Fi'de Oyna"
+msgstr "Şol bir Wi-Fi-da oýna"
+
+msgid "Aynı Wi-Fi'de oda kur ya da katıl. Son kalan kazanır. Sataşma güçlendirmeleri, laf atma, Hayalet Terlik ve maç sonu sıralama!"
+msgstr "Şol bir Wi-Fi-da otag aç ýa-da goşul. Iň soňky galan ýeňýär. Degişme güýçlendirijileri, söz atmak, Arwah Şypbyk we oýun soňundaky reýting!"
+
+msgid "Aynı Wi-Fi'deki odalar aranıyor..."
+msgstr "Şol bir Wi-Fi-daky otaglar gözlenýär..."
+
+msgid "Aynı Wi-Fi'deki odalarda arkadaşlarının kaydettiği sesler çalar."
+msgstr "Şol bir Wi-Fi-daky otaglarda dostlaryňyň ýazdyran sesleri ýaňlanýar."
+
+msgid "Aynı Wi-Fi'ye bağlan, 'Arkadaşlarla' ekranında odamı göreceksin."
+msgstr "Şol bir Wi-Fi-a birik, 'Dostlar bilen' ekranynda otagymy görersiň."
+
+msgid "Aynı modemdeyseniz biri oda kursun."
+msgstr "Bir modemde bolsaňyz, biriňiz otag açsyn."
+
+msgid "Ayy terlik!"
+msgstr "Waý, şypbyk!"
+
+msgid "Ayyy bu ne böcek!"
+msgstr "Waý-waý, bu nähili tarakan!"
+
+msgid "Az kalmıştı…"
+msgstr "Az galypdy…"
+
+msgid "Aç"
+msgstr "Aç"
+
+msgid "Açık"
+msgstr "Açyk"
+
+msgid "Açılış animasyonunu göster"
+msgstr "Açylyş animasiýasyny görkez"
+
+msgid "Aşağı kaydır"
+msgstr "Aşak süýşür"
+
+msgid "Aşılıyım, etkilemez!"
+msgstr "Sanjym etdirdim, täsir etmez!"
+
+msgid "BELEDİYEYİ ATLATTIN!"
+msgstr "DERMAN SEPIJILERDEN SYPDYŇ!"
+
+msgid "BENİM LAFIM"
+msgstr "MENIŇ SÖZÜM"
+
+msgid "BERABERE!"
+msgstr "DEŇME-DEŇ!"
+
+msgid "BOT · %s · %s · Puan: %d"
+msgstr "BOT · %s · %s · Utuk: %d"
+
+msgid "BOTLARLA OYNA"
+msgstr "BOTLAR BILEN OÝNA"
+
+msgid "Bas-Konuş"
+msgstr "Bas-gürle"
+
+msgid "Basılı tut, konuş"
+msgstr "Basyp sakla, gürle"
+
+msgid "Basılı tut: %s"
+msgstr "Basyp sakla: %s"
+
+msgid "Bağlan"
+msgstr "Birik"
+
+msgid "Bağlantı başlatılamadı."
+msgstr "Birikmäni başlap bolmady."
+
+msgid "Bağlantı koptu, satın alma olmadı. Tekrar dene."
+msgstr "Aragatnaşyk kesildi, satyn alyş bolmady. Täzeden synanyş."
+
+msgid "Bağlantı koptu."
+msgstr "Aragatnaşyk kesildi."
+
+msgid "Bağlantı reddedildi."
+msgstr "Birikme ret edildi."
+
+msgid "Bağlantı yok, tekrar denenecek. %s"
+msgstr "Aragatnaşyk ýok, täzeden synanyşylar. %s"
+
+msgid "Bağlantı zaman aşımına uğradı (6 sn)."
+msgstr "Birikmäniň wagty geçdi (6 sek)."
+
+msgid "Bağlantıyı Gönder"
+msgstr "Baglanyşygy iber"
+
+msgid "Bağlanılamadı."
+msgstr "Birikip bolmady."
+
+msgid "Bağışık"
+msgstr "Immun"
+
+msgid "Baş Belası"
+msgstr "Baş agyry"
+
+msgid "Başla!"
+msgstr "Başla!"
+
+msgid "Bekle\n%ds"
+msgstr "Garaş\n%ds"
+
+msgid "Bekleyen davetler"
+msgstr "Garaşýan çakylyklar"
+
+msgid "Bekleyen istek yok."
+msgstr "Garaşýan haýyş ýok."
+
+msgid "Benim Lafım"
+msgstr "Meniň sözüm"
+
+msgid "Bi daha!"
+msgstr "Ýene bir!"
+
+msgid "Bildir"
+msgstr "Şikaýat et"
+
+msgid "Bildirimin iletildi. Teşekkürler!"
+msgstr "Şikaýatyň iberildi. Sag bol!"
+
+msgid "Bildirimin kaydedildi; çevrimiçi bir odaya girince iletilecek."
+msgstr "Şikaýatyň saklandy; onlaýn otaga gireniňde iberiler."
+
+msgid "Bir ay! Mahallede adın efsane oldu."
+msgstr "Bir aý! Mähellede adyň rowaýata öwrüldi."
+
+msgid "Bir hafta boyunca mutfağı birbirine kattın!"
+msgstr "Bir hepde boýy aşhanany alyş-çalyş etdiň!"
+
+msgid "Bir insanın ne kadar yakınından geçersen o kadar büyük çığlık atar ve o kadar çok puan alırsın. Art arda yakın geçişler kombo yapar."
+msgstr "Adamyň näçe ýakynyndan geçseň, ol şonça gaty gygyrýar we şonça köp utuk alýarsyň. Yzly-yzyna ýakyn geçişler kombo döredýär."
+
+msgid "Bir kişi daha lazım"
+msgstr "Ýene bir adam gerek"
+
+msgid "Bir komşunun yanından kıl payı geç, kartı açılsın!"
+msgstr "Bir goňşynyň ýanyndan gyl ýaly geç, kartyny aç!"
+
+msgid "Bir pasif, iki aktif yetenek. Ne işe yaradıklarını burada oku, oyunda düğmeyle kullan."
+msgstr "Bir passiw, iki işjeň ukyp. Näme edýändiklerini şu ýerde oka, oýunda düwme bilen ulan."
+
+msgid "Bitir"
+msgstr "Tamamla"
+
+msgid "Bizi değerlendir"
+msgstr "Bize baha beriň"
+
+msgid "Bot Ekle"
+msgstr "Bot goş"
+
+msgid "Bot Çıkar"
+msgstr "Boty aýyr"
+
+msgid "Bot%d"
+msgstr "Bot%d"
+
+msgid "Botlarla Oyna"
+msgstr "Botlar bilen oýna"
+
+msgid "Bu böceği seç"
+msgstr "Şu tarakany saýla"
+
+msgid "Bu cihaza yeni kimlik al"
+msgstr "Bu enjama täze ID al"
+
+msgid "Bu cihazda Google Play ödemesi kullanılamıyor."
+msgstr "Bu enjamda Google Play tölegi işlemeýär."
+
+msgid "Bu cihazda kart çizilemedi."
+msgstr "Bu enjamda karty çekip bolmady."
+
+msgid "Bu kimlik zaten odada."
+msgstr "Bu ID eýýäm otagda."
+
+msgid "Bu kişinin sesi: %%%d"
+msgstr "Bu adamyň sesi: %%%d"
+
+msgid "Bu kişiyi engelledin: sesi hiç çalınmaz."
+msgstr "Bu adamy blokladyň: sesi hiç haçan ýaňlanmaýar."
+
+msgid "Bu kodu bir yere yaz. Telefon değiştirirsen veya oyunu silersen kimliğini ve arkadaşlarını bununla geri alırsın."
+msgstr "Bu kody bir ýere ýazyp goý. Telefonyňy çalşsaň ýa-da oýuny pozsaň, ID-ňi we dostlaryňy şunuň bilen yzyna alarsyň."
+
+msgid "Bu komşunun yanından kıl payı geçince kartı açılır."
+msgstr "Bu goňşynyň ýanyndan gyl ýaly geçseň, karty açylýar."
+
+msgid "Bu oturum boyunca sesi, lafları ve özel sesleri çalmaz."
+msgstr "Bu sessiýa dowamynda sesi, sözleri we ýörite sesleri ýaňlanmaýar."
+
+msgid "Bu oturumda daha fazla bildirim gönderemezsin."
+msgstr "Bu sessiýada başga şikaýat iberip bilmersiň."
+
+msgid "Bu oyuncu bildirilemez."
+msgstr "Bu oýunça şikaýat edip bolmaýar."
+
+msgid "Bu oyuncuyu sustur"
+msgstr "Bu oýunçynyň sesini öçür"
+
+msgid "Bu oyuncuyu zaten bildirdin."
+msgstr "Bu oýunça eýýäm şikaýat etdiň."
+
+msgid "Bu paket şu an kasada yok, birazdan tekrar dene."
+msgstr "Bu paket häzir kassada ýok, birazdan täzeden synanyş."
+
+msgid "Bu paket şu an satışta değil."
+msgstr "Bu paket häzir satuwda däl."
+
+msgid "Bu senin kendi kimliğin."
+msgstr "Bu seniň öz ID-ň."
+
+msgid "Bu yuva boş."
+msgstr "Bu öýjük boş."
+
+msgid "Bu zaten sende. Alımlar geri yükleniyor."
+msgstr "Bu sende eýýäm bar. Satyn alyşlar dikeldilýär."
+
+msgid "Bugün %d kişiyi sandalyeye çıkardın!"
+msgstr "Şu gün %d adamy oturgyja çykardyň!"
+
+msgid "Bugün 0 kişiyi sandalyeye çıkardın!"
+msgstr "Şu gün 0 adamy oturgyja çykardyň!"
+
+msgid "Bugün bir maç oyna, takvimdeki ödül açılsın."
+msgstr "Şu gün bir oýun oýna, senenamadaky sylag açylsyn."
+
+msgid "Bugünün görevleri"
+msgstr "Şu günki tabşyryklar"
+
+msgid "Bugünün sürprizi açıldı"
+msgstr "Şu günki garaşylmadyk sowgat açyldy"
+
+msgid "Bugünün ödülünü al: %s"
+msgstr "Şu günki sylagy al: %s"
+
+msgid "Buton boyutu: %%%d"
+msgstr "Düwme ölçegi: %%%d"
+
+msgid "Buton tık ve titreşimi"
+msgstr "Düwme çyrtyldysy we titremesi"
+
+msgid "Butona basınca hafif tık sesi ve kısa titreşim"
+msgstr "Düwmä basanyňda ýeňil çyrtyldy we gysga titreme"
+
+msgid "Butonlar"
+msgstr "Düwmeler"
+
+msgid "Butonlar sol tarafa geçer"
+msgstr "Düwmeler çep tarapa geçýär"
+
+msgid "BÖCEK PAZARI"
+msgstr "TARAKAN BAZARY"
+
+msgid "BÖCEKLERİN"
+msgstr "TARAKANLARYŇ"
+
+msgid "BÖCEK\nİLACI"
+msgstr "TARAKAN\nDERMANY"
+
+msgid "Böcek"
+msgstr "Tarakan"
+
+msgid "Böcek Kimliği"
+msgstr "Tarakan ID"
+
+msgid "Böcek Kimliğin"
+msgstr "Tarakan ID-ň"
+
+msgid "Böcek Kimliğin çevrimiçi ilk girişte verilir"
+msgstr "Tarakan ID-ň ilkinji onlaýn girişde berilýär"
+
+msgid "Böcek Kimliğin: %s"
+msgstr "Tarakan ID-ň: %s"
+
+msgid "Böcek Sesiyle Dinle"
+msgstr "Tarakan sesinde diňle"
+
+msgid "Böcek adın (en fazla %d harf)"
+msgstr "Tarakan adyň (iň köp %d harp)"
+
+msgid "Böcek gibi devam!"
+msgstr "Tarakan ýaly dowam et!"
+
+msgid "Böcekler"
+msgstr "Tarakanlar"
+
+msgid "Böceklerin"
+msgstr "Tarakanlaryň"
+
+msgid "Böceğini seç"
+msgstr "Tarakanyňy saýla"
+
+msgid "BİLDİR"
+msgstr "ŞIKAÝAT ET"
+
+msgid "Cihaz: %s"
+msgstr "Enjam: %s"
+
+msgid "DURAKLATILDI"
+msgstr "ARAKESME"
+
+msgid "Davet Et"
+msgstr "Çagyr"
+
+msgid "Davet edilecek arkadaşın yok. Arkadaşlar ekranından kimlikle arkadaş ekleyebilirsin."
+msgstr "Çagyrjak dostuň ýok. Dostlar ekranynda ID bilen dost goşup bilersiň."
+
+msgid "Davet gitti"
+msgstr "Çakylyk gitdi"
+
+msgid "Davet yazısı panoda, yapıştır gönder."
+msgstr "Çakylyk teksti göçürildi, goý we iber."
+
+msgid "Davetliler"
+msgstr "Çagyrylanlar"
+
+msgctxt "short_name"
+msgid "Dayı"
+msgstr "Daýy"
+
+msgid "Dene"
+msgstr "Synap gör"
+
+msgid "Destek"
+msgstr "Goldaw"
+
+msgid "Devam Et"
+msgstr "Dowam et"
+
+msgid "Devam ediyor"
+msgstr "Dowam edýär"
+
+msgid "Değiştir (reklam)"
+msgstr "Çalyş (mahabat)"
+
+msgid "Dil: %s"
+msgstr "Dil: %s"
+
+msgid "Dinle"
+msgstr "Diňle"
+
+msgid "Diril · %d Kırıntı"
+msgstr "Direl · %d Owuntyk"
+
+msgid "Dokun = uç, yukarı kaydır = Aktif 1, aşağı kaydır = küçül, iki parmak = güçlendirme! Alttaki alanda kaydırmayı dene."
+msgstr "Bas = uç, ýokary süýşür = Işjeň 1, aşak süýşür = kiçel, iki barmak = güýçlendiriji! Aşakdaky meýdanda süýşürip gör."
+
+msgid "Dokununca oyun türünü seçersin. Basılı tutarsan son oynadığın mod hemen başlar."
+msgstr "Bassaň oýun görnüşini saýlaýarsyň. Basyp saklasaň, soňky oýnan tertibiň derrew başlaýar."
+
+msgid "Dolap dolu: +%d Kırıntı"
+msgstr "Şkaf doly: +%d Owuntyk"
+
+msgid "Dolapta"
+msgstr "Şkafda"
+
+msgid "Durdur"
+msgstr "Duruz"
+
+msgid "Dün uçmadın! %d günlük serin tehlikede."
+msgstr "Düýn uçmadyň! %d günlük yzygiderligiň howp astynda."
+
+msgid "Dürtme beni!"
+msgstr "Dürtme meni!"
+
+msgid "Düğmeye dokun ve dene."
+msgstr "Düwmä bas we synap gör."
+
+msgid "Düğmeye dokun ya da yukarı kaydır."
+msgstr "Düwmä bas ýa-da ýokary süýşür."
+
+msgid "DİRİLMEK İSTER MİSİN?"
+msgstr "DIRELMEK ISLEÝÄŇMI?"
+
+msgid "E / Sağ"
+msgstr "H / Sag"
+
+msgid "E-posta uygulaması açılamadı. Adres: "
+msgstr "E-poçta programmasy açylmady. Salgy: "
+
+msgid "ELENDİN – Arkadaşlarını İzliyorsun"
+msgstr "ÇYKDYŇ – Dostlaryňa tomaşa edýärsiň"
+
+msgid "ELENDİN!"
+msgstr "ÇYKDYŇ!"
+
+msgid "EMEĞİ GEÇENLER"
+msgstr "DÖREDIJILER"
+
+msgid "ENGELLE"
+msgstr "BLOKLA"
+
+msgid "ENGELLENENLER"
+msgstr "BLOKLANANLAR"
+
+msgid "Efendim?"
+msgstr "Hawa?"
+
+msgid "Ek Type ve Baloo 2 Projesi yazarları. SIL Open Font License 1.1 ile kullanılıyor."
+msgstr "Ek Type we Baloo 2 taslamasynyň awtorlary. SIL Open Font License 1.1 esasynda ulanylýar."
+
+msgid "Ekle"
+msgstr "Goş"
+
+msgid "Ekrana dokun, böcek kanat çırpsın. Her dokunuş biraz yukarı; dokunmazsan düşersin."
+msgstr "Ekrana bas, tarakan ganat kaksyn. Her basyş azajyk ýokary; basmasaň ýykylarsyň."
+
+msgid "Ekrana dokun, böcek kanat çırpsın. İnsanların arasından geç. Tezgâha ya da tavana çarpma."
+msgstr "Ekrana bas, tarakan ganat kaksyn. Adamlaryň arasyndan geç. Stola ýa-da potologa degme."
+
+msgid "Elektrik geldi!"
+msgstr "Elektrik geldi!"
+
+msgid "Elle bağlan"
+msgstr "El bilen birik"
+
+msgid "Emeği Geçenler"
+msgstr "Döredijiler"
+
+msgid "En iyi maçın sayılır · Ödül: %d Kırıntı"
+msgstr "Iň gowy oýnuň hasaplanýar · Sylag: %d Owuntyk"
+
+msgid "Engel geçtikçe mahalle ayaklanır: hız artar, aralıklar daralır, yeni sürprizler gelir."
+msgstr "Päsgelçiliklerden geçdigiçe mähelle gozgalýar: tizlik artýar, aralyklar daralýar, täze garaşylmadyk zatlar gelýär."
+
+msgid "Engel kalktı"
+msgstr "Blok aýryldy"
+
+msgid "Engeli Kaldır"
+msgstr "Bloky aýyr"
+
+msgid "Engelle"
+msgstr "Blokla"
+
+msgid "Engellediğin kimse yok."
+msgstr "Hiç kimi bloklamadyň."
+
+msgid "Engellendi."
+msgstr "Bloklandy."
+
+msgid "Engellenemedi."
+msgstr "Bloklap bolmady."
+
+msgid "Engellenenler"
+msgstr "Bloklananlar"
+
+msgid "Eski alımlarına bakıyorum, bir saniye..."
+msgstr "Köne satyn alyşlaryňy barlaýaryn, bir sekunt..."
+
+msgid "Eski kimliğini ve kurtarma kodunu gir. Geri yüklenince eski cihazdaki anahtar geçersiz olur."
+msgstr "Köne ID-ňi we dikeltme koduňy giriz. Dikeldilenden soň köne enjamdaky açar işlemez."
+
+msgid "Evet, puanlayayım"
+msgstr "Hawa, baha bereýin"
+
+msgid "Eğitimi geç"
+msgstr "Okuwy geç"
+
+msgid "Eşya ikonları: Noto Emoji"
+msgstr "Zat nyşanlary: Noto Emoji"
+
+msgid "Galibiyet"
+msgstr "Ýeňiş"
+
+msgid "Gelen her ses konuşanın böceğinin perdesiyle çalar."
+msgstr "Gelen her ses gürleýäniň tarakanynyň äheňinde ýaňlanýar."
+
+msgid "Gelen istekler"
+msgstr "Gelen haýyşlar"
+
+msgid "Gerek yok"
+msgstr "Gerek däl"
+
+msgid "Geri bildirim gönder"
+msgstr "Pikir iber"
+
+msgid "Geri yüklenecek alım bulunamadı."
+msgstr "Dikeldiljek satyn alyş tapylmady."
+
+msgid "Geri yüklenemedi."
+msgstr "Dikeldip bolmady."
+
+msgid "Geç"
+msgstr "Geç"
+
+msgid "Geçerli bir IP adresi girin."
+msgstr "Dogry IP salgysyny giriziň."
+
+msgid "Geçiş reklamları kaldırıldı!"
+msgstr "Aralyk mahabatlary aýryldy!"
+
+msgid "Giriş bileti geçersiz. Odaya yeniden katıl."
+msgstr "Giriş bileti nädogry. Otaga täzeden goşul."
+
+msgid "Gizlilik"
+msgstr "Gizlinlik"
+
+msgid "Google LLC. SIL Open Font License 1.1 ile kullanılıyor."
+msgstr "Google LLC. SIL Open Font License 1.1 esasynda ulanylýar."
+
+msgid "Google Play'de puan ver, mahalle büyüsün"
+msgstr "Google Play-de baha ber, mähelle ulalsyn"
+
+msgid "Google Play'e bağlanılamadı, birazdan tekrar dene."
+msgstr "Google Play-e birigip bolmady, birazdan täzeden synanyş."
+
+msgid "Google Play'e bağlanılamadı. İnterneti kontrol edip tekrar dene."
+msgstr "Google Play-e birigip bolmady. Interneti barlap, täzeden synanyş."
+
+msgid "GÖREVLER"
+msgstr "TABŞYRYKLAR"
+
+msgid "Gönderdiklerin"
+msgstr "Iberenleriň"
+
+msgid "Gönderilemedi."
+msgstr "Iberip bolmady."
+
+msgid "Görev tamamlandı! Menüde ödülünü al."
+msgstr "Tabşyryk tamamlandy! Menýuda sylagyňy al."
+
+msgid "Görev: "
+msgstr "Tabşyryk: "
+
+msgid "Görev: %s  %d/%d"
+msgstr "Tabşyryk: %s  %d/%d"
+
+msgid "Görevler"
+msgstr "Tabşyryklar"
+
+msgid "Günün Mutfağı"
+msgstr "Günüň aşhanasy"
+
+msgid "Günün Mutfağı · bugün herkes aynı parkurda"
+msgstr "Günüň aşhanasy · şu gün hemmä şol bir ýol"
+
+msgid "Günün Sürprizi"
+msgstr "Günüň garaşylmadyk sowgady"
+
+msgid "Günün Sürprizi: %s"
+msgstr "Günüň garaşylmadyk sowgady: %s"
+
+msgid "Güvenli bağlantı kurulamadı."
+msgstr "Howpsuz birikme gurulmady."
+
+msgid "Güvenlik"
+msgstr "Howpsuzlyk"
+
+msgid "Güçlendirme aldın! Alttaki yuvarlak tepsiden dokun."
+msgstr "Güýçlendiriji aldyň! Aşakdaky tegelek gapdan bas."
+
+msgid "Güçlendirme kaptın!"
+msgstr "Güýçlendirijini kakdyň!"
+
+msgid "Güçlendirmeler"
+msgstr "Güýçlendirijiler"
+
+msgid "HESABIM"
+msgstr "HASABYM"
+
+msgid "HESABIMI SİL"
+msgstr "HASABYMY POZ"
+
+msgctxt "short_name"
+msgid "Halaybaşı"
+msgstr "Tansçy"
+
+msgid "Harf testi"
+msgstr "Harp synagy"
+
+msgid "Hata, öneri, dert: e-posta taslağı açılır"
+msgstr "Ýalňyş, teklip, dert: e-poçta garalamasy açylýar"
+
+msgid "Hayatta Kalan: 1 / 1"
+msgstr "Diri galan: 1 / 1"
+
+msgid "Hayatta: %d / %d"
+msgstr "Diri: %d / %d"
+
+msgid "Hayır"
+msgstr "Ýok"
+
+msgid "Hayır, Bitir"
+msgstr "Ýok, tamamla"
+
+msgid "Henüz arkadaşın yok. Kimliğini paylaş ya da \"Arkadaş Ekle\" ile kimlik gir."
+msgstr "Entek dostuň ýok. ID-ňi paýlaş ýa-da \"Dost goş\" arkaly ID giriz."
+
+msgid "Henüz oda yok. Arkadaşın oda kursun, ya da IP'yi elle yaz."
+msgstr "Entek otag ýok. Dostuň otag açsyn ýa-da IP-ni el bilen ýaz."
+
+msgid "Henüz yok"
+msgstr "Entek ýok"
+
+msgid "Hep açık"
+msgstr "Hemişe açyk"
+
+msgid "Hepsi Altın"
+msgstr "Hemmesi Altyn"
+
+msgid "Hepsi Bronz"
+msgstr "Hemmesi Bürünç"
+
+msgid "Hepsi Gümüş"
+msgstr "Hemmesi Kümüş"
+
+msgid "Her böceğin 1 pasif ve 2 aktif yeteneği var; hepsi küçülebilir. Yetenekler butonuyla detayları incele."
+msgstr "Her tarakanyň 1 passiw we 2 işjeň ukyby bar; hemmesi kiçelip bilýär. Ukyplar düwmesi bilen jikme-jikliklere seret."
+
+msgid "Her gün 1 maç oyna, seri büyüsün. En iyi: %d gün"
+msgstr "Her gün 1 oýun oýna, yzygiderlik ulalsyn. Iň gowusy: %d gün"
+
+msgid "Her gün 3 görev ve seri ödülü var. Her gün bir maç at, serin büyüsün."
+msgstr "Her gün 3 tabşyryk we yzygiderlik sylagy bar. Her gün bir oýun oýna, yzygiderligiň ulalsyn."
+
+msgid "Herkes Böcek Sesiyle: %s"
+msgstr "Hemme tarakan sesinde: %s"
+
+msgid "Herkes aynı modemdeyse en hızlısı bu. Biri oda kursun, ötekiler katılsın."
+msgstr "Hemme bir modemde bolsa, iň çaltysy şu. Biri otag açsyn, galanlary goşulsyn."
+
+msgid "Herkes bugün aynı 3 görevi alır. Yeni görevler %d sa %d dk sonra."
+msgstr "Şu gün hemme şol bir 3 tabşyrygy alýar. Täze tabşyryklar %d sag %d min soň."
+
+msgid "Herkes böcek sesiyle! "
+msgstr "Hemme tarakan sesinde! "
+
+msgid "Herkesi aç"
+msgstr "Hemmäniň sesini aç"
+
+msgid "Herkesi sustur"
+msgstr "Hemmäniň sesini öçür"
+
+msgid "Hesabım"
+msgstr "Hasabym"
+
+msgid "Hesabımı Sil"
+msgstr "Hasabymy poz"
+
+msgid "Hesabın silindi."
+msgstr "Hasabyň pozuldy."
+
+msgid "Hesabın silindi. Bu cihazdaki kimlik bilgisi de silindi."
+msgstr "Hasabyň pozuldy. Bu enjamdaky ID maglumaty hem pozuldy."
+
+msgid "Hesabını silersen kimliğin, arkadaşların ve istatistiklerin sunucudan kalıcı olarak silinir. Kırıntı, karakterler ve satın alımlar bu cihazda kalır."
+msgstr "Hasabyňy pozsaň, ID-ň, dostlaryň we statistikaň serwerden düýbünden pozulýar. Owuntyk, gahrymanlar we satyn alyşlar şu enjamda galýar."
+
+msgid "Host'un kararı bekleniyor…"
+msgstr "Hostuň kararyna garaşylýar…"
+
+msgid "Hızlı Oyun"
+msgstr "Çalt oýun"
+
+msgid "IP (ör. 192.168.1.42)"
+msgstr "IP (meselem, 192.168.1.42)"
+
+msgid "IP veya alan adı"
+msgstr "IP ýa-da domen ady"
+
+msgid "Juan Linietsky, Ariel Manzur ve Godot katkıcıları. MIT Lisansı."
+msgstr "Juan Linietsky, Ariel Manzur we Godot goşant goşanlar. MIT ygtyýarnamasy."
+
+msgid "KAZANDI!"
+msgstr "ÝEŇDI!"
+
+msgid "KAZANDIN! Zafer turu: bakalım daha ne kadar gidebilirsin"
+msgstr "ÝEŇDIŇ! Ýeňiş aýlawy: görüp, ýene näçe uçup bilersiň"
+
+msgid "KONTROL AYARLARI"
+msgstr "DOLANDYRYŞ SAZLAMALARY"
+
+msgid "Kabul"
+msgstr "Kabul"
+
+msgid "Kabul Et"
+msgstr "Kabul et"
+
+msgid "Kabul edenlerle başlat"
+msgstr "Kabul edenler bilen başla"
+
+msgid "Kaldır"
+msgstr "Aýyr"
+
+msgid "Kalıcı Olarak Sil"
+msgstr "Düýbünden poz"
+
+msgid "Kanat çırp!"
+msgstr "Ganat kak!"
+
+msgid "Kapalı"
+msgstr "Öçük"
+
+msgid "Kapalıyken açılışta yalnızca logo görünür"
+msgstr "Öçük bolsa, başda diňe logo görünýär"
+
+msgid "Kapat"
+msgstr "Ýap"
+
+msgid "Karakterler"
+msgstr "Gahrymanlar"
+
+msgid "Karanlıkta füzeler çapraz gelir. Kırmızı çizgi füzenin yolu; çizgiden uzak dur."
+msgstr "Garaňkyda raketalar gyşyk gelýär. Gyzyl çyzyk raketanyň ýoly; çyzykdan uzak dur."
+
+msgid "Kasa şimdilik kapalı"
+msgstr "Kassa häzirlikçe ýapyk"
+
+msgid "Kasaya gidiyoruz..."
+msgstr "Kassa barýarys..."
+
+msgid "Katıl"
+msgstr "Goşul"
+
+msgid "Katıl: konuş ve dinle. Mikrofon izni yalnızca Katıl'da istenir."
+msgstr "Goşul: gürle we diňle. Mikrofon rugsady diňe Goşul-da soralýar."
+
+msgid "Katılamadın."
+msgstr "Goşulyp bilmediň."
+
+msgid "Katılım"
+msgstr "Gatnaşyk"
+
+msgid "Kaybettin lan g.t!!!"
+msgstr "Utuldyň, bigäre!!!"
+
+msgid "Kaydedildi! %s yuvası hazır."
+msgstr "Saklandy! %s öýjügi taýýar."
+
+msgid "Kaydedildi. Sunucu: %s"
+msgstr "Saklandy. Serwer: %s"
+
+msgid "Kaydedilemedi (hata %d)."
+msgstr "Saklap bolmady (ýalňyş %d)."
+
+msgid "Kaydediyor %.1f / %.1f"
+msgstr "Ýazylýar %.1f / %.1f"
+
+msgid "Kaydet"
+msgstr "Sakla"
+
+msgid "Kaydırma"
+msgstr "Süýşürme"
+
+msgid "Kaydırma hareketi mi, ekran butonları mı?"
+msgstr "Süýşürme hereketi ýa-da ekran düwmeleri?"
+
+msgid "Kayıtlı: %.1f sn."
+msgstr "Saklandy: %.1f sek."
+
+msgid "Kaç bot?"
+msgstr "Näçe bot?"
+
+msgid "Kendi sesini kaydet"
+msgstr "Öz sesiňi ýazdyr"
+
+msgid "Kendi sesinle 2 saniyelik laf kaydet. Yalnızca arkadaş odalarında (Özel Oda ve LAN) duyulur."
+msgstr "Öz sesiň bilen 2 sekuntlyk söz ýazdyr. Diňe dost otaglarynda (Hususy otag we LAN) eşidilýär."
+
+msgid "Kilitli: Pazar'dan aç"
+msgstr "Gulply: Bazardan aç"
+
+msgid "Kime atalım?"
+msgstr "Kime zyňalyň?"
+
+msgid "Kime dokunursan o uçar. Yeteneklerine aşağıdan bakabilirsin."
+msgstr "Kime bassaň, şol uçýar. Ukyplaryna aşakdan seredip bilersiň."
+
+msgid "Kimlik (#7K3M-QX9P)"
+msgstr "ID (#7K3M-QX9P)"
+
+msgid "Kimlik 8 karakter olmalı (ör. #7K3M-QX9P)."
+msgstr "ID 8 belgiden ybarat bolmaly (meselem, #7K3M-QX9P)."
+
+msgid "Kimlik Al"
+msgstr "ID al"
+
+msgid "Kimlik doğrulanamadı."
+msgstr "ID tassyklanmady."
+
+msgid "Kimlik çevrimiçi ilk girişte"
+msgstr "ID ilkinji onlaýn girişde berilýär"
+
+msgid "Kimliğimi Geri Yükle"
+msgstr "ID-mi yzyna al"
+
+msgid "Kimliğin bağlanınca verilecek."
+msgstr "ID-ň birikeniňde berler."
+
+msgid "Kimliğin geri geldi: %s"
+msgstr "ID-ň yzyna geldi: %s"
+
+msgid "Kimliğin panoda: %s"
+msgstr "ID göçürildi: %s"
+
+msgid "Kimliğin, arkadaşların ve istatistiklerin kalıcı olarak silinir. Bu geri alınamaz."
+msgstr "ID-ň, dostlaryň we statistikaň düýbünden pozulýar. Muny yzyna gaýtaryp bolmaýar."
+
+msgid "Kimliğin: %s"
+msgstr "ID-ň: %s"
+
+msgid "Kişiselleştirilmiş reklam onayını değiştir"
+msgstr "Şahsy mahabat razylygyny üýtget"
+
+msgid "Klasik Böcek"
+msgstr "Klassyk Tarakan"
+
+msgid "Kod alınamadı."
+msgstr "Kody alyp bolmady."
+
+msgid "Kod isteniyor..."
+msgstr "Kod soralýar..."
+
+msgid "Kod panoda. Güvenli bir yere yapıştır."
+msgstr "Kod göçürildi. Howpsuz ýere goýup goý."
+
+msgid "Kodla açık"
+msgstr "Kod bilen açyk"
+
+msgid "Kodla katıl"
+msgstr "Kod bilen goşul"
+
+msgid "Kodu Paylaş"
+msgstr "Kody paýlaş"
+
+msgid "Kolay, Normal ya da Zor seç. Günün Mutfağı'nda bugün herkes aynı parkurda uçar."
+msgstr "Aňsat, Adaty ýa-da Kyn saýla. Günüň aşhanasynda şu gün hemme şol bir ýolda uçýar."
+
+msgid "Kontrol ediliyor..."
+msgstr "Barlanýar..."
+
+msgid "Kontrol şekli"
+msgstr "Dolandyryş usuly"
+
+msgid "Kontroller"
+msgstr "Dolandyryş"
+
+msgid "Konuşma şekli"
+msgstr "Gürleşmek usuly"
+
+msgid "Konuşunca mikrofon açılır."
+msgstr "Gürläniňde mikrofon açylýar."
+
+msgid "Kopyala"
+msgstr "Göçür"
+
+msgid "Kostüm"
+msgstr "Kostýum"
+
+msgid "Kostüm #%d"
+msgstr "Kostýum #%d"
+
+msgid "Kostüm parçası"
+msgstr "Kostýum bölegi"
+
+msgid "Kostüm parçası: %d / %d"
+msgstr "Kostýum bölekleri: %d / %d"
+
+msgid "Kostümler"
+msgstr "Kostýumlar"
+
+msgid "Kulaklıksız oynarken açık kalsın. Kulaklık takıyorsan kapatabilirsin."
+msgstr "Gulaklyksyz oýnaňda açyk galsyn. Gulaklyk dakynsaň, öçürip bilersiň."
+
+msgid "Kum saati döndü, yetenek hazır!"
+msgstr "Gum sagady öwrüldi, ukyp taýýar!"
+
+msgid "Kurtarma Kodu"
+msgstr "Dikeltme kody"
+
+msgid "Kurtarma Kodu, Kimliğimi Geri Yükle"
+msgstr "Dikeltme kody, ID-mi yzyna al"
+
+msgid "Kurtarma kodu (16 harf)"
+msgstr "Dikeltme kody (16 harp)"
+
+msgid "Kurtarma kodu 16 karakter olmalı."
+msgstr "Dikeltme kody 16 belgiden ybarat bolmaly."
+
+msgid "Kutuların %%%d'u gizemli kutu; bu ödül oradan çıkar"
+msgstr "Gutularyň %%%d-i syrly guty; bu sylag şolardan çykýar"
+
+msgid "Kuşanıldı!"
+msgstr "Geýildi!"
+
+msgid "KÜÇÜL"
+msgstr "KIÇEL"
+
+msgid "KÜÇÜLME"
+msgstr "KIÇELMEK"
+
+msgid "Küçül butonu"
+msgstr "Kiçel düwmesi"
+
+msgid "Küçülüp dar aralıktan sıyrıl. Düğmeye dokun ve dene."
+msgstr "Kiçelip dar aralykdan sypyp geç. Düwmä bas we synap gör."
+
+msgid "Küçülüp dar aralıktan sıyrıl. Düğmeye dokun ya da aşağı kaydır."
+msgstr "Kiçelip dar aralykdan sypyp geç. Düwmä bas ýa-da aşak süýşür."
+
+msgid "Kıl payı!"
+msgstr "Gyl ýaly galdy!"
+
+msgid "Kırıntı bakiyen"
+msgstr "Owuntyk balansyň"
+
+msgid "Kırıntı biriktir, mahallenin en havalı böceği ol."
+msgstr "Owuntyk ýygna, mähelläniň iň owadan tarakany bol."
+
+msgid "Kırıntı, açılan karakterler ve satın alımlar bu cihazda kalır (satın alımlar Google hesabına bağlıdır, geri yüklenebilir)."
+msgstr "Owuntyk, açylan gahrymanlar we satyn alyşlar şu enjamda galýar (satyn alyşlar Google hasabyňa baglanyşykly, dikeldip bolýar)."
+
+msgid "Kırıntın yetmedi, biraz daha uç bakalım."
+msgstr "Owuntygyň ýetmedi, ýene azajyk uçup gör."
+
+msgid "Kırıntın yetmedi, biraz daha uç bakalım. (%s eksik)"
+msgstr "Owuntygyň ýetmedi, ýene azajyk uçup gör. (%s ýetenok)"
+
+msgid "Kırıntın yetmiyor (%d / %d)"
+msgstr "Owuntygyň ýetenok (%d / %d)"
+
+msgid "Kısa bir reklam, sonra kanatlar senin..."
+msgstr "Gysga mahabat, soň ganatlar seniňki..."
+
+msgid "Laf At"
+msgstr "Söz at"
+
+msgid "Laf atma, sataşma ve zafer için 2 sn'lik sesin (%d / 3 dolu)"
+msgstr "Söz atmak, degişmek we ýeňiş üçin 2 sekuntlyk sesiň (%d / 3 doly)"
+
+msgid "Lisans metnini gizle"
+msgstr "Ygtyýarnama tekstini gizle"
+
+msgid "Lisans metnini göster"
+msgstr "Ygtyýarnama tekstini görkez"
+
+msgid "Liste geliyor..."
+msgstr "Sanaw ýüklenýär..."
+
+msgid "Lobiden Çık"
+msgstr "Lobbiden çyk"
+
+msgid "Lobiye Dön"
+msgstr "Lobbä dolan"
+
+msgid "MAHALLE ALBÜMÜ"
+msgstr "MÄHELLE ALBOMY"
+
+msgid "MAHALLE SONUÇLARI"
+msgstr "MÄHELLE NETIJELERI"
+
+msgid "MAÇ SÜRÜYOR"
+msgstr "OÝUN DOWAM EDÝÄR"
+
+msgid "MEKAN SEÇ"
+msgstr "ÝER SAÝLA"
+
+msgid "MENÜ"
+msgstr "MENÝU"
+
+msgid "Mahalle Albümü'ne eklendi"
+msgstr "Mähelle albomyna goşuldy"
+
+msgid "Mahalle Muhtarı"
+msgstr "Mähelle ýaşulusy"
+
+msgid "Mahalle ağzı küfürsüz olmaz ama Argo modu başta kapalı: küfürler bip'lenir, yazılar yıldızlanır. Sansürsüz dinlemek istersen aşağıdan ya da Ayarlar'dan aç."
+msgstr "Mähelle dili sögünjsiz bolmaýar, ýöne Žargon režimi başda öçük: sögünjler bip bilen ýapylýar, ýazgylar ýyldyzjyk bilen. Senzurasyz diňlemek isleseň, aşakdan ýa-da Sazlamalardan aç."
+
+msgid "Mahalle'ye bağlanılamadı. İnternetini kontrol et."
+msgstr "Mähellä birigip bolmady. Internetiňi barla."
+
+msgid "Mahalle'ye bağlanılıyor..."
+msgstr "Mähellä birikdirilýär..."
+
+msgid "Mahalle'ye bağlı"
+msgstr "Mähellä birikdi"
+
+msgid "Mahalle'ye bağlı değilsin. İnternetini kontrol et."
+msgstr "Mähellä birikmänsiň. Internetiňi barla."
+
+msgid "Mahalleli: 2. ile 4. seviye arası, tam kıvamında."
+msgstr "Mähelleli: 2-nji bilen 4-nji derejäniň arasy, edil ýerinde."
+
+msgid "Mahallenin Kralı"
+msgstr "Mähelläniň şasy"
+
+msgid "Maç bitince %s'in odasına otomatik katılacaksın."
+msgstr "Oýun gutaransoň %s otagyna awtomatik goşularsyň."
+
+msgid "Maç bitince otomatik katıl"
+msgstr "Oýun gutaransoň awtomatik goşul"
+
+msgid "Maç bitince otomatik katılacaksın."
+msgstr "Oýun gutaransoň awtomatik goşularsyň."
+
+msgid "Maç bitti, odaya katılıyorsun (%s)..."
+msgstr "Oýun gutardy, otaga goşulýarsyň (%s)..."
+
+msgid "Maç devam ediyor, daha sonra katılın."
+msgstr "Oýun dowam edýär, soňrak goşulyň."
+
+msgid "Maçta"
+msgstr "Oýunda"
+
+msgid "Mağaza şu an kapalı, birazdan tekrar dene."
+msgstr "Dükan häzir ýapyk, birazdan täzeden synanyş."
+
+msgid "Mekan"
+msgstr "Ýer"
+
+msgid "Mekan: %s"
+msgstr "Ýer: %s"
+
+msgid "Menü"
+msgstr "Menýu"
+
+msgid "Menü turu ve ilk oyun ipuçları baştan gösterilir"
+msgstr "Menýu syýahaty we ilkinji oýun maslahatlary täzeden görkezilýär"
+
+msgid "Menü ve oyun yazılarını büyütür"
+msgstr "Menýu we oýun ýazgylaryny ulaldýar"
+
+msgid "Menüye Dön"
+msgstr "Menýua dolan"
+
+msgid "Mikrofon başlatılamadı."
+msgstr "Mikrofony işledip bolmady."
+
+msgid "Mikrofon izni isteniyor..."
+msgstr "Mikrofon rugsady soralýar..."
+
+msgid "Mikrofon izni verilmedi. Benim Lafım kapalı kalacak; oyunun geri kalanı etkilenmez. İstersen telefonun Ayarlar > Uygulamalar bölümünden izin verebilirsin."
+msgstr "Mikrofon rugsady berilmedi. Meniň sözüm öçük galar; oýnuň galan bölegine täsir etmeýär. Isleseň, telefonyň Sazlamalar > Programmalar böleginden rugsat berip bilersiň."
+
+msgid "Mikrofon kapalı"
+msgstr "Mikrofon öçük"
+
+msgid "Mikrofon yalnızca butonu basılı tuttuğunda açılır. Kayıt bu cihazda saklanır, Hızlı Oyun'da asla gönderilmez."
+msgstr "Mikrofon diňe düwmäni basyp saklanyňda açylýar. Ýazgy şu enjamda saklanýar, Çalt oýunda hiç haçan iberilmeýär."
+
+msgid "Mikrofon: dokun = sustur / aç"
+msgstr "Mikrofon: bas = öçür / aç"
+
+msgid "Mikrofonun kapalı. Açmak için ikona dokun."
+msgstr "Mikrofonyň öçük. Açmak üçin nyşana bas."
+
+msgid "Muhtarlığını koru!"
+msgstr "Ýaşululygyňy gora!"
+
+msgid "Mutfak mı, pavyon mu, banyo mu? Nerede uçacağını buradan seç."
+msgstr "Aşhana, gijeki klub ýa-da hammam? Nirede uçjagyňy şu ýerden saýla."
+
+msgid "Mutfak senin, terlikler senin. Hemen uç."
+msgstr "Aşhana seniňki, şypbyklar hem seniňki. Derrew uç."
+
+msgid "Mutfakta Toplanıyoruz"
+msgstr "Aşhanada ýygnanýarys"
+
+msgid "Mutfakta yer açtım! Uçan Hamam Böceği odama gel. Oda kodu: %s  %s"
+msgstr "Aşhanada ýer açdym! Uçýan Tarakan otagyma gel. Otag kody: %s  %s"
+
+msgid "Müzik, çığlık, terlik şaklaması"
+msgstr "Saz, gykylyk, şypbyk şarpyldysy"
+
+msgid "NASIL OYNANIR?"
+msgstr "NÄHILI OÝNAMALY?"
+
+msgid "NASIL OYNAYALIM?"
+msgstr "NÄHILI OÝNALYŇ?"
+
+msgid "Nasıl Oynanır"
+msgstr "Nähili oýnamaly"
+
+msgid "Ne bekliyordun?"
+msgstr "Näme garaşýardyň?"
+
+msgid "Ne oldu?"
+msgstr "Näme boldy?"
+
+msgid "O da seni eklemişti: artık arkadaşsınız!"
+msgstr "Ol hem seni goşupdyr: indi dostsuňyz!"
+
+msgid "OYNA"
+msgstr "OÝNA"
+
+msgid "OYNA!"
+msgstr "OÝNA!"
+
+msgid "OYUNCULAR"
+msgstr "OÝUNÇYLAR"
+
+msgid "OYUNU SEVDİN Mİ?"
+msgstr "OÝUN HOŞUŇA GELDIMI?"
+
+msgid "Oda"
+msgstr "Otag"
+
+msgid "Oda Kodu: %s · Oyuncular: %d / %d"
+msgstr "Otag kody: %s · Oýunçylar: %d / %d"
+
+msgid "Oda Kur"
+msgstr "Otag aç"
+
+msgid "Oda aranıyor..."
+msgstr "Otag gözlenýär..."
+
+msgid "Oda açılamadı. Port %d başka bir şeyle meşgul olabilir."
+msgstr "Otagy açyp bolmady. Port %d başga bir zat bilen meşgul bolup biler."
+
+msgid "Oda dolu (en fazla 5 oyuncu)."
+msgstr "Otag doly (iň köp 5 oýunçy)."
+
+msgid "Oda kodu (ör. KTRB)"
+msgstr "Otag kody (meselem, KTRB)"
+
+msgid "Oda kuruluyor..."
+msgstr "Otag açylýar..."
+
+msgid "Oda sahibi ayrıldı."
+msgstr "Otagyň eýesi çykdy."
+
+msgid "Oda sahibi sesli sohbeti kapattı."
+msgstr "Otagyň eýesi sesli söhbetdeşligi öçürdi."
+
+msgid "Oda: %s (%d/%d) · %d dk"
+msgstr "Otag: %s (%d/%d) · %d min"
+
+msgid "Oda: %s · %s"
+msgstr "Otag: %s · %s"
+
+msgid "Odada (%d/%d)"
+msgstr "Otagda (%d/%d)"
+
+msgid "Odada senden başka gerçek oyuncu yok."
+msgstr "Otagda senden başga hakyky oýunçy ýok."
+
+msgid "Odama Davet Et"
+msgstr "Otagyma çagyr"
+
+msgid "Odaya Katıl"
+msgstr "Otaga goşul"
+
+msgid "Odaya bağlanılamadı."
+msgstr "Otaga birigip bolmady."
+
+msgid "Odaya giriliyor (%s)..."
+msgstr "Otaga girilýär (%s)..."
+
+msgid "Odaya katılamadın."
+msgstr "Otaga goşulyp bilmediň."
+
+msgid "Okunabilirlik"
+msgstr "Okalyşy"
+
+msgid "Onay için kendi kimliğini (%s) yaz."
+msgstr "Tassyklamak üçin öz ID-ňi (%s) ýaz."
+
+msgid "Onaylamak için kimliğini yaz: %s"
+msgstr "Tassyklamak üçin ID-ňi ýaz: %s"
+
+msgid "Ortam kararınca füzeler çapraz gelir. Kırmızı çizgi füzenin yolunu gösterir; çizgiden uzak dur."
+msgstr "Garaňky düşende raketalar gyşyk gelýär. Gyzyl çyzyk raketanyň ýoluny görkezýär; çyzykdan uzak dur."
+
+msgid "Otomatik"
+msgstr "Awtomatik"
+
+msgid "Otomatik: konuşunca açılır. Bas-Konuş: butonu basılı tut."
+msgstr "Awtomatik: gürläniňde açylýar. Bas-gürle: düwmäni basyp sakla."
+
+msgid "Oynat"
+msgstr "Oýnat"
+
+msgid "Oyun"
+msgstr "Oýun"
+
+msgid "Oyun motoru: Godot Engine"
+msgstr "Oýun hereketlendirijisi: Godot Engine"
+
+msgid "Oyuncular: %d / %d"
+msgstr "Oýunçylar: %d / %d"
+
+msgid "Oyuncular: 1 / 5"
+msgstr "Oýunçylar: 1 / 5"
+
+msgid "Oyunu Başlat"
+msgstr "Oýuny başla"
+
+msgid "PASİF"
+msgstr "PASSIW"
+
+msgid "PROFİLİN"
+msgstr "PROFILIŇ"
+
+msgid "Paketler"
+msgstr "Paketler"
+
+msgid "Paketler yakında burada olacak. O zamana kadar kırıntılar uçarak toplanıyor."
+msgstr "Paketler ýakyn wagtda şu ýerde bolar. Oňa çenli owuntyklar uçup ýygnalýar."
+
+msgid "Panoya kopyalandı"
+msgstr "Göçürildi"
+
+msgid "Pasif"
+msgstr "Passiw"
+
+msgid "Paylaş"
+msgstr "Paýlaş"
+
+msgid "Pazar"
+msgstr "Bazar"
+
+msgid "Pazar'da daha\nfazla böcek"
+msgstr "Bazarda has\nköp tarakan"
+
+msgid "Pek değil, yazayım"
+msgstr "Beýle däl, ýazaýyn"
+
+msgid "Profil"
+msgstr "Profil"
+
+msgid "Profil alınamadı."
+msgstr "Profili ýükläp bolmady."
+
+msgid "Profil için internet bağlantısı gerekli."
+msgstr "Profil üçin internet gerek."
+
+msgid "Profil yükleniyor..."
+msgstr "Profil ýüklenýär..."
+
+msgid "Puanla"
+msgstr "Baha ber"
+
+msgid "Q / Küçül"
+msgstr "Q / Kiçel"
+
+msgid "Reddet"
+msgstr "Ret et"
+
+msgid "Rehberi Aç"
+msgstr "Gollanmany aç"
+
+msgid "Reklam açılıyor…"
+msgstr "Mahabat açylýar…"
+
+msgid "Reklam gizlilik seçenekleri"
+msgstr "Mahabat gizlinlik sazlamalary"
+
+msgid "Reklam yarıda kaldı, bir daha dener misin?"
+msgstr "Mahabat ýarymda galdy, ýene synanyşarsyňmy?"
+
+msgid "Reklam yüklenemedi, dirilme olmadı."
+msgstr "Mahabat ýüklenmedi, direlmek bolmady."
+
+msgid "Reklam İzle, Diril"
+msgstr "Mahabat gör, direl"
+
+msgid "Rekor kırdın, mahalle seni konuşuyor! Hoşuna gittiyse Play'de bir puan bırakır mısın? Beğenmediysen derdini bize yaz."
+msgstr "Rekord täzelediň, tutuş mähelle seniň hakda gürleýär! Halan bolsaň, Play-de baha goýarsyňmy? Halamadyk bolsaň, derdiňi bize ýaz."
+
+msgid "Rekor%s: %d"
+msgstr "Rekord%s: %d"
+
+msgid "Replik!"
+msgstr "Replika!"
+
+msgid "RÖVANŞ!"
+msgstr "REWANŞ!"
+
+msgid "Rövanş seni beklemeden başladı."
+msgstr "Rewanş saňa garaşman başlandy."
+
+msgid "Rövanş: %d / %d"
+msgstr "Rewanş: %d / %d"
+
+msgid "Rövanş: 0 / %d"
+msgstr "Rewanş: 0 / %d"
+
+msgid "SERİ %d!"
+msgstr "YZYGIDERLIK %d!"
+
+msgid "SES"
+msgstr "SES"
+
+msgid "SESLİ SOHBET"
+msgstr "SESLI SÖHBET"
+
+msgid "SEVİYE %d: %s!"
+msgstr "DEREJE %d: %s!"
+
+msgid "SEÇİLİ!"
+msgstr "SAÝLANDY!"
+
+msgid "Sadece Dinle"
+msgstr "Diňe diňle"
+
+msgid "Satın Al"
+msgstr "Satyn al"
+
+msgid "Satın alma tamamlanamadı (%d). Para çekilmediyse tekrar deneyebilirsin."
+msgstr "Satyn alyş tamamlanmady (%d). Pul alynmadyk bolsa, täzeden synanyşyp bilersiň."
+
+msgid "Satın alımlar kontrol edildi."
+msgstr "Satyn alyşlar barlandy."
+
+msgid "Seed: %d"
+msgstr "Seed: %d"
+
+msgid "Seed: 0"
+msgstr "Seed: 0"
+
+msgid "Seri devam ediyor!"
+msgstr "Yzygiderlik dowam edýär!"
+
+msgid "Seri kurtarıldı! Bugün uçmayı unutma."
+msgstr "Yzygiderlik halas edildi! Şu gün uçmagy ýatdan çykarma."
+
+msgid "Seri: %d gün"
+msgstr "Yzygiderlik: %d gün"
+
+msgid "Seri: her gün 1 maç oyna"
+msgstr "Yzygiderlik: her gün 1 oýun oýna"
+
+msgid "Seriyi Kurtar (reklam izle)"
+msgstr "Yzygiderligi halas et (mahabat gör)"
+
+msgid "Ses"
+msgstr "Ses"
+
+msgid "Ses duyulmadı ya da çok kısa. Biraz daha yüksek sesle tekrar dene."
+msgstr "Ses eşidilmedi ýa-da gaty gysga. Azajyk gatyrak täzeden synanyş."
+
+msgid "Ses etkinliği eşiği (sarı çizgi): konuşunca çubuk çizgiyi geçmeli."
+msgstr "Ses işjeňlik çägi (sary çyzyk): gürläniňde zolak çyzykdan geçmeli."
+
+msgid "Ses ve his"
+msgstr "Ses we duýgy"
+
+msgid "Sesli Sohbet"
+msgstr "Sesli söhbet"
+
+msgid "Sesli Sohbet: %s"
+msgstr "Sesli söhbet: %s"
+
+msgid "Sesli sohbet ses seviyesi: %%%d"
+msgstr "Sesli söhbetiň sesi: %%%d"
+
+msgid "Sesli sohbete katılmadın (Ayarlar)."
+msgstr "Sesli söhbete goşulmadyň (Sazlamalar)."
+
+msgid "Sesli sohbeti dinliyorsun."
+msgstr "Sesli söhbeti diňleýärsiň."
+
+msgid "Seviye"
+msgstr "Dereje"
+
+msgid "Seviye: %s"
+msgstr "Dereje: %s"
+
+msgid "Seviyeler"
+msgstr "Derejeler"
+
+msgid "Seç"
+msgstr "Saýla"
+
+msgid "Seçili"
+msgstr "Saýlanan"
+
+msgid "Seçimini sonra Ayarlar > Sesli Sohbet'ten değiştirebilirsin."
+msgstr "Saýlawyňy soň Sazlamalar > Sesli söhbet böleginden üýtgedip bilersiň."
+
+msgid "Sil"
+msgstr "Poz"
+
+msgid "Silindi."
+msgstr "Pozuldy."
+
+msgid "Silinemedi."
+msgstr "Pozup bolmady."
+
+msgid "Siliniyor..."
+msgstr "Pozulýar..."
+
+msgid "Sistem: %s %s"
+msgstr "Ulgam: %s %s"
+
+msgid "Skor: 0"
+msgstr "Hasap: 0"
+
+msgid "Solak modu"
+msgstr "Çepbekeý tertibi"
+
+msgid "Son Oynadıkların"
+msgstr "Soňky oýnanlaryň"
+
+msgid "Son oynadığın"
+msgstr "Soňky oýnanyň"
+
+msgid "Sonra"
+msgstr "Soňrak"
+
+msgid "Sorulsun"
+msgstr "Soralsyn"
+
+msgid "Sunucu adresi"
+msgstr "Serwer salgysy"
+
+msgid "Sunucu modunda kullanılamaz."
+msgstr "Serwer tertibinde ulanyp bolmaýar."
+
+msgid "Sunucu yanıt vermedi."
+msgstr "Serwer jogap bermedi."
+
+msgid "Sunucu: %s"
+msgstr "Serwer: %s"
+
+msgid "Sunucudan geçersiz veri."
+msgstr "Serwerden nädogry maglumat."
+
+msgid "Sunucudan geçersiz yanıt."
+msgstr "Serwerden nädogry jogap."
+
+msgid "Sunucuya bağlanılıyor..."
+msgstr "Serwere birikdirilýär..."
+
+msgid "Sunucuya ulaşılamadı."
+msgstr "Serwere ýetip bolmady."
+
+msgid "Sunucuya ulaşılamadı. İnternetini kontrol et."
+msgstr "Serwere ýetip bolmady. Internetiňi barla."
+
+msgid "Sustur"
+msgstr "Sesini öçür"
+
+msgid "Susturma bu oturum boyunca geçerli: o kişinin sesli sohbeti, özel sesleri ve lafları çalmaz, görünmez."
+msgstr "Sesi öçürmek şu sessiýa dowamynda hereket edýär: ol adamyň sesli söhbeti, ýörite sesleri we sözleri ýaňlanmaýar, görünmeýär."
+
+msgid "Susturuldu"
+msgstr "Sesi öçürildi"
+
+msgid "Susturuldu (aç)"
+msgstr "Sesi öçürildi (aç)"
+
+msgid "Sv %d"
+msgstr "Der. %d"
+
+msgid "Sv 1"
+msgstr "Der. 1"
+
+msgid "Süre: %02d:%02d  ·  Ödü Kopan: %d"
+msgstr "Wagt: %02d:%02d  ·  Gorkanlar: %d"
+
+msgid "Sürprizi Aç!"
+msgstr "Sowgady aç!"
+
+msgid "Sürüm uyuşmazlığı! Oyunu güncelleyin."
+msgstr "Wersiýalar gabat gelmeýär! Oýuny täzeläň."
+
+msgid "Sürüm: %s"
+msgstr "Wersiýa: %s"
+
+msgid "Sıra sende!  "
+msgstr "Nobat sende!  "
+
+msgid "Sıvıştın!"
+msgstr "Sypdyň!"
+
+msgid "Tahtını koru!"
+msgstr "Tagtyňy gora!"
+
+msgid "Tamam"
+msgstr "Bolýar"
+
+msgid "Tamam! Bi el daha!"
+msgstr "Bolýar! Ýene bir gezek!"
+
+msgid "Tamam! Maç bitince otomatik katılacaksın."
+msgstr "Bolýar! Oýun gutaransoň awtomatik goşularsyň."
+
+msgid "Tamamlama ödülleri"
+msgstr "Tamamlama sylaglary"
+
+msgid "Tanıtım turunu tekrar oynat"
+msgstr "Tanyşdyryş syýahatyny täzeden oýnat"
+
+msgid "Tek Başına"
+msgstr "Ýeke"
+
+msgid "Tek Başına ve zorluk"
+msgstr "Ýeke we kynlyk"
+
+msgid "Tek oyuncuda biraz daha affedici"
+msgstr "Ýeke oýunda azajyk ýumşak"
+
+msgid "Tekrar Dene"
+msgstr "Täzeden synanyş"
+
+msgid "Tekrar Oyna"
+msgstr "Ýene oýna"
+
+msgid "Terlik Mıknatısı"
+msgstr "Şypbyk magniti"
+
+msgid "Terlik de bekliyor, acele etme."
+msgstr "Şypbyk hem garaşýar, howlukma."
+
+msgid "Terlik seni yakaladı ama mutfak bitmedi. Kaldığın yerden devam et."
+msgstr "Şypbyk seni tutdy, ýöne aşhana gutarmady. Galan ýeriňden dowam et."
+
+msgid "Terlik yiyince telefon da sarsılsın"
+msgstr "Şypbyk degende telefon hem silkinsin"
+
+msgid "Terlik\nAt!"
+msgstr "Şypbyk\nzyň!"
+
+msgid "Terliklerin arasındaki boşluğa denk gel. Ne kadar yakından geçersen o kadar çok puan."
+msgstr "Şypbyklaryň arasyndaky boşluga düş. Näçe ýakyndan geçseň, şonça köp utuk."
+
+msgid "Titreşim"
+msgstr "Titreme"
+
+msgid "Topladığın Kırıntılarla yeni böcek ve kostüm al."
+msgstr "Ýygnan Owuntyklaryňa täze tarakan we kostýum al."
+
+msgid "Toplam maç"
+msgstr "Jemi oýun"
+
+msgctxt "short_name"
+msgid "Usta"
+msgstr "Ussa"
+
+msgid "Usta: 4. seviyeden önce kolay kolay düşmez."
+msgstr "Ussat: 4-nji derejä çenli aňsat ýykylmaýar."
+
+msgid "Uzaktaki kankalarla oynamak için mutfağı hazırlıyoruz."
+msgstr "Uzakdaky dostlar bilen oýnamak üçin aşhanany taýýarlaýarys."
+
+msgid "Uzaktaki kankayla kodla buluş ya da rastgele sataş."
+msgstr "Uzakdaky dost bilen kod arkaly duşuş ýa-da tötänleýin birine degiş."
+
+msgid "UÇ!"
+msgstr "UÇ!"
+
+msgid "Uç!"
+msgstr "Uç!"
+
+msgid "Uçacağın böceği buradan seç. Her böceğin yetenekleri farklı."
+msgstr "Uçjak tarakanyňy şu ýerden saýla. Her tarakanyň ukyplary başgaça."
+
+msgid "Uçan Hamam Böceği. Mahallenin bütün terlikleri ve böcekleri bu mutfakta büyüdü."
+msgstr "Uçýan Tarakan. Mähelläniň ähli şypbyklary we tarakanlary şu aşhanada ulaldy."
+
+msgid "Vazgeç"
+msgstr "Ýatyr"
+
+msgid "Vazgeçtin, kasa seni bekler."
+msgstr "Ýatyrdyň, kassa saňa garaşar."
+
+msgid "YENİ REKOR%s: %d! Mahalle seni konuşuyor!"
+msgstr "TÄZE REKORD%s: %d! Mähelle seniň hakda gürleýär!"
+
+msgid "YEREL AĞ ODALARI"
+msgstr "ÝERLI TOR OTAGLARY"
+
+msgid "YETENEK"
+msgstr "UKYP"
+
+msgid "Yakalandım!"
+msgstr "Tutuldym!"
+
+msgid "Yalnızca Özel Oda ve LAN'da. Hızlı Oyun'da hiç çalmaz."
+msgstr "Diňe Hususy otagda we LAN-da. Çalt oýunda hiç ýaňlanmaýar."
+
+msgid "Yalnızca Özel Oda, arkadaş odaları ve LAN'da. Hızlı Oyun'da hiç açılmaz."
+msgstr "Diňe Hususy otagda, dost otaglarynda we LAN-da. Çalt oýunda hiç açylmaýar."
+
+msgid "Yankı önleme"
+msgstr "Ýaňyny basyp ýatyrmak"
+
+msgid "Yanıt bekleniyor"
+msgstr "Jogaba garaşylýar"
+
+msgid "Yardım"
+msgstr "Kömek"
+
+msgid "Yardımcı mod"
+msgstr "Kömekçi tertip"
+
+msgid "Yaz"
+msgstr "Ýaz"
+
+msgid "Yazı boyutu"
+msgstr "Ýazgy ölçegi"
+
+msgid "Yazı tipi: Baloo 2"
+msgstr "Şrift: Baloo 2"
+
+msgid "Yeni kayıt: %.1f sn. Beğendiysen Kaydet'e bas."
+msgstr "Täze ýazgy: %.1f sek. Halan bolsaň, Sakla düwmä bas."
+
+msgid "Yeni kod üretince eskisi geçersiz olur. Kod bir kez gösterilir."
+msgstr "Täze kod döredilende könesi ýatyrylýar. Kod diňe bir gezek görkezilýär."
+
+msgid "Yeni kodun hazır; eski kod artık geçmez."
+msgstr "Täze koduň taýýar; köne kod indi işlemeýär."
+
+msgid "Yeni komşu: %s!"
+msgstr "Täze goňşy: %s!"
+
+msgid "Yeni kostüm dolapta!"
+msgstr "Täze kostýum şkafda!"
+
+msgid "Yeni kostüm dolapta, yakıştı valla!"
+msgstr "Täze kostýum şkafda, saňa gaty gelişdi!"
+
+msgid "Yerel IP: %s (Port %d)"
+msgstr "Ýerli IP: %s (Port %d)"
+
+msgid "Yerel IP: 127.0.0.1"
+msgstr "Ýerli IP: 127.0.0.1"
+
+msgid "Yetenek açıklaması"
+msgstr "Ukyp düşündirişi"
+
+msgid "Yetenek butonu"
+msgstr "Ukyp düwmesi"
+
+msgid "Yetenekler"
+msgstr "Ukyplar"
+
+msgid "Yeteneklerine Bak"
+msgstr "Ukyplaryna seret"
+
+msgid "Yeteneğin hazır!"
+msgstr "Ukybyň taýýar!"
+
+msgid "Yolda çıkan kutuları topla, alttaki yuvarlak tepsiden dokunarak kullan. Dondurma, Turbo, Yedek Bacak, Mıknatıs seni kurtarır. Her böceğin kendine özel bir ödülü var. Gizemli kutuları topla!"
+msgstr "Ýolda çykan gutulary ýygna, aşakdaky tegelek gapdan basyp ulan. Doňdurma, Turbo, Ätiýaç Aýak, Magnit seni halas eder. Her tarakanyň özüne mahsus sylagy bar. Syrly gutulary ýygna!"
+
+msgid "Yukarı kaydır"
+msgstr "Ýokary süýşür"
+
+msgid "Yükleniyor..."
+msgstr "Ýüklenýär..."
+
+msgid "[Oda sahibi] "
+msgstr "[Otag eýesi] "
+
+msgid "\"%s\" unvanı"
+msgstr "\"%s\" ady"
+
+msgid "dokun ya da E"
+msgstr "bas ýa-da E"
+
+msgid "dokun ya da Q"
+msgstr "bas ýa-da Q"
+
+msgid "kendiliğinden"
+msgstr "özbaşdak"
+
+msgid "ÇEVRİMİÇİ OYUN"
+msgstr "ONLAÝN OÝUN"
+
+msgid "Çevrimdışı"
+msgstr "Oflaýn"
+
+msgid "Çevrimiçi"
+msgstr "Onlaýn"
+
+msgid "Çevrimiçi mod yakında"
+msgstr "Onlaýn tertip ýakyn wagtda"
+
+msgid "Çevrimiçi ya da LAN maçında birlikte oynadığın son %d gerçek oyuncu burada görünür (botlar hariç)."
+msgstr "Onlaýn ýa-da LAN oýnunda bile oýnan soňky %d hakyky oýunçyň şu ýerde görünýär (botlarsyz)."
+
+msgid "Çevrimiçi · Yakında"
+msgstr "Onlaýn · Ýakyn wagtda"
+
+msgid "Çizer böcek çiziyor…"
+msgstr "Suratkeş tarakan çekýär…"
+
+msgid "Çığlık Ustası"
+msgstr "Gykylyk ussady"
+
+msgid "Çığlığını dinle"
+msgstr "Gykylygyny diňle"
+
+msgid "ÖHÖ ÖHÖ! BÖCEK İLACI!"
+msgstr "ÜHÜ-ÜHÜ! TARAKAN DERMANY!"
+
+msgid "ÖLÜM KARESİ"
+msgstr "NOKAUT KARTY"
+
+msgid "Ödeme onay bekliyor. Onaylanınca Kırıntıların gelecek."
+msgstr "Töleg tassyklanmaga garaşýar. Tassyklanandan soň Owuntyklaryň geler."
+
+msgid "Ödü Kopan İnsan"
+msgstr "Gorkudan ýüregi ýarylanlar"
+
+msgid "Ödül alındı: %d Kırıntı. Yarın yeni görev."
+msgstr "Sylag alyndy: %d Owuntyk. Ertir täze tabşyryk."
+
+msgid "Ödül: %d Kırıntı"
+msgstr "Sylag: %d Owuntyk"
+
+msgid "Ölmedim, buradayım!"
+msgstr "Ölmedim, şu ýerde!"
+
+msgid "Ölüm Karesi"
+msgstr "Nokaut karty"
+
+msgid "Ölünce 3 kareli çizgi roman. Telefon zorlanırsa kapat."
+msgstr "Ýykylanyňda 3 kadrly komiks. Telefon kynçylyk çekse, öçür."
+
+msgid "Önce bir IP yaz bakalım."
+msgstr "Ilki bir IP ýaz-la."
+
+msgid "Önceki sen"
+msgstr "Öňki sen"
+
+msgid "Özel Oda Kur"
+msgstr "Hususy otag aç"
+
+msgid "Özel Oda, arkadaş odası ve LAN'da: ilk girişte Katıl, Sadece Dinle ya da Hayır seç. Sol üstteki mikrofona dokun, kendini sustur. Oyuncunun Ses düğmesi: sustur ve ses ayarı. Böcek sesi: Ayarlar'dan aç ya da oda sahibi herkese açar. Hızlı Oyun'da kapalı."
+msgstr "Hususy otagda, dost otagynda we LAN-da: ilkinji girişde Goşul, Diňe diňle ýa-da Ýok saýla. Çep ýokarky mikrofona basyp, öz sesiňi öçür. Oýunçynyň Ses düwmesi: öçürmek we ses derejesi. Tarakan sesi: Sazlamalardan aç ýa-da otag eýesi hemme üçin açýar. Çalt oýunda öçük."
+
+msgid "Özel kostüm"
+msgstr "Ýörite kostýum"
+
+msgid "Özel oda: kim girebilir?"
+msgstr "Hususy otag: kim girip biler?"
+
+msgid "Özel sesler: %s"
+msgstr "Ýörite sesler: %s"
+
+msgid "Özür dilerim pıttığım"
+msgstr "Bagyşla, ezilen jigim"
+
+msgid "İLAÇLAMA"
+msgstr "DERMAN SEPMEK"
+
+msgid "İMZA ÖDÜLÜ"
+msgstr "GOLY SYLAGY"
+
+msgid "İleri"
+msgstr "Indiki"
+
+msgid "İlk kez elendin! İstersen tekrar dene ya da arkadaşlarını izle."
+msgstr "Ilkinji gezek çykdyň! Isleseň, täzeden synanyş ýa-da dostlaryňa tomaşa et."
+
+msgid "İmza ödülün çıktı! Her böceğin kendine özel bir ödülü var."
+msgstr "Goly sylagyň çykdy! Her tarakanyň özüne mahsus sylagy bar."
+
+msgid "İnternet gelince istek gönderilecek."
+msgstr "Internet gelende haýyş iberiler."
+
+msgid "İnternet yoksa mahallenin botlarıyla yarış."
+msgstr "Internet ýokmy? Mähelläniň botlary bilen bäsleş."
+
+msgid "İntikam Meleği"
+msgstr "Ar alyş perişdesi"
+
+msgid "İstek Gönder"
+msgstr "Haýyş iber"
+
+msgid "İstek gitti"
+msgstr "Haýyş gitdi"
+
+msgid "İstek gönderildi."
+msgstr "Haýyş iberildi."
+
+msgid "İstek gönderildi. Kabul edince listende görünür."
+msgstr "Haýyş iberildi. Kabul edenden soň sanawyňda görüner."
+
+msgid "İstekler"
+msgstr "Haýyşlar"
+
+msgid "İstekler (%d)"
+msgstr "Haýyşlar (%d)"
+
+msgid "İzin verildi. Şimdi butonu basılı tutup konuş."
+msgstr "Rugsat berildi. Indi düwmäni basyp saklap gürle."
+
+msgid "ŞURALARI AYDINLAT HELE!"
+msgstr "BU ÝERLERI ÝAGTYLT-LA!"
+
+msgid "Şeker komasına girdin!"
+msgstr "Şeker komasyna düşdüň!"
+
+msgid "Şifre, e-posta ya da telefon istemiyoruz. Kimliğin sunucuda rastgele bir kod olarak durur."
+msgstr "Parol, e-poçta ýa-da telefon soramaýarys. ID-ň serwerde tötänleýin kod hökmünde durýar."
+
+msgid "Şuraları Aydınlat Hele!"
+msgstr "Bu ýerleri ýagtylt-la!"
+
+msgid "Şuraları aydınlat hele!"
+msgstr "Bu ýerleri ýagtylt-la!"

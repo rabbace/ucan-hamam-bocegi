@@ -1,0 +1,2271 @@
+# Uçan Hamam Böceği: oyun verisi çevirisi (Türkçe kaynak -> Türkmen dili). msgid = koddaki Türkçe metin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Ucan Hamam Bocegi\n"
+"Language: tk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Normal"
+msgstr "Adaty"
+
+msgid "Büyük"
+msgstr "Uly"
+
+msgid "Çok büyük"
+msgstr "Has uly"
+
+msgid "Mutfak"
+msgstr "Aşhana"
+
+msgid "Pavyon"
+msgstr "Gijeki klub"
+
+msgid "Banyo"
+msgstr "Hammam"
+
+msgid "Gece Sokağı"
+msgstr "Gijeki köçe"
+
+msgid "Kahvehane"
+msgstr "Çaýhana"
+
+msgid "Belediye Otobüsü"
+msgstr "Şäher awtobusy"
+
+msgid "Oto Sanayi"
+msgstr "Awtoserwis"
+
+msgid "Kır Düğünü"
+msgstr "Oba toýy"
+
+msgid "İKİ GÖZÜM ŞURALARI BİR AYDINLAT HELE!"
+msgstr "WAÝ JANYM, BU ÝERLERI BIR ÝAGTYLDYP GOÝ-LA!"
+
+msgid "Çevrimiçi mod yakında!"
+msgstr "Onlaýn tertip ýakyn wagtda!"
+
+msgid "Uzaktaki kankalarla oynamak için mutfağı hazırlıyoruz. Şimdilik botlarla ya da aynı Wi-Fi'deki arkadaşlarınla oynayabilirsin."
+msgstr "Uzakdaky dostlar bilen oýnamak üçin aşhanany taýýarlaýarys. Häzirlikçe botlar ýa-da şol bir Wi-Fi-daky dostlaryň bilen oýnap bilersiň."
+
+msgid "Küçük Kırıntı Kesesi"
+msgstr "Kiçi Owuntyk haltasy"
+
+msgid "+1.500 Kırıntı · 3 kostüm eder"
+msgstr "+1500 Owuntyk · 3 kostýuma ýeter"
+
+msgid "Orta Kırıntı Kesesi"
+msgstr "Orta Owuntyk haltasy"
+
+msgid "+4.000 Kırıntı · bir böcek ve fazlası"
+msgstr "+4000 Owuntyk · bir tarakan we üstesine"
+
+msgid "Büyük Kırıntı Kesesi"
+msgstr "Uly Owuntyk haltasy"
+
+msgid "+10.000 Kırıntı · en avantajlısı"
+msgstr "+10000 Owuntyk · iň amatlysy"
+
+msgid "Reklamsız"
+msgstr "Mahabatsyz"
+
+msgid "Maç arası reklamlar kalkar (ödüllü reklamlar isteğe bağlı kalır)"
+msgstr "Oýunlaryň arasyndaky mahabatlar aýrylýar (sylagly mahabatlar islege görä galýar)"
+
+msgid "Uçan Hamam Böceği geri bildirim"
+msgstr "Uçýan Tarakan pikir"
+
+msgid "Mahallenin Kralı oldum! {n} kişiyi sandalyeye çıkardım. Sıra sende: {link}"
+msgstr "Mähelläniň şasy boldum! {n} adamy oturgyja çykardym. Nobat sende: {link}"
+
+msgid "Uçan Hamam Böceği'nde {skor} puan yaptım! Sen kaç geçersin? {link}"
+msgstr "Uçýan Tarakan-da {skor} utuk gazandym! Sen geçip bilermiň? {link}"
+
+msgid "Mutfak Turu"
+msgstr "Aşhana aýlawy"
+
+msgid "Salon Paniği"
+msgstr "Myhman otagy howsalasy"
+
+msgid "Anne Uyandı"
+msgstr "Ejem oýandy"
+
+msgid "Komşular Toplandı"
+msgstr "Goňşular ýygnandy"
+
+msgid "Belediye İlaçlıyor"
+msgstr "Derman sepilýän gün"
+
+msgid "Efsane Böcek"
+msgstr "Rowaýaty Tarakan"
+
+msgid "Kolay"
+msgstr "Aňsat"
+
+msgid "Zor"
+msgstr "Kyn"
+
+msgid "YENİ: Böcek İlacı Bulutu! Sis bulutuna girme, yavaşlatır."
+msgstr "TÄZE: Tarakan dermany buludy! Dumana girme, haýalladýar."
+
+msgid "YENİ: Açılan Dolap Kapağı! Kapak açılmadan aralığı yakala."
+msgstr "TÄZE: Açylýan şkaf gapagy! Gapak açylmanka aralykdan geç."
+
+msgid "YENİ: Fırlayan Terlik! Uyarıyı görünce yön değiştir."
+msgstr "TÄZE: Uçup gelýän şypbyk! Duýduryşy göreniňde ugruňy üýtget."
+
+msgid "YENİ: Süpürge Sapı! Altından ya da üstünden geç."
+msgstr "TÄZE: Süpürgi sapy! Aşagyndan ýa-da üstünden geç."
+
+msgid "Kapalıyken küfürler bip'lenir, yazılar yıldızlanır"
+msgstr "Öçük bolsa, sögünjler bip bilen ýapylýar, ýazgylar ýyldyzjyk bilen"
+
+msgid "Terlikler bilendi."
+msgstr "Şypbyklar ýitilendi."
+
+msgid "Mahallede söylenti yayıldı."
+msgstr "Mähellede myş-myş ýaýrady."
+
+msgid "Biri 'Ayyy!' dedi."
+msgstr "Kimdir 'Waýýý!' diýdi."
+
+msgid "Böcek ilacı stokları tükeniyor."
+msgstr "Tarakan dermany gutaryp barýar."
+
+msgid "Bu böcek ruhsatlı mı?"
+msgstr "Bu tarakanyň ygtyýarnamasy barmy?"
+
+msgid "BELEDİYE SENİ ARIYOR"
+msgstr "DERMAN SEPIJILER SENI GÖZLEÝÄR"
+
+msgid "Mahallenin Korkulu Rüyası"
+msgstr "Mähelläniň gorkunç düýşi"
+
+msgid "Böcek Lord"
+msgstr "Tarakan Lord"
+
+msgid "Kanatlar ısındı"
+msgstr "Ganatlar gyzdy"
+
+msgid "Fena değil"
+msgstr "Erbet däl"
+
+msgid "Dondurma"
+msgstr "Doňdurma"
+
+msgid "Beyin dondu ama değdi."
+msgstr "Beýni doňdy, ýöne degdi."
+
+msgid "Turbo Kanat"
+msgstr "Turbo Ganat"
+
+msgid "Turbo"
+msgstr "Turbo"
+
+msgid "Bas bas kökle amk kökleeee"
+msgstr "Bas, bas, gazy ber, waý-eý, beeer!"
+
+msgid "Yedek Bacak"
+msgstr "Ätiýaç Aýak"
+
+msgid "Bacak"
+msgstr "Aýak"
+
+msgid "Altı tane var zaten."
+msgstr "Onsuzam altysy bar."
+
+msgid "Kırıntı Mıknatısı"
+msgstr "Owuntyk magniti"
+
+msgid "Mıknatıs"
+msgstr "Magnit"
+
+msgid "Kırıntılar bana gelsin!"
+msgstr "Owuntyklar, bäri geliň!"
+
+msgid "Kum Saati"
+msgstr "Gum sagady"
+
+msgid "Kum saati döndü, yetenek hazır!"
+msgstr "Gum sagady öwrüldi, ukyp taýýar!"
+
+msgid "{isim} uçan terliği göremedi, terlik onu gördü."
+msgstr "{isim} uçup gelýän şypbygy görmedi, şypbyk ony gördi."
+
+msgid "{isim} havadan gelen terliğe yakalandı."
+msgstr "{isim} howadan gelen şypbyga tutuldy."
+
+msgid "{isim} annenin terliğine kafa attı."
+msgstr "{isim} ejesiniň şypbygyna kelle urdy."
+
+msgid "{isim} terliğin altını öptü."
+msgstr "{isim} şypbygyň aşagyny ogşady."
+
+msgid "{isim} sandalyedeki amcanın çorabına daldı."
+msgstr "{isim} oturgyçdaky daýynyň joraby içine girdi."
+
+msgid "{isim} çığlık atan teyzeye tosladı."
+msgstr "{isim} gygyrýan daýza bilen kakyşdy."
+
+msgid "{isim} süpürge sapına takıldı."
+msgstr "{isim} süpürgi sapyna ilişdi."
+
+msgid "{isim} mutfak kazasına kurban gitti."
+msgstr "{isim} aşhana betbagtçylygynyň pidasy boldy."
+
+msgid "{isim} aydınlandı. Hem de çok."
+msgstr "{isim} ýagtyldy. Örän gaty."
+
+msgid "{isim} füze ile yakın temas kurdu."
+msgstr "{isim} raketa bilen ýakyn aragatnaşyk gurdy."
+
+msgid "{isim} tezgâha yapıştı."
+msgstr "{isim} stola ýapyşdy."
+
+msgid "{isim} mutfak mermerini test etti."
+msgstr "{isim} aşhana mermerini synap gördi."
+
+msgid "{isim} tavanda lambayla tanıştı."
+msgstr "{isim} potolokdaky çyra bilen tanyşdy."
+
+msgid "{isim} avizeye kafa attı."
+msgstr "{isim} lýustra kelle urdy."
+
+msgid "{isim}, intikam terliğine kurban gitti."
+msgstr "{isim} ar alyş şypbygynyň pidasy boldy."
+
+msgid "{isim} belediyenin sisine daldı."
+msgstr "{isim} derman sepijileriň dumanyna girdi."
+
+msgid "{isim} ilaçlamaya yakalandı."
+msgstr "{isim} derman sepilende tutuldy."
+
+msgid "Efsane Böcek +%d"
+msgstr "Rowaýaty Tarakan +%d"
+
+msgid "{isim} talihsiz bir kaza geçirdi."
+msgstr "{isim} betbagt bir hadysa duçar boldy."
+
+msgid "Uç bakalım uç!"
+msgstr "Uç-la, uç!"
+
+msgid "Terliği yedin mi?"
+msgstr "Şypbygy iýdiňmi?"
+
+msgid "Annen çağırıyor!"
+msgstr "Ejeň çagyrýar!"
+
+msgid "Bu ne hız ya?"
+msgstr "Bu nähili tizlik-aý?"
+
+msgid "Hadi ordan böcek!"
+msgstr "Aýryl, tarakan!"
+
+msgid "Kahve ısmarlarım, yeter ki öl."
+msgstr "Çaý menden, diňe öl."
+
+msgid "Buz Kalıbı"
+msgstr "Buz galyby"
+
+msgid "Buz"
+msgstr "Buz"
+
+msgid "Şeker Bombası"
+msgstr "Şeker bombasy"
+
+msgid "Şeker"
+msgstr "Şeker"
+
+msgid "Kirli Çorap"
+msgstr "Hapa jorap"
+
+msgid "Çorap"
+msgstr "Jorap"
+
+msgid "Komşu Teyze"
+msgstr "Goňşy daýza"
+
+msgid "Teyze"
+msgstr "Daýza"
+
+msgid "Ayna"
+msgstr "Aýna"
+
+msgid "Gizemli Kutu"
+msgstr "Syrly guty"
+
+msgid "Sürpriz"
+msgstr "Garaşylmadyk"
+
+msgid "Bayat Ekmek"
+msgstr "Gaty çörek"
+
+msgid "Ekmek"
+msgstr "Çörek"
+
+msgid "5 sn boyunca hitbox ayrıca %15 küçülür ve yakın kaçış puanı ikiye katlanır."
+msgstr "5 sek dowamynda hitbox ýene %15 kiçelýär we ýakyn gaçyş utugy iki esse artýar."
+
+msgid "Eski dost, eski ekmek."
+msgstr "Köne dost, köne çörek."
+
+msgid "Ruj Tazeleme"
+msgstr "Pomada täzelemek"
+
+msgid "Ruj"
+msgstr "Pomada"
+
+msgid "Kalkan bekleme süresini anında sıfırlar; bir sonraki kalkan 1 sn uzun sürer."
+msgstr "Galkanyň garaşma wagtyny derrew nola düşürýär; indiki galkan 1 sek uzak dowam edýär."
+
+msgid "Önce makyaj, sonra kaçış."
+msgstr "Ilki makiýaž, soň gaçmak."
+
+msgid "Aşı"
+msgstr "Sanjym"
+
+msgid "8 sn boyunca tüm sataşmalara ve böcek ilacı bulutuna bağışıklık."
+msgstr "8 sek dowamynda ähli degişmelere we tarakan dermany buludyna garşy immunitet."
+
+msgid "Aşını oldun mu?"
+msgstr "Sanjymyňy etdirdiňmi?"
+
+msgid "Davul"
+msgstr "Deprek"
+
+msgid "4 sn boyunca insan engelleri aynı ritimde, yavaş ve öngörülebilir sallanır. Rakiplere kısa konfeti."
+msgstr "4 sek dowamynda adam päsgelçilikleri şol bir ritmde, haýal we öňünden bilinýän görnüşde yralýar. Bäsdeşlere gysga konfetti."
+
+msgid "Davulcu geldi, halay başlasın!"
+msgstr "Deprekçi geldi, tans başlasyn!"
+
+msgid "Filtre Kahve"
+msgstr "Filtr kofe"
+
+msgid "Kahve"
+msgstr "Kofe"
+
+msgid "6 sn boyunca iki yeteneğin bekleme süresi 2 kat hızlı dolar."
+msgstr "6 sek dowamynda iki ukybyň garaşma wagty 2 esse çalt dolýar."
+
+msgid "Üçüncü kahve, toplantıya hazırım."
+msgstr "Üçünji kofe, ýygnaga taýýar."
+
+msgid "İngiliz Anahtarı"
+msgstr "Açar"
+
+msgid "Anahtar"
+msgstr "Açar"
+
+msgid "Önündeki ilk engel çiftini anında söker."
+msgstr "Öňüňdäki ilkinji päsgelçilik jübütini derrew sökýär."
+
+msgid "Söktüm abi, hayırlı olsun."
+msgstr "Sökdüm, aga, gutly bolsun."
+
+msgid "Yedek Anahtar"
+msgstr "Ätiýaç açar"
+
+msgid "5 sn boyunca engellerin kapısı açılır: aralıklar %25 genişler."
+msgstr "5 sek dowamynda päsgelçilikleriň gapysy açylýar: aralyklar %25 giňelýär."
+
+msgid "Anahtar teslim, buyrun."
+msgstr "Açar tabşyryldy, buýruň."
+
+msgid "Pil"
+msgstr "Batareýa"
+
+msgid "İki yeteneğin bekleme süresini anında doldurur."
+msgstr "Iki ukybyň garaşma wagtyny derrew doldurýar."
+
+msgid "Şarj yüzde yüz."
+msgstr "Zarýad ýüz göterim."
+
+msgid "Gece Eriştesi"
+msgstr "Gijeki unaş"
+
+msgid "Erişte"
+msgstr "Unaş"
+
+msgid "Oda Arkadaşı'nı bekleme süresine bakmadan anında çağırır."
+msgstr "Otagdaşy garaşma wagtyna seretmezden derrew çagyrýar."
+
+msgid "Erişte kokusuna geldi."
+msgstr "Unaş ysyna geldi."
+
+msgid "Demlik Çay"
+msgstr "Çäýnek çaý"
+
+msgid "Çay"
+msgstr "Çaý"
+
+msgid "6 sn boyunca yakın kaçış mesafesi +10 px ve her yakın kaçışa +1 Kırıntı."
+msgstr "6 sek dowamynda ýakyn gaçyş aralygy +10 px we her ýakyn gaçyşa +1 Owuntyk."
+
+msgid "Tavşan kanı, tam kıvamında."
+msgstr "Goýy demlenen, edil ýerinde."
+
+msgid "Top"
+msgstr "Top"
+
+msgid "Frikik'i bekleme süresine bakmadan bir kez kullanır."
+msgstr "Jerime urgusyny garaşma wagtyna seretmezden bir gezek ulanýar."
+
+msgid "Ver topu bana!"
+msgstr "Topy maňa ber!"
+
+msgid "Balon"
+msgstr "Şar"
+
+msgid "3 sn boyunca balona tutunur: yerçekimi çok azalır, yavaşça süzülür."
+msgstr "3 sek şardan ýapyşýar: dartyş güýji ep-esli azalýar, ýuwaşja ýüzýär."
+
+msgid "Balonla uçuyorum, bakın!"
+msgstr "Şar bilen uçýaryn, serediň!"
+
+msgid "Acı Biber"
+msgstr "Ajy burç"
+
+msgid "Biber"
+msgstr "Burç"
+
+msgid "4 sn kıpkırmızı olur, antenlerinden duman çıkar; zıplama gücü ×1.2 ve ilk çarptığı engeli yakıp geçer. Kontrol biraz çılgınlaşır."
+msgstr "4 sek gyp-gyzyl bolýar, murtlaryndan tüsse çykýar; böküş güýji ×1.2 we ilkinji degen päsgelçiligini ýakyp geçýär. Dolandyryş azajyk däli bolýar."
+
+msgid "Acı mı? Ben acıyı yerim!"
+msgstr "Ajymy? Men ajyny ertirlik naharda iýýärin!"
+
+msgid "Komşu Remzi"
+msgstr "Goňşy Remzi"
+
+msgid "Kapıcı Böcek"
+msgstr "Gapyçy Tarakan"
+
+msgid "Lavabo Altı Ferit"
+msgstr "Rakowina aşagyndaky Ferit"
+
+msgid "Bakkal Şükrü'nün Böceği"
+msgstr "Dükançy Şükriniň tarakany"
+
+msgid "Gece Vardiyası"
+msgstr "Gijeki nobatçylyk"
+
+msgid "Kırıntı Avcısı"
+msgstr "Owuntyk awçysy"
+
+msgid "Kalorifer Kaçkını"
+msgstr "Radiator gaçgagy"
+
+msgid "Buzdolabı Arkası"
+msgstr "Sowadyjynyň arkasy"
+
+msgid "Çöp Kovası Sakini"
+msgstr "Zibil gaby ýaşaýjysy"
+
+msgid "Teyze'nin Kâbusu"
+msgstr "Daýzanyň gorkunç düýşi"
+
+msgid "Acemi"
+msgstr "Täze başlaýan"
+
+msgid "Mahalleli"
+msgstr "Mähelleli"
+
+msgid "Usta"
+msgstr "Ussat"
+
+msgid "Böyle öldüm. Sen daha iyisini yapabilir misin? {link}"
+msgstr "Men şeýle öldüm. Sen has gowusyny edip bilermiň? {link}"
+
+msgid "ŞAPP!"
+msgstr "ŞAPP!"
+
+msgid "BUMM!"
+msgstr "BUMM!"
+
+msgid "PIRT!"
+msgstr "PYRT!"
+
+msgid "DONK!"
+msgstr "DONK!"
+
+msgid "FIŞŞŞ!"
+msgstr "FYŞŞŞ!"
+
+msgid "İNTİKAM!"
+msgstr "AR ALYŞ!"
+
+msgid "Gece {saat}. Mutfak sessiz…"
+msgstr "Gije sagat {saat}. Aşhana ümsüm…"
+
+msgid "Sabah {saat}. Çaydanlık fokurduyor…"
+msgstr "Irden sagat {saat}. Çäýnek gaýnaýar…"
+
+msgid "Öğlen {saat}. Kimse mutfakta yok sanıyordu…"
+msgstr "Günorta sagat {saat}. Aşhanada hiç kim ýok öýdülýärdi…"
+
+msgid "Akşam {saat}. Annem bulaşıkta…"
+msgstr "Agşam sagat {saat}. Ejem gap ýuwýar…"
+
+msgid "Rekor kapıdaydı…"
+msgstr "Rekord gapyda durdy…"
+
+msgid "Her şey yolunda gidiyordu…"
+msgstr "Hemme zat gowy barýardy…"
+
+msgid "Bir maçta {n} kişiyi korkut"
+msgstr "Bir oýunda {n} adamy gorkuz"
+
+msgid "{p}/{n} kişi korkutuldu"
+msgstr "{p}/{n} adam gorkuzyldy"
+
+msgid "Bugün toplam {n} kişiyi korkut"
+msgstr "Şu gün jemi {n} adamy gorkuz"
+
+msgid "{n} engel geç"
+msgstr "{n} päsgelçilikden geç"
+
+msgid "{p}/{n} engel geçildi"
+msgstr "{p}/{n} päsgelçilikden geçildi"
+
+msgid "Bir maçta {n} engel geç"
+msgstr "Bir oýunda {n} päsgelçilikden geç"
+
+msgid "{n} yakın kaçış yap"
+msgstr "{n} ýakyn gaçyş et"
+
+msgid "{p}/{n} yakın kaçış"
+msgstr "{p}/{n} ýakyn gaçyş"
+
+msgid "Bir maçta {n} yakın kaçış yap"
+msgstr "Bir oýunda {n} ýakyn gaçyş et"
+
+msgid "Yakın kaçışla x{n} kombo yap"
+msgstr "Ýakyn gaçyş bilen x{n} kombo et"
+
+msgid "Kombo x{p}/{n}"
+msgstr "Kombo x{p}/{n}"
+
+msgid "{karakter} ile {n} kez küçül"
+msgstr "{karakter} bilen {n} gezek kiçel"
+
+msgid "{p}/{n} kez küçüldün"
+msgstr "{p}/{n} gezek kiçeldiň"
+
+msgid "{n} gizemli kutu topla"
+msgstr "{n} syrly guty ýygna"
+
+msgid "{p}/{n} gizemli kutu"
+msgstr "{p}/{n} syrly guty"
+
+msgid "{n} kutu topla"
+msgstr "{n} guty ýygna"
+
+msgid "{p}/{n} kutu toplandı"
+msgstr "{p}/{n} guty ýygnaldy"
+
+msgid "Füze yağmurundan {n} kez sağ çık"
+msgstr "Raketa ýagyşyndan {n} gezek sag-aman çyk"
+
+msgid "{p}/{n} füze yağmuru atlatıldı"
+msgstr "{p}/{n} raketa ýagyşyndan sypyldy"
+
+msgid "Seviye {n}'e ulaş"
+msgstr "{n}-nji derejä ýet"
+
+msgid "Seviye {p}/{n}"
+msgstr "Dereje {p}/{n}"
+
+msgid "Bir maçta {n} kez sataşma gönder"
+msgstr "Bir oýunda {n} gezek degişme iber"
+
+msgid "{p}/{n} sataşma"
+msgstr "{p}/{n} degişme"
+
+msgid "Bir arkadaşını davet et"
+msgstr "Bir dostuňy çagyr"
+
+msgid "Davet gönderildi"
+msgstr "Çakylyk iberildi"
+
+msgid "Ölüm Kareni paylaş"
+msgstr "Nokaut kartyňy paýlaş"
+
+msgid "Ölüm Karesi paylaşıldı"
+msgstr "Nokaut karty paýlaşyldy"
+
+msgid "{n} maç oyna"
+msgstr "{n} oýun oýna"
+
+msgid "{p}/{n} maç oynandı"
+msgstr "{p}/{n} oýun oýnaldy"
+
+msgid "{n} çok oyunculu maç oyna"
+msgstr "{n} köp oýunçyly oýun oýna"
+
+msgid "{p}/{n} çok oyunculu maç"
+msgstr "{p}/{n} köp oýunçyly oýun"
+
+msgid "Çok oyunculu {n} maç kazan"
+msgstr "Köp oýunçyly {n} oýunda ýeň"
+
+msgid "{p}/{n} galibiyet"
+msgstr "{p}/{n} ýeňiş"
+
+msgid "Yeteneğini {n} kez kullan"
+msgstr "Ukybyňy {n} gezek ulan"
+
+msgid "{p}/{n} yetenek"
+msgstr "{p}/{n} ukyp"
+
+msgid "{karakter} ile {n} maç oyna"
+msgstr "{karakter} bilen {n} oýun oýna"
+
+msgid "{p}/{n} maç"
+msgstr "{p}/{n} oýun"
+
+msgid "Bir maçta {n} saniye hayatta kal"
+msgstr "Bir oýunda {n} sekunt diri gal"
+
+msgid "{p}/{n} saniye"
+msgstr "{p}/{n} sekunt"
+
+msgid "{n} güçlendirme kullan"
+msgstr "{n} güýçlendiriji ulan"
+
+msgid "{p}/{n} güçlendirme"
+msgstr "{p}/{n} güýçlendiriji"
+
+msgid "İmza ödülünü {n} kez kullan"
+msgstr "Goly sylagyňy {n} gezek ulan"
+
+msgid "{p}/{n} imza ödülü"
+msgstr "{p}/{n} goly sylagy"
+
+msgid "Günün Mutfağı'nda {n} kez uç"
+msgstr "Günüň aşhanasynda {n} gezek uç"
+
+msgid "{p}/{n} Günün Mutfağı"
+msgstr "{p}/{n} Günüň aşhanasy"
+
+msgid "Aynı Parkur'da {n} deneme yap"
+msgstr "Şol bir ýolda {n} gezek synanyş"
+
+msgid "{p}/{n} Aynı Parkur"
+msgstr "{p}/{n} Şol bir ýol"
+
+msgid "{n} kez rövanş iste"
+msgstr "{n} gezek rewanş sora"
+
+msgid "{p}/{n} rövanş"
+msgstr "{p}/{n} rewanş"
+
+msgid "Maçta {n} kez laf at"
+msgstr "Oýunda {n} gezek söz at"
+
+msgid "{p}/{n} laf"
+msgstr "{p}/{n} söz"
+
+msgid "Elendikten sonra {n} hayalet terlik fırlat"
+msgstr "Çykandan soň {n} arwah şypbyk zyň"
+
+msgid "{p}/{n} hayalet terlik"
+msgstr "{p}/{n} arwah şypbyk"
+
+msgid "Annem Geldi olayında {n} kez yakalanma"
+msgstr "Ejem geldi wakasynda {n} gezek tutulma"
+
+msgid "{p}/{n} kez sıvıştın"
+msgstr "{p}/{n} gezek sypdyň"
+
+msgid "Olası içerik: 100, 150 ya da 200 Kırıntı veya 1 kostüm parçası"
+msgstr "Içinden çykyp biljek: 100, 150 ýa-da 200 Owuntyk ýa-da 1 kostýum bölegi"
+
+msgid "Terlikli Anne"
+msgstr "Şypbykly Eje"
+
+msgid "Terliği fırlatmadan önce üç kez uyarır. Üçüncüde nişan alır."
+msgstr "Şypbygy zyňmazdan öň üç gezek duýdurýar. Üçünjide nyşana alýar."
+
+msgid "Gel buraya!"
+msgstr "Bäri gel!"
+
+msgid "Terlik nerede?!"
+msgstr "Şypbyk nirede?!"
+
+msgid "Üç diyorum, üç!"
+msgstr "Üçe çenli sanaýaryn, üçe!"
+
+msgid "Sandalyedeki Amca"
+msgstr "Oturgyçdaky Daýy"
+
+msgid "Kırk yıldır bu sandalyede. Böcek görünce ilk kez kalktı."
+msgstr "Kyrk ýyl bäri şu oturgyçda. Tarakany görüp ilkinji gezek ýerinden turdy."
+
+msgid "Hanıım!"
+msgstr "Aýaaal!"
+
+msgid "Gözlüğüm nerede?!"
+msgstr "Äýnegim nirede?!"
+
+msgid "Ayy belim!"
+msgstr "Waý bilim!"
+
+msgid "Çığlıkçı Teyze"
+msgstr "Gygyrýan Daýza"
+
+msgid "Sesi üç apartman öteden duyulur."
+msgstr "Sesi üç jaý aňyrdan eşidilýär."
+
+msgid "AAAAAAA!"
+msgstr "AAAAAAA!"
+
+msgid "Kurtarın beni!"
+msgstr "Halas ediň!"
+
+msgid "Komşulaaar!"
+msgstr "Goňşulaaar!"
+
+msgid "Kapıcı Efendi"
+msgstr "Gapyçy Aga"
+
+msgid "Ekmekleri bırakır, böceği kovalar."
+msgstr "Çörekleri taşlap, tarakany kowalaýar."
+
+msgid "Ekmekler düştü!"
+msgstr "Çörekler gaçdy!"
+
+msgid "Yönetime söylicem!"
+msgstr "Jaý dolandyryşyna aýdaryn!"
+
+msgid "Hop hop hop!"
+msgstr "Hop-hop-hop!"
+
+msgid "Misafir Teyze"
+msgstr "Myhman Daýza"
+
+msgid "Tam kek yerken gördü. Kek de uçtu."
+msgstr "Edil keks iýip otyrka gördi. Keks hem uçdy."
+
+msgid "Kekim!"
+msgstr "Keksim!"
+
+msgid "Bu evde böcek mi var?!"
+msgstr "Bu öýde tarakan barmy?!"
+
+msgid "Hemen kalkalım!"
+msgstr "Derrew gideliň!"
+
+msgid "Ev Arkadaşı"
+msgstr "Öýdeş"
+
+msgid "Bulaşığı o yıkamadı, böcek de oradan geldi."
+msgstr "Gaplary ol ýuwmady, tarakan hem şol ýerden geldi."
+
+msgid "Bulaşık senindi!"
+msgstr "Gap ýuwmak nobaty seniňkidi!"
+
+msgid "Ev sahibine yazma!"
+msgstr "Öý eýesine ýazma!"
+
+msgid "Kanka kaç!"
+msgstr "Gaç, dost!"
+
+msgid "Kapıdaki Kurye"
+msgstr "Gapydaky Kurýer"
+
+msgid "Siparişi bıraktı, koşarak kaçtı."
+msgstr "Sargydy goýup, ylgap gaçdy."
+
+msgid "Afiyet olsun!"
+msgstr "Işdäňiz açyk bolsun!"
+
+msgid "Puan verin ama!"
+msgstr "Baha bermegi ýatdan çykarmaň!"
+
+msgid "Ben kaçtım!"
+msgstr "Men gaçdym!"
+
+msgid "Apartman Yöneticisi"
+msgstr "Jaý dolandyryjysy"
+
+msgid "Aidatı ödemeyen böceklere karşı."
+msgstr "Töleg tölemeýän tarakanlara garşy."
+
+msgid "Aidat!"
+msgstr "Töleg!"
+
+msgid "Toplantı var!"
+msgstr "Ýygnak bar!"
+
+msgid "Karar defterine yaz!"
+msgstr "Teswirnama ýaz!"
+
+msgid "Bakkal Amca"
+msgstr "Dükançy Daýy"
+
+msgid "Veresiye defterine böceği de yazdı."
+msgstr "Karz depderine tarakany hem ýazdy."
+
+msgid "Veresiye yok!"
+msgstr "Karz ýok!"
+
+msgid "Defter nerede?!"
+msgstr "Depder nirede?!"
+
+msgid "Kapatıyoruz!"
+msgstr "Ýapýarys!"
+
+msgid "Kayınvalide"
+msgstr "Gaýyn ene"
+
+msgid "Böceği görünce gelinine baktı."
+msgstr "Tarakany görüp, gelnine seretdi."
+
+msgid "Gelin hanım!"
+msgstr "Gelin han!"
+
+msgid "Bizim evde olmazdı!"
+msgstr "Biziň öýümizde beýle bolmazdy!"
+
+msgid "Tövbe tövbe!"
+msgstr "Towba, towba!"
+
+msgid "Belediye Görevlisi"
+msgstr "Derman sepiji"
+
+msgid "Elinde ilaç, gözünde intikam."
+msgstr "Elinde derman, gözünde ar."
+
+msgid "İlaçlıyoruz!"
+msgstr "Derman sepýäris!"
+
+msgid "Kaçamazsın!"
+msgstr "Gaçyp bilmersiň!"
+
+msgid "Maskemi takayım!"
+msgstr "Maskamy dakynaýyn!"
+
+msgid "Mahalle Muhtarı"
+msgstr "Mähelle ýaşulusy"
+
+msgid "Mahalleyi böcekten temizleme sözü verdi. Seçim yakın."
+msgstr "Mähelläni tarakandan arassalamaga söz berdi. Saýlaw ýakyn."
+
+msgid "Oylarınızı bekliyorum!"
+msgstr "Sesleriňize garaşýaryn!"
+
+msgid "Muhtarlığa gel!"
+msgstr "Edarama gel!"
+
+msgid "Söz verdim!"
+msgstr "Söz berdim!"
+
+msgid "Bronz"
+msgstr "Bürünç"
+
+msgid "Gümüş"
+msgstr "Kümüş"
+
+msgid "Altın"
+msgstr "Altyn"
+
+msgid "Mahallenin Kâbusu"
+msgstr "Mähelläniň gorkunjy"
+
+msgid "Seviye {n}{ek} ortaya çıkar"
+msgstr "{n}-nji derejede peýda bolýar"
+
+msgid "Annem Geldi!"
+msgstr "Ejem geldi!"
+
+msgid "Anahtar sesi gelince küçül! Işık yanınca büyüksen yakalanırsın."
+msgstr "Açar sesi gelende kiçel! Çyra ýananda uly bolsaň, tutularsyň."
+
+msgid "Anahtar sesi gelince küçül; ışık yandığında büyüksen 1 sn donarsın."
+msgstr "Açar sesi gelende kiçel; çyra ýananda uly bolsaň, 1 sek doňup galarsyň."
+
+msgid "Belediye İlaçlıyor!"
+msgstr "Derman sepilýän gün!"
+
+msgid "Sis duvarlarındaki delikten geç! Ok, deliğin yerini gösterir."
+msgstr "Duman diwarlaryndaky deşikden geç! Ok deşigiň ýerini görkezýär."
+
+msgid "Seviye 5'te ve her 3 seviyede sis duvarları gelir; oka bak, delikten geç, +40 Kırıntı kap."
+msgstr "5-nji derejede we her 3 derejeden bir duman diwarlary gelýär; oka seret, deşikden geç, +40 Owuntyk kak."
+
+msgid "Elektrik Kesildi!"
+msgstr "Elektrik öçdi!"
+
+msgid "Her yer karanlık! Engel konturlarına bak; aralıklar biraz geniş."
+msgstr "Her ýer garaňky! Päsgelçilik çyzgylaryna seret; aralyklar azajyk giň."
+
+msgid "6 sn zifiri karanlık olur; yalnızca gözler ve engel konturları görünür, aralıklar genişler."
+msgstr "6 sek zymyrsyk garaňky bolýar; diňe gözler we päsgelçilik çyzgylary görünýär, aralyklar giňelýär."
+
+msgid "Misafir Var!"
+msgstr "Myhman gelýär!"
+
+msgid "Misafir önünde rezil olma! Korkutma puanı iki katı, kutular sık."
+msgstr "Myhmanlaryň öňünde masgara bolma! Gorkuzma utugy iki esse, gutular ýygy-ýygydan."
+
+msgid "8 sn boyunca korkutma puanı iki katı olur ve kutular daha sık çıkar."
+msgstr "8 sek dowamynda gorkuzma utugy iki esse bolýar we gutular ýygy-ýygydan çykýar."
+
+msgid " …hem de misafirin önünde!"
+msgstr " …onda-da myhmanlaryň öňünde!"
+
+msgid "Laf atma"
+msgstr "Söz atmak"
+
+msgid "Sataşma"
+msgstr "Degişme"
+
+msgid "Zafer"
+msgstr "Ýeňiş"
+
+msgid "Laf menüsünde 8. seçenek olur."
+msgstr "Söz menýusynda 8-nji saýlaw bolýar."
+
+msgid "Sataşınca \"Özür dilerim pıttığım\" yerine çalar."
+msgstr "Degişeniňde \"Bagyşla, ezilen jigim\" ýerine ýaňlanýar."
+
+msgid "Maçı kazanınca çalar."
+msgstr "Oýuny ýeňeniňde ýaňlanýar."
+
+msgid "Rahatsız edici ses"
+msgstr "Biynjalyk edýän ses"
+
+msgid "Küfür / hakaret"
+msgstr "Sögünç / kemsitme"
+
+msgid "Uygunsuz isim"
+msgstr "Ýerliksiz at"
+
+msgid "Diğer"
+msgstr "Başga"
+
+msgid "Benim Lafım (sesli)"
+msgstr "Meniň sözüm (sesli)"
+
+msgid "(sesli laf)"
+msgstr "(sesli söz)"
+
+msgid "Bu odada sesli sohbet var. Katılmak ister misin? (En iyi deneyim için kulaklık tak.)"
+msgstr "Bu otagda sesli söhbet bar. Goşulmak isleýärsiňmi? (Iň gowy tejribe üçin gulaklyk dakyn.)"
+
+msgid "Hoparlörden oynarken yankı olabilir; kulaklık en iyisi."
+msgstr "Dinamikden oýnanyňda ýaň bolup biler; gulaklyk iň gowusy."
+
+msgid "Uçan Hamam Böceği'nde arkadaş olalım! Kimliğim: {kimlik} {link}"
+msgstr "Uçýan Tarakan-da dost bolalyň! ID-im: {kimlik} {link}"
+
+msgid "Çevrimdışı"
+msgstr "Oflaýn"
+
+msgid "Son görülme: az önce"
+msgstr "Soňky gezek: ýaňy"
+
+msgid "Son görülme: %d dk önce"
+msgstr "Soňky gezek: %d min öň"
+
+msgid "Son görülme: %d saat önce"
+msgstr "Soňky gezek: %d sag öň"
+
+msgid "Son görülme: %d gün önce"
+msgstr "Soňky gezek: %d gün öň"
+
+msgid "Kodla açık"
+msgstr "Kod bilen açyk"
+
+msgid "Sadece arkadaşlarım"
+msgstr "Diňe dostlarym"
+
+msgid "Sadece davetliler"
+msgstr "Diňe çagyrylanlar"
+
+msgid "Oda kodunu bilen herkes girebilir."
+msgstr "Otag kodyny bilýän her kim girip biler."
+
+msgid "Oda sahibinin arkadaşları ve davet edilenler girebilir."
+msgstr "Otag eýesiniň dostlary we çagyrylanlar girip biler."
+
+msgid "Yalnızca oda sahibinin davet ettiği kişiler girebilir."
+msgstr "Diňe otag eýesiniň çagyranlary girip biler."
+
+msgid "Taciz"
+msgstr "Azar bermek"
+
+msgid "Hile"
+msgstr "Hile"
+
+msgid "Arkadaşlarınla son böcek sen ol!"
+msgstr "Dostlaryň arasynda iň soňky tarakan sen bol!"
+
+msgid "Annem Geldi! Küçül ve saklan"
+msgstr "Ejem geldi! Kiçel we gizlen"
+
+msgid "13 komik böcek, hepsinin yeteneği farklı"
+msgstr "13 gülkünç tarakan, hersiniň ukyby başga"
+
+msgid "Sinirlen, paylaş, rövanş iste"
+msgstr "Gaharlan, paýlaş, rewanş sora"
+
+msgid "Sesli sohbetle mahalle toplantısı"
+msgstr "Sesli söhbet bilen mähelle ýygnagy"
+
+msgid "Her gün yeni görevler"
+msgstr "Her gün täze tabşyryklar"
+
+msgid "Klasik Böcek"
+msgstr "Klassyk Tarakan"
+
+msgid "Mutfağın eskisi"
+msgstr "Aşhananyň köne ýaşaýjysy"
+
+msgid "Pasif: Çevik Kanatlar (Hitbox %20 küçük)"
+msgstr "Passiw: Çalasyn ganatlar (Hitbox %20 kiçi)"
+
+msgid "Ani Fren"
+msgstr "Duýdansyz tormoz"
+
+msgid "Düşüşü durdurur, 0.5 sn havada asılı kalır."
+msgstr "Ýykylmagy duruzýar, 0.5 sek howada asylyp durýar."
+
+msgid "Kaç, kaç, kaç!"
+msgstr "Gaç, gaç, gaç!"
+
+msgid "Ben bu mutfağın eskisiyim, çömez!"
+msgstr "Men bu aşhananyň könesi, täze gelen!"
+
+msgid "Efendim?"
+msgstr "Hawa?"
+
+msgid "Ben buranın eskisiyim lan."
+msgstr "Men bu ýeriň könesi, dostum."
+
+msgid "Işığı kapat, utanıyorum."
+msgstr "Çyrany öçür, utanýaryn."
+
+msgid "Dürtme beni, hıyar!"
+msgstr "Dürtme meni, samsyk!"
+
+msgid "Tamam, ben kaçtım!"
+msgstr "Bolýar, men gaçdym!"
+
+msgid "Çevik Kanatlar"
+msgstr "Çalasyn ganatlar"
+
+msgid "PASİF"
+msgstr "PASSIW"
+
+msgid "Hitbox %20 küçük, kanat çırpması biraz daha keskin."
+msgstr "Hitbox %20 kiçi, ganat kakyşy azajyk has ýiti."
+
+msgid "AKTİF"
+msgstr "IŞJEŇ"
+
+msgid "Düşüşü anında durdurur, 0.5 sn havada asılı kalır."
+msgstr "Ýykylmagy derrew duruzýar, 0.5 sek howada asylyp durýar."
+
+msgid "Kanat Toplama"
+msgstr "Ganat ýygnamak"
+
+msgid "KÜÇÜLME"
+msgstr "KIÇELMEK"
+
+msgid "Hafif (%70 boyut) ama sık kullanılabilen küçülme."
+msgstr "Ýeňil (%70 ölçeg), ýöne ýygy-ýygydan ulanyp bolýan kiçelmek."
+
+msgid "Kendimi topluyorum."
+msgstr "Özümi ýygnaýaryn."
+
+msgid "Kaybettin lan g.t!!!"
+msgstr "Utuldyň, bigäre!!!"
+
+msgid "Ulan @#% yine mi terlik?!"
+msgstr "Waý @#%, ýene şypbykmy?!"
+
+msgid "Böcek gibi ezildin lan!"
+msgstr "Tarakan ýaly ezildiň, dostum!"
+
+msgid "Ah be #@%& gitti maç!"
+msgstr "Eh, #@%&, oýun gitdi!"
+
+msgid "Gahpe oğlu gahpe!"
+msgstr "Waý, hilegäriň hilegäri!"
+
+msgid "Aaaa duktur yok mu duktur!"
+msgstr "Waý-eý, lukman ýokmy, lukman!"
+
+msgid "Kim tutar beni!"
+msgstr "Meni kim saklar!"
+
+msgid "Mutfağın kralı benim!"
+msgstr "Aşhananyň şasy men!"
+
+msgid "Makara abi bunlar!"
+msgstr "Bular degişme-le, aga!"
+
+msgid "Makarayız abiiii!"
+msgstr "Degişýäris, agaaa!"
+
+msgid "Diva Böcek"
+msgstr "Diwa Tarakan"
+
+msgid "Gözlüklü, süslü, alıngan"
+msgstr "Äýnekli, bezenen, tiz gahar edýän"
+
+msgid "Pasif: Işıltı (Karanlıkta %50 geniş ışık)"
+msgstr "Passiw: Ýalpyldy (Garaňkyda %50 giň ýagtylyk)"
+
+msgid "Ayy Terlik Geliyor!"
+msgstr "Waý, şypbyk gelýär!"
+
+msgid "2.5 sn pembe kalkan; çarptığı engeli parçalar."
+msgstr "2.5 sek gülgün galkan; degen päsgelçiligini döwýär."
+
+msgid "Ayyy terlik geliyor!"
+msgstr "Waý-waý, şypbyk gelýär!"
+
+msgid "Ayy ne bakıyorsun, hıyar?!"
+msgstr "Waý, näme seredýäň, samsyk?!"
+
+msgid "Aaaay dokunmaaa, ojem yeni!"
+msgstr "Waý-waý, degmeee, dyrnaklarym täze boýaldy!"
+
+msgid "Fotoğrafım çekilecekse... önce haber verin canım."
+msgstr "Suratym çekiljek bolsa... ilki habar beriň, jan."
+
+msgid "Iııyyy... Bu mutfak bana çok küçük!"
+msgstr "Ýüýk... Bu aşhana maňa gaty kiçi!"
+
+msgid "Ben divayım aşkım!"
+msgstr "Men diwa, söýgülim!"
+
+msgid "Dürtme beni ayol, terbiyesiz!"
+msgstr "Dürtme meni, edepsiz!"
+
+msgid "Işıltı"
+msgstr "Ýalpyldy"
+
+msgid "Füze evresinde ışığı %50 geniş; uyarı çizgilerini 0.2 sn erken görür."
+msgstr "Raketa tapgyrynda ýagtylygy %50 giň; duýduryş çyzyklaryny 0.2 sek ir görýär."
+
+msgid "2.5 sn pembe kalkan; çarptığı terlik, füze ve engeli parçalar."
+msgstr "2.5 sek gülgün galkan; degen şypbygyny, raketany we päsgelçiligini döwýär."
+
+msgid "Kendimi Küçük Hissettim"
+msgstr "Özümi kiçijik duýdum"
+
+msgid "%60 boyuta küçülür, küçükken düşüş hızı %20 yavaşlar."
+msgstr "%60 ölçege kiçelýär, kiçi wagty ýykylyş tizligi %20 haýallaýar."
+
+msgid "Kimse beni anlamıyor..."
+msgstr "Meni hiç kim düşünmeýär..."
+
+msgid "Gözlüğüm kırıldı @#%!"
+msgstr "Äýnegim döwüldi, @#%!"
+
+msgid "Bu ne biçim terlik be ★★★!"
+msgstr "Bu nähili şypbyk, ★★★!"
+
+msgid "Makyajım aktı lan!"
+msgstr "Makiýažym akdy, eh!"
+
+msgid "Terlik mi? Hı hı, kesin!"
+msgstr "Şypbykmy? Hä-hä, elbetde!"
+
+msgid "Sahne benim canım!"
+msgstr "Sahna meniňki, jan!"
+
+msgid "Duktur Böcek"
+msgstr "Dohtur Tarakan"
+
+msgid "Önlüklü, reçeteli"
+msgstr "Halatly, reseptli"
+
+msgid "Pasif: Bağışıklık Sistemi (Sataşmalar %40 kısa)"
+msgstr "Passiw: Immunitet ulgamy (Degişmeler %40 gysga)"
+
+msgid "Serum Takviyesi"
+msgstr "Damja goýmak"
+
+msgid "4 sn boyunca kontrollü süzülme (yerçekimi ×0.55)."
+msgstr "4 sek dowamynda dolandyrylýan ýüzmek (dartyş ×0.55)."
+
+msgid "Serumu taktım, rahatım."
+msgstr "Damjany goýdum, rahat."
+
+msgid "Reçeteni yazdım bile, dangalak."
+msgstr "Reseptiňi eýýäm ýazdym, kelte akyl."
+
+msgid "Ağzını aç, aaaa de."
+msgstr "Agzyňy aç, aaaa diý."
+
+msgid "Bu kırıntı çok yağlı."
+msgstr "Bu owuntyk gaty ýagly."
+
+msgid "Randevun var mıydı?"
+msgstr "Nobata ýazyldyňmy?"
+
+msgid "Dürtme, hastayım lan!"
+msgstr "Dürtme, keselim, dostum!"
+
+msgid "Bağışıklık Sistemi"
+msgstr "Immunitet ulgamy"
+
+msgid "Rakiplerden gelen sataşmaların süresi %40 kısa sürer."
+msgstr "Bäsdeşlerden gelýän degişmeler %40 gysga dowam edýär."
+
+msgid "4 sn boyunca yerçekimi ×0.55 ve maksimum düşüş hızı ×0.6."
+msgstr "4 sek dowamynda dartyş ×0.55 we iň ýokary ýykylyş tizligi ×0.6."
+
+msgid "Duktur Müdahalesi"
+msgstr "Dohtur gatyşygy"
+
+msgid "%50 boyuta (en güçlü küçülme) iner, yerçekimi ×0.7."
+msgstr "%50 ölçege (iň güýçli kiçelmek) düşýär, dartyş ×0.7."
+
+msgid "Duktur müdahalesi!"
+msgstr "Dohtur gatyşygy!"
+
+msgid "Reçeteyi yanlış yazdık @#%!"
+msgstr "Resepti ýalňyş ýazdyk, @#%!"
+
+msgid "Yandık anam, müdahale yetmedi!"
+msgstr "Waý ejem, ýandyk, bejergi ýetmedi!"
+
+msgid "Bu nasıl refleks lan?!"
+msgstr "Bu nähili refleks, dostum?!"
+
+msgid "Tıbben kanıtlandı!"
+msgstr "Lukmançylykda subut edildi!"
+
+msgid "Hepinizi yedim lan!"
+msgstr "Hemmäňizi bir dişlemde iýdim!"
+
+msgid "Halay Başı Böcek"
+msgstr "Tansçy Tarakan"
+
+msgid "Mendil elde, omuz omuza"
+msgstr "Ýaglyk elde, egin-egne"
+
+msgid "Pasif: Davul Zurna (5 Yakın Kaçışta -2 sn CD)"
+msgstr "Passiw: Deprek-Surnaý (5 ýakyn gaçyşda -2 sek CD)"
+
+msgid "Mendil Sallama"
+msgstr "Ýaglyk bulamak"
+
+msgid "2 sn hayalet fazı; engellerden geçer + konfeti."
+msgstr "2 sek arwah tapgyry; päsgelçiliklerden geçýär + konfetti."
+
+msgid "Hadi bakalım halaya!"
+msgstr "Hany, hemme tansa!"
+
+msgid "Halaya gel lan, halaya!"
+msgstr "Tansa gel, dostum, tansa!"
+
+msgid "Hadi kalk, halaya!"
+msgstr "Tur, tansa goşul!"
+
+msgid "Mendil nerde mendil?!"
+msgstr "Ýaglyk nirede, ýaglyk?!"
+
+msgid "Davulcu nerde kaldı lan?!"
+msgstr "Deprekçi nirede galdy-aý?!"
+
+msgid "Dürtme, sırayı bozma eşşek!"
+msgstr "Dürtme, hatary bozma, eşek!"
+
+msgid "Davul Zurna"
+msgstr "Deprek-Surnaý"
+
+msgid "Her 5 Yakın Kaçışta iki aktif yeteneğinin beklemesi 2 sn kısalır."
+msgstr "Her 5 ýakyn gaçyşda iki işjeň ukybyň garaşma wagty 2 sek gysgalýar."
+
+msgid "2 sn hayalet fazı; rakiplerin ekran kenarlarında konfeti uçar."
+msgstr "2 sek arwah tapgyry; bäsdeşleriň ekran gyralarynda konfetti uçýar."
+
+msgid "Omuz Omuza"
+msgstr "Egin-egne"
+
+msgid "%65 boyuta küçülür, halay adımıyla sağa sola sallanır."
+msgstr "%65 ölçege kiçelýär, tans ädimi bilen saga-çepe yralýar."
+
+msgid "Sıkışın biraz, sıkışın!"
+msgstr "Gysylyşyň biraz, gysylyşyň!"
+
+msgid "Mendil düştü @#%!"
+msgstr "Ýaglyk gaçdy, @#%!"
+
+msgid "Annem bunu duymasın… kaybettin!"
+msgstr "Ejem eşitmesin… utuldyň!"
+
+msgid "Halay bozuldu lan!"
+msgstr "Tans bozuldy, dostum!"
+
+msgid "Çek halayı!"
+msgstr "Tansy dowam et!"
+
+msgid "Plaza Böceği"
+msgstr "Ofis Tarakany"
+
+msgid "Gömlek, kravat, yaka kartı"
+msgstr "Köýnek, galstuk, beýjik"
+
+msgid "Pasif: Excel Gözü (Mıknatıs menzili +%30)"
+msgstr "Passiw: Excel gözi (Magnit aralygy +%30)"
+
+msgid "Hücreyi Genişlet"
+msgstr "Öýjügi giňelt"
+
+msgid "Önündeki ilk engelin aralığını %30 açar."
+msgstr "Öňüňdäki ilkinji päsgelçiligiň aralygyny %30 açýar."
+
+msgid "Bunu Excel'e sığdırırız."
+msgstr "Muny Excel-e sygdyrarys."
+
+msgid "Toplantıya yetişmem lazım, çekil hıyar."
+msgstr "Ýygnaga ýetişmeli, çekil, samsyk."
+
+msgid "Toplantıdayım, sonra dönerim."
+msgstr "Ýygnakda, soň jaň ederin."
+
+msgid "Bunu mail atar mısın?"
+msgstr "Muny poçta bilen iberip bilermiň?"
+
+msgid "Cuma'ya yetiştiririz."
+msgstr "Anna güni ýetişdireris."
+
+msgid "Mesai saatindeyim, salak!"
+msgstr "Iş wagtym, akmak!"
+
+msgid "Excel Gözü"
+msgstr "Excel gözi"
+
+msgid "Güçlendirmeleri daha uzaktan çeker (Mıknatıs +%30)."
+msgstr "Güýçlendirijileri has uzakdan çekýär (Magnit +%30)."
+
+msgid "Önündeki ilk engel çiftinin aralığını yerelde %30 genişletir."
+msgstr "Öňüňdäki ilkinji päsgelçilik jübütiniň aralygyny ýerli %30 giňeldýär."
+
+msgid "Kompakt Mod"
+msgstr "Ykjam tertip"
+
+msgid "%65 boyuta küçülür."
+msgstr "%65 ölçege kiçelýär."
+
+msgid "Toplantıya sığarım."
+msgstr "Ýygnaga sygaryn."
+
+msgid "Deadline kaçtı!"
+msgstr "Möhlet geçdi!"
+
+msgid "Sunum harikaydı!"
+msgstr "Tanyşdyryş ajaýyp boldy!"
+
+msgid "Sanayi Ustası"
+msgstr "Awtoussa"
+
+msgid "Baret, yelek, usta eli"
+msgstr "Kaska, jilet, ussa eli"
+
+msgid "Pasif: Usta Eli (2 Yedek Bacak taşır)"
+msgstr "Passiw: Ussa eli (2 Ätiýaç Aýak göterýär)"
+
+msgid "Motor İnecek"
+msgstr "Motor düşmeli"
+
+msgid "Önündeki ilk engeli anahtarla söker."
+msgstr "Öňüňdäki ilkinji päsgelçiligi açar bilen sökýär."
+
+msgid "Abi motor inecek."
+msgstr "Aga, motor düşmeli."
+
+msgid "Bu orijinal parça değil, dangalak."
+msgstr "Bu original şaý däl, kelte akyl."
+
+msgid "Bir kahve koy, bakarız."
+msgstr "Bir çaý guý, serederis."
+
+msgid "Bu orijinal parça değil."
+msgstr "Bu original şaý däl."
+
+msgid "Çırak mısın lan sen?"
+msgstr "Sen şägirtmi, näme?"
+
+msgid "Usta Eli"
+msgstr "Ussa eli"
+
+msgid "Yedek Bacak sigortasından 2 tane taşıyabilir."
+msgstr "Ätiýaç Aýak ätiýaçlandyryşyndan 2 sanysyny göterip bilýär."
+
+msgid "Önündeki ilk engeli İngiliz anahtarıyla söker."
+msgstr "Öňüňdäki ilkinji päsgelçiligi gaz açary bilen sökýär."
+
+msgid "Kaportanın Altı"
+msgstr "Kapotyň aşagy"
+
+msgid "%60 boyuta küçülür."
+msgstr "%60 ölçege kiçelýär."
+
+msgid "Altına bi bakayım."
+msgstr "Aşagyna bir seredeýin."
+
+msgid "Conta yaktık!"
+msgstr "Prokladka ýandy!"
+
+msgid "Sıfır hata!"
+msgstr "Nol ýalňyş!"
+
+msgid "Emlakçı Böcek"
+msgstr "Makler Tarakan"
+
+msgid "Takım elbise, anahtar demeti"
+msgstr "Kostýum, bir desse açar"
+
+msgid "Pasif: Komisyon (+%20 Kırıntı)"
+msgstr "Passiw: Komissiýa (+%20 Owuntyk)"
+
+msgid "Daireyi Gezdir"
+msgstr "Öýi görkez"
+
+msgid "En yakın aralığın ortasına ışınlanır."
+msgstr "Iň ýakyn aralygyň ortasyna teleport bolýar."
+
+msgid "Bakın burası güney cephe."
+msgstr "Serediň, bu ýeri günorta tarapa bakýar."
+
+msgid "Depozito iki kira, beğenmeyen siktirsin gitsin."
+msgstr "Girew iki aýlyk kärende, halamadyk çykyp gitsin."
+
+msgid "Depozito iki kira."
+msgstr "Girew iki aýlyk kärende."
+
+msgid "Metroya yürüme mesafesi."
+msgstr "Metro pyýada ýetip bolýar."
+
+msgid "Lavabo altı, ferah daire."
+msgstr "Rakowina aşagy, giň öý."
+
+msgid "Komisyonsuz olmaz, hıyar!"
+msgstr "Komissiýasyz bolmaz, samsyk!"
+
+msgid "Komisyon"
+msgstr "Komissiýa"
+
+msgid "Maç sonu Kırıntı kazancı +%20 artar."
+msgstr "Oýun soňunda Owuntyk girdejisi +%20 artýar."
+
+msgid "En yakın gap'in ortasına 0.3 sn ışınlanma efektiyle geçer."
+msgstr "Iň ýakyn aralygyň ortasyna 0.3 sek teleport täsiri bilen geçýär."
+
+msgid "Stüdyo Daire"
+msgstr "Studiýa öý"
+
+msgid "%55 boyuta küçülür."
+msgstr "%55 ölçege kiçelýär."
+
+msgid "1+0'a da sığarım."
+msgstr "Studiýa hem sygaryn."
+
+msgid "Kira arttı!"
+msgstr "Kärende artdy!"
+
+msgid "Satıldı!"
+msgstr "Satyldy!"
+
+msgid "Siber Böcek"
+msgstr "Kiber Tarakan"
+
+msgid "Sırt pili, LED antenler"
+msgstr "Arka batareýa, LED murtlar"
+
+msgid "Pasif: Pil Tasarrufu (%15 kısa bekleme)"
+msgstr "Passiw: Energiýa tygşytlamak (%15 gysga garaşma)"
+
+msgid "Uzaktan Kumanda"
+msgstr "Uzakdan dolandyryş"
+
+msgid "3 sn yumuşak süzülme modu."
+msgstr "3 sek ýumşak ýüzmek tertibi."
+
+msgid "Bağlantı kuruldu."
+msgstr "Aragatnaşyk guruldy."
+
+msgid "Kullanıcı tespit edildi. Seviye: dangalak."
+msgstr "Ulanyjy tapyldy. Dereje: kelte akyl."
+
+msgid "Sistem başlatıldı."
+msgstr "Ulgam işe başlady."
+
+msgid "Şarjım yüzde on beş."
+msgstr "Zarýadym on bäş göterim."
+
+msgid "Güncelleme var, yükleyeyim mi?"
+msgstr "Täzelenme bar, guraýynmy?"
+
+msgid "Hata kodu dört yüz dört! Dürtme lan!"
+msgstr "Ýalňyş kody dört ýüz dört! Dürtme-de!"
+
+msgid "Pil Tasarrufu"
+msgstr "Energiýa tygşytlamak"
+
+msgid "Tüm bekleme süreleri %15 kısa sürer."
+msgstr "Ähli garaşma wagtlary %15 gysga."
+
+msgid "3 sn boyunca kontrollü yumuşak süzülme sağlar."
+msgstr "3 sek dowamynda dolandyrylýan ýumşak ýüzmegi berýär."
+
+msgid "Mikro Mod"
+msgstr "Mikro tertip"
+
+msgid "%50 boyuta küçülür."
+msgstr "%50 ölçege kiçelýär."
+
+msgid "Boyut optimize edildi."
+msgstr "Ölçeg optimallaşdyryldy."
+
+msgid "Mavi ekran!"
+msgstr "Gök ekran!"
+
+msgid "%100 verimlilik!"
+msgstr "%100 netijelilik!"
+
+msgid "Yurt Böceği"
+msgstr "Ýatakhana Tarakany"
+
+msgid "Pijama, kulaklık"
+msgstr "Pižama, gulaklyk"
+
+msgid "Pasif: Alıştık (Sprey/Çorap işlemez)"
+msgstr "Passiw: Öwrenişdik (Spreý/Jorap täsir etmeýär)"
+
+msgid "Oda Arkadaşı"
+msgstr "Otagdaş"
+
+msgid "4 sn kalkan; ilk çarpışmayı üstlenir."
+msgstr "4 sek galkan; ilkinji urgyny öz üstüne alýar."
+
+msgid "Kanka sen al bunu."
+msgstr "Dostum, muny sen al."
+
+msgid "Yoklamaya beni de yaz, hıyar."
+msgstr "Barlagda meni hem ýaz, samsyk."
+
+msgid "Yemekhane açık mı?"
+msgstr "Naharhana açykmy?"
+
+msgid "Oda arkadaşım yine yok."
+msgstr "Otagdaşym ýene ýok."
+
+msgid "Yoklamaya beni de yaz."
+msgstr "Barlagda meni hem ýaz."
+
+msgid "Etüt saatindeyim lan!"
+msgstr "Sapak taýýarlaýan wagtym, dostum!"
+
+msgid "Alıştık"
+msgstr "Öwrenişdik"
+
+msgid "Böcek ilacı bulutu ve Kirli Çorap ona etki etmez."
+msgstr "Tarakan dermany buludy we Hapa jorap oňa täsir etmeýär."
+
+msgid "4 sn yanında minik böcek uçar; ilk ölümcül çarpışmayı üstlenir."
+msgstr "4 sek ýanyňda kiçijik tarakan uçýar; ilkinji ölümli urgyny öz üstüne alýar."
+
+msgid "Ranzaya Saklan"
+msgstr "Iki gatly krowata gizlen"
+
+msgid "Yoklama mı var?"
+msgstr "Barlag barmy?"
+
+msgid "Yemekhane kapanmış!"
+msgstr "Naharhana ýapylypdyr!"
+
+msgid "İzin kağıdı onaylandı!"
+msgstr "Rugsat kagyzy tassyklandy!"
+
+msgid "Kahvehane Dayısı"
+msgstr "Çaýhana Daýysy"
+
+msgid "Atlet, bıyık, telefon elde"
+msgstr "Maýka, murt, elde telefon"
+
+msgid "Pasif: Tecrübe (+6 px yakın kaçış)"
+msgstr "Passiw: Tejribe (+6 px ýakyn gaçyş)"
+
+msgid "Çay Molası"
+msgstr "Çaý arakesmesi"
+
+msgid "2 sn olduğu yükseklikte sabit süzülür."
+msgstr "2 sek duran beýikliginde deň ýüzýär."
+
+msgid "Bi çay söyle evladım."
+msgstr "Bir çaý aýt, oglum."
+
+msgid "Okey dördüncüsü lazım, gel lan buraya."
+msgstr "Domino üçin dördünji gerek, bäri gel-de."
+
+msgid "Bir çay söyle evladım."
+msgstr "Bir çaý aýt, oglum."
+
+msgid "Bizim zamanımızda terlik yoktu."
+msgstr "Biziň döwrümizde şypbyk ýokdy."
+
+msgid "Okey dördüncüsü lazım."
+msgstr "Domino üçin dördünji gerek."
+
+msgid "Saygısızlık etme yeğen, eşşoğlueşek!"
+msgstr "Hormatsyzlyk etme, ýegen, eşegiň çagasy!"
+
+msgid "Tecrübe"
+msgstr "Tejribe"
+
+msgid "Yakın kaçış mesafesi +6 px geniş sayılır."
+msgstr "Ýakyn gaçyş aralygy +6 px giň hasaplanýar."
+
+msgid "2 sn boyunca olduğu yükseklikte sabit süzülür."
+msgstr "2 sek dowamynda duran beýikliginde deň ýüzýär."
+
+msgid "Tabureye Sığ"
+msgstr "Kürsä syg"
+
+msgid "Yer var, yer var."
+msgstr "Ýer bar, ýer bar."
+
+msgid "Çay soğudu!"
+msgstr "Çaý sowady!"
+
+msgid "Okey döndü!"
+msgstr "Domino, ýeňdim!"
+
+msgid "Taraftar Böcek"
+msgstr "Janköýer Tarakan"
+
+msgid "Forma, atkı (sadece renkler)"
+msgstr "Forma, şarf (diňe reňkler)"
+
+msgid "Pasif: Tribün (Elenen rakipte -3 sn CD)"
+msgstr "Passiw: Tribuna (Çykan her bäsdeşe -3 sek CD)"
+
+msgid "Frikik"
+msgstr "Jerime urgusy"
+
+msgid "1.2 sn ileri şutlanır, ilk engeli deler."
+msgstr "1.2 sek öňe urlup atylýar, ilkinji päsgelçiligi deşip geçýär."
+
+msgid "Doksana!"
+msgstr "Edil burça!"
+
+msgid "Bu sene bizim sene, ezik!"
+msgstr "Bu ýyl biziňki, utulan!"
+
+msgid "Bu sene bizim sene!"
+msgstr "Bu ýyl biziňki!"
+
+msgid "Hakem kör mü lan?!"
+msgstr "Emin kör-ä?!"
+
+msgid "Doksana takarım!"
+msgstr "Edil burça urjak!"
+
+msgid "Sarı kart mı o, şerefsiz?!"
+msgstr "Bu sary kartmy, namart?!"
+
+msgid "Tribün"
+msgstr "Tribuna"
+
+msgid "Her elenen rakip için bekleme süreleri 3 sn kısalır."
+msgstr "Çykan her bäsdeş üçin garaşma wagtlary 3 sek gysgalýar."
+
+msgid "1.2 sn top gibi ileri şutlanır, ilk engeli delip geçer."
+msgstr "1.2 sek top ýaly öňe atylýar, ilkinji päsgelçiligi deşip geçýär."
+
+msgid "Baraj"
+msgstr "Diwar"
+
+msgid "Barajı kurdum."
+msgstr "Diwary gurdum."
+
+msgid "Ofsayt var!"
+msgstr "Ofsaýd!"
+
+msgid "Şampiyon!"
+msgstr "Çempion!"
+
+msgid "Saftirik Böcek"
+msgstr "Sada Tarakan"
+
+msgid "İki dişli, şaşkın otobüs yolcusu"
+msgstr "Iki dişli, aljyraňňy awtobus ýolagçysy"
+
+msgid "Pasif: Şaşkın Bakış (Hitbox %10 küçük)"
+msgstr "Passiw: Aljyraňňy bakyş (Hitbox %10 kiçi)"
+
+msgid "Otobüsü Kaçırdım!"
+msgstr "Awtobusdan galdym!"
+
+msgid "1.8 sn şaşkınlık kalkanı; çarptığı engeli savurur."
+msgstr "1.8 sek aljyraňňylyk galkany; degen päsgelçiligini zyňýar."
+
+msgid "Abi durak burası mı?!"
+msgstr "Aga, duralga şu ýermi?!"
+
+msgid "Akbil basmadı galiba."
+msgstr "Ulag kartym okamady öýdýän."
+
+msgid "Abi bu otobüs Taksim'e gider mi?"
+msgstr "Aga, bu awtobus Teke bazara barýarmy?"
+
+msgid "Akbilim bitmiş ya..."
+msgstr "Kartymda pul gutarypdyr-la..."
+
+msgid "Bana mı baktın abi?"
+msgstr "Maňa seretdiňmi, aga?"
+
+msgid "Dürtme, koltuktan düşecem!"
+msgstr "Dürtme, oturgyçdan ýykylaryn!"
+
+msgid "Şaşkın Bakış"
+msgstr "Aljyraňňy bakyş"
+
+msgid "Hitbox %10 küçük, masum bakışlarla sıyrılır."
+msgstr "Hitbox %10 kiçi, bigünä bakyş bilen sypýar."
+
+msgid "1.8 sn şaşkınlık kalkanı açar."
+msgstr "1.8 sek aljyraňňylyk galkanyny açýar."
+
+msgid "Koltuk Arası"
+msgstr "Oturgyçlaryň arasy"
+
+msgid "Ben şuraya sıkışırım."
+msgstr "Men şu ýere gysylaryn."
+
+msgid "İnecek var!"
+msgstr "Düşjek bar!"
+
+msgid "Koltuk buldum!"
+msgstr "Oturgyç tapdym!"
+
+msgid "Deli Böcek"
+msgstr "Däli Tarakan"
+
+msgid "Beyaz önlük, sıfır fren"
+msgstr "Ak halat, nol tormoz"
+
+msgid "Pasif: Deli Cesareti (Kanat %8 keskin)"
+msgstr "Passiw: Däli batyrlygy (Ganat %8 ýiti)"
+
+msgid "Tımarhane Firarı"
+msgstr "Däliler öýünden gaçyş"
+
+msgid "2 sn deli kalkanı; önündeki engeli parçalar."
+msgstr "2 sek däli galkany; öňündäki päsgelçiligi döwýär."
+
+msgid "Benim raporum var!"
+msgstr "Mende güwänama bar!"
+
+msgid "Gömleği arkadan bağlamışlar, şerefsizler."
+msgstr "Köýnegi arkadan daňypdyrlar, namartlar."
+
+msgid "Terlikler uçuyor mu?"
+msgstr "Şypbyklar uçýarmy?"
+
+msgid "Doktor bey kapıyı aç!"
+msgstr "Lukman, gapyny açyň!"
+
+msgid "Bana iğne yapma lan!"
+msgstr "Maňa sanjym etme-de!"
+
+msgid "Deli Cesareti"
+msgstr "Däli batyrlygy"
+
+msgid "Kanat çırpması %8 daha keskindir."
+msgstr "Ganat kakyşy %8 has ýiti."
+
+msgid "2 sn koruma kalkanı; çarptığı engeli parçalar."
+msgstr "2 sek gorag galkany; degen päsgelçiligini döwýär."
+
+msgid "Deli Gömleği"
+msgstr "Däli köýnegi"
+
+msgid "%55 boyuta sıkışıp küçülür."
+msgstr "%55 ölçege gysylyp kiçelýär."
+
+msgid "Kollarım bağlı ama sığarım!"
+msgstr "Ellerim daňyly, ýöne sygaryn!"
+
+msgid "Rapor bitti!"
+msgstr "Güwänamanyň möhleti gutardy!"
+
+msgid "Firar tamam!"
+msgstr "Gaçyş tamam!"
+
+msgid "Oçuz abi, piçiz abi!"
+msgstr "Oçuz aga, biz bela, aga!"
+
+msgid "Oçuz abi!"
+msgstr "Oçuz aga!"
+
+msgid "Ayy terlik!"
+msgstr "Waý, şypbyk!"
+
+msgid "Az kalmıştı…"
+msgstr "Az galypdy…"
+
+msgid "Bu mutfakta bir daha görüşeceğiz!"
+msgstr "Bu aşhanada ýene görşeris!"
+
+msgid "Işığı kim açtı lan?!"
+msgstr "Çyrany kim ýakdy-aý?!"
+
+msgid "Eski böceğe bu yapılır mı?"
+msgstr "Köne tarakana şeýle edilermi?"
+
+msgid "Bu terlik bana mı fırlatıldı?! Avukatım arayacak!"
+msgstr "Bu şypbyk MAŇA zyňyldymy?! Aklawçym jaň eder!"
+
+msgid "Ayy makyajım aktı, bakmayın!"
+msgstr "Waý, makiýažym akdy, seretmäň!"
+
+msgid "Bu mutfak beni hak etmiyor!"
+msgstr "Bu aşhana maňa mynasyp däl!"
+
+msgid "Bu bir tıbbi hataydı, rapor yazıyorum!"
+msgstr "Bu lukmançylyk ýalňyşlygy, akt ýazýaryn!"
+
+msgid "Teşhis: terlik. Tedavi: intikam!"
+msgstr "Diagnoz: şypbyk. Bejergi: ar alyş!"
+
+msgid "Randevusuz terlik atılmaz!"
+msgstr "Nobatsyz şypbyk zyňylmaz!"
+
+msgid "Halayı bozdunuz ya, halayı!"
+msgstr "Tansy bozduňyz-a, tansy!"
+
+msgid "Davulcu nerede, ritim kaçtı!"
+msgstr "Deprekçi nirede, ritm gaçdy!"
+
+msgid "Mendilimi geri verin!"
+msgstr "Ýaglygymy yzyna beriň!"
+
+msgid "Bunu İK'ya bildiriyorum!"
+msgstr "Muny kadrlar bölümine habar berýärin!"
+
+msgid "Toplantı iptal, herkes dağılsın!"
+msgstr "Ýygnak ýatyryldy, hemme dargasyn!"
+
+msgid "Bu performans değerlendirmeme yazılmasın!"
+msgstr "Bu işimiň bahalandyrmasyna ýazylmasyn!"
+
+msgid "Abi bu parça orijinal değildi!"
+msgstr "Aga, bu şaý original däldi!"
+
+msgid "Kaporta gitti abi, kaporta!"
+msgstr "Kuzow gitdi, aga, kuzow!"
+
+msgid "Bunu sanayide konuşuruz!"
+msgstr "Muny awtoserwisde gürleşeris!"
+
+msgid "Depozitonu yaktım, haberin olsun!"
+msgstr "Girewiň bilen hoşlaş!"
+
+msgid "Bu daire kiralık değil artık!"
+msgstr "Bu öý indi kärendä berilmeýär!"
+
+msgid "Komisyonumu kim ödeyecek?!"
+msgstr "Komissiýamy kim töleýär?!"
+
+msgid "HATA 404: Hayat bulunamadı."
+msgstr "ÝALŇYŞ 404: Durmuş tapylmady."
+
+msgid "Sistem çöktü, yeniden başlatılıyor…"
+msgstr "Ulgam çökdi, täzeden işledilýär…"
+
+msgid "Pilim bitmeden intikam alacağım!"
+msgstr "Batareýam gutarmanka ar alaryn!"
+
+msgid "Yurttan atılmak bundan iyiydi!"
+msgstr "Ýatakhanadan kowulmak mundan gowudy!"
+
+msgid "Oda arkadaşım nerede kaldı?!"
+msgstr "Otagdaşym nirede galdy?!"
+
+msgid "Yoklamayı da kaçırdım şimdi!"
+msgstr "Indi barlagy hem sypdyrdym!"
+
+msgid "Bizim zamanımızda böyle terlik yoktu!"
+msgstr "Biziň döwrümizde beýle şypbyk ýokdy!"
+
+msgid "Çayım soğudu, sinirim değil!"
+msgstr "Çaýym sowady, gaharym däl!"
+
+msgid "Okeyde de böyle yenilmedim!"
+msgstr "Dominoda-da beýle utulmandym!"
+
+msgid "Hakem! Penaltı bu, penaltı!"
+msgstr "Emin! Bu penalti, penalti!"
+
+msgid "VAR'a gidin, VAR'a!"
+msgstr "VAR-a serediň, VAR-a!"
+
+msgid "Bu maç tekrar oynanacak!"
+msgstr "Bu oýun täzeden oýnalar!"
+
+msgid "Ama ben bir şey yapmadım ki!"
+msgstr "Men hiç zat etmedim-ä!"
+
+msgid "Neden herkes bana terlik atıyor?"
+msgstr "Näme üçin hemme maňa şypbyk zyňýar?"
+
+msgid "Bu çok ayıp oldu ama…"
+msgstr "Bu gaty ýaramady welin…"
+
+msgid "Hahaha… şaka şaka. ÇOK SİNİRLİYİM!"
+msgstr "Hahaha… degişme, degişme. ÖRÄN GAHARLY!"
+
+msgid "Terliği yiyeceğim, bak yiyeceğim!"
+msgstr "Şypbygy iýerin, gör, iýerin!"
+
+msgid "Kimse durduramaz beni… ah dur!"
+msgstr "Meni hiç kim saklap bilmez… waý, dur!"
+
+msgid "Ulan hıyar, taşı da yanlış attın!"
+msgstr "Eý samsyk, daşy hem ýalňyş goýduň!"
+
+msgid "Anasını satayım böyle gençliğin!"
+msgstr "Eý Hudaý, bu nähili ýaşlar!"
+
+msgid "Bizim zamanımızda böyle terlik yoktu, terbiyesiz!"
+msgstr "Biziň döwrümizde beýle şypbyk ýokdy, edepsiz!"
+
+msgid "Çayım soğudu, sinirim değil! Hassiktir!"
+msgstr "Çaýym sowady, gaharym däl! Waý-weý!"
+
+msgid "Okeyde de böyle yenilmedim, it oğlu it!"
+msgstr "Dominoda-da beýle utulmandym, biedep!"
+
+msgid "Siktir git lan, saygısız pezevenk!"
+msgstr "Aýryl, hormatsyz!"
+
+msgid "Amına koduğumun veledi, okeyi bozdun!"
+msgstr "Eý hilegäriň çagasy, dominony bozduň!"
+
+msgid "Böyle düzenin amına koyim evladım!"
+msgstr "Beýle tertibiň başyna ýeteýin, oglum!"
+
+msgid "Hahaha! Hassiktir! Hahaha!"
+msgstr "Hahaha! Waý-weý! Hahaha!"
+
+msgid "Raporum var lan, sövebilirim! Dangalak! Hıyar! Eşşek!"
+msgstr "Güwänamam bar, sögüp bilerin! Kelte akyl! Samsyk! Eşek!"
+
+msgid "Hahaha... şaka şaka. ÇOK SİNİRLİYİM LAN!"
+msgstr "Hahaha... degişme, degişme. ÖRÄN GAHARLY, DOSTUM!"
+
+msgid "Terliği yiyeceğim, bak yiyeceğim, gahpe!"
+msgstr "Şypbygy iýerin, gör, iýerin, hilegär!"
+
+msgid "Kimse durduramaz beni... ah dur!"
+msgstr "Meni hiç kim saklap bilmez... waý, dur!"
+
+msgid "Kaybettin lan, salak!"
+msgstr "Utuldyň, akmak!"
+
+msgid "Ayyy gözlüğüm kırıldı, Allah belanı versin!"
+msgstr "Waý-waý, äýnegim döwüldi, Hudaý jezaňy bersin!"
+
+msgid "Bu ne biçim terlik ayol! Makyajım aktı, eşşoğlueşek!"
+msgstr "Bu nähili şypbyk-aý! Makiýažym akdy, eşegiň çagasy!"
+
+msgid "Ayy siktir git be varoş!"
+msgstr "Waý, aýryl, zöwüksiz!"
+
+msgid "Kezban mısın ayol, o terlik ne?!"
+msgstr "Seni kim geýindirdi, jan? Ol şypbyk näme?!"
+
+msgid "Sikerim mutfağını da seni de, gidiyorum ben!"
+msgstr "Aşhanaň hem, sen hem ýadatdyňyz, men gitdim!"
+
+msgid "Götüme baka baka terlik attı şerefsiz!"
+msgstr "Edil arkama şypbyk zyňdy, namart!"
+
+msgid "Terbiyesiz! Görgüsüz! Köylü!"
+msgstr "Edepsiz! Zöwüksiz! Obaly!"
+
+msgid "Hassiktir ayol, tırnağım kırıldı!"
+msgstr "Waý-weý, jan, dyrnagym döwüldi!"
+
+msgid "Terlik mi? Hı hı, kesin canım!"
+msgstr "Şypbykmy? Hä-hä, elbetde, jan!"
+
+msgid "Sahne benim! Kim tutar beni!"
+msgstr "Sahna meniňki! Meni kim saklar!"
+
+msgid "Bu terlik bana mı fırlatıldı?! Avukatım arayacak seni, gahpe!"
+msgstr "Bu şypbyk MAŇA zyňyldymy?! Aklawçym saňa jaň eder, hilegär!"
+
+msgid "Ayy makyajım aktı, bakmayın lan!"
+msgstr "Waý, makiýažym akdy, seretmäň-dä!"
+
+msgid "Bu mutfak beni hak etmiyor, hepiniz köylüsünüz!"
+msgstr "Bu aşhana maňa mynasyp däl, hemmäňiz obaly!"
+
+msgid "Teşhis koydum: sen tam bir eşşeksin!"
+msgstr "Diagnoz goýdum: sen doly eşek!"
+
+msgid "Hassiktir, steteskobum kırıldı!"
+msgstr "Waý-weý, stetoskopym döwüldi!"
+
+msgid "Bu bir tıbbi hataydı, rapor yazıyorum, şerefsiz!"
+msgstr "Bu lukmançylyk ýalňyşlygy, akt ýazýaryn, namart!"
+
+msgid "Randevusuz terlik atılmaz, hıyar!"
+msgstr "Nobatsyz şypbyk zyňylmaz, samsyk!"
+
+msgid "Hassiktir, kiracı da terlik atar mı?!"
+msgstr "Waý-weý, kärendeçi hem şypbyk zyňarmy?!"
+
+msgid "Ulan dangalak, burası lüks daire!"
+msgstr "Eý kelte akyl, bu kaşaň öý!"
+
+msgid "Depozitonu yaktım, haberin olsun, şerefsiz!"
+msgstr "Girewiň bilen hoşlaş, namart!"
+
+msgid "Bu daire kiralık değil artık lan!"
+msgstr "Bu öý indi kärendä berilmeýär, dostum!"
+
+msgid "Komisyonumu kim ödeyecek, gahpe?!"
+msgstr "Komissiýamy kim töleýär, hilegär?!"
+
+msgid "Ulan düğünü mahvettin, it oğlu it!"
+msgstr "Toýy bozduň, biedep!"
+
+msgid "Hassiktir, omuz atmayı bilmiyor bunlar!"
+msgstr "Waý-weý, bular egin oýnatmagy hem bilenok!"
+
+msgid "Halayı bozdunuz ya, halayı! Anasını satayım!"
+msgstr "Tansy bozduňyz-a, tansy! Eý Hudaý!"
+
+msgid "Davulcu nerede, ritim kaçtı, gahpe!"
+msgstr "Deprekçi nirede, ritm gaçdy, hilegär!"
+
+msgid "Mendilimi geri verin lan, şerefsizler!"
+msgstr "Ýaglygymy yzyna beriň, namartlar!"
+
+msgid "Davulcu ananı sikeyim ritim kaçtı!"
+msgstr "Eý deprekçi, ýer ýuwudaýsyn, ritm gaçdy!"
+
+msgid "Siktirin gidin lan, halayı bozdunuz!"
+msgstr "Aýrylyň, tansy bozduňyz!"
+
+msgid "Kırk yıllık böceğim, böyle terlik görmedim, hassiktir!"
+msgstr "Kyrk ýyllyk tarakan, beýle şypbyk görmändim, waý-weý!"
+
+msgid "Ulan dangalak, lavabonun altını bile bilmiyorsun!"
+msgstr "Eý kelte akyl, rakowinanyň aşagyny hem bilmeýärsiň!"
+
+msgid "Bu mutfakta bir daha görüşeceğiz, şerefsiz!"
+msgstr "Bu aşhanada ýene görşeris, namart!"
+
+msgid "Eski böceğe bu yapılır mı, it herif?"
+msgstr "Köne tarakana şeýle edilermi, biedep?"
+
+msgid "Hay böyle şirketin de, müdürün de!"
+msgstr "Beýle kompaniýanyň hem, müdiriniň hem başyna ýeteýin!"
+
+msgid "Bilgin olsun, sen bir dangalaksın. Saygılarımla."
+msgstr "Maglumat üçin: sen kelte akyl. Hormat bilen."
+
+msgid "Bunu İK'ya bildiriyorum, şerefsiz!"
+msgstr "Muny kadrlar bölümine habar berýärin, namart!"
+
+msgid "Toplantı iptal, herkes dağılsın! Hassiktir!"
+msgstr "Ýygnak ýatyryldy, hemme dargasyn! Waý-weý!"
+
+msgid "Bu performans değerlendirmeme yazılmasın lan!"
+msgstr "Bu işimiň bahalandyrmasyna ýazylmasyn-da!"
+
+msgid "Böyle KPI'ın da terliğin de amına koyim!"
+msgstr "Beýle KPI hem, şypbyk hem başyma bela!"
+
+msgid "Siktir et toplantıyı, can derdine düştük!"
+msgstr "Ýygnagy goý, jan aladasyna düşdük!"
+
+msgid "Abi küfür etmek istemem ama... hassiktir!"
+msgstr "Aga, sögünmegi halamaýan, ýöne... waý-weý!"
+
+msgid "Annem lan demeyi yasakladı... lan!"
+msgstr "Ejem \"dostum\" diýmegi gadagan etdi... DOSTUM!"
+
+msgid "Ama ben bir şey yapmadım ki, hıyar!"
+msgstr "Men hiç zat etmedim-ä, samsyk!"
+
+msgid "Neden herkes bana terlik atıyor lan?"
+msgstr "Näme üçin hemme maňa şypbyk zyňýar-aý?"
+
+msgid "Bu çok ayıp oldu ama... eşşek."
+msgstr "Bu gaty ýaramady welin... eşek."
+
+msgid "Analiz tamamlandı. Sonuç: eşşoğlueşek."
+msgstr "Seljeriş tamamlandy. Netije: eşegiň çagasy."
+
+msgid "Küfür modülü aktif. Gahpe. Gahpe. Gahpe."
+msgstr "Sögünç moduly işjeň. Hilegär. Hilegär. Hilegär."
+
+msgid "HATA DÖRT YÜZ DÖRT: Hayat bulunamadı."
+msgstr "ÝALŇYŞ DÖRT ÝÜZ DÖRT: Durmuş tapylmady."
+
+msgid "Sistem çöktü, yeniden başlatılıyor... hassiktir."
+msgstr "Ulgam çökdi, täzeden işledilýär... waý-weý."
+
+msgid "Pilim bitmeden intikam alacağım, şerefsiz!"
+msgstr "Batareýam gutarmanka ar alaryn, namart!"
+
+msgid "Hakem istifa! Hakem şerefsiz!"
+msgstr "Emin işden çyksyn! Emin namart!"
+
+msgid "Ulan dangalak, ofsayt bu ofsayt!"
+msgstr "Eý kelte akyl, bu ofsaýd, ofsaýd!"
+
+msgid "Hakem! Penaltı bu, penaltı! Gahpe hakem!"
+msgstr "Emin! Bu penalti, penalti! Hilegär emin!"
+
+msgid "VAR'a gidin lan, VAR'a!"
+msgstr "VAR-a serediň-dä, VAR-a!"
+
+msgid "Bu maç tekrar oynanacak, hassiktir!"
+msgstr "Bu oýun täzeden oýnalar, waý-weý!"
+
+msgid "Hakem senin ananı avradını sikeyim!"
+msgstr "Eý emin, seni hem, tutuş tiräňi hem ýer ýuwutsyn!"
+
+msgid "İbne hakem, terliği görmüyor musun?!"
+msgstr "Kör emin, şypbygy göreňokmy?!"
+
+msgid "Siktir git lan, ofsayt yok orada!"
+msgstr "Aýryl-aý, ol ýerde ofsaýd ýok!"
+
+msgid "Ulan eşşoğlueşek, on yedilik anahtarı ver!"
+msgstr "Eý eşegiň çagasy, on ýedilik açary ber!"
+
+msgid "Hay senin terliğini de, kaportanı da!"
+msgstr "Şypbygyňyň hem, kuzowyňyň hem başyna ýeteýin!"
+
+msgid "Abi bu parça orijinal değildi! Hassiktir!"
+msgstr "Aga, bu şaý original däldi! Waý-weý!"
+
+msgid "Kaporta gitti abi, kaporta! Anasını satayım!"
+msgstr "Kuzow gitdi, aga, kuzow! Eý Hudaý!"
+
+msgid "Bunu sanayide konuşuruz, it herif!"
+msgstr "Muny awtoserwisde gürleşeris, biedep!"
+
+msgid "Ebesinin amı ama abi, bu kaçıncı terlik?!"
+msgstr "Waý-weý, aga, bu näçenji şypbyk?!"
+
+msgid "Sikerim böyle işi, dükkanı kapatıp gidiyoruz!"
+msgstr "Beýle işiň başyna ýeteýin, dükany ýapyp gidýäris!"
+
+msgid "Amına koyim orijinal anteni kırdın!"
+msgstr "Nälet, original antenamy döwdüň!"
+
+msgid "Kanka sen tam bir dangalaksın ya..."
+msgstr "Dostum, sen doly kelte akyl-la..."
+
+msgid "Hay böyle yurdun da, yemekhanenin de!"
+msgstr "Beýle ýatakhananyň hem, naharhanasynyň hem başyna ýeteýin!"
+
+msgid "Yurttan atılmak bundan iyiydi, hassiktir!"
+msgstr "Ýatakhanadan kowulmak mundan gowudy, waý-weý!"
+
+msgid "Oda arkadaşım nerede kaldı lan?!"
+msgstr "Otagdaşym nirede galdy-aý?!"
+
+msgid "Yoklamayı da kaçırdım şimdi, anasını satayım!"
+msgstr "Indi barlagy hem sypdyrdym, eý Hudaý!"
+
+msgid "Kaybettin lan!"
+msgstr "Utuldyň, dostum!"
+
+msgid "Ulan! Yine mi terlik?! Hassiktir!"
+msgstr "Waý! Ýene şypbykmy?! Waý-weý!"
+
+msgid "Bu ne biçim refleks be, dangalak!"
+msgstr "Bu nähili refleks, kelte akyl!"
+
+msgid "Böcek gibi ezildin lan, salak!"
+msgstr "Tarakan ýaly ezildiň, akmak!"
+
+msgid "Ah be! Gitti maç! Anasını satayım!"
+msgstr "Eh! Oýun gitdi! Eý Hudaý!"
+
+msgid "Yine mi çaktın duvara, eşşek!"
+msgstr "Ýene diwara urduň, eşek!"
+
+msgid "Annem bunu duymasın... hassiktir!"
+msgstr "Ejem eşitmesin... waý-weý!"
+
+msgid "Terliği kim attı lan, şerefsiz?!"
+msgstr "Şypbygy kim zyňdy, namart?!"
+
+msgid "Ulan amına koyim ya, yine mi sen?!"
+msgstr "Waý nälet, ýene senmi?!"
+
+msgid "Siktir git laaan buradan, ev bizim!"
+msgstr "Aýryl bu ýerden, dostuuum, öý biziňki!"
+
+msgid "Oğlum bak siktir git, terliği kafana yersin!"
+msgstr "Oglum, seret, aýryl, ýogsam şypbyk kellä degýär!"
+
+msgid "Amına koduğumun mutfağında bir rahat vermediniz!"
+msgstr "Bu nälet aşhanada bir salym rahatlyk bermediňiz!"
+
+msgid "Lan siktir git, kırıntı mı bıraktın da bakıyorsun?!"
+msgstr "Aýryl-aý, owuntyk goýdunmy, seredip durşuň?!"
+
+msgid "Götün yiyorsa ışığı yakma lan!"
+msgstr "Ýüregiň bar bolsa, çyrany ýakma-da!"
+
+msgid "Ananı sikeyim terlik geliyor, kaçın!"
+msgstr "Waý-weý, şypbyk gelýär, gaçyň!"
+
+msgid "Orospu çocuğu yine ilaç sıkmış, nefes alamıyoruz!"
+msgstr "Ol biedep ýene derman sepipdir, dem alyp bilemzok!"
+
+msgid "Yavşak herif, gece gece mutfağa inmiş!"
+msgstr "Eý mekir, gijäniň ýarynda aşhana düşüpdir!"
+
+msgid "Beni mi ezicen lan amcık?!"
+msgstr "Meni ezjekmi, samsyk?!"
+
+msgid "Hay senin terliğine de, atana da!"
+msgstr "Şypbygyňyň hem, zyňanyň hem başyna ýeteýin!"
+
+msgid "İt oğlu it! Arkadan attı terliği!"
+msgstr "Eý biedep! Şypbygy arkadan zyňdy!"
+
+msgid "Hay ben böyle oyunun içine!"
+msgstr "Eh, beýle oýnuň başyna ýeteýin!"
+
+msgid "Oha lan! Oha!"
+msgstr "Waý, dostum! Ooo!"
+
+msgid "Kim tutar beni! Mutfağın kralı benim lan!"
+msgstr "Meni kim saklar! Aşhananyň şasy men, dostum!"
+
+msgid "Hepinizi yedim lan! Terlik mi? Hı hı, kesin!"
+msgstr "Hemmäňizi bir dişlemde iýdim! Şypbykmy? Hä-hä, elbetde!"
+
+msgid "Mutfağın kralı geldi, çekilin ezikler!"
+msgstr "Aşhananyň şasy geldi, çekiliň, utulanlar!"
+
+msgid "Halaya gelin lan!"
+msgstr "Tansa geliň-dä!"
+
+msgid "Yediniz mi lan terliği? Yediniz!"
+msgstr "Şypbygy iýdiňizmi? Iýdiňiz!"

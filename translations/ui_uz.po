@@ -1,0 +1,2157 @@
+# Uçan Hamam Böceği: arayüz çevirisi (Türkçe kaynak -> O'zbek tili). msgid = koddaki Türkçe metin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Ucan Hamam Bocegi\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "  - farklı sürüm"
+msgstr "  - boshqa versiya"
+
+msgid "  - maçta"
+msgstr "  - oʻyinda"
+
+msgid "  Tamam!"
+msgstr "  Tayyor!"
+
+msgid "  ·  %d sn"
+msgstr "  ·  %d son"
+
+msgid "  ·  %s karta %d kaldı"
+msgstr "  ·  %s kartgacha %d qoldi"
+
+msgid "  ·  Herkes gelmedi"
+msgstr "  ·  Hamma kelmadi"
+
+msgid "  ·  Yeni maç başlıyor!"
+msgstr "  ·  Yangi oʻyin boshlanmoqda!"
+
+msgid " (Teşekkürler %s!)"
+msgstr " (Rahmat, %s!)"
+
+msgid " (kaçtı)"
+msgstr " (qochdi)"
+
+msgid " · BOT"
+msgstr " · BOT"
+
+msgid " · Kurtarma Kodu, Kimliğimi Geri Yükle"
+msgstr " · Tiklash kodi, ID-ni qaytarish"
+
+msgid " · Maç bitince katılabilirsin"
+msgstr " · Oʻyin tugagach qoʻshilasan"
+
+msgid " · Özel sesler kapalı"
+msgstr " · Maxsus ovozlar oʻchiq"
+
+msgid "%d / %d komşu  ·  1 Bronz · 10 Gümüş · 50 Altın"
+msgstr "%d / %d qoʻshni  ·  1 Bronza · 10 Kumush · 50 Oltin"
+
+msgid "%d Kırıntı"
+msgstr "%d Ushoq"
+
+msgid "%d kez korkuttun%s"
+msgstr "%d marta qoʻrqitding%s"
+
+msgid "%d kişiyi korkuttu"
+msgstr "%d kishini qoʻrqitdi"
+
+msgid "%d kişiyi sandalyeye çıkardım"
+msgstr "%d kishini stulga chiqardim"
+
+msgid "%d sn"
+msgstr "%d son"
+
+msgid "%d sn bekleme · %.1f sn sürer"
+msgstr "%d son kutish · %.1f son davom etadi"
+
+msgid "%d. oldum · %d kişiyi korkuttum"
+msgstr "%d-oʻrin oldim · %d kishini qoʻrqitdim"
+
+msgid "%s  (+%d Puan)"
+msgstr "%s  (+%d ball)"
+
+msgid "%s (%s) arkadaş olmak istiyor"
+msgstr "%s (%s) doʻst boʻlmoqchi"
+
+msgid "%s (%s) engellensin mi?"
+msgstr "%s (%s) bloklansinmi?"
+
+msgid "%s (%s) neden bildiriliyor? Kimlik, ad ve sebep iletilir."
+msgstr "%s (%s) nega shikoyat qilinyapti? ID, ism va sabab yuboriladi."
+
+msgid "%s 1 maçlığına senin!"
+msgstr "%s 1 oʻyinga seniki!"
+
+msgid "%s KAZANDI!"
+msgstr "%s YUTDI!"
+
+msgid "%s Kırıntı"
+msgstr "%s Ushoq"
+
+msgid "%s Kırıntı eksik. Bir kese al, hemen aç."
+msgstr "%s Ushoq yetmayapti. Bir xalta ol, hoziroq och."
+
+msgid "%s SANA %s ATTI!"
+msgstr "%s SENGA %s OTDI!"
+
+msgid "%s adresine bağlanılıyor..."
+msgstr "%s manziliga ulanmoqda..."
+
+msgid "%s artık arkadaşın!"
+msgstr "%s endi doʻsting!"
+
+msgid "%s artık seninle uçuyor."
+msgstr "%s endi sen bilan uchyapti."
+
+msgid "%s açıldı, hayırlı uçuşlar!"
+msgstr "%s ochildi, oq yoʻl!"
+
+msgid "%s belediyeyi atlattı!"
+msgstr "%s dorivoz sepuvchilardan qutuldi!"
+
+msgid "%s kart"
+msgstr "%s karta"
+
+msgid "%s kart: %s!"
+msgstr "%s karta: %s!"
+
+msgid "%s kazandı! Zafer turu izleniyor..."
+msgstr "%s yutdi! Gʻalaba aylanishi tomosha qilinmoqda..."
+
+msgid "%s kimlikli böceğe arkadaşlık isteği gönderilsin mi?"
+msgstr "%s ID-li suvarakka doʻstlik soʻrovi yuborilsinmi?"
+
+msgid "%s muhtarı devirdi!"
+msgstr "%s mahalla raisini agʻdardi!"
+
+msgid "%s neden bildiriliyor? Oyuncu adı, oda kodu ve sebep iletilir; ses kaydı gönderilmez."
+msgstr "%s nega shikoyat qilinyapti? Oʻyinchi ismi, xona kodi va sabab yuboriladi; ovoz yozuvi yuborilmaydi."
+
+msgid "%s seni mutfağa çağırıyor! (Oda: %s, %d/%d)"
+msgstr "%s seni oshxonaga chaqiryapti! (Xona: %s, %d/%d)"
+
+msgid "%s zaten seninle, keyfine bak."
+msgstr "%s allaqachon sen bilan, maza qil."
+
+msgid "%s · Davet 10 dk geçerli"
+msgstr "%s · Taklif 10 daq amal qiladi"
+
+msgid "%s çevrimdışı. Davetin 10 dk saklanacak."
+msgstr "%s oflayn. Taklifing 10 daq saqlanadi."
+
+msgid "%s%s · Puan: %d · Birincilik: %d"
+msgstr "%s%s · Ball: %d · Gʻalabalar: %d"
+
+msgid "%s'i tahtından indirin!"
+msgstr "%s ni taxtdan tushiring!"
+
+msgid "%s'ten sevgilerle"
+msgstr "%s dan mehr bilan"
+
+msgid "%s: Ayna kalkanı!"
+msgstr "%s: Koʻzgu qalqoni!"
+
+msgid "%s: Yeteneklerin"
+msgstr "%s: Qobiliyatlaring"
+
+msgid "+%d Kırıntı"
+msgstr "+%d Ushoq"
+
+msgid "+%d Kırıntı eklendi!"
+msgstr "+%d Ushoq qoʻshildi!"
+
+msgid "+%d kostüm parçası"
+msgstr "+%d kostyum boʻlagi"
+
+msgid "+0 Kırıntı"
+msgstr "+0 Ushoq"
+
+msgid ". Satın alınamaz, yalnızca görevle açılır."
+msgstr ". Sotib olinmaydi, faqat vazifa bilan ochiladi."
+
+msgid "1 Maç Dene"
+msgstr "1 oʻyin sinab koʻr"
+
+msgid "1 maçlık deneme hakkın var. "
+msgstr "1 oʻyinlik sinov imkoning bor. "
+
+msgid "100 gün! Terlikler artık senden korkuyor."
+msgstr "100 kun! Endi shippaklar sendan qoʻrqadi."
+
+msgid "3 görevi bitir, kutu açılsın"
+msgstr "3 vazifani bajar, quti ochilsin"
+
+msgid "AAAA!"
+msgstr "AAAA!"
+
+msgid "AAAAAA!!!"
+msgstr "AAAAAA!!!"
+
+msgid "AKTİF"
+msgstr "FAOL"
+
+msgid "ANAHTAR SESİ! KÜÇÜL!"
+msgstr "KALIT OVOZI! KICHRAY!"
+
+msgid "ARANIYOR"
+msgstr "QIDIRUVDA"
+
+msgid "ARKADAŞ DAVET ET"
+msgstr "DOʻST TAKLIF QIL"
+
+msgid "ARKADAŞ EKLE"
+msgstr "DOʻST QOʻSHISH"
+
+msgid "ARKADAŞ OLALIM MI?"
+msgstr "DOʻST BOʻLAMIZMI?"
+
+msgid "ARKADAŞLAR"
+msgstr "DOʻSTLAR"
+
+msgid "AYARLAR"
+msgstr "SOZLAMALAR"
+
+msgid "AYNI WI-FI'DE"
+msgstr "BIR XIL WI-FI"
+
+msgid "Acemi: çoğu ilk iki seviyede pes eder."
+msgstr "Yangi boshlovchi: koʻpchilik ilk ikki bosqichda taslim boʻladi."
+
+msgid "Adres boş kalmasın, bir şey yaz."
+msgstr "Manzil boʻsh qolmasin, biror narsa yoz."
+
+msgid "Al!"
+msgstr "Ol!"
+
+msgid "Albüm"
+msgstr "Albom"
+
+msgid "Albüm Altın: \"%s\" unvanı senin!"
+msgstr "Albom Oltin: \"%s\" unvoni seniki!"
+
+msgid "Albüm Gümüş: dolap dolu, +%d Kırıntı!"
+msgstr "Albom Kumush: shkaf toʻla, +%d Ushoq!"
+
+msgid "Albüm Gümüş: özel kostüm dolapta!"
+msgstr "Albom Kumush: maxsus kostyum shkafda!"
+
+msgid "Albüm tamam (Bronz): +%d Kırıntı!"
+msgstr "Albom toʻldi (Bronza): +%d Ushoq!"
+
+msgid "Alttaki tepsiden dokunup kullan. Dondurma, Turbo, Mıknatıs seni kurtarır."
+msgstr "Pastdagi patnisdan bosib ishlat. Muzqaymoq, Turbo, Magnit seni qutqaradi."
+
+msgid "Alımlar okunamadı, birazdan tekrar dene."
+msgstr "Xaridlar oʻqilmadi, birozdan keyin qayta urin."
+
+msgid "Alımları Geri Yükle"
+msgstr "Xaridlarni tiklash"
+
+msgid "Alımların geri yüklendi."
+msgstr "Xaridlaring tiklandi."
+
+msgid "Alındı"
+msgstr "Olindi"
+
+msgid "Alıştık, yurtta her gün ilaçlıyorlar."
+msgstr "Koʻnikib qolganmiz, yotoqxonada har kuni dori sepishadi."
+
+msgid "Ana Menü"
+msgstr "Bosh menyu"
+
+msgid "Ana Sayfa"
+msgstr "Bosh sahifa"
+
+msgid "Ani Olaylar"
+msgstr "Kutilmagan hodisalar"
+
+msgid "Arasından geç!"
+msgstr "Orasidan oʻt!"
+
+msgid "Argo Modu"
+msgstr "Jargon rejimi"
+
+msgid "Argo modu"
+msgstr "Jargon rejimi"
+
+msgid "Argo modu: "
+msgstr "Jargon rejimi: "
+
+msgid "Arkadaş"
+msgstr "Doʻst"
+
+msgid "Arkadaş Davet Et"
+msgstr "Doʻst taklif qil"
+
+msgid "Arkadaş Ekle"
+msgstr "Doʻst qoʻshish"
+
+msgid "Arkadaş olmak istiyor"
+msgstr "Doʻst boʻlmoqchi"
+
+msgid "Arkadaşlar"
+msgstr "Doʻstlar"
+
+msgid "Arkadaşlar (%d)"
+msgstr "Doʻstlar (%d)"
+
+msgid "Arkadaşlarla"
+msgstr "Doʻstlar bilan"
+
+msgid "Arkadaşlarla (Aynı Wi-Fi)"
+msgstr "Doʻstlar bilan (bir xil Wi-Fi)"
+
+msgid "Arkadaşları böcek sesiyle duy"
+msgstr "Doʻstlarni suvarak ovozida eshit"
+
+msgid "Arkadaşların"
+msgstr "Doʻstlaring"
+
+msgid "Arkadaşların özel seslerini çal"
+msgstr "Doʻstlarning maxsus ovozlarini qoʻy"
+
+msgid "Arkadaşlıktan Çıkar"
+msgstr "Doʻstlikdan chiqarish"
+
+msgid "Arkadaşlığınız ve istekler silinir. Seni listesinde göremez, istek ve davet gönderemez, aynı odaya giremez; Hızlı Oyun'da aynı odaya düşmezsiniz. Hesabım → Engellenenler'den kaldırabilirsin."
+msgstr "Doʻstligingiz va soʻrovlar oʻchiriladi. U seni roʻyxatida koʻrmaydi, soʻrov va taklif yubora olmaydi, xonangizga kira olmaydi; Tezkor oʻyinda bir xonaga tushmaysiz. Buni Hisobim → Bloklanganlar boʻlimidan bekor qilishing mumkin."
+
+msgid "Arkadaşsınız"
+msgstr "Doʻstsiz"
+
+msgid "Arkadaşın çevrimdışı. Bağlantıyı WhatsApp'tan gönder?"
+msgstr "Doʻsting oflayn. Havolani WhatsApp orqali yuboraymi?"
+
+msgid "Arkadaşın şu an maçta. Maç bitince seni lobiye alalım mı? (Rövanş başlamadan önce)"
+msgstr "Doʻsting hozir oʻyinda. Oʻyin tugagach seni lobbiga olaylikmi? (Revansh boshlanishidan oldin)"
+
+msgid "Arkadaşının Böcek Kimliğini yaz (# ve tire şart değil, küçük harf de olur). Paylaşım bağlantısını da yapıştırabilirsin."
+msgstr "Doʻstingning Suvarak ID-sini yoz (# va chiziqcha shart emas, kichik harf ham boʻladi). Ulashish havolasini ham qoʻyishing mumkin."
+
+msgid "Artık arkadaşsınız!"
+msgstr "Endi doʻstsiz!"
+
+msgid "Atla"
+msgstr "Oʻtkazish"
+
+msgid "Ayarlar"
+msgstr "Sozlamalar"
+
+msgid "Ayarlar (ses, solak modu, kontroller), Albüm ve Nasıl Oynanır burada. Bu turu Ayarlar'dan yeniden izleyebilirsin."
+msgstr "Sozlamalar (ovoz, chapaqay rejimi, boshqaruv), Albom va Qanday oʻynaladi shu yerda. Bu sayohatni Sozlamalardan qayta koʻrishing mumkin."
+
+msgid "Ayarlar ve Rehber"
+msgstr "Sozlamalar va qoʻllanma"
+
+msgid "Ayarlar ve daha fazlası"
+msgstr "Sozlamalar va boshqalar"
+
+msgid "Ayna kalkanı!"
+msgstr "Koʻzgu qalqoni!"
+
+msgid "Aynı Parkur"
+msgstr "Bir xil yoʻl"
+
+msgid "Aynı Wi-Fi'de Oyna"
+msgstr "Bir xil Wi-Fiʼda oʻyna"
+
+msgid "Aynı Wi-Fi'de oda kur ya da katıl. Son kalan kazanır. Sataşma güçlendirmeleri, laf atma, Hayalet Terlik ve maç sonu sıralama!"
+msgstr "Bir xil Wi-Fiʼda xona och yoki qoʻshil. Oxirgi qolgan yutadi. Hazil kuchaytirgichlari, gap otish, Arvoh Shippak va oʻyin yakunidagi reyting!"
+
+msgid "Aynı Wi-Fi'deki odalar aranıyor..."
+msgstr "Bir xil Wi-Fiʼdagi xonalar qidirilmoqda..."
+
+msgid "Aynı Wi-Fi'deki odalarda arkadaşlarının kaydettiği sesler çalar."
+msgstr "Bir xil Wi-Fiʼdagi xonalarda doʻstlaring yozib olgan ovozlar yangraydi."
+
+msgid "Aynı Wi-Fi'ye bağlan, 'Arkadaşlarla' ekranında odamı göreceksin."
+msgstr "Bir xil Wi-Fiʼga ulan, «Doʻstlar bilan» ekranida xonamni koʻrasan."
+
+msgid "Aynı modemdeyseniz biri oda kursun."
+msgstr "Bir modemda boʻlsangiz, biringiz xona ochsin."
+
+msgid "Ayy terlik!"
+msgstr "Voy, shippak!"
+
+msgid "Ayyy bu ne böcek!"
+msgstr "Voy-voy, bu qanaqa suvarak!"
+
+msgid "Az kalmıştı…"
+msgstr "Ozgina qolgandi…"
+
+msgid "Aç"
+msgstr "Och"
+
+msgid "Açık"
+msgstr "Yoqiq"
+
+msgid "Açılış animasyonunu göster"
+msgstr "Kirish animatsiyasini koʻrsat"
+
+msgid "Aşağı kaydır"
+msgstr "Pastga suring"
+
+msgid "Aşılıyım, etkilemez!"
+msgstr "Emlanganman, taʼsir qilmaydi!"
+
+msgid "BELEDİYEYİ ATLATTIN!"
+msgstr "DORI SEPUVCHILARDAN QUTULDING!"
+
+msgid "BENİM LAFIM"
+msgstr "MENING GAPIM"
+
+msgid "BERABERE!"
+msgstr "DURRANG!"
+
+msgid "BOT · %s · %s · Puan: %d"
+msgstr "BOT · %s · %s · Ball: %d"
+
+msgid "BOTLARLA OYNA"
+msgstr "BOTLAR BILAN OʻYNA"
+
+msgid "Bas-Konuş"
+msgstr "Bos va gapir"
+
+msgid "Basılı tut, konuş"
+msgstr "Bosib tur, gapir"
+
+msgid "Basılı tut: %s"
+msgstr "Bosib tur: %s"
+
+msgid "Bağlan"
+msgstr "Ulanish"
+
+msgid "Bağlantı başlatılamadı."
+msgstr "Ulanishni boshlab boʻlmadi."
+
+msgid "Bağlantı koptu, satın alma olmadı. Tekrar dene."
+msgstr "Aloqa uzildi, xarid amalga oshmadi. Qayta urin."
+
+msgid "Bağlantı koptu."
+msgstr "Aloqa uzildi."
+
+msgid "Bağlantı reddedildi."
+msgstr "Ulanish rad etildi."
+
+msgid "Bağlantı yok, tekrar denenecek. %s"
+msgstr "Aloqa yoʻq, qayta uriniladi. %s"
+
+msgid "Bağlantı zaman aşımına uğradı (6 sn)."
+msgstr "Ulanish vaqti tugadi (6 son)."
+
+msgid "Bağlantıyı Gönder"
+msgstr "Havolani yubor"
+
+msgid "Bağlanılamadı."
+msgstr "Ulanib boʻlmadi."
+
+msgid "Bağışık"
+msgstr "Immunitetli"
+
+msgid "Baş Belası"
+msgstr "Bosh ogʻrigʻi"
+
+msgid "Başla!"
+msgstr "Boshla!"
+
+msgid "Bekle\n%ds"
+msgstr "Kut\n%ds"
+
+msgid "Bekleyen davetler"
+msgstr "Kutilayotgan takliflar"
+
+msgid "Bekleyen istek yok."
+msgstr "Kutilayotgan soʻrov yoʻq."
+
+msgid "Benim Lafım"
+msgstr "Mening gapim"
+
+msgid "Bi daha!"
+msgstr "Yana bir!"
+
+msgid "Bildir"
+msgstr "Shikoyat"
+
+msgid "Bildirimin iletildi. Teşekkürler!"
+msgstr "Shikoyating yuborildi. Rahmat!"
+
+msgid "Bildirimin kaydedildi; çevrimiçi bir odaya girince iletilecek."
+msgstr "Shikoyating saqlandi; onlayn xonaga kirganingda yuboriladi."
+
+msgid "Bir ay! Mahallede adın efsane oldu."
+msgstr "Bir oy! Mahallada noming afsonaga aylandi."
+
+msgid "Bir hafta boyunca mutfağı birbirine kattın!"
+msgstr "Bir hafta davomida oshxonani ostin-ustun qilding!"
+
+msgid "Bir insanın ne kadar yakınından geçersen o kadar büyük çığlık atar ve o kadar çok puan alırsın. Art arda yakın geçişler kombo yapar."
+msgstr "Odamning qanchalik yaqinidan oʻtsang, u shunchalik baland qichqiradi va shunchalik koʻp ball olasan. Ketma-ket yaqin oʻtishlar kombo beradi."
+
+msgid "Bir kişi daha lazım"
+msgstr "Yana bir kishi kerak"
+
+msgid "Bir komşunun yanından kıl payı geç, kartı açılsın!"
+msgstr "Bir qoʻshnining yonidan qil ustida oʻt, kartasi ochilsin!"
+
+msgid "Bir pasif, iki aktif yetenek. Ne işe yaradıklarını burada oku, oyunda düğmeyle kullan."
+msgstr "Bitta passiv, ikkita faol qobiliyat. Nima qilishini shu yerda oʻqi, oʻyinda tugma bilan ishlat."
+
+msgid "Bitir"
+msgstr "Tugatish"
+
+msgid "Bizi değerlendir"
+msgstr "Bizni baholang"
+
+msgid "Bot Ekle"
+msgstr "Bot qoʻshish"
+
+msgid "Bot Çıkar"
+msgstr "Botni olib tashlash"
+
+msgid "Bot%d"
+msgstr "Bot%d"
+
+msgid "Botlarla Oyna"
+msgstr "Botlar bilan oʻyna"
+
+msgid "Bu böceği seç"
+msgstr "Shu suvarakni tanla"
+
+msgid "Bu cihaza yeni kimlik al"
+msgstr "Bu qurilmaga yangi ID ol"
+
+msgid "Bu cihazda Google Play ödemesi kullanılamıyor."
+msgstr "Bu qurilmada Google Play toʻlovi ishlamaydi."
+
+msgid "Bu cihazda kart çizilemedi."
+msgstr "Bu qurilmada kartani chizib boʻlmadi."
+
+msgid "Bu kimlik zaten odada."
+msgstr "Bu ID allaqachon xonada."
+
+msgid "Bu kişinin sesi: %%%d"
+msgstr "Bu odamning ovozi: %%%d"
+
+msgid "Bu kişiyi engelledin: sesi hiç çalınmaz."
+msgstr "Bu odamni blokladingiz: ovozi hech qachon yangramaydi."
+
+msgid "Bu kodu bir yere yaz. Telefon değiştirirsen veya oyunu silersen kimliğini ve arkadaşlarını bununla geri alırsın."
+msgstr "Bu kodni biror joyga yozib qoʻy. Telefonni almashtirsang yoki oʻyinni oʻchirsang, ID va doʻstlaringni shu bilan qaytarasan."
+
+msgid "Bu komşunun yanından kıl payı geçince kartı açılır."
+msgstr "Bu qoʻshnining yonidan qil ustida oʻtsang, kartasi ochiladi."
+
+msgid "Bu oturum boyunca sesi, lafları ve özel sesleri çalmaz."
+msgstr "Bu sessiya davomida ovozi, gaplari va maxsus ovozlari yangramaydi."
+
+msgid "Bu oturumda daha fazla bildirim gönderemezsin."
+msgstr "Bu sessiyada boshqa shikoyat yubora olmaysan."
+
+msgid "Bu oyuncu bildirilemez."
+msgstr "Bu oʻyinchiga shikoyat qilib boʻlmaydi."
+
+msgid "Bu oyuncuyu sustur"
+msgstr "Bu oʻyinchining ovozini oʻchir"
+
+msgid "Bu oyuncuyu zaten bildirdin."
+msgstr "Bu oʻyinchiga allaqachon shikoyat qilgansan."
+
+msgid "Bu paket şu an kasada yok, birazdan tekrar dene."
+msgstr "Bu paket hozir kassada yoʻq, birozdan keyin qayta urin."
+
+msgid "Bu paket şu an satışta değil."
+msgstr "Bu paket hozir sotuvda emas."
+
+msgid "Bu senin kendi kimliğin."
+msgstr "Bu oʻzingning ID-ing."
+
+msgid "Bu yuva boş."
+msgstr "Bu uya boʻsh."
+
+msgid "Bu zaten sende. Alımlar geri yükleniyor."
+msgstr "Bu senda allaqachon bor. Xaridlar tiklanmoqda."
+
+msgid "Bugün %d kişiyi sandalyeye çıkardın!"
+msgstr "Bugun %d kishini stulga chiqarding!"
+
+msgid "Bugün 0 kişiyi sandalyeye çıkardın!"
+msgstr "Bugun 0 kishini stulga chiqarding!"
+
+msgid "Bugün bir maç oyna, takvimdeki ödül açılsın."
+msgstr "Bugun bitta oʻyin oʻyna, taqvimdagi sovgʻa ochilsin."
+
+msgid "Bugünün görevleri"
+msgstr "Bugungi vazifalar"
+
+msgid "Bugünün sürprizi açıldı"
+msgstr "Bugungi syurpriz ochildi"
+
+msgid "Bugünün ödülünü al: %s"
+msgstr "Bugungi sovgʻani ol: %s"
+
+msgid "Buton boyutu: %%%d"
+msgstr "Tugma oʻlchami: %%%d"
+
+msgid "Buton tık ve titreşimi"
+msgstr "Tugma chertishi va tebranishi"
+
+msgid "Butona basınca hafif tık sesi ve kısa titreşim"
+msgstr "Tugma bosilganda yengil chertish ovozi va qisqa tebranish"
+
+msgid "Butonlar"
+msgstr "Tugmalar"
+
+msgid "Butonlar sol tarafa geçer"
+msgstr "Tugmalar chap tomonga oʻtadi"
+
+msgid "BÖCEK PAZARI"
+msgstr "SUVARAK BOZORI"
+
+msgid "BÖCEKLERİN"
+msgstr "SUVARAKLARING"
+
+msgid "BÖCEK\nİLACI"
+msgstr "SUVARAK\nDORISI"
+
+msgid "Böcek"
+msgstr "Suvarak"
+
+msgid "Böcek Kimliği"
+msgstr "Suvarak ID"
+
+msgid "Böcek Kimliğin"
+msgstr "Suvarak ID-ing"
+
+msgid "Böcek Kimliğin çevrimiçi ilk girişte verilir"
+msgstr "Suvarak ID ilk onlayn kirishda beriladi"
+
+msgid "Böcek Kimliğin: %s"
+msgstr "Suvarak ID-ing: %s"
+
+msgid "Böcek Sesiyle Dinle"
+msgstr "Suvarak ovozida tingla"
+
+msgid "Böcek adın (en fazla %d harf)"
+msgstr "Suvarak isming (koʻpi bilan %d harf)"
+
+msgid "Böcek gibi devam!"
+msgstr "Suvarakdek davom et!"
+
+msgid "Böcekler"
+msgstr "Suvaraklar"
+
+msgid "Böceklerin"
+msgstr "Suvaraklaring"
+
+msgid "Böceğini seç"
+msgstr "Suvaragingni tanla"
+
+msgid "BİLDİR"
+msgstr "SHIKOYAT"
+
+msgid "Cihaz: %s"
+msgstr "Qurilma: %s"
+
+msgid "DURAKLATILDI"
+msgstr "PAUZA"
+
+msgid "Davet Et"
+msgstr "Taklif qil"
+
+msgid "Davet edilecek arkadaşın yok. Arkadaşlar ekranından kimlikle arkadaş ekleyebilirsin."
+msgstr "Taklif qiladigan doʻsting yoʻq. Doʻstlar ekranida ID orqali doʻst qoʻshishing mumkin."
+
+msgid "Davet gitti"
+msgstr "Taklif ketdi"
+
+msgid "Davet yazısı panoda, yapıştır gönder."
+msgstr "Taklif matni nusxalandi, qoʻy va yubor."
+
+msgid "Davetliler"
+msgstr "Taklif qilinganlar"
+
+msgctxt "short_name"
+msgid "Dayı"
+msgstr "Togʻa"
+
+msgid "Dene"
+msgstr "Sinash"
+
+msgid "Destek"
+msgstr "Yordam"
+
+msgid "Devam Et"
+msgstr "Davom etish"
+
+msgid "Devam ediyor"
+msgstr "Davom etmoqda"
+
+msgid "Değiştir (reklam)"
+msgstr "Almashtir (reklama)"
+
+msgid "Dil: %s"
+msgstr "Til: %s"
+
+msgid "Dinle"
+msgstr "Tingla"
+
+msgid "Diril · %d Kırıntı"
+msgstr "Tiril · %d Ushoq"
+
+msgid "Dokun = uç, yukarı kaydır = Aktif 1, aşağı kaydır = küçül, iki parmak = güçlendirme! Alttaki alanda kaydırmayı dene."
+msgstr "Bos = uch, tepaga sur = Faol 1, pastga sur = kichray, ikki barmoq = kuchaytirgich! Pastdagi maydonda surib koʻr."
+
+msgid "Dokununca oyun türünü seçersin. Basılı tutarsan son oynadığın mod hemen başlar."
+msgstr "Bossang oʻyin turini tanlaysan. Bosib tursang, oxirgi rejim darhol boshlanadi."
+
+msgid "Dolap dolu: +%d Kırıntı"
+msgstr "Shkaf toʻla: +%d Ushoq"
+
+msgid "Dolapta"
+msgstr "Shkafda"
+
+msgid "Durdur"
+msgstr "Toʻxtat"
+
+msgid "Dün uçmadın! %d günlük serin tehlikede."
+msgstr "Kecha uchmading! %d kunlik seriyang xavf ostida."
+
+msgid "Dürtme beni!"
+msgstr "Turtma meni!"
+
+msgid "Düğmeye dokun ve dene."
+msgstr "Tugmani bos va sinab koʻr."
+
+msgid "Düğmeye dokun ya da yukarı kaydır."
+msgstr "Tugmani bos yoki tepaga sur."
+
+msgid "DİRİLMEK İSTER MİSİN?"
+msgstr "TIRILISHNI XOHLAYSANMI?"
+
+msgid "E / Sağ"
+msgstr "H / Oʻng"
+
+msgid "E-posta uygulaması açılamadı. Adres: "
+msgstr "Pochta ilovasi ochilmadi. Manzil: "
+
+msgid "ELENDİN – Arkadaşlarını İzliyorsun"
+msgstr "CHIQDING – Doʻstlaringni tomosha qilyapsan"
+
+msgid "ELENDİN!"
+msgstr "CHIQDING!"
+
+msgid "EMEĞİ GEÇENLER"
+msgstr "MUALLIFLAR"
+
+msgid "ENGELLE"
+msgstr "BLOKLASH"
+
+msgid "ENGELLENENLER"
+msgstr "BLOKLANGANLAR"
+
+msgid "Efendim?"
+msgstr "Labbay?"
+
+msgid "Ek Type ve Baloo 2 Projesi yazarları. SIL Open Font License 1.1 ile kullanılıyor."
+msgstr "Ek Type va Baloo 2 loyihasi mualliflari. SIL Open Font License 1.1 asosida ishlatiladi."
+
+msgid "Ekle"
+msgstr "Qoʻshish"
+
+msgid "Ekrana dokun, böcek kanat çırpsın. Her dokunuş biraz yukarı; dokunmazsan düşersin."
+msgstr "Ekranga bos, suvarak qanot qoqsin. Har bosish biroz tepaga; bosmasang tushib ketasan."
+
+msgid "Ekrana dokun, böcek kanat çırpsın. İnsanların arasından geç. Tezgâha ya da tavana çarpma."
+msgstr "Ekranga bos, suvarak qanot qoqsin. Odamlar orasidan oʻt. Peshtaxta yoki shiftga urilma."
+
+msgid "Elektrik geldi!"
+msgstr "Svet keldi!"
+
+msgid "Elle bağlan"
+msgstr "Qoʻlda ulanish"
+
+msgid "Emeği Geçenler"
+msgstr "Mualliflar"
+
+msgid "En iyi maçın sayılır · Ödül: %d Kırıntı"
+msgstr "Eng yaxshi oʻyining hisoblanadi · Sovgʻa: %d Ushoq"
+
+msgid "Engel geçtikçe mahalle ayaklanır: hız artar, aralıklar daralır, yeni sürprizler gelir."
+msgstr "Toʻsiqlardan oʻtgan sari mahalla gʻazablanadi: tezlik oshadi, oraliqlar torayadi, yangi syurprizlar keladi."
+
+msgid "Engel kalktı"
+msgstr "Blokdan chiqarildi"
+
+msgid "Engeli Kaldır"
+msgstr "Blokdan chiqarish"
+
+msgid "Engelle"
+msgstr "Bloklash"
+
+msgid "Engellediğin kimse yok."
+msgstr "Hech kimni bloklamagansan."
+
+msgid "Engellendi."
+msgstr "Bloklandi."
+
+msgid "Engellenemedi."
+msgstr "Bloklab boʻlmadi."
+
+msgid "Engellenenler"
+msgstr "Bloklanganlar"
+
+msgid "Eski alımlarına bakıyorum, bir saniye..."
+msgstr "Eski xaridlaringni tekshiryapman, bir soniya..."
+
+msgid "Eski kimliğini ve kurtarma kodunu gir. Geri yüklenince eski cihazdaki anahtar geçersiz olur."
+msgstr "Eski ID va tiklash kodingni kirit. Tiklangach, eski qurilmadagi kalit ishlamay qoladi."
+
+msgid "Evet, puanlayayım"
+msgstr "Ha, baholayman"
+
+msgid "Eğitimi geç"
+msgstr "Oʻrgatishni oʻtkazib yubor"
+
+msgid "Eşya ikonları: Noto Emoji"
+msgstr "Buyum ikonkalari: Noto Emoji"
+
+msgid "Galibiyet"
+msgstr "Gʻalaba"
+
+msgid "Gelen her ses konuşanın böceğinin perdesiyle çalar."
+msgstr "Kelgan har bir ovoz gapirayotganning suvarak ohangida yangraydi."
+
+msgid "Gelen istekler"
+msgstr "Kelgan soʻrovlar"
+
+msgid "Gerek yok"
+msgstr "Shart emas"
+
+msgid "Geri bildirim gönder"
+msgstr "Fikr yuborish"
+
+msgid "Geri yüklenecek alım bulunamadı."
+msgstr "Tiklanadigan xarid topilmadi."
+
+msgid "Geri yüklenemedi."
+msgstr "Tiklab boʻlmadi."
+
+msgid "Geç"
+msgstr "Oʻtkazish"
+
+msgid "Geçerli bir IP adresi girin."
+msgstr "Toʻgʻri IP manzil kiriting."
+
+msgid "Geçiş reklamları kaldırıldı!"
+msgstr "Oraliq reklamalar olib tashlandi!"
+
+msgid "Giriş bileti geçersiz. Odaya yeniden katıl."
+msgstr "Kirish chiptasi yaroqsiz. Xonaga qayta qoʻshil."
+
+msgid "Gizlilik"
+msgstr "Maxfiylik"
+
+msgid "Google LLC. SIL Open Font License 1.1 ile kullanılıyor."
+msgstr "Google LLC. SIL Open Font License 1.1 asosida ishlatiladi."
+
+msgid "Google Play'de puan ver, mahalle büyüsün"
+msgstr "Google Playʼda baho ber, mahalla kattalashsin"
+
+msgid "Google Play'e bağlanılamadı, birazdan tekrar dene."
+msgstr "Google Playʼga ulanib boʻlmadi, birozdan keyin qayta urin."
+
+msgid "Google Play'e bağlanılamadı. İnterneti kontrol edip tekrar dene."
+msgstr "Google Playʼga ulanib boʻlmadi. Internetni tekshirib, qayta urin."
+
+msgid "GÖREVLER"
+msgstr "VAZIFALAR"
+
+msgid "Gönderdiklerin"
+msgstr "Yuborganlaring"
+
+msgid "Gönderilemedi."
+msgstr "Yuborib boʻlmadi."
+
+msgid "Görev tamamlandı! Menüde ödülünü al."
+msgstr "Vazifa bajarildi! Menyuda sovgʻangni ol."
+
+msgid "Görev: "
+msgstr "Vazifa: "
+
+msgid "Görev: %s  %d/%d"
+msgstr "Vazifa: %s  %d/%d"
+
+msgid "Görevler"
+msgstr "Vazifalar"
+
+msgid "Günün Mutfağı"
+msgstr "Kun oshxonasi"
+
+msgid "Günün Mutfağı · bugün herkes aynı parkurda"
+msgstr "Kun oshxonasi · bugun hammaga bir xil yoʻl"
+
+msgid "Günün Sürprizi"
+msgstr "Kun syurprizi"
+
+msgid "Günün Sürprizi: %s"
+msgstr "Kun syurprizi: %s"
+
+msgid "Güvenli bağlantı kurulamadı."
+msgstr "Xavfsiz ulanish oʻrnatilmadi."
+
+msgid "Güvenlik"
+msgstr "Xavfsizlik"
+
+msgid "Güçlendirme aldın! Alttaki yuvarlak tepsiden dokun."
+msgstr "Kuchaytirgich olding! Pastdagi dumaloq patnisdan bos."
+
+msgid "Güçlendirme kaptın!"
+msgstr "Kuchaytirgichni ilib olding!"
+
+msgid "Güçlendirmeler"
+msgstr "Kuchaytirgichlar"
+
+msgid "HESABIM"
+msgstr "HISOBIM"
+
+msgid "HESABIMI SİL"
+msgstr "HISOBIMNI OʻCHIR"
+
+msgctxt "short_name"
+msgid "Halaybaşı"
+msgstr "Raqqos"
+
+msgid "Harf testi"
+msgstr "Harf sinovi"
+
+msgid "Hata, öneri, dert: e-posta taslağı açılır"
+msgstr "Xato, taklif, dard: xat qoralamasi ochiladi"
+
+msgid "Hayatta Kalan: 1 / 1"
+msgstr "Tirik qolgan: 1 / 1"
+
+msgid "Hayatta: %d / %d"
+msgstr "Tirik: %d / %d"
+
+msgid "Hayır"
+msgstr "Yoʻq"
+
+msgid "Hayır, Bitir"
+msgstr "Yoʻq, tugat"
+
+msgid "Henüz arkadaşın yok. Kimliğini paylaş ya da \"Arkadaş Ekle\" ile kimlik gir."
+msgstr "Hali doʻsting yoʻq. ID-ingni ulash yoki \"Doʻst qoʻshish\" orqali ID kirit."
+
+msgid "Henüz oda yok. Arkadaşın oda kursun, ya da IP'yi elle yaz."
+msgstr "Hali xona yoʻq. Doʻsting xona ochsin yoki IP-ni qoʻlda yoz."
+
+msgid "Henüz yok"
+msgstr "Hali yoʻq"
+
+msgid "Hep açık"
+msgstr "Doim yoqiq"
+
+msgid "Hepsi Altın"
+msgstr "Hammasi Oltin"
+
+msgid "Hepsi Bronz"
+msgstr "Hammasi Bronza"
+
+msgid "Hepsi Gümüş"
+msgstr "Hammasi Kumush"
+
+msgid "Her böceğin 1 pasif ve 2 aktif yeteneği var; hepsi küçülebilir. Yetenekler butonuyla detayları incele."
+msgstr "Har bir suvarakning 1 passiv va 2 faol qobiliyati bor; hammasi kichraya oladi. Qobiliyatlar tugmasi bilan tafsilotlarni koʻr."
+
+msgid "Her gün 1 maç oyna, seri büyüsün. En iyi: %d gün"
+msgstr "Har kuni 1 oʻyin oʻyna, seriya oʻssin. Eng yaxshi: %d kun"
+
+msgid "Her gün 3 görev ve seri ödülü var. Her gün bir maç at, serin büyüsün."
+msgstr "Har kuni 3 vazifa va seriya sovgʻasi bor. Har kuni bir oʻyin oʻyna, seriyang oʻssin."
+
+msgid "Herkes Böcek Sesiyle: %s"
+msgstr "Hamma suvarak ovozida: %s"
+
+msgid "Herkes aynı modemdeyse en hızlısı bu. Biri oda kursun, ötekiler katılsın."
+msgstr "Hamma bir modemda boʻlsa, eng tezi shu. Biri xona ochsin, qolganlar qoʻshilsin."
+
+msgid "Herkes bugün aynı 3 görevi alır. Yeni görevler %d sa %d dk sonra."
+msgstr "Bugun hamma bir xil 3 vazifa oladi. Yangi vazifalar %d soat %d daqiqadan keyin."
+
+msgid "Herkes böcek sesiyle! "
+msgstr "Hamma suvarak ovozida! "
+
+msgid "Herkesi aç"
+msgstr "Hammani yoq"
+
+msgid "Herkesi sustur"
+msgstr "Hammani oʻchir"
+
+msgid "Hesabım"
+msgstr "Hisobim"
+
+msgid "Hesabımı Sil"
+msgstr "Hisobimni oʻchirish"
+
+msgid "Hesabın silindi."
+msgstr "Hisobing oʻchirildi."
+
+msgid "Hesabın silindi. Bu cihazdaki kimlik bilgisi de silindi."
+msgstr "Hisobing oʻchirildi. Bu qurilmadagi ID maʼlumoti ham oʻchirildi."
+
+msgid "Hesabını silersen kimliğin, arkadaşların ve istatistiklerin sunucudan kalıcı olarak silinir. Kırıntı, karakterler ve satın alımlar bu cihazda kalır."
+msgstr "Hisobingni oʻchirsang, ID, doʻstlaring va statistikang serverdan butunlay oʻchiriladi. Ushoq, personajlar va xaridlar shu qurilmada qoladi."
+
+msgid "Host'un kararı bekleniyor…"
+msgstr "Xost qarori kutilmoqda…"
+
+msgid "Hızlı Oyun"
+msgstr "Tezkor oʻyin"
+
+msgid "IP (ör. 192.168.1.42)"
+msgstr "IP (masalan, 192.168.1.42)"
+
+msgid "IP veya alan adı"
+msgstr "IP yoki domen nomi"
+
+msgid "Juan Linietsky, Ariel Manzur ve Godot katkıcıları. MIT Lisansı."
+msgstr "Juan Linietsky, Ariel Manzur va Godot hissadorlari. MIT litsenziyasi."
+
+msgid "KAZANDI!"
+msgstr "YUTDI!"
+
+msgid "KAZANDIN! Zafer turu: bakalım daha ne kadar gidebilirsin"
+msgstr "YUTDING! Gʻalaba aylanishi: qani, yana qancha uchar ekansan"
+
+msgid "KONTROL AYARLARI"
+msgstr "BOSHQARUV SOZLAMALARI"
+
+msgid "Kabul"
+msgstr "Qabul"
+
+msgid "Kabul Et"
+msgstr "Qabul qilish"
+
+msgid "Kabul edenlerle başlat"
+msgstr "Qabul qilganlar bilan boshlash"
+
+msgid "Kaldır"
+msgstr "Olib tashlash"
+
+msgid "Kalıcı Olarak Sil"
+msgstr "Butunlay oʻchirish"
+
+msgid "Kanat çırp!"
+msgstr "Qanot qoq!"
+
+msgid "Kapalı"
+msgstr "Oʻchiq"
+
+msgid "Kapalıyken açılışta yalnızca logo görünür"
+msgstr "Oʻchiq boʻlsa, boshida faqat logotip chiqadi"
+
+msgid "Kapat"
+msgstr "Yopish"
+
+msgid "Karakterler"
+msgstr "Personajlar"
+
+msgid "Karanlıkta füzeler çapraz gelir. Kırmızı çizgi füzenin yolu; çizgiden uzak dur."
+msgstr "Qorongʻida raketalar qiyshiq keladi. Qizil chiziq raketa yoʻli; chiziqdan uzoq tur."
+
+msgid "Kasa şimdilik kapalı"
+msgstr "Kassa hozircha yopiq"
+
+msgid "Kasaya gidiyoruz..."
+msgstr "Kassaga ketyapmiz..."
+
+msgid "Katıl"
+msgstr "Qoʻshilish"
+
+msgid "Katıl: konuş ve dinle. Mikrofon izni yalnızca Katıl'da istenir."
+msgstr "Qoʻshilish: gapir va tingla. Mikrofon ruxsati faqat Qoʻshilishda soʻraladi."
+
+msgid "Katılamadın."
+msgstr "Qoʻshila olmading."
+
+msgid "Katılım"
+msgstr "Ishtirok"
+
+msgid "Kaybettin lan g.t!!!"
+msgstr "Yutqazding, bechora!!!"
+
+msgid "Kaydedildi! %s yuvası hazır."
+msgstr "Saqlandi! %s uyasi tayyor."
+
+msgid "Kaydedildi. Sunucu: %s"
+msgstr "Saqlandi. Server: %s"
+
+msgid "Kaydedilemedi (hata %d)."
+msgstr "Saqlab boʻlmadi (xato %d)."
+
+msgid "Kaydediyor %.1f / %.1f"
+msgstr "Yozilmoqda %.1f / %.1f"
+
+msgid "Kaydet"
+msgstr "Saqlash"
+
+msgid "Kaydırma"
+msgstr "Surish"
+
+msgid "Kaydırma hareketi mi, ekran butonları mı?"
+msgstr "Surish harakati yoki ekran tugmalari?"
+
+msgid "Kayıtlı: %.1f sn."
+msgstr "Saqlangan: %.1f son."
+
+msgid "Kaç bot?"
+msgstr "Nechta bot?"
+
+msgid "Kendi sesini kaydet"
+msgstr "Oʻz ovozingni yoz"
+
+msgid "Kendi sesinle 2 saniyelik laf kaydet. Yalnızca arkadaş odalarında (Özel Oda ve LAN) duyulur."
+msgstr "Oʻz ovozing bilan 2 soniyalik gap yozib ol. Faqat doʻstlar xonalarida (Maxsus xona va LAN) eshitiladi."
+
+msgid "Kilitli: Pazar'dan aç"
+msgstr "Qulflangan: Bozordan och"
+
+msgid "Kime atalım?"
+msgstr "Kimga otamiz?"
+
+msgid "Kime dokunursan o uçar. Yeteneklerine aşağıdan bakabilirsin."
+msgstr "Kimni bossang, oʻsha uchadi. Qobiliyatlarini pastda koʻrishing mumkin."
+
+msgid "Kimlik (#7K3M-QX9P)"
+msgstr "ID (#7K3M-QX9P)"
+
+msgid "Kimlik 8 karakter olmalı (ör. #7K3M-QX9P)."
+msgstr "ID 8 belgidan iborat boʻlishi kerak (masalan, #7K3M-QX9P)."
+
+msgid "Kimlik Al"
+msgstr "ID olish"
+
+msgid "Kimlik doğrulanamadı."
+msgstr "ID tasdiqlanmadi."
+
+msgid "Kimlik çevrimiçi ilk girişte"
+msgstr "ID ilk onlayn kirishda beriladi"
+
+msgid "Kimliğimi Geri Yükle"
+msgstr "ID-ni qaytarish"
+
+msgid "Kimliğin bağlanınca verilecek."
+msgstr "ID-ing ulangach beriladi."
+
+msgid "Kimliğin geri geldi: %s"
+msgstr "ID-ing qaytdi: %s"
+
+msgid "Kimliğin panoda: %s"
+msgstr "ID nusxalandi: %s"
+
+msgid "Kimliğin, arkadaşların ve istatistiklerin kalıcı olarak silinir. Bu geri alınamaz."
+msgstr "ID, doʻstlaring va statistikang butunlay oʻchiriladi. Buni qaytarib boʻlmaydi."
+
+msgid "Kimliğin: %s"
+msgstr "ID-ing: %s"
+
+msgid "Kişiselleştirilmiş reklam onayını değiştir"
+msgstr "Shaxsiy reklama roziligini oʻzgartir"
+
+msgid "Klasik Böcek"
+msgstr "Klassik Suvarak"
+
+msgid "Kod alınamadı."
+msgstr "Kodni olib boʻlmadi."
+
+msgid "Kod isteniyor..."
+msgstr "Kod soʻralmoqda..."
+
+msgid "Kod panoda. Güvenli bir yere yapıştır."
+msgstr "Kod nusxalandi. Xavfsiz joyga qoʻyib qoʻy."
+
+msgid "Kodla açık"
+msgstr "Kod bilan ochiq"
+
+msgid "Kodla katıl"
+msgstr "Kod bilan qoʻshil"
+
+msgid "Kodu Paylaş"
+msgstr "Kodni ulashish"
+
+msgid "Kolay, Normal ya da Zor seç. Günün Mutfağı'nda bugün herkes aynı parkurda uçar."
+msgstr "Oson, Oddiy yoki Qiyin tanla. Kun oshxonasida bugun hamma bir xil yoʻlda uchadi."
+
+msgid "Kontrol ediliyor..."
+msgstr "Tekshirilmoqda..."
+
+msgid "Kontrol şekli"
+msgstr "Boshqaruv usuli"
+
+msgid "Kontroller"
+msgstr "Boshqaruv"
+
+msgid "Konuşma şekli"
+msgstr "Gapirish usuli"
+
+msgid "Konuşunca mikrofon açılır."
+msgstr "Gapirganda mikrofon yoqiladi."
+
+msgid "Kopyala"
+msgstr "Nusxalash"
+
+msgid "Kostüm"
+msgstr "Kostyum"
+
+msgid "Kostüm #%d"
+msgstr "Kostyum #%d"
+
+msgid "Kostüm parçası"
+msgstr "Kostyum boʻlagi"
+
+msgid "Kostüm parçası: %d / %d"
+msgstr "Kostyum boʻlaklari: %d / %d"
+
+msgid "Kostümler"
+msgstr "Kostyumlar"
+
+msgid "Kulaklıksız oynarken açık kalsın. Kulaklık takıyorsan kapatabilirsin."
+msgstr "Quloqchinsiz oʻynasang yoqiq qolsin. Quloqchin taqsang, oʻchirishing mumkin."
+
+msgid "Kum saati döndü, yetenek hazır!"
+msgstr "Qum soat agʻdarildi, qobiliyat tayyor!"
+
+msgid "Kurtarma Kodu"
+msgstr "Tiklash kodi"
+
+msgid "Kurtarma Kodu, Kimliğimi Geri Yükle"
+msgstr "Tiklash kodi, ID-ni qaytarish"
+
+msgid "Kurtarma kodu (16 harf)"
+msgstr "Tiklash kodi (16 harf)"
+
+msgid "Kurtarma kodu 16 karakter olmalı."
+msgstr "Tiklash kodi 16 belgidan iborat boʻlishi kerak."
+
+msgid "Kutuların %%%d'u gizemli kutu; bu ödül oradan çıkar"
+msgstr "Qutilarning %%%d qismi sirli quti; bu sovgʻa oʻshalardan chiqadi"
+
+msgid "Kuşanıldı!"
+msgstr "Kiyildi!"
+
+msgid "KÜÇÜL"
+msgstr "KICHRAY"
+
+msgid "KÜÇÜLME"
+msgstr "KICHRAYISH"
+
+msgid "Küçül butonu"
+msgstr "Kichrayish tugmasi"
+
+msgid "Küçülüp dar aralıktan sıyrıl. Düğmeye dokun ve dene."
+msgstr "Kichrayib tor oraliqdan sirgʻalib oʻt. Tugmani bos va sinab koʻr."
+
+msgid "Küçülüp dar aralıktan sıyrıl. Düğmeye dokun ya da aşağı kaydır."
+msgstr "Kichrayib tor oraliqdan sirgʻalib oʻt. Tugmani bos yoki pastga sur."
+
+msgid "Kıl payı!"
+msgstr "Qil ustida!"
+
+msgid "Kırıntı bakiyen"
+msgstr "Ushoq balansing"
+
+msgid "Kırıntı biriktir, mahallenin en havalı böceği ol."
+msgstr "Ushoq yigʻ, mahallaning eng zoʻr suvaragi boʻl."
+
+msgid "Kırıntı, açılan karakterler ve satın alımlar bu cihazda kalır (satın alımlar Google hesabına bağlıdır, geri yüklenebilir)."
+msgstr "Ushoq, ochilgan personajlar va xaridlar shu qurilmada qoladi (xaridlar Google hisobingga bogʻlangan, tiklash mumkin)."
+
+msgid "Kırıntın yetmedi, biraz daha uç bakalım."
+msgstr "Ushogʻing yetmadi, yana biroz uchib koʻr."
+
+msgid "Kırıntın yetmedi, biraz daha uç bakalım. (%s eksik)"
+msgstr "Ushogʻing yetmadi, yana biroz uchib koʻr. (%s yetmayapti)"
+
+msgid "Kırıntın yetmiyor (%d / %d)"
+msgstr "Ushogʻing yetmaydi (%d / %d)"
+
+msgid "Kısa bir reklam, sonra kanatlar senin..."
+msgstr "Qisqa reklama, keyin qanotlar seniki..."
+
+msgid "Laf At"
+msgstr "Gap ot"
+
+msgid "Laf atma, sataşma ve zafer için 2 sn'lik sesin (%d / 3 dolu)"
+msgstr "Gap otish, hazil va gʻalaba uchun 2 soniyalik ovozing (%d / 3 toʻla)"
+
+msgid "Lisans metnini gizle"
+msgstr "Litsenziya matnini yashir"
+
+msgid "Lisans metnini göster"
+msgstr "Litsenziya matnini koʻrsat"
+
+msgid "Liste geliyor..."
+msgstr "Roʻyxat yuklanmoqda..."
+
+msgid "Lobiden Çık"
+msgstr "Lobbidan chiqish"
+
+msgid "Lobiye Dön"
+msgstr "Lobbiga qaytish"
+
+msgid "MAHALLE ALBÜMÜ"
+msgstr "MAHALLA ALBOMI"
+
+msgid "MAHALLE SONUÇLARI"
+msgstr "MAHALLA NATIJALARI"
+
+msgid "MAÇ SÜRÜYOR"
+msgstr "OʻYIN DAVOM ETMOQDA"
+
+msgid "MEKAN SEÇ"
+msgstr "JOY TANLA"
+
+msgid "MENÜ"
+msgstr "MENYU"
+
+msgid "Mahalle Albümü'ne eklendi"
+msgstr "Mahalla albomiga qoʻshildi"
+
+msgid "Mahalle Muhtarı"
+msgstr "Mahalla raisi"
+
+msgid "Mahalle ağzı küfürsüz olmaz ama Argo modu başta kapalı: küfürler bip'lenir, yazılar yıldızlanır. Sansürsüz dinlemek istersen aşağıdan ya da Ayarlar'dan aç."
+msgstr "Mahalla tili soʻkinishsiz boʻlmaydi, lekin Jargon rejimi boshida oʻchiq: soʻkinishlar bip bilan yopiladi, yozuvlar yulduzcha bilan. Senzurasiz eshitmoqchi boʻlsang, pastdan yoki Sozlamalardan yoq."
+
+msgid "Mahalle'ye bağlanılamadı. İnternetini kontrol et."
+msgstr "Mahallaga ulanib boʻlmadi. Internetingni tekshir."
+
+msgid "Mahalle'ye bağlanılıyor..."
+msgstr "Mahallaga ulanmoqda..."
+
+msgid "Mahalle'ye bağlı"
+msgstr "Mahallaga ulangan"
+
+msgid "Mahalle'ye bağlı değilsin. İnternetini kontrol et."
+msgstr "Mahallaga ulanmagansan. Internetingni tekshir."
+
+msgid "Mahalleli: 2. ile 4. seviye arası, tam kıvamında."
+msgstr "Mahalladosh: 2- va 4-bosqich oraligʻi, ayni muddao."
+
+msgid "Mahallenin Kralı"
+msgstr "Mahalla qiroli"
+
+msgid "Maç bitince %s'in odasına otomatik katılacaksın."
+msgstr "Oʻyin tugagach %s xonasiga avtomatik qoʻshilasan."
+
+msgid "Maç bitince otomatik katıl"
+msgstr "Oʻyin tugagach avtomatik qoʻshil"
+
+msgid "Maç bitince otomatik katılacaksın."
+msgstr "Oʻyin tugagach avtomatik qoʻshilasan."
+
+msgid "Maç bitti, odaya katılıyorsun (%s)..."
+msgstr "Oʻyin tugadi, xonaga qoʻshilyapsan (%s)..."
+
+msgid "Maç devam ediyor, daha sonra katılın."
+msgstr "Oʻyin davom etmoqda, keyinroq qoʻshiling."
+
+msgid "Maçta"
+msgstr "Oʻyinda"
+
+msgid "Mağaza şu an kapalı, birazdan tekrar dene."
+msgstr "Doʻkon hozir yopiq, birozdan keyin qayta urin."
+
+msgid "Mekan"
+msgstr "Joy"
+
+msgid "Mekan: %s"
+msgstr "Joy: %s"
+
+msgid "Menü"
+msgstr "Menyu"
+
+msgid "Menü turu ve ilk oyun ipuçları baştan gösterilir"
+msgstr "Menyu sayohati va ilk oʻyin maslahatlari qaytadan koʻrsatiladi"
+
+msgid "Menü ve oyun yazılarını büyütür"
+msgstr "Menyu va oʻyin yozuvlarini kattalashtiradi"
+
+msgid "Menüye Dön"
+msgstr "Menyuga qaytish"
+
+msgid "Mikrofon başlatılamadı."
+msgstr "Mikrofonni ishga tushirib boʻlmadi."
+
+msgid "Mikrofon izni isteniyor..."
+msgstr "Mikrofon ruxsati soʻralmoqda..."
+
+msgid "Mikrofon izni verilmedi. Benim Lafım kapalı kalacak; oyunun geri kalanı etkilenmez. İstersen telefonun Ayarlar > Uygulamalar bölümünden izin verebilirsin."
+msgstr "Mikrofon ruxsati berilmadi. Mening gapim oʻchiq qoladi; oʻyinning qolgan qismiga taʼsir qilmaydi. Xohlasang, telefonning Sozlamalar > Ilovalar boʻlimidan ruxsat berishing mumkin."
+
+msgid "Mikrofon kapalı"
+msgstr "Mikrofon oʻchiq"
+
+msgid "Mikrofon yalnızca butonu basılı tuttuğunda açılır. Kayıt bu cihazda saklanır, Hızlı Oyun'da asla gönderilmez."
+msgstr "Mikrofon faqat tugmani bosib turganingda yoqiladi. Yozuv shu qurilmada saqlanadi, Tezkor oʻyinda hech qachon yuborilmaydi."
+
+msgid "Mikrofon: dokun = sustur / aç"
+msgstr "Mikrofon: bos = oʻchir / yoq"
+
+msgid "Mikrofonun kapalı. Açmak için ikona dokun."
+msgstr "Mikrofoning oʻchiq. Yoqish uchun belgini bos."
+
+msgid "Muhtarlığını koru!"
+msgstr "Raisligingni saqlab qol!"
+
+msgid "Mutfak mı, pavyon mu, banyo mu? Nerede uçacağını buradan seç."
+msgstr "Oshxona, tungi klub yoki hammom? Qayerda uchishingni shu yerda tanla."
+
+msgid "Mutfak senin, terlikler senin. Hemen uç."
+msgstr "Oshxona seniki, shippaklar ham seniki. Darhol uch."
+
+msgid "Mutfakta Toplanıyoruz"
+msgstr "Oshxonada yigʻilyapmiz"
+
+msgid "Mutfakta yer açtım! Uçan Hamam Böceği odama gel. Oda kodu: %s  %s"
+msgstr "Oshxonada joy ochdim! Uchar Suvarak xonamga kel. Xona kodi: %s  %s"
+
+msgid "Müzik, çığlık, terlik şaklaması"
+msgstr "Musiqa, qichqiriq, shippak shapillashi"
+
+msgid "NASIL OYNANIR?"
+msgstr "QANDAY OʻYNALADI?"
+
+msgid "NASIL OYNAYALIM?"
+msgstr "QANDAY OʻYNAYMIZ?"
+
+msgid "Nasıl Oynanır"
+msgstr "Qanday oʻynaladi"
+
+msgid "Ne bekliyordun?"
+msgstr "Nimani kutganding?"
+
+msgid "Ne oldu?"
+msgstr "Nima boʻldi?"
+
+msgid "O da seni eklemişti: artık arkadaşsınız!"
+msgstr "U ham seni qoʻshgan ekan: endi doʻstsiz!"
+
+msgid "OYNA"
+msgstr "OʻYNA"
+
+msgid "OYNA!"
+msgstr "OʻYNA!"
+
+msgid "OYUNCULAR"
+msgstr "OʻYINCHILAR"
+
+msgid "OYUNU SEVDİN Mİ?"
+msgstr "OʻYIN YOQDIMI?"
+
+msgid "Oda"
+msgstr "Xona"
+
+msgid "Oda Kodu: %s · Oyuncular: %d / %d"
+msgstr "Xona kodi: %s · Oʻyinchilar: %d / %d"
+
+msgid "Oda Kur"
+msgstr "Xona ochish"
+
+msgid "Oda aranıyor..."
+msgstr "Xona qidirilmoqda..."
+
+msgid "Oda açılamadı. Port %d başka bir şeyle meşgul olabilir."
+msgstr "Xonani ochib boʻlmadi. Port %d boshqa narsa bilan band boʻlishi mumkin."
+
+msgid "Oda dolu (en fazla 5 oyuncu)."
+msgstr "Xona toʻla (koʻpi bilan 5 oʻyinchi)."
+
+msgid "Oda kodu (ör. KTRB)"
+msgstr "Xona kodi (masalan, KTRB)"
+
+msgid "Oda kuruluyor..."
+msgstr "Xona ochilmoqda..."
+
+msgid "Oda sahibi ayrıldı."
+msgstr "Xona egasi chiqib ketdi."
+
+msgid "Oda sahibi sesli sohbeti kapattı."
+msgstr "Xona egasi ovozli chatni oʻchirdi."
+
+msgid "Oda: %s (%d/%d) · %d dk"
+msgstr "Xona: %s (%d/%d) · %d daq"
+
+msgid "Oda: %s · %s"
+msgstr "Xona: %s · %s"
+
+msgid "Odada (%d/%d)"
+msgstr "Xonada (%d/%d)"
+
+msgid "Odada senden başka gerçek oyuncu yok."
+msgstr "Xonada sendan boshqa haqiqiy oʻyinchi yoʻq."
+
+msgid "Odama Davet Et"
+msgstr "Xonamga taklif qil"
+
+msgid "Odaya Katıl"
+msgstr "Xonaga qoʻshil"
+
+msgid "Odaya bağlanılamadı."
+msgstr "Xonaga ulanib boʻlmadi."
+
+msgid "Odaya giriliyor (%s)..."
+msgstr "Xonaga kirilmoqda (%s)..."
+
+msgid "Odaya katılamadın."
+msgstr "Xonaga qoʻshila olmading."
+
+msgid "Okunabilirlik"
+msgstr "Oʻqilishi"
+
+msgid "Onay için kendi kimliğini (%s) yaz."
+msgstr "Tasdiqlash uchun oʻz ID-ingni (%s) yoz."
+
+msgid "Onaylamak için kimliğini yaz: %s"
+msgstr "Tasdiqlash uchun ID-ingni yoz: %s"
+
+msgid "Ortam kararınca füzeler çapraz gelir. Kırmızı çizgi füzenin yolunu gösterir; çizgiden uzak dur."
+msgstr "Qorongʻi tushganda raketalar qiyshiq keladi. Qizil chiziq raketa yoʻlini koʻrsatadi; chiziqdan uzoq tur."
+
+msgid "Otomatik"
+msgstr "Avtomatik"
+
+msgid "Otomatik: konuşunca açılır. Bas-Konuş: butonu basılı tut."
+msgstr "Avtomatik: gapirganda yoqiladi. Bos va gapir: tugmani bosib tur."
+
+msgid "Oynat"
+msgstr "Ijro et"
+
+msgid "Oyun"
+msgstr "Oʻyin"
+
+msgid "Oyun motoru: Godot Engine"
+msgstr "Oʻyin dvigateli: Godot Engine"
+
+msgid "Oyuncular: %d / %d"
+msgstr "Oʻyinchilar: %d / %d"
+
+msgid "Oyuncular: 1 / 5"
+msgstr "Oʻyinchilar: 1 / 5"
+
+msgid "Oyunu Başlat"
+msgstr "Oʻyinni boshlash"
+
+msgid "PASİF"
+msgstr "PASSIV"
+
+msgid "PROFİLİN"
+msgstr "PROFILING"
+
+msgid "Paketler"
+msgstr "Paketlar"
+
+msgid "Paketler yakında burada olacak. O zamana kadar kırıntılar uçarak toplanıyor."
+msgstr "Paketlar tez orada shu yerda boʻladi. Ungacha ushoqlar uchib yigʻiladi."
+
+msgid "Panoya kopyalandı"
+msgstr "Nusxalandi"
+
+msgid "Pasif"
+msgstr "Passiv"
+
+msgid "Paylaş"
+msgstr "Ulashish"
+
+msgid "Pazar"
+msgstr "Bozor"
+
+msgid "Pazar'da daha\nfazla böcek"
+msgstr "Bozorda yana\nkoʻp suvarak"
+
+msgid "Pek değil, yazayım"
+msgstr "Unchalik emas, yozaman"
+
+msgid "Profil"
+msgstr "Profil"
+
+msgid "Profil alınamadı."
+msgstr "Profilni yuklab boʻlmadi."
+
+msgid "Profil için internet bağlantısı gerekli."
+msgstr "Profil uchun internet kerak."
+
+msgid "Profil yükleniyor..."
+msgstr "Profil yuklanmoqda..."
+
+msgid "Puanla"
+msgstr "Baholash"
+
+msgid "Q / Küçül"
+msgstr "Q / Kichray"
+
+msgid "Reddet"
+msgstr "Rad etish"
+
+msgid "Rehberi Aç"
+msgstr "Qoʻllanmani ochish"
+
+msgid "Reklam açılıyor…"
+msgstr "Reklama ochilmoqda…"
+
+msgid "Reklam gizlilik seçenekleri"
+msgstr "Reklama maxfiylik sozlamalari"
+
+msgid "Reklam yarıda kaldı, bir daha dener misin?"
+msgstr "Reklama yarmida toʻxtadi, yana urinib koʻrasanmi?"
+
+msgid "Reklam yüklenemedi, dirilme olmadı."
+msgstr "Reklama yuklanmadi, tirilish boʻlmadi."
+
+msgid "Reklam İzle, Diril"
+msgstr "Reklama koʻr, tiril"
+
+msgid "Rekor kırdın, mahalle seni konuşuyor! Hoşuna gittiyse Play'de bir puan bırakır mısın? Beğenmediysen derdini bize yaz."
+msgstr "Rekord yangilading, butun mahalla sen haqingda gapiryapti! Yoqqan boʻlsa, Playʼda baho qoldirasanmi? Yoqmagan boʻlsa, dardingni bizga yoz."
+
+msgid "Rekor%s: %d"
+msgstr "Rekord%s: %d"
+
+msgid "Replik!"
+msgstr "Replika!"
+
+msgid "RÖVANŞ!"
+msgstr "REVANSH!"
+
+msgid "Rövanş seni beklemeden başladı."
+msgstr "Revansh seni kutmasdan boshlandi."
+
+msgid "Rövanş: %d / %d"
+msgstr "Revansh: %d / %d"
+
+msgid "Rövanş: 0 / %d"
+msgstr "Revansh: 0 / %d"
+
+msgid "SERİ %d!"
+msgstr "SERIYA %d!"
+
+msgid "SES"
+msgstr "OVOZ"
+
+msgid "SESLİ SOHBET"
+msgstr "OVOZLI CHAT"
+
+msgid "SEVİYE %d: %s!"
+msgstr "BOSQICH %d: %s!"
+
+msgid "SEÇİLİ!"
+msgstr "TANLANDI!"
+
+msgid "Sadece Dinle"
+msgstr "Faqat tinglash"
+
+msgid "Satın Al"
+msgstr "Sotib olish"
+
+msgid "Satın alma tamamlanamadı (%d). Para çekilmediyse tekrar deneyebilirsin."
+msgstr "Xarid yakunlanmadi (%d). Pul yechilmagan boʻlsa, qayta urinishing mumkin."
+
+msgid "Satın alımlar kontrol edildi."
+msgstr "Xaridlar tekshirildi."
+
+msgid "Seed: %d"
+msgstr "Seed: %d"
+
+msgid "Seed: 0"
+msgstr "Seed: 0"
+
+msgid "Seri devam ediyor!"
+msgstr "Seriya davom etmoqda!"
+
+msgid "Seri kurtarıldı! Bugün uçmayı unutma."
+msgstr "Seriya qutqarildi! Bugun uchishni unutma."
+
+msgid "Seri: %d gün"
+msgstr "Seriya: %d kun"
+
+msgid "Seri: her gün 1 maç oyna"
+msgstr "Seriya: har kuni 1 oʻyin oʻyna"
+
+msgid "Seriyi Kurtar (reklam izle)"
+msgstr "Seriyani qutqar (reklama koʻr)"
+
+msgid "Ses"
+msgstr "Ovoz"
+
+msgid "Ses duyulmadı ya da çok kısa. Biraz daha yüksek sesle tekrar dene."
+msgstr "Ovoz eshitilmadi yoki juda qisqa. Biroz balandroq qayta urin."
+
+msgid "Ses etkinliği eşiği (sarı çizgi): konuşunca çubuk çizgiyi geçmeli."
+msgstr "Ovoz faolligi chegarasi (sariq chiziq): gapirganda ustun chiziqdan oshishi kerak."
+
+msgid "Ses ve his"
+msgstr "Ovoz va his"
+
+msgid "Sesli Sohbet"
+msgstr "Ovozli chat"
+
+msgid "Sesli Sohbet: %s"
+msgstr "Ovozli chat: %s"
+
+msgid "Sesli sohbet ses seviyesi: %%%d"
+msgstr "Ovozli chat balandligi: %%%d"
+
+msgid "Sesli sohbete katılmadın (Ayarlar)."
+msgstr "Ovozli chatga qoʻshilmading (Sozlamalar)."
+
+msgid "Sesli sohbeti dinliyorsun."
+msgstr "Ovozli chatni tinglayapsan."
+
+msgid "Seviye"
+msgstr "Bosqich"
+
+msgid "Seviye: %s"
+msgstr "Bosqich: %s"
+
+msgid "Seviyeler"
+msgstr "Bosqichlar"
+
+msgid "Seç"
+msgstr "Tanlash"
+
+msgid "Seçili"
+msgstr "Tanlangan"
+
+msgid "Seçimini sonra Ayarlar > Sesli Sohbet'ten değiştirebilirsin."
+msgstr "Tanlovingni keyin Sozlamalar > Ovozli chat boʻlimidan oʻzgartirishing mumkin."
+
+msgid "Sil"
+msgstr "Oʻchirish"
+
+msgid "Silindi."
+msgstr "Oʻchirildi."
+
+msgid "Silinemedi."
+msgstr "Oʻchirib boʻlmadi."
+
+msgid "Siliniyor..."
+msgstr "Oʻchirilmoqda..."
+
+msgid "Sistem: %s %s"
+msgstr "Tizim: %s %s"
+
+msgid "Skor: 0"
+msgstr "Hisob: 0"
+
+msgid "Solak modu"
+msgstr "Chapaqay rejimi"
+
+msgid "Son Oynadıkların"
+msgstr "Oxirgi oʻynaganlaring"
+
+msgid "Son oynadığın"
+msgstr "Oxirgi oʻynagan"
+
+msgid "Sonra"
+msgstr "Keyinroq"
+
+msgid "Sorulsun"
+msgstr "Soʻralsin"
+
+msgid "Sunucu adresi"
+msgstr "Server manzili"
+
+msgid "Sunucu modunda kullanılamaz."
+msgstr "Server rejimida ishlatib boʻlmaydi."
+
+msgid "Sunucu yanıt vermedi."
+msgstr "Server javob bermadi."
+
+msgid "Sunucu: %s"
+msgstr "Server: %s"
+
+msgid "Sunucudan geçersiz veri."
+msgstr "Serverdan notoʻgʻri maʼlumot."
+
+msgid "Sunucudan geçersiz yanıt."
+msgstr "Serverdan notoʻgʻri javob."
+
+msgid "Sunucuya bağlanılıyor..."
+msgstr "Serverga ulanmoqda..."
+
+msgid "Sunucuya ulaşılamadı."
+msgstr "Serverga ulanib boʻlmadi."
+
+msgid "Sunucuya ulaşılamadı. İnternetini kontrol et."
+msgstr "Serverga ulanib boʻlmadi. Internetingni tekshir."
+
+msgid "Sustur"
+msgstr "Oʻchirish"
+
+msgid "Susturma bu oturum boyunca geçerli: o kişinin sesli sohbeti, özel sesleri ve lafları çalmaz, görünmez."
+msgstr "Oʻchirish shu sessiya davomida amal qiladi: u odamning ovozli chati, maxsus ovozlari va gaplari yangramaydi, koʻrinmaydi."
+
+msgid "Susturuldu"
+msgstr "Oʻchirilgan"
+
+msgid "Susturuldu (aç)"
+msgstr "Oʻchirilgan (yoqish)"
+
+msgid "Sv %d"
+msgstr "Dar. %d"
+
+msgid "Sv 1"
+msgstr "Dar. 1"
+
+msgid "Süre: %02d:%02d  ·  Ödü Kopan: %d"
+msgstr "Vaqt: %02d:%02d  ·  Qoʻrqqanlar: %d"
+
+msgid "Sürprizi Aç!"
+msgstr "Syurprizni och!"
+
+msgid "Sürüm uyuşmazlığı! Oyunu güncelleyin."
+msgstr "Versiyalar mos emas! Oʻyinni yangilang."
+
+msgid "Sürüm: %s"
+msgstr "Versiya: %s"
+
+msgid "Sıra sende!  "
+msgstr "Navbat senda!  "
+
+msgid "Sıvıştın!"
+msgstr "Sirgʻalib qochding!"
+
+msgid "Tahtını koru!"
+msgstr "Taxtingni saqla!"
+
+msgid "Tamam"
+msgstr "OK"
+
+msgid "Tamam! Bi el daha!"
+msgstr "Boʻpti! Yana bir marta!"
+
+msgid "Tamam! Maç bitince otomatik katılacaksın."
+msgstr "Boʻpti! Oʻyin tugagach avtomatik qoʻshilasan."
+
+msgid "Tamamlama ödülleri"
+msgstr "Yakunlash sovgʻalari"
+
+msgid "Tanıtım turunu tekrar oynat"
+msgstr "Oʻrgatuvchi sayohatni qayta boshlash"
+
+msgid "Tek Başına"
+msgstr "Yakka"
+
+msgid "Tek Başına ve zorluk"
+msgstr "Yakka va qiyinlik"
+
+msgid "Tek oyuncuda biraz daha affedici"
+msgstr "Yakka oʻyinda biroz kechirimliroq"
+
+msgid "Tekrar Dene"
+msgstr "Qayta urinish"
+
+msgid "Tekrar Oyna"
+msgstr "Yana oʻynash"
+
+msgid "Terlik Mıknatısı"
+msgstr "Shippak magniti"
+
+msgid "Terlik de bekliyor, acele etme."
+msgstr "Shippak ham kutyapti, shoshilma."
+
+msgid "Terlik seni yakaladı ama mutfak bitmedi. Kaldığın yerden devam et."
+msgstr "Shippak seni tutdi, lekin oshxona tugamadi. Qolgan joyingdan davom et."
+
+msgid "Terlik yiyince telefon da sarsılsın"
+msgstr "Shippak tekkanda telefon ham silkinsin"
+
+msgid "Terlik\nAt!"
+msgstr "Shippak\not!"
+
+msgid "Terliklerin arasındaki boşluğa denk gel. Ne kadar yakından geçersen o kadar çok puan."
+msgstr "Shippaklar orasidagi boʻshliqqa toʻgʻri kel. Qanchalik yaqindan oʻtsang, shuncha koʻp ball."
+
+msgid "Titreşim"
+msgstr "Tebranish"
+
+msgid "Topladığın Kırıntılarla yeni böcek ve kostüm al."
+msgstr "Yigʻgan Ushoqlaringga yangi suvarak va kostyum ol."
+
+msgid "Toplam maç"
+msgstr "Jami oʻyinlar"
+
+msgctxt "short_name"
+msgid "Usta"
+msgstr "Usta"
+
+msgid "Usta: 4. seviyeden önce kolay kolay düşmez."
+msgstr "Usta: 4-bosqichgacha osonlikcha yiqilmaydi."
+
+msgid "Uzaktaki kankalarla oynamak için mutfağı hazırlıyoruz."
+msgstr "Uzoqdagi oshnalar bilan oʻynash uchun oshxonani tayyorlayapmiz."
+
+msgid "Uzaktaki kankayla kodla buluş ya da rastgele sataş."
+msgstr "Uzoqdagi oshna bilan kod orqali uchrash yoki tasodifiy kimgadir tegaj."
+
+msgid "UÇ!"
+msgstr "UCH!"
+
+msgid "Uç!"
+msgstr "Uch!"
+
+msgid "Uçacağın böceği buradan seç. Her böceğin yetenekleri farklı."
+msgstr "Uchadigan suvaragingni shu yerda tanla. Har bir suvarakning qobiliyatlari boshqacha."
+
+msgid "Uçan Hamam Böceği. Mahallenin bütün terlikleri ve böcekleri bu mutfakta büyüdü."
+msgstr "Uchar Suvarak. Mahallaning barcha shippaklari va suvaraklari shu oshxonada ulgʻaygan."
+
+msgid "Vazgeç"
+msgstr "Bekor qilish"
+
+msgid "Vazgeçtin, kasa seni bekler."
+msgstr "Voz kechding, kassa seni kutadi."
+
+msgid "YENİ REKOR%s: %d! Mahalle seni konuşuyor!"
+msgstr "YANGI REKORD%s: %d! Mahalla sen haqingda gapiryapti!"
+
+msgid "YEREL AĞ ODALARI"
+msgstr "LOKAL TARMOQ XONALARI"
+
+msgid "YETENEK"
+msgstr "QOBILIYAT"
+
+msgid "Yakalandım!"
+msgstr "Tutildim!"
+
+msgid "Yalnızca Özel Oda ve LAN'da. Hızlı Oyun'da hiç çalmaz."
+msgstr "Faqat Maxsus xona va LANʼda. Tezkor oʻyinda hech yangramaydi."
+
+msgid "Yalnızca Özel Oda, arkadaş odaları ve LAN'da. Hızlı Oyun'da hiç açılmaz."
+msgstr "Faqat Maxsus xona, doʻstlar xonalari va LANʼda. Tezkor oʻyinda hech yoqilmaydi."
+
+msgid "Yankı önleme"
+msgstr "Aks-sadoni bostirish"
+
+msgid "Yanıt bekleniyor"
+msgstr "Javob kutilmoqda"
+
+msgid "Yardım"
+msgstr "Yordam"
+
+msgid "Yardımcı mod"
+msgstr "Yordamchi rejim"
+
+msgid "Yaz"
+msgstr "Yozish"
+
+msgid "Yazı boyutu"
+msgstr "Matn oʻlchami"
+
+msgid "Yazı tipi: Baloo 2"
+msgstr "Shrift: Baloo 2"
+
+msgid "Yeni kayıt: %.1f sn. Beğendiysen Kaydet'e bas."
+msgstr "Yangi yozuv: %.1f son. Yoqqan boʻlsa, «Saqlash»ni bos."
+
+msgid "Yeni kod üretince eskisi geçersiz olur. Kod bir kez gösterilir."
+msgstr "Yangi kod yaratilganda eskisi bekor boʻladi. Kod faqat bir marta koʻrsatiladi."
+
+msgid "Yeni kodun hazır; eski kod artık geçmez."
+msgstr "Yangi koding tayyor; eski kod endi ishlamaydi."
+
+msgid "Yeni komşu: %s!"
+msgstr "Yangi qoʻshni: %s!"
+
+msgid "Yeni kostüm dolapta!"
+msgstr "Yangi kostyum shkafda!"
+
+msgid "Yeni kostüm dolapta, yakıştı valla!"
+msgstr "Yangi kostyum shkafda, senga juda yarashdi!"
+
+msgid "Yerel IP: %s (Port %d)"
+msgstr "Lokal IP: %s (Port %d)"
+
+msgid "Yerel IP: 127.0.0.1"
+msgstr "Lokal IP: 127.0.0.1"
+
+msgid "Yetenek açıklaması"
+msgstr "Qobiliyat tavsifi"
+
+msgid "Yetenek butonu"
+msgstr "Qobiliyat tugmasi"
+
+msgid "Yetenekler"
+msgstr "Qobiliyatlar"
+
+msgid "Yeteneklerine Bak"
+msgstr "Qobiliyatlarni koʻrish"
+
+msgid "Yeteneğin hazır!"
+msgstr "Qobiliyating tayyor!"
+
+msgid "Yolda çıkan kutuları topla, alttaki yuvarlak tepsiden dokunarak kullan. Dondurma, Turbo, Yedek Bacak, Mıknatıs seni kurtarır. Her böceğin kendine özel bir ödülü var. Gizemli kutuları topla!"
+msgstr "Yoʻlda chiqqan qutilarni yigʻ, pastdagi dumaloq patnisdan bosib ishlat. Muzqaymoq, Turbo, Zaxira Oyoq, Magnit seni qutqaradi. Har bir suvarakning oʻziga xos sovgʻasi bor. Sirli qutilarni yigʻ!"
+
+msgid "Yukarı kaydır"
+msgstr "Tepaga sur"
+
+msgid "Yükleniyor..."
+msgstr "Yuklanmoqda..."
+
+msgid "[Oda sahibi] "
+msgstr "[Xona egasi] "
+
+msgid "\"%s\" unvanı"
+msgstr "\"%s\" unvoni"
+
+msgid "dokun ya da E"
+msgstr "bos yoki E"
+
+msgid "dokun ya da Q"
+msgstr "bos yoki Q"
+
+msgid "kendiliğinden"
+msgstr "oʻz-oʻzidan"
+
+msgid "ÇEVRİMİÇİ OYUN"
+msgstr "ONLAYN OʻYIN"
+
+msgid "Çevrimdışı"
+msgstr "Oflayn"
+
+msgid "Çevrimiçi"
+msgstr "Onlayn"
+
+msgid "Çevrimiçi mod yakında"
+msgstr "Onlayn rejim tez orada"
+
+msgid "Çevrimiçi ya da LAN maçında birlikte oynadığın son %d gerçek oyuncu burada görünür (botlar hariç)."
+msgstr "Onlayn yoki LAN oʻyinida birga oʻynagan oxirgi %d ta haqiqiy oʻyinchi shu yerda koʻrinadi (botlarsiz)."
+
+msgid "Çevrimiçi · Yakında"
+msgstr "Onlayn · Tez orada"
+
+msgid "Çizer böcek çiziyor…"
+msgstr "Rassom suvarak chizyapti…"
+
+msgid "Çığlık Ustası"
+msgstr "Qichqiriq ustasi"
+
+msgid "Çığlığını dinle"
+msgstr "Qichqirigʻini tingla"
+
+msgid "ÖHÖ ÖHÖ! BÖCEK İLACI!"
+msgstr "YOʻTAL-YOʻTAL! SUVARAK DORISI!"
+
+msgid "ÖLÜM KARESİ"
+msgstr "NOKAUT KARTASI"
+
+msgid "Ödeme onay bekliyor. Onaylanınca Kırıntıların gelecek."
+msgstr "Toʻlov tasdiqni kutmoqda. Tasdiqlangach Ushoqlaring keladi."
+
+msgid "Ödü Kopan İnsan"
+msgstr "Qoʻrqib ketganlar"
+
+msgid "Ödül alındı: %d Kırıntı. Yarın yeni görev."
+msgstr "Sovgʻa olindi: %d Ushoq. Ertaga yangi vazifa."
+
+msgid "Ödül: %d Kırıntı"
+msgstr "Sovgʻa: %d Ushoq"
+
+msgid "Ölmedim, buradayım!"
+msgstr "Oʻlmadim, shu yerdaman!"
+
+msgid "Ölüm Karesi"
+msgstr "Nokaut kartasi"
+
+msgid "Ölünce 3 kareli çizgi roman. Telefon zorlanırsa kapat."
+msgstr "Yiqilganda 3 kadrli komiks. Telefon qiynalsa, oʻchir."
+
+msgid "Önce bir IP yaz bakalım."
+msgstr "Avval bir IP yoz-chi."
+
+msgid "Önceki sen"
+msgstr "Avvalgi sen"
+
+msgid "Özel Oda Kur"
+msgstr "Maxsus xona ochish"
+
+msgid "Özel Oda, arkadaş odası ve LAN'da: ilk girişte Katıl, Sadece Dinle ya da Hayır seç. Sol üstteki mikrofona dokun, kendini sustur. Oyuncunun Ses düğmesi: sustur ve ses ayarı. Böcek sesi: Ayarlar'dan aç ya da oda sahibi herkese açar. Hızlı Oyun'da kapalı."
+msgstr "Maxsus xona, doʻstlar xonasi va LANʼda: ilk kirishda Qoʻshilish, Faqat tinglash yoki Yoʻq ni tanla. Chap yuqoridagi mikrofonni bosib, oʻzingni oʻchir. Oʻyinchining Ovoz tugmasi: oʻchirish va balandlik. Suvarak ovozi: Sozlamalardan yoq yoki xona egasi hamma uchun yoqadi. Tezkor oʻyinda oʻchiq."
+
+msgid "Özel kostüm"
+msgstr "Maxsus kostyum"
+
+msgid "Özel oda: kim girebilir?"
+msgstr "Maxsus xona: kim kira oladi?"
+
+msgid "Özel sesler: %s"
+msgstr "Maxsus ovozlar: %s"
+
+msgid "Özür dilerim pıttığım"
+msgstr "Kechir, ezilgan jonim"
+
+msgid "İLAÇLAMA"
+msgstr "DORI SEPISH"
+
+msgid "İMZA ÖDÜLÜ"
+msgstr "IMZO SOVGʻASI"
+
+msgid "İleri"
+msgstr "Keyingi"
+
+msgid "İlk kez elendin! İstersen tekrar dene ya da arkadaşlarını izle."
+msgstr "Birinchi marta chiqding! Xohlasang, qayta urin yoki doʻstlaringni tomosha qil."
+
+msgid "İmza ödülün çıktı! Her böceğin kendine özel bir ödülü var."
+msgstr "Imzo sovgʻang chiqdi! Har bir suvarakning oʻziga xos sovgʻasi bor."
+
+msgid "İnternet gelince istek gönderilecek."
+msgstr "Internet kelganda soʻrov yuboriladi."
+
+msgid "İnternet yoksa mahallenin botlarıyla yarış."
+msgstr "Internet yoʻqmi? Mahalla botlari bilan poyga qil."
+
+msgid "İntikam Meleği"
+msgstr "Qasos farishtasi"
+
+msgid "İstek Gönder"
+msgstr "Soʻrov yuborish"
+
+msgid "İstek gitti"
+msgstr "Soʻrov ketdi"
+
+msgid "İstek gönderildi."
+msgstr "Soʻrov yuborildi."
+
+msgid "İstek gönderildi. Kabul edince listende görünür."
+msgstr "Soʻrov yuborildi. Qabul qilgach, roʻyxatingda koʻrinadi."
+
+msgid "İstekler"
+msgstr "Soʻrovlar"
+
+msgid "İstekler (%d)"
+msgstr "Soʻrovlar (%d)"
+
+msgid "İzin verildi. Şimdi butonu basılı tutup konuş."
+msgstr "Ruxsat berildi. Endi tugmani bosib turib gapir."
+
+msgid "ŞURALARI AYDINLAT HELE!"
+msgstr "BU YERLARNI YORIT-CHI!"
+
+msgid "Şeker komasına girdin!"
+msgstr "Shakar komasiga tushding!"
+
+msgid "Şifre, e-posta ya da telefon istemiyoruz. Kimliğin sunucuda rastgele bir kod olarak durur."
+msgstr "Parol, pochta yoki telefon soʻramaymiz. ID-ing serverda tasodifiy kod sifatida turadi."
+
+msgid "Şuraları Aydınlat Hele!"
+msgstr "Bu yerlarni yorit-chi!"
+
+msgid "Şuraları aydınlat hele!"
+msgstr "Bu yerlarni yorit-chi!"
