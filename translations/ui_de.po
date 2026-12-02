@@ -1,0 +1,2173 @@
+# Ucan Hamam Bocegi: arayuz cevirisi (Turkce kaynak -> Almanca). msgid = koddaki Turkce metin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Ucan Hamam Bocegi\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "  - farklı sürüm"
+msgstr "  - andere Version"
+
+msgid "  - maçta"
+msgstr "  - im Match"
+
+msgid "  Tamam!"
+msgstr "  Fertig!"
+
+msgid "  ·  %d sn"
+msgstr "  ·  %d s"
+
+msgid "  ·  %s karta %d kaldı"
+msgstr "  ·  %s Karte in %d"
+
+msgid "  ·  Herkes gelmedi"
+msgstr "  ·  Nicht alle da"
+
+msgid "  ·  Yeni maç başlıyor!"
+msgstr "  ·  Neues Match startet!"
+
+msgid " (Teşekkürler %s!)"
+msgstr " (Danke, %s!)"
+
+msgid " (kaçtı)"
+msgstr " (abgehauen)"
+
+msgid " · BOT"
+msgstr " · BOT"
+
+msgid " · Kurtarma Kodu, Kimliğimi Geri Yükle"
+msgstr " · Wiederherstellungscode, Meine ID zurückholen"
+
+msgid " · Maç bitince katılabilirsin"
+msgstr " · Du kannst nach dem Match rein"
+
+msgid " · Özel sesler kapalı"
+msgstr " · Eigene Stimmen aus"
+
+msgid "%d / %d komşu  ·  1 Bronz · 10 Gümüş · 50 Altın"
+msgstr "%d / %d Nachbarn  ·  1 Bronze · 10 Silber · 50 Gold"
+
+msgid "%d Kırıntı"
+msgstr "%d Krümel"
+
+msgid "%d kez korkuttun%s"
+msgstr "%d-mal erschreckt%s"
+
+msgid "%d kişiyi korkuttu"
+msgstr "Hat %d Leute erschreckt"
+
+msgid "%d kişiyi sandalyeye çıkardım"
+msgstr "Ich hab %d Leute auf den Stuhl gejagt"
+
+msgid "%d sn"
+msgstr "%d s"
+
+msgid "%d sn bekleme · %.1f sn sürer"
+msgstr "%d s Abklingzeit · hält %.1f s"
+
+msgid "%d. oldum · %d kişiyi korkuttum"
+msgstr "Platz %d · %d Leute erschreckt"
+
+msgid "%s  (+%d Puan)"
+msgstr "%s  (+%d Pkt.)"
+
+msgid "%s (%s) arkadaş olmak istiyor"
+msgstr "%s (%s) will befreundet sein"
+
+msgid "%s (%s) engellensin mi?"
+msgstr "%s (%s) blockieren?"
+
+msgid "%s (%s) neden bildiriliyor? Kimlik, ad ve sebep iletilir."
+msgstr "Warum meldest du %s (%s)? ID, Name und Grund werden gesendet."
+
+msgid "%s 1 maçlığına senin!"
+msgstr "%s gehört dir für 1 Match!"
+
+msgid "%s KAZANDI!"
+msgstr "%s GEWINNT!"
+
+msgid "%s Kırıntı"
+msgstr "%s Krümel"
+
+msgid "%s Kırıntı eksik. Bir kese al, hemen aç."
+msgstr "Dir fehlen %s Krümel. Hol dir einen Beutel und schalte es gleich frei."
+
+msgid "%s SANA %s ATTI!"
+msgstr "%s HAT DIR %s VERPASST!"
+
+msgid "%s adresine bağlanılıyor..."
+msgstr "Verbinde mit %s..."
+
+msgid "%s artık arkadaşın!"
+msgstr "%s ist jetzt dein Freund!"
+
+msgid "%s artık seninle uçuyor."
+msgstr "%s fliegt jetzt mit dir."
+
+msgid "%s açıldı, hayırlı uçuşlar!"
+msgstr "%s freigeschaltet, guten Flug!"
+
+msgid "%s belediyeyi atlattı!"
+msgstr "%s ist dem Kammerjäger entwischt!"
+
+msgid "%s kart"
+msgstr "%s Karte"
+
+msgid "%s kart: %s!"
+msgstr "%s Karte: %s!"
+
+msgid "%s kazandı! Zafer turu izleniyor..."
+msgstr "%s hat gewonnen! Ehrenrunde läuft..."
+
+msgid "%s kimlikli böceğe arkadaşlık isteği gönderilsin mi?"
+msgstr "Freundschaftsanfrage an den Käfer mit ID %s senden?"
+
+msgid "%s muhtarı devirdi!"
+msgstr "%s hat den Ortsvorsteher gestürzt!"
+
+msgid "%s neden bildiriliyor? Oyuncu adı, oda kodu ve sebep iletilir; ses kaydı gönderilmez."
+msgstr "Warum meldest du %s? Spielername, Raumcode und Grund werden gesendet; kein Ton."
+
+msgid "%s seni mutfağa çağırıyor! (Oda: %s, %d/%d)"
+msgstr "%s ruft dich in die Küche! (Raum: %s, %d/%d)"
+
+msgid "%s zaten seninle, keyfine bak."
+msgstr "%s ist schon bei dir, viel Spaß."
+
+msgid "%s · Davet 10 dk geçerli"
+msgstr "%s · Einladung 10 Min. gültig"
+
+msgid "%s çevrimdışı. Davetin 10 dk saklanacak."
+msgstr "%s ist offline. Deine Einladung bleibt 10 Min. gespeichert."
+
+msgid "%s%s · Puan: %d · Birincilik: %d"
+msgstr "%s%s · Punkte: %d · Siege: %d"
+
+msgid "%s'i tahtından indirin!"
+msgstr "Stoßt %s vom Thron!"
+
+msgid "%s'ten sevgilerle"
+msgstr "Mit Liebe von %s"
+
+msgid "%s: Ayna kalkanı!"
+msgstr "%s: Spiegelschild!"
+
+msgid "%s: Yeteneklerin"
+msgstr "%s: Deine Fähigkeiten"
+
+msgid "+%d Kırıntı"
+msgstr "+%d Krümel"
+
+msgid "+%d Kırıntı eklendi!"
+msgstr "+%d Krümel erhalten!"
+
+msgid "+%d kostüm parçası"
+msgstr "+%d Kostümteile"
+
+msgid "+0 Kırıntı"
+msgstr "+0 Krümel"
+
+msgid ". Satın alınamaz, yalnızca görevle açılır."
+msgstr ". Nicht kaufbar, nur per Aufgabe freischaltbar."
+
+msgid "1 Maç Dene"
+msgstr "1 Match testen"
+
+msgid "1 maçlık deneme hakkın var. "
+msgstr "Du hast 1 Probematch. "
+
+msgid "100 gün! Terlikler artık senden korkuyor."
+msgstr "100 Tage! Die Pantoffeln haben jetzt Angst vor dir."
+
+msgid "3 görevi bitir, kutu açılsın"
+msgstr "Schaff 3 Aufgaben, dann geht die Kiste auf"
+
+msgid "AAAA!"
+msgstr "AAAA!"
+
+msgid "AAAAAA!!!"
+msgstr "AAAAAA!!!"
+
+msgid "AKTİF"
+msgstr "AKTIV"
+
+msgid "ANAHTAR SESİ! KÜÇÜL!"
+msgstr "SCHLÜSSEL KLIMPERN! SCHRUMPF!"
+
+msgid "ARANIYOR"
+msgstr "GESUCHT"
+
+msgid "ARKADAŞ DAVET ET"
+msgstr "FREUND EINLADEN"
+
+msgid "ARKADAŞ EKLE"
+msgstr "FREUND HINZUFÜGEN"
+
+msgid "ARKADAŞ OLALIM MI?"
+msgstr "FREUNDE SEIN?"
+
+msgid "ARKADAŞLAR"
+msgstr "FREUNDE"
+
+msgid "AYARLAR"
+msgstr "EINSTELLUNGEN"
+
+msgid "AYNI WI-FI'DE"
+msgstr "GLEICHES WLAN"
+
+msgid "Acemi: çoğu ilk iki seviyede pes eder."
+msgstr "Anfänger: Die meisten geben in den ersten zwei Leveln auf."
+
+msgid "Adres boş kalmasın, bir şey yaz."
+msgstr "Die Adresse darf nicht leer sein, schreib was."
+
+msgid "Al!"
+msgstr "Holen!"
+
+msgid "Albüm"
+msgstr "Album"
+
+msgid "Albüm Altın: \"%s\" unvanı senin!"
+msgstr "Album Gold: Der Titel \"%s\" gehört dir!"
+
+msgid "Albüm Gümüş: dolap dolu, +%d Kırıntı!"
+msgstr "Album Silber: Schrank voll, +%d Krümel!"
+
+msgid "Albüm Gümüş: özel kostüm dolapta!"
+msgstr "Album Silber: Spezialkostüm im Schrank!"
+
+msgid "Albüm tamam (Bronz): +%d Kırıntı!"
+msgstr "Album komplett (Bronze): +%d Krümel!"
+
+msgid "Alttaki tepsiden dokunup kullan. Dondurma, Turbo, Mıknatıs seni kurtarır."
+msgstr "Tipp es unten in der Leiste an. Eis, Turbo und Magnet retten dich."
+
+msgid "Alımlar okunamadı, birazdan tekrar dene."
+msgstr "Käufe nicht lesbar, versuch es gleich nochmal."
+
+msgid "Alımları Geri Yükle"
+msgstr "Käufe wiederherstellen"
+
+msgid "Alımların geri yüklendi."
+msgstr "Deine Käufe wurden wiederhergestellt."
+
+msgid "Alındı"
+msgstr "Abgeholt"
+
+msgid "Alıştık, yurtta her gün ilaçlıyorlar."
+msgstr "Kennen wir, im Wohnheim wird täglich gesprüht."
+
+msgid "Ana Menü"
+msgstr "Hauptmenü"
+
+msgid "Ana Sayfa"
+msgstr "Start"
+
+msgid "Ani Olaylar"
+msgstr "Überraschungen"
+
+msgid "Arasından geç!"
+msgstr "Durch die Lücke!"
+
+msgid "Argo Modu"
+msgstr "Slang-Modus"
+
+msgid "Argo modu"
+msgstr "Slang-Modus"
+
+msgid "Argo modu: "
+msgstr "Slang-Modus: "
+
+msgid "Arkadaş"
+msgstr "Freund"
+
+msgid "Arkadaş Davet Et"
+msgstr "Freund einladen"
+
+msgid "Arkadaş Ekle"
+msgstr "Freund hinzufügen"
+
+msgid "Arkadaş olmak istiyor"
+msgstr "Will befreundet sein"
+
+msgid "Arkadaşlar"
+msgstr "Freunde"
+
+msgid "Arkadaşlar (%d)"
+msgstr "Freunde (%d)"
+
+msgid "Arkadaşlarla"
+msgstr "Mit Freunden"
+
+msgid "Arkadaşlarla (Aynı Wi-Fi)"
+msgstr "Mit Freunden (gleiches WLAN)"
+
+msgid "Arkadaşları böcek sesiyle duy"
+msgstr "Freunde mit Käferstimme hören"
+
+msgid "Arkadaşların"
+msgstr "Deine Freunde"
+
+msgid "Arkadaşların özel seslerini çal"
+msgstr "Eigene Stimmen von Freunden abspielen"
+
+msgid "Arkadaşlıktan Çıkar"
+msgstr "Entfreunden"
+
+msgid "Arkadaşlığınız ve istekler silinir. Seni listesinde göremez, istek ve davet gönderemez, aynı odaya giremez; Hızlı Oyun'da aynı odaya düşmezsiniz. Hesabım → Engellenenler'den kaldırabilirsin."
+msgstr "Eure Freundschaft und Anfragen werden gelöscht. Die Person sieht dich nicht in ihrer Liste, kann keine Anfragen oder Einladungen senden, nicht in deinen Raum kommen, und ihr landet im Schnellen Spiel nicht zusammen. Rückgängig unter Mein Konto → Blockiert."
+
+msgid "Arkadaşsınız"
+msgstr "Befreundet"
+
+msgid "Arkadaşın çevrimdışı. Bağlantıyı WhatsApp'tan gönder?"
+msgstr "Dein Freund ist offline. Link per WhatsApp senden?"
+
+msgid "Arkadaşın şu an maçta. Maç bitince seni lobiye alalım mı? (Rövanş başlamadan önce)"
+msgstr "Dein Freund ist gerade im Match. Sollen wir dich danach in die Lobby holen? (Vor der Revanche)"
+
+msgid "Arkadaşının Böcek Kimliğini yaz (# ve tire şart değil, küçük harf de olur). Paylaşım bağlantısını da yapıştırabilirsin."
+msgstr "Gib die Käfer-ID deines Freundes ein (# und Bindestrich optional, Kleinbuchstaben gehen auch). Du kannst auch seinen Link einfügen."
+
+msgid "Artık arkadaşsınız!"
+msgstr "Ihr seid jetzt Freunde!"
+
+msgid "Atla"
+msgstr "Überspringen"
+
+msgid "Ayarlar"
+msgstr "Einstellungen"
+
+msgid "Ayarlar (ses, solak modu, kontroller), Albüm ve Nasıl Oynanır burada. Bu turu Ayarlar'dan yeniden izleyebilirsin."
+msgstr "Einstellungen (Ton, Linkshändermodus, Steuerung), Album und Spielanleitung sind hier. Diese Tour kannst du in den Einstellungen wiederholen."
+
+msgid "Ayarlar ve Rehber"
+msgstr "Einstellungen und Hilfe"
+
+msgid "Ayarlar ve daha fazlası"
+msgstr "Einstellungen und mehr"
+
+msgid "Ayna kalkanı!"
+msgstr "Spiegelschild!"
+
+msgid "Aynı Parkur"
+msgstr "Gleiche Strecke"
+
+msgid "Aynı Wi-Fi'de Oyna"
+msgstr "Im gleichen WLAN spielen"
+
+msgid "Aynı Wi-Fi'de oda kur ya da katıl. Son kalan kazanır. Sataşma güçlendirmeleri, laf atma, Hayalet Terlik ve maç sonu sıralama!"
+msgstr "Raum im gleichen WLAN erstellen oder beitreten. Wer zuletzt fliegt, gewinnt. Streich-Power-ups, Sprüche, der Geisterpantoffel und eine Rangliste am Ende!"
+
+msgid "Aynı Wi-Fi'deki odalar aranıyor..."
+msgstr "Suche Räume im gleichen WLAN..."
+
+msgid "Aynı Wi-Fi'deki odalarda arkadaşlarının kaydettiği sesler çalar."
+msgstr "In Räumen im gleichen WLAN laufen die Aufnahmen deiner Freunde."
+
+msgid "Aynı Wi-Fi'ye bağlan, 'Arkadaşlarla' ekranında odamı göreceksin."
+msgstr "Geh ins gleiche WLAN, dann siehst du meinen Raum unter 'Mit Freunden'."
+
+msgid "Aynı modemdeyseniz biri oda kursun."
+msgstr "Gleicher Router? Einer erstellt einen Raum."
+
+msgid "Ayy terlik!"
+msgstr "Iiih, ein Pantoffel!"
+
+msgid "Ayyy bu ne böcek!"
+msgstr "Iiih, was für ein Käfer!"
+
+msgid "Az kalmıştı…"
+msgstr "So knapp…"
+
+msgid "Aç"
+msgstr "Öffnen"
+
+msgid "Açık"
+msgstr "An"
+
+msgid "Açılış animasyonunu göster"
+msgstr "Intro-Animation zeigen"
+
+msgid "Aşağı kaydır"
+msgstr "Nach unten wischen"
+
+msgid "Aşılıyım, etkilemez!"
+msgstr "Ich bin geimpft, wirkt nicht!"
+
+msgid "BELEDİYEYİ ATLATTIN!"
+msgstr "DEM KAMMERJÄGER ENTWISCHT!"
+
+msgid "BENİM LAFIM"
+msgstr "MEIN SPRUCH"
+
+msgid "BERABERE!"
+msgstr "UNENTSCHIEDEN!"
+
+msgid "BOT · %s · %s · Puan: %d"
+msgstr "BOT · %s · %s · Punkte: %d"
+
+msgid "BOTLARLA OYNA"
+msgstr "MIT BOTS SPIELEN"
+
+msgid "Bas-Konuş"
+msgstr "Drücken & Sprechen"
+
+msgid "Basılı tut, konuş"
+msgstr "Halten und sprechen"
+
+msgid "Basılı tut: %s"
+msgstr "Halten: %s"
+
+msgid "Bağlan"
+msgstr "Verbinden"
+
+msgid "Bağlantı başlatılamadı."
+msgstr "Verbindung konnte nicht starten."
+
+msgid "Bağlantı koptu, satın alma olmadı. Tekrar dene."
+msgstr "Verbindung weg, kein Kauf erfolgt. Versuch es nochmal."
+
+msgid "Bağlantı koptu."
+msgstr "Verbindung verloren."
+
+msgid "Bağlantı reddedildi."
+msgstr "Verbindung abgelehnt."
+
+msgid "Bağlantı yok, tekrar denenecek. %s"
+msgstr "Keine Verbindung, neuer Versuch folgt. %s"
+
+msgid "Bağlantı zaman aşımına uğradı (6 sn)."
+msgstr "Zeitüberschreitung der Verbindung (6 s)."
+
+msgid "Bağlantıyı Gönder"
+msgstr "Link senden"
+
+msgid "Bağlanılamadı."
+msgstr "Verbindung fehlgeschlagen."
+
+msgid "Bağışık"
+msgstr "Immun"
+
+msgid "Baş Belası"
+msgstr "Unruhestifter"
+
+msgid "Başla!"
+msgstr "Los!"
+
+msgid ""
+"Bekle\n"
+"%ds"
+msgstr ""
+"Warte\n"
+"%ds"
+
+msgid "Bekleyen davetler"
+msgstr "Offene Einladungen"
+
+msgid "Bekleyen istek yok."
+msgstr "Keine offenen Anfragen."
+
+msgid "Benim Lafım"
+msgstr "Mein Spruch"
+
+msgid "Bi daha!"
+msgstr "Nochmal!"
+
+msgid "Bildir"
+msgstr "Melden"
+
+msgid "Bildirimin iletildi. Teşekkürler!"
+msgstr "Deine Meldung wurde gesendet. Danke!"
+
+msgid "Bildirimin kaydedildi; çevrimiçi bir odaya girince iletilecek."
+msgstr "Deine Meldung ist gespeichert; sie wird gesendet, sobald du einem Online-Raum beitrittst."
+
+msgid "Bir ay! Mahallede adın efsane oldu."
+msgstr "Ein Monat! Du bist eine Legende im Viertel."
+
+msgid "Bir hafta boyunca mutfağı birbirine kattın!"
+msgstr "Eine ganze Woche hast du die Küche aufgemischt!"
+
+msgid "Bir insanın ne kadar yakınından geçersen o kadar büyük çığlık atar ve o kadar çok puan alırsın. Art arda yakın geçişler kombo yapar."
+msgstr "Je näher du an einem Menschen vorbeifliegst, desto lauter schreit er und desto mehr Punkte gibt's. Knappe Vorbeiflüge hintereinander ergeben eine Kombo."
+
+msgid "Bir kişi daha lazım"
+msgstr "Noch ein Spieler fehlt"
+
+msgid "Bir komşunun yanından kıl payı geç, kartı açılsın!"
+msgstr "Flieg haarscharf an einem Nachbarn vorbei, um seine Karte freizuschalten!"
+
+msgid "Bir pasif, iki aktif yetenek. Ne işe yaradıklarını burada oku, oyunda düğmeyle kullan."
+msgstr "Eine passive, zwei aktive Fähigkeiten. Hier lesen, was sie tun, im Spiel per Knopf nutzen."
+
+msgid "Bitir"
+msgstr "Fertig"
+
+msgid "Bizi değerlendir"
+msgstr "Bewerte uns"
+
+msgid "Bot Ekle"
+msgstr "Bot hinzufügen"
+
+msgid "Bot Çıkar"
+msgstr "Bot entfernen"
+
+msgid "Bot%d"
+msgstr "Bot%d"
+
+msgid "Botlarla Oyna"
+msgstr "Mit Bots spielen"
+
+msgid "Bu böceği seç"
+msgstr "Diesen Käfer wählen"
+
+msgid "Bu cihaza yeni kimlik al"
+msgstr "Neue ID auf diesem Gerät"
+
+msgid "Bu cihazda Google Play ödemesi kullanılamıyor."
+msgstr "Google-Play-Zahlungen sind auf diesem Gerät nicht verfügbar."
+
+msgid "Bu cihazda kart çizilemedi."
+msgstr "Karte konnte auf diesem Gerät nicht gezeichnet werden."
+
+msgid "Bu kimlik zaten odada."
+msgstr "Diese ID ist schon im Raum."
+
+msgid "Bu kişinin sesi: %%%d"
+msgstr "Lautstärke dieser Person: %%%d"
+
+msgid "Bu kişiyi engelledin: sesi hiç çalınmaz."
+msgstr "Du hast diese Person blockiert: Ihre Stimme wird nie abgespielt."
+
+msgid "Bu kodu bir yere yaz. Telefon değiştirirsen veya oyunu silersen kimliğini ve arkadaşlarını bununla geri alırsın."
+msgstr "Schreib dir diesen Code auf. Bei neuem Handy oder Neuinstallation bekommst du damit ID und Freunde zurück."
+
+msgid "Bu komşunun yanından kıl payı geçince kartı açılır."
+msgstr "Flieg haarscharf an diesem Nachbarn vorbei, um die Karte freizuschalten."
+
+msgid "Bu oturum boyunca sesi, lafları ve özel sesleri çalmaz."
+msgstr "Stimme, Sprüche und eigene Stimmen werden in dieser Sitzung nicht abgespielt."
+
+msgid "Bu oturumda daha fazla bildirim gönderemezsin."
+msgstr "Du kannst in dieser Sitzung keine weiteren Meldungen senden."
+
+msgid "Bu oyuncu bildirilemez."
+msgstr "Dieser Spieler kann nicht gemeldet werden."
+
+msgid "Bu oyuncuyu sustur"
+msgstr "Diesen Spieler stummschalten"
+
+msgid "Bu oyuncuyu zaten bildirdin."
+msgstr "Du hast diesen Spieler schon gemeldet."
+
+msgid "Bu paket şu an kasada yok, birazdan tekrar dene."
+msgstr "Dieses Paket ist gerade nicht an der Kasse, versuch es gleich nochmal."
+
+msgid "Bu paket şu an satışta değil."
+msgstr "Dieses Paket ist gerade nicht im Angebot."
+
+msgid "Bu senin kendi kimliğin."
+msgstr "Das ist deine eigene ID."
+
+msgid "Bu yuva boş."
+msgstr "Dieser Platz ist leer."
+
+msgid "Bu zaten sende. Alımlar geri yükleniyor."
+msgstr "Hast du schon. Käufe werden wiederhergestellt."
+
+msgid "Bugün %d kişiyi sandalyeye çıkardın!"
+msgstr "Heute hast du %d Leute auf den Stuhl gejagt!"
+
+msgid "Bugün 0 kişiyi sandalyeye çıkardın!"
+msgstr "Heute hast du 0 Leute auf den Stuhl gejagt!"
+
+msgid "Bugün bir maç oyna, takvimdeki ödül açılsın."
+msgstr "Spiel heute ein Match, um die Kalenderbelohnung freizuschalten."
+
+msgid "Bugünün görevleri"
+msgstr "Heutige Aufgaben"
+
+msgid "Bugünün sürprizi açıldı"
+msgstr "Die heutige Überraschung ist offen"
+
+msgid "Bugünün ödülünü al: %s"
+msgstr "Hol dir die heutige Belohnung: %s"
+
+msgid "Buton boyutu: %%%d"
+msgstr "Knopfgröße: %%%d"
+
+msgid "Buton tık ve titreşimi"
+msgstr "Knopfklick und Vibration"
+
+msgid "Butona basınca hafif tık sesi ve kısa titreşim"
+msgstr "Ein leises Klicken und kurzes Vibrieren beim Drücken"
+
+msgid "Butonlar"
+msgstr "Knöpfe"
+
+msgid "Butonlar sol tarafa geçer"
+msgstr "Knöpfe wandern nach links"
+
+msgid "BÖCEK PAZARI"
+msgstr "KÄFERMARKT"
+
+msgid "BÖCEKLERİN"
+msgstr "DEINE KÄFER"
+
+msgid ""
+"BÖCEK\n"
+"İLACI"
+msgstr ""
+"KÄFER-\n"
+"SPRAY"
+
+msgid "Böcek"
+msgstr "Käfer"
+
+msgid "Böcek Kimliği"
+msgstr "Käfer-ID"
+
+msgid "Böcek Kimliğin"
+msgstr "Deine Käfer-ID"
+
+msgid "Böcek Kimliğin çevrimiçi ilk girişte verilir"
+msgstr "Deine Käfer-ID bekommst du beim ersten Online-Gang"
+
+msgid "Böcek Kimliğin: %s"
+msgstr "Deine Käfer-ID: %s"
+
+msgid "Böcek Sesiyle Dinle"
+msgstr "Mit Käferstimme anhören"
+
+msgid "Böcek adın (en fazla %d harf)"
+msgstr "Dein Käfername (max. %d Zeichen)"
+
+msgid "Böcek gibi devam!"
+msgstr "Weiterkrabbeln!"
+
+msgid "Böcekler"
+msgstr "Käfer"
+
+msgid "Böceklerin"
+msgstr "Deine Käfer"
+
+msgid "Böceğini seç"
+msgstr "Wähl deinen Käfer"
+
+msgid "BİLDİR"
+msgstr "MELDEN"
+
+msgid "Cihaz: %s"
+msgstr "Gerät: %s"
+
+msgid "DURAKLATILDI"
+msgstr "PAUSIERT"
+
+msgid "Davet Et"
+msgstr "Einladen"
+
+msgid "Davet edilecek arkadaşın yok. Arkadaşlar ekranından kimlikle arkadaş ekleyebilirsin."
+msgstr "Keine Freunde zum Einladen. Unter Freunde kannst du welche per ID hinzufügen."
+
+msgid "Davet gitti"
+msgstr "Einladung gesendet"
+
+msgid "Davet yazısı panoda, yapıştır gönder."
+msgstr "Einladungstext kopiert, einfügen und senden."
+
+msgid "Davetliler"
+msgstr "Eingeladen"
+
+msgctxt "short_name"
+msgid "Dayı"
+msgstr "Onkel"
+
+msgid "Dene"
+msgstr "Testen"
+
+msgid "Destek"
+msgstr "Support"
+
+msgid "Devam Et"
+msgstr "Weiter"
+
+msgid "Devam ediyor"
+msgstr "Läuft"
+
+msgid "Değiştir (reklam)"
+msgstr "Tauschen (Werbung)"
+
+msgid "Dil: %s"
+msgstr "Sprache: %s"
+
+msgid "Dinle"
+msgstr "Abspielen"
+
+msgid "Diril · %d Kırıntı"
+msgstr "Wiederbeleben · %d Krümel"
+
+msgid "Dokun = uç, yukarı kaydır = Aktif 1, aşağı kaydır = küçül, iki parmak = güçlendirme! Alttaki alanda kaydırmayı dene."
+msgstr "Tippen = fliegen, nach oben wischen = Aktiv 1, nach unten wischen = schrumpfen, zwei Finger = Power-up! Probier das Wischen unten aus."
+
+msgid "Dokununca oyun türünü seçersin. Basılı tutarsan son oynadığın mod hemen başlar."
+msgstr "Tippen, um den Spielmodus zu wählen. Halten, und dein letzter Modus startet sofort."
+
+msgid "Dolap dolu: +%d Kırıntı"
+msgstr "Schrank voll: +%d Krümel"
+
+msgid "Dolapta"
+msgstr "Im Besitz"
+
+msgid "Durdur"
+msgstr "Stopp"
+
+msgid "Dün uçmadın! %d günlük serin tehlikede."
+msgstr "Gestern nicht geflogen! Deine %d-Tage-Serie ist in Gefahr."
+
+msgid "Dürtme beni!"
+msgstr "Hör auf, mich anzustupsen!"
+
+msgid "Düğmeye dokun ve dene."
+msgstr "Tipp auf den Knopf und probier es."
+
+msgid "Düğmeye dokun ya da yukarı kaydır."
+msgstr "Tipp auf den Knopf oder wisch nach oben."
+
+msgid "DİRİLMEK İSTER MİSİN?"
+msgstr "WIEDERBELEBEN?"
+
+msgid "E / Sağ"
+msgstr "E / Rechts"
+
+msgid "E-posta uygulaması açılamadı. Adres: "
+msgstr "E-Mail-App ließ sich nicht öffnen. Adresse: "
+
+msgid "ELENDİN – Arkadaşlarını İzliyorsun"
+msgstr "RAUS – Du schaust deinen Freunden zu"
+
+msgid "ELENDİN!"
+msgstr "DU BIST RAUS!"
+
+msgid "EMEĞİ GEÇENLER"
+msgstr "MITWIRKENDE"
+
+msgid "ENGELLE"
+msgstr "BLOCKIEREN"
+
+msgid "ENGELLENENLER"
+msgstr "BLOCKIERT"
+
+msgid "Efendim?"
+msgstr "Ja bitte?"
+
+msgid "Ek Type ve Baloo 2 Projesi yazarları. SIL Open Font License 1.1 ile kullanılıyor."
+msgstr "Ek Type und die Autoren des Baloo-2-Projekts. Verwendet unter der SIL Open Font License 1.1."
+
+msgid "Ekle"
+msgstr "Hinzufügen"
+
+msgid "Ekrana dokun, böcek kanat çırpsın. Her dokunuş biraz yukarı; dokunmazsan düşersin."
+msgstr "Tipp auf den Bildschirm, dann flattert der Käfer. Jeder Tipp hebt dich etwas an; ohne Tippen fällst du."
+
+msgid "Ekrana dokun, böcek kanat çırpsın. İnsanların arasından geç. Tezgâha ya da tavana çarpma."
+msgstr "Tipp auf den Bildschirm, dann flattert der Käfer. Flieg zwischen den Leuten durch. Nicht gegen Theke oder Decke prallen."
+
+msgid "Elektrik geldi!"
+msgstr "Strom ist wieder da!"
+
+msgid "Elle bağlan"
+msgstr "Manuell verbinden"
+
+msgid "Emeği Geçenler"
+msgstr "Mitwirkende"
+
+msgid "En iyi maçın sayılır · Ödül: %d Kırıntı"
+msgstr "Dein bestes Match zählt · Belohnung: %d Krümel"
+
+msgid "Engel geçtikçe mahalle ayaklanır: hız artar, aralıklar daralır, yeni sürprizler gelir."
+msgstr "Je weiter du kommst, desto wütender das Viertel: Tempo steigt, Lücken werden enger, neue Überraschungen kommen."
+
+msgid "Engel kalktı"
+msgstr "Freigegeben"
+
+msgid "Engeli Kaldır"
+msgstr "Freigeben"
+
+msgid "Engelle"
+msgstr "Blockieren"
+
+msgid "Engellediğin kimse yok."
+msgstr "Du hast niemanden blockiert."
+
+msgid "Engellendi."
+msgstr "Blockiert."
+
+msgid "Engellenemedi."
+msgstr "Blockieren fehlgeschlagen."
+
+msgid "Engellenenler"
+msgstr "Blockiert"
+
+msgid "Eski alımlarına bakıyorum, bir saniye..."
+msgstr "Ich schau mir deine alten Käufe an, Moment..."
+
+msgid "Eski kimliğini ve kurtarma kodunu gir. Geri yüklenince eski cihazdaki anahtar geçersiz olur."
+msgstr "Gib deine alte ID und den Wiederherstellungscode ein. Danach gilt der Schlüssel auf dem alten Gerät nicht mehr."
+
+msgid "Evet, puanlayayım"
+msgstr "Ja, ich bewerte"
+
+msgid "Eğitimi geç"
+msgstr "Tutorial überspringen"
+
+msgid "Eşya ikonları: Noto Emoji"
+msgstr "Item-Icons: Noto Emoji"
+
+msgid "Galibiyet"
+msgstr "Siege"
+
+msgid "Gelen her ses konuşanın böceğinin perdesiyle çalar."
+msgstr "Jede Stimme klingt in der Tonhöhe des Käfers, der spricht."
+
+msgid "Gelen istekler"
+msgstr "Eingehende Anfragen"
+
+msgid "Gerek yok"
+msgstr "Nicht nötig"
+
+msgid "Geri bildirim gönder"
+msgstr "Feedback senden"
+
+msgid "Geri yüklenecek alım bulunamadı."
+msgstr "Keine Käufe zum Wiederherstellen."
+
+msgid "Geri yüklenemedi."
+msgstr "Wiederherstellen fehlgeschlagen."
+
+msgid "Geç"
+msgstr "Weiter"
+
+msgid "Geçerli bir IP adresi girin."
+msgstr "Gib eine gültige IP-Adresse ein."
+
+msgid "Geçiş reklamları kaldırıldı!"
+msgstr "Zwischenwerbung entfernt!"
+
+msgid "Giriş bileti geçersiz. Odaya yeniden katıl."
+msgstr "Eintrittskarte ungültig. Tritt dem Raum neu bei."
+
+msgid "Gizlilik"
+msgstr "Datenschutz"
+
+msgid "Google LLC. SIL Open Font License 1.1 ile kullanılıyor."
+msgstr "Google LLC. Verwendet unter der SIL Open Font License 1.1."
+
+msgid "Google Play'de puan ver, mahalle büyüsün"
+msgstr "Bewerte uns bei Google Play, lass das Viertel wachsen"
+
+msgid "Google Play'e bağlanılamadı, birazdan tekrar dene."
+msgstr "Google Play nicht erreichbar, versuch es gleich nochmal."
+
+msgid "Google Play'e bağlanılamadı. İnterneti kontrol edip tekrar dene."
+msgstr "Google Play nicht erreichbar. Prüf dein Internet und versuch es nochmal."
+
+msgid "GÖREVLER"
+msgstr "AUFGABEN"
+
+msgid "Gönderdiklerin"
+msgstr "Gesendet"
+
+msgid "Gönderilemedi."
+msgstr "Senden fehlgeschlagen."
+
+msgid "Görev tamamlandı! Menüde ödülünü al."
+msgstr "Aufgabe geschafft! Hol dir die Belohnung im Menü."
+
+msgid "Görev: "
+msgstr "Aufgabe: "
+
+msgid "Görev: %s  %d/%d"
+msgstr "Aufgabe: %s  %d/%d"
+
+msgid "Görevler"
+msgstr "Aufgaben"
+
+msgid "Günün Mutfağı"
+msgstr "Küche des Tages"
+
+msgid "Günün Mutfağı · bugün herkes aynı parkurda"
+msgstr "Küche des Tages · heute für alle dieselbe Strecke"
+
+msgid "Günün Sürprizi"
+msgstr "Überraschung des Tages"
+
+msgid "Günün Sürprizi: %s"
+msgstr "Überraschung des Tages: %s"
+
+msgid "Güvenli bağlantı kurulamadı."
+msgstr "Keine sichere Verbindung möglich."
+
+msgid "Güvenlik"
+msgstr "Sicherheit"
+
+msgid "Güçlendirme aldın! Alttaki yuvarlak tepsiden dokun."
+msgstr "Power-up erhalten! Tipp es unten in der runden Leiste an."
+
+msgid "Güçlendirme kaptın!"
+msgstr "Power-up geschnappt!"
+
+msgid "Güçlendirmeler"
+msgstr "Power-ups"
+
+msgid "HESABIM"
+msgstr "MEIN KONTO"
+
+msgid "HESABIMI SİL"
+msgstr "KONTO LÖSCHEN"
+
+msgctxt "short_name"
+msgid "Halaybaşı"
+msgstr "Tänzer"
+
+msgid "Harf testi"
+msgstr "Schrifttest"
+
+msgid "Hata, öneri, dert: e-posta taslağı açılır"
+msgstr "Bugs, Ideen, Frust: öffnet einen E-Mail-Entwurf"
+
+msgid "Hayatta Kalan: 1 / 1"
+msgstr "Fliegen noch: 1 / 1"
+
+msgid "Hayatta: %d / %d"
+msgstr "Am Leben: %d / %d"
+
+msgid "Hayır"
+msgstr "Nein"
+
+msgid "Hayır, Bitir"
+msgstr "Nein, beenden"
+
+msgid "Henüz arkadaşın yok. Kimliğini paylaş ya da \"Arkadaş Ekle\" ile kimlik gir."
+msgstr "Noch keine Freunde. Teile deine ID oder gib eine über \"Freund hinzufügen\" ein."
+
+msgid "Henüz oda yok. Arkadaşın oda kursun, ya da IP'yi elle yaz."
+msgstr "Noch keine Räume. Lass deinen Freund einen erstellen oder gib die IP selbst ein."
+
+msgid "Henüz yok"
+msgstr "Noch keine"
+
+msgid "Hep açık"
+msgstr "Immer an"
+
+msgid "Hepsi Altın"
+msgstr "Alles Gold"
+
+msgid "Hepsi Bronz"
+msgstr "Alles Bronze"
+
+msgid "Hepsi Gümüş"
+msgstr "Alles Silber"
+
+msgid "Her böceğin 1 pasif ve 2 aktif yeteneği var; hepsi küçülebilir. Yetenekler butonuyla detayları incele."
+msgstr "Jeder Käfer hat 1 passive und 2 aktive Fähigkeiten; alle können schrumpfen. Details über den Knopf Fähigkeiten."
+
+msgid "Her gün 1 maç oyna, seri büyüsün. En iyi: %d gün"
+msgstr "Spiel 1 Match am Tag, damit deine Serie wächst. Rekord: %d Tage"
+
+msgid "Her gün 3 görev ve seri ödülü var. Her gün bir maç at, serin büyüsün."
+msgstr "Jeden Tag 3 Aufgaben und eine Serienbelohnung. Spiel täglich ein Match und sieh deine Serie wachsen."
+
+msgid "Herkes Böcek Sesiyle: %s"
+msgstr "Alle mit Käferstimme: %s"
+
+msgid "Herkes aynı modemdeyse en hızlısı bu. Biri oda kursun, ötekiler katılsın."
+msgstr "Am schnellsten, wenn alle am gleichen Router sind. Einer erstellt einen Raum, die anderen treten bei."
+
+msgid "Herkes bugün aynı 3 görevi alır. Yeni görevler %d sa %d dk sonra."
+msgstr "Heute bekommen alle dieselben 3 Aufgaben. Neue Aufgaben in %d Std. %d Min."
+
+msgid "Herkes böcek sesiyle! "
+msgstr "Alle mit Käferstimme! "
+
+msgid "Herkesi aç"
+msgstr "Alle laut"
+
+msgid "Herkesi sustur"
+msgstr "Alle stumm"
+
+msgid "Hesabım"
+msgstr "Mein Konto"
+
+msgid "Hesabımı Sil"
+msgstr "Konto löschen"
+
+msgid "Hesabın silindi."
+msgstr "Dein Konto wurde gelöscht."
+
+msgid "Hesabın silindi. Bu cihazdaki kimlik bilgisi de silindi."
+msgstr "Dein Konto wurde gelöscht. Die ID auf diesem Gerät auch."
+
+msgid "Hesabını silersen kimliğin, arkadaşların ve istatistiklerin sunucudan kalıcı olarak silinir. Kırıntı, karakterler ve satın alımlar bu cihazda kalır."
+msgstr "Wenn du dein Konto löschst, werden ID, Freunde und Statistiken dauerhaft vom Server entfernt. Krümel, Charaktere und Käufe bleiben auf diesem Gerät."
+
+msgid "Host'un kararı bekleniyor…"
+msgstr "Warte auf den Host…"
+
+msgid "Hızlı Oyun"
+msgstr "Schnelles Spiel"
+
+msgid "IP (ör. 192.168.1.42)"
+msgstr "IP (z. B. 192.168.1.42)"
+
+msgid "IP veya alan adı"
+msgstr "IP oder Domain"
+
+msgid "Juan Linietsky, Ariel Manzur ve Godot katkıcıları. MIT Lisansı."
+msgstr "Juan Linietsky, Ariel Manzur und die Godot-Mitwirkenden. MIT-Lizenz."
+
+msgid "KAZANDI!"
+msgstr "GEWINNT!"
+
+msgid "KAZANDIN! Zafer turu: bakalım daha ne kadar gidebilirsin"
+msgstr "GEWONNEN! Ehrenrunde: mal sehen, wie weit du noch kommst"
+
+msgid "KONTROL AYARLARI"
+msgstr "STEUERUNG"
+
+msgid "Kabul"
+msgstr "Annehmen"
+
+msgid "Kabul Et"
+msgstr "Annehmen"
+
+msgid "Kabul edenlerle başlat"
+msgstr "Mit den Zugesagten starten"
+
+msgid "Kaldır"
+msgstr "Entfernen"
+
+msgid "Kalıcı Olarak Sil"
+msgstr "Endgültig löschen"
+
+msgid "Kanat çırp!"
+msgstr "Flattern!"
+
+msgid "Kapalı"
+msgstr "Aus"
+
+msgid "Kapalıyken açılışta yalnızca logo görünür"
+msgstr "Wenn aus, erscheint beim Start nur das Logo"
+
+msgid "Kapat"
+msgstr "Schließen"
+
+msgid "Karakterler"
+msgstr "Charaktere"
+
+msgid "Karanlıkta füzeler çapraz gelir. Kırmızı çizgi füzenin yolu; çizgiden uzak dur."
+msgstr "Im Dunkeln kommen Raketen schräg. Die rote Linie ist ihre Bahn; halt Abstand."
+
+msgid "Kasa şimdilik kapalı"
+msgstr "Die Kasse ist gerade zu"
+
+msgid "Kasaya gidiyoruz..."
+msgstr "Ab zur Kasse..."
+
+msgid "Katıl"
+msgstr "Beitreten"
+
+msgid "Katıl: konuş ve dinle. Mikrofon izni yalnızca Katıl'da istenir."
+msgstr "Beitreten: sprechen und zuhören. Mikrofonzugriff wird nur bei Beitreten erfragt."
+
+msgid "Katılamadın."
+msgstr "Beitritt fehlgeschlagen."
+
+msgid "Katılım"
+msgstr "Teilnahme"
+
+msgid "Kaybettin lan g.t!!!"
+msgstr "Verloren, du Pfeife!!!"
+
+msgid "Kaydedildi! %s yuvası hazır."
+msgstr "Gespeichert! Platz %s ist bereit."
+
+msgid "Kaydedildi. Sunucu: %s"
+msgstr "Gespeichert. Server: %s"
+
+msgid "Kaydedilemedi (hata %d)."
+msgstr "Speichern fehlgeschlagen (Fehler %d)."
+
+msgid "Kaydediyor %.1f / %.1f"
+msgstr "Aufnahme %.1f / %.1f"
+
+msgid "Kaydet"
+msgstr "Speichern"
+
+msgid "Kaydırma"
+msgstr "Wischen"
+
+msgid "Kaydırma hareketi mi, ekran butonları mı?"
+msgstr "Wischgesten oder Bildschirmknöpfe?"
+
+msgid "Kayıtlı: %.1f sn."
+msgstr "Gespeichert: %.1f s."
+
+msgid "Kaç bot?"
+msgstr "Wie viele Bots?"
+
+msgid "Kendi sesini kaydet"
+msgstr "Eigene Stimme aufnehmen"
+
+msgid "Kendi sesinle 2 saniyelik laf kaydet. Yalnızca arkadaş odalarında (Özel Oda ve LAN) duyulur."
+msgstr "Nimm einen 2-Sekunden-Spruch mit deiner Stimme auf. Nur in Freundesräumen zu hören (Privatraum und LAN)."
+
+msgid "Kilitli: Pazar'dan aç"
+msgstr "Gesperrt: im Markt freischalten"
+
+msgid "Kime atalım?"
+msgstr "Wen erwischt's?"
+
+msgid "Kime dokunursan o uçar. Yeteneklerine aşağıdan bakabilirsin."
+msgstr "Wen du antippst, der fliegt. Die Fähigkeiten siehst du unten."
+
+msgid "Kimlik (#7K3M-QX9P)"
+msgstr "ID (#7K3M-QX9P)"
+
+msgid "Kimlik 8 karakter olmalı (ör. #7K3M-QX9P)."
+msgstr "Die ID muss 8 Zeichen haben (z. B. #7K3M-QX9P)."
+
+msgid "Kimlik Al"
+msgstr "ID holen"
+
+msgid "Kimlik doğrulanamadı."
+msgstr "ID konnte nicht geprüft werden."
+
+msgid "Kimlik çevrimiçi ilk girişte"
+msgstr "ID gibt's beim ersten Online-Gang"
+
+msgid "Kimliğimi Geri Yükle"
+msgstr "Meine ID zurückholen"
+
+msgid "Kimliğin bağlanınca verilecek."
+msgstr "Deine ID bekommst du, sobald du verbunden bist."
+
+msgid "Kimliğin geri geldi: %s"
+msgstr "Deine ID ist zurück: %s"
+
+msgid "Kimliğin panoda: %s"
+msgstr "ID kopiert: %s"
+
+msgid "Kimliğin, arkadaşların ve istatistiklerin kalıcı olarak silinir. Bu geri alınamaz."
+msgstr "Deine ID, Freunde und Statistiken werden für immer gelöscht. Das lässt sich nicht rückgängig machen."
+
+msgid "Kimliğin: %s"
+msgstr "Deine ID: %s"
+
+msgid "Kişiselleştirilmiş reklam onayını değiştir"
+msgstr "Einwilligung für personalisierte Werbung ändern"
+
+msgid "Klasik Böcek"
+msgstr "Klassischer Käfer"
+
+msgid "Kod alınamadı."
+msgstr "Code nicht erhalten."
+
+msgid "Kod isteniyor..."
+msgstr "Code wird angefordert..."
+
+msgid "Kod panoda. Güvenli bir yere yapıştır."
+msgstr "Code kopiert. Füg ihn an einem sicheren Ort ein."
+
+msgid "Kodla açık"
+msgstr "Offen mit Code"
+
+msgid "Kodla katıl"
+msgstr "Mit Code beitreten"
+
+msgid "Kodu Paylaş"
+msgstr "Code teilen"
+
+msgid "Kolay, Normal ya da Zor seç. Günün Mutfağı'nda bugün herkes aynı parkurda uçar."
+msgstr "Wähl Leicht, Normal oder Schwer. In der Küche des Tages fliegen heute alle dieselbe Strecke."
+
+msgid "Kontrol ediliyor..."
+msgstr "Wird geprüft..."
+
+msgid "Kontrol şekli"
+msgstr "Steuerungsart"
+
+msgid "Kontroller"
+msgstr "Steuerung"
+
+msgid "Konuşma şekli"
+msgstr "Sprechmodus"
+
+msgid "Konuşunca mikrofon açılır."
+msgstr "Das Mikro geht an, wenn du sprichst."
+
+msgid "Kopyala"
+msgstr "Kopieren"
+
+msgid "Kostüm"
+msgstr "Kostüm"
+
+msgid "Kostüm #%d"
+msgstr "Kostüm #%d"
+
+msgid "Kostüm parçası"
+msgstr "Kostümteil"
+
+msgid "Kostüm parçası: %d / %d"
+msgstr "Kostümteile: %d / %d"
+
+msgid "Kostümler"
+msgstr "Kostüme"
+
+msgid "Kulaklıksız oynarken açık kalsın. Kulaklık takıyorsan kapatabilirsin."
+msgstr "Ohne Kopfhörer anlassen. Mit Kopfhörern kannst du es ausschalten."
+
+msgid "Kum saati döndü, yetenek hazır!"
+msgstr "Sanduhr gedreht, Fähigkeit bereit!"
+
+msgid "Kurtarma Kodu"
+msgstr "Wiederherstellungscode"
+
+msgid "Kurtarma Kodu, Kimliğimi Geri Yükle"
+msgstr "Wiederherstellungscode, Meine ID zurückholen"
+
+msgid "Kurtarma kodu (16 harf)"
+msgstr "Wiederherstellungscode (16 Zeichen)"
+
+msgid "Kurtarma kodu 16 karakter olmalı."
+msgstr "Der Wiederherstellungscode muss 16 Zeichen haben."
+
+msgid "Kutuların %%%d'u gizemli kutu; bu ödül oradan çıkar"
+msgstr "%%%d der Kisten sind Wunderkisten; diese Belohnung kommt daraus"
+
+msgid "Kuşanıldı!"
+msgstr "Angelegt!"
+
+msgid "KÜÇÜL"
+msgstr "SCHRUMPF"
+
+msgid "KÜÇÜLME"
+msgstr "SCHRUMPFEN"
+
+msgid "Küçül butonu"
+msgstr "Schrumpf-Knopf"
+
+msgid "Küçülüp dar aralıktan sıyrıl. Düğmeye dokun ve dene."
+msgstr "Schrumpf dich durch enge Lücken. Tipp auf den Knopf und probier es."
+
+msgid "Küçülüp dar aralıktan sıyrıl. Düğmeye dokun ya da aşağı kaydır."
+msgstr "Schrumpf dich durch enge Lücken. Tipp auf den Knopf oder wisch nach unten."
+
+msgid "Kıl payı!"
+msgstr "Haarscharf!"
+
+msgid "Kırıntı bakiyen"
+msgstr "Deine Krümel"
+
+msgid "Kırıntı biriktir, mahallenin en havalı böceği ol."
+msgstr "Sammle Krümel und werde der coolste Käfer im Viertel."
+
+msgid "Kırıntı, açılan karakterler ve satın alımlar bu cihazda kalır (satın alımlar Google hesabına bağlıdır, geri yüklenebilir)."
+msgstr "Krümel, freigeschaltete Charaktere und Käufe bleiben auf diesem Gerät (Käufe hängen an deinem Google-Konto und lassen sich wiederherstellen)."
+
+msgid "Kırıntın yetmedi, biraz daha uç bakalım."
+msgstr "Nicht genug Krümel, flieg noch ein bisschen."
+
+msgid "Kırıntın yetmedi, biraz daha uç bakalım. (%s eksik)"
+msgstr "Nicht genug Krümel, flieg noch ein bisschen. (%s fehlen)"
+
+msgid "Kırıntın yetmiyor (%d / %d)"
+msgstr "Nicht genug Krümel (%d / %d)"
+
+msgid "Kısa bir reklam, sonra kanatlar senin..."
+msgstr "Kurz Werbung, dann gehören die Flügel dir..."
+
+msgid "Laf At"
+msgstr "Sprüche"
+
+msgid "Laf atma, sataşma ve zafer için 2 sn'lik sesin (%d / 3 dolu)"
+msgstr "Deine 2-Sekunden-Clips für Sprüche, Streiche und Siege (%d / 3 belegt)"
+
+msgid "Lisans metnini gizle"
+msgstr "Lizenztext ausblenden"
+
+msgid "Lisans metnini göster"
+msgstr "Lizenztext anzeigen"
+
+msgid "Liste geliyor..."
+msgstr "Liste wird geladen..."
+
+msgid "Lobiden Çık"
+msgstr "Lobby verlassen"
+
+msgid "Lobiye Dön"
+msgstr "Zurück zur Lobby"
+
+msgid "MAHALLE ALBÜMÜ"
+msgstr "NACHBARSCHAFTSALBUM"
+
+msgid "MAHALLE SONUÇLARI"
+msgstr "ERGEBNISSE DES VIERTELS"
+
+msgid "MAÇ SÜRÜYOR"
+msgstr "MATCH LÄUFT"
+
+msgid "MEKAN SEÇ"
+msgstr "ORT WÄHLEN"
+
+msgid "MENÜ"
+msgstr "MENÜ"
+
+msgid "Mahalle Albümü'ne eklendi"
+msgstr "Zum Nachbarschaftsalbum hinzugefügt"
+
+msgid "Mahalle Muhtarı"
+msgstr "Ortsvorsteher"
+
+msgid "Mahalle ağzı küfürsüz olmaz ama Argo modu başta kapalı: küfürler bip'lenir, yazılar yıldızlanır. Sansürsüz dinlemek istersen aşağıdan ya da Ayarlar'dan aç."
+msgstr "Im Viertel wird gern geflucht, aber der Slang-Modus ist anfangs aus: Schimpfwörter werden überpiept und ausgesternt. Lieber unzensiert? Schalte ihn unten oder in den Einstellungen ein."
+
+msgid "Mahalle'ye bağlanılamadı. İnternetini kontrol et."
+msgstr "Viertel nicht erreichbar. Prüf dein Internet."
+
+msgid "Mahalle'ye bağlanılıyor..."
+msgstr "Verbinde mit dem Viertel..."
+
+msgid "Mahalle'ye bağlı"
+msgstr "Mit dem Viertel verbunden"
+
+msgid "Mahalle'ye bağlı değilsin. İnternetini kontrol et."
+msgstr "Du bist nicht mit dem Viertel verbunden. Prüf dein Internet."
+
+msgid "Mahalleli: 2. ile 4. seviye arası, tam kıvamında."
+msgstr "Anwohner: hält von Level 2 bis 4, genau richtig."
+
+msgid "Mahallenin Kralı"
+msgstr "König des Viertels"
+
+msgid "Maç bitince %s'in odasına otomatik katılacaksın."
+msgstr "Nach dem Match trittst du automatisch dem Raum von %s bei."
+
+msgid "Maç bitince otomatik katıl"
+msgstr "Nach dem Match automatisch beitreten"
+
+msgid "Maç bitince otomatik katılacaksın."
+msgstr "Nach dem Match trittst du automatisch bei."
+
+msgid "Maç bitti, odaya katılıyorsun (%s)..."
+msgstr "Match vorbei, trete Raum bei (%s)..."
+
+msgid "Maç devam ediyor, daha sonra katılın."
+msgstr "Match läuft, später beitreten."
+
+msgid "Maçta"
+msgstr "Im Match"
+
+msgid "Mağaza şu an kapalı, birazdan tekrar dene."
+msgstr "Der Shop ist gerade zu, versuch es gleich nochmal."
+
+msgid "Mekan"
+msgstr "Ort"
+
+msgid "Mekan: %s"
+msgstr "Ort: %s"
+
+msgid "Menü"
+msgstr "Menü"
+
+msgid "Menü turu ve ilk oyun ipuçları baştan gösterilir"
+msgstr "Menütour und Tipps fürs erste Spiel werden erneut gezeigt"
+
+msgid "Menü ve oyun yazılarını büyütür"
+msgstr "Vergrößert Menü- und Spieltexte"
+
+msgid "Menüye Dön"
+msgstr "Zurück zum Menü"
+
+msgid "Mikrofon başlatılamadı."
+msgstr "Mikrofon konnte nicht starten."
+
+msgid "Mikrofon izni isteniyor..."
+msgstr "Frage Mikrofonzugriff an..."
+
+msgid "Mikrofon izni verilmedi. Benim Lafım kapalı kalacak; oyunun geri kalanı etkilenmez. İstersen telefonun Ayarlar > Uygulamalar bölümünden izin verebilirsin."
+msgstr "Kein Mikrofonzugriff. Mein Spruch bleibt aus; der Rest des Spiels ist nicht betroffen. Du kannst es in den Handy-Einstellungen > Apps erlauben."
+
+msgid "Mikrofon kapalı"
+msgstr "Mikro aus"
+
+msgid "Mikrofon yalnızca butonu basılı tuttuğunda açılır. Kayıt bu cihazda saklanır, Hızlı Oyun'da asla gönderilmez."
+msgstr "Das Mikro ist nur an, solange du den Knopf hältst. Die Aufnahme bleibt auf diesem Gerät und wird im Schnellen Spiel nie gesendet."
+
+msgid "Mikrofon: dokun = sustur / aç"
+msgstr "Mikro: tippen = stumm / laut"
+
+msgid "Mikrofonun kapalı. Açmak için ikona dokun."
+msgstr "Dein Mikro ist aus. Tipp aufs Symbol zum Einschalten."
+
+msgid "Muhtarlığını koru!"
+msgstr "Verteidige dein Amt!"
+
+msgid "Mutfak mı, pavyon mu, banyo mu? Nerede uçacağını buradan seç."
+msgstr "Küche, Nachtclub oder Bad? Wähl hier, wo du fliegst."
+
+msgid "Mutfak senin, terlikler senin. Hemen uç."
+msgstr "Die Küche gehört dir, die Pantoffeln auch. Flieg los."
+
+msgid "Mutfakta Toplanıyoruz"
+msgstr "Treffpunkt Küche"
+
+msgid "Mutfakta yer açtım! Uçan Hamam Böceği odama gel. Oda kodu: %s  %s"
+msgstr "Ich hab Platz in der Küche gemacht! Komm in meinen Fliegende-Kakerlake-Raum. Raumcode: %s  %s"
+
+msgid "Müzik, çığlık, terlik şaklaması"
+msgstr "Musik, Schreie, Pantoffelklatscher"
+
+msgid "NASIL OYNANIR?"
+msgstr "WIE SPIELT MAN?"
+
+msgid "NASIL OYNAYALIM?"
+msgstr "WIE SPIELEN WIR?"
+
+msgid "Nasıl Oynanır"
+msgstr "Spielanleitung"
+
+msgid "Ne bekliyordun?"
+msgstr "Was hast du erwartet?"
+
+msgid "Ne oldu?"
+msgstr "Was ist passiert?"
+
+msgid "O da seni eklemişti: artık arkadaşsınız!"
+msgstr "Er hatte dich auch hinzugefügt: Ihr seid jetzt Freunde!"
+
+msgid "OYNA"
+msgstr "SPIELEN"
+
+msgid "OYNA!"
+msgstr "SPIELEN!"
+
+msgid "OYUNCULAR"
+msgstr "SPIELER"
+
+msgid "OYUNU SEVDİN Mİ?"
+msgstr "GEFÄLLT DIR DAS SPIEL?"
+
+msgid "Oda"
+msgstr "Raum"
+
+msgid "Oda Kodu: %s · Oyuncular: %d / %d"
+msgstr "Raumcode: %s · Spieler: %d / %d"
+
+msgid "Oda Kur"
+msgstr "Raum erstellen"
+
+msgid "Oda aranıyor..."
+msgstr "Suche den Raum..."
+
+msgid "Oda açılamadı. Port %d başka bir şeyle meşgul olabilir."
+msgstr "Raum konnte nicht öffnen. Port %d ist evtl. belegt."
+
+msgid "Oda dolu (en fazla 5 oyuncu)."
+msgstr "Raum ist voll (max. 5 Spieler)."
+
+msgid "Oda kodu (ör. KTRB)"
+msgstr "Raumcode (z. B. KTRB)"
+
+msgid "Oda kuruluyor..."
+msgstr "Raum wird erstellt..."
+
+msgid "Oda sahibi ayrıldı."
+msgstr "Der Host ist gegangen."
+
+msgid "Oda sahibi sesli sohbeti kapattı."
+msgstr "Der Host hat den Sprachchat ausgeschaltet."
+
+msgid "Oda: %s (%d/%d) · %d dk"
+msgstr "Raum: %s (%d/%d) · %d Min."
+
+msgid "Oda: %s · %s"
+msgstr "Raum: %s · %s"
+
+msgid "Odada (%d/%d)"
+msgstr "Im Raum (%d/%d)"
+
+msgid "Odada senden başka gerçek oyuncu yok."
+msgstr "Außer dir keine echten Spieler im Raum."
+
+msgid "Odama Davet Et"
+msgstr "In meinen Raum einladen"
+
+msgid "Odaya Katıl"
+msgstr "Raum beitreten"
+
+msgid "Odaya bağlanılamadı."
+msgstr "Verbindung zum Raum fehlgeschlagen."
+
+msgid "Odaya giriliyor (%s)..."
+msgstr "Betrete Raum (%s)..."
+
+msgid "Odaya katılamadın."
+msgstr "Raumbeitritt fehlgeschlagen."
+
+msgid "Okunabilirlik"
+msgstr "Lesbarkeit"
+
+msgid "Onay için kendi kimliğini (%s) yaz."
+msgstr "Gib zur Bestätigung deine eigene ID (%s) ein."
+
+msgid "Onaylamak için kimliğini yaz: %s"
+msgstr "Zur Bestätigung ID eingeben: %s"
+
+msgid "Ortam kararınca füzeler çapraz gelir. Kırmızı çizgi füzenin yolunu gösterir; çizgiden uzak dur."
+msgstr "Wird es dunkel, kommen Raketen schräg. Die rote Linie zeigt ihre Bahn; halt Abstand."
+
+msgid "Otomatik"
+msgstr "Automatisch"
+
+msgid "Otomatik: konuşunca açılır. Bas-Konuş: butonu basılı tut."
+msgstr "Automatisch: geht beim Sprechen an. Drücken & Sprechen: Knopf halten."
+
+msgid "Oynat"
+msgstr "Abspielen"
+
+msgid "Oyun"
+msgstr "Spiel"
+
+msgid "Oyun motoru: Godot Engine"
+msgstr "Spiel-Engine: Godot Engine"
+
+msgid "Oyuncular: %d / %d"
+msgstr "Spieler: %d / %d"
+
+msgid "Oyuncular: 1 / 5"
+msgstr "Spieler: 1 / 5"
+
+msgid "Oyunu Başlat"
+msgstr "Spiel starten"
+
+msgid "PASİF"
+msgstr "PASSIV"
+
+msgid "PROFİLİN"
+msgstr "DEIN PROFIL"
+
+msgid "Paketler"
+msgstr "Pakete"
+
+msgid "Paketler yakında burada olacak. O zamana kadar kırıntılar uçarak toplanıyor."
+msgstr "Pakete kommen bald hierher. Bis dahin sammelst du Krümel beim Fliegen."
+
+msgid "Panoya kopyalandı"
+msgstr "Kopiert"
+
+msgid "Pasif"
+msgstr "Passiv"
+
+msgid "Paylaş"
+msgstr "Teilen"
+
+msgid "Pazar"
+msgstr "Markt"
+
+msgid ""
+"Pazar'da daha\n"
+"fazla böcek"
+msgstr ""
+"Mehr Käfer\n"
+"im Markt"
+
+msgid "Pek değil, yazayım"
+msgstr "Nicht so, ich schreib euch"
+
+msgid "Profil"
+msgstr "Profil"
+
+msgid "Profil alınamadı."
+msgstr "Profil konnte nicht laden."
+
+msgid "Profil için internet bağlantısı gerekli."
+msgstr "Fürs Profil brauchst du Internet."
+
+msgid "Profil yükleniyor..."
+msgstr "Profil wird geladen..."
+
+msgid "Puanla"
+msgstr "Bewerten"
+
+msgid "Q / Küçül"
+msgstr "Q / Schrumpf"
+
+msgid "Reddet"
+msgstr "Ablehnen"
+
+msgid "Rehberi Aç"
+msgstr "Hilfe öffnen"
+
+msgid "Reklam açılıyor…"
+msgstr "Werbung startet…"
+
+msgid "Reklam gizlilik seçenekleri"
+msgstr "Datenschutzoptionen für Werbung"
+
+msgid "Reklam yarıda kaldı, bir daha dener misin?"
+msgstr "Werbung brach ab, nochmal probieren?"
+
+msgid "Reklam yüklenemedi, dirilme olmadı."
+msgstr "Werbung lud nicht, keine Wiederbelebung."
+
+msgid "Reklam İzle, Diril"
+msgstr "Werbung ansehen, wiederbeleben"
+
+msgid "Rekor kırdın, mahalle seni konuşuyor! Hoşuna gittiyse Play'de bir puan bırakır mısın? Beğenmediysen derdini bize yaz."
+msgstr "Neuer Rekord, das ganze Viertel redet über dich! Gefällt's dir, lässt du uns eine Bewertung bei Play da? Wenn nicht, schreib uns, was dich stört."
+
+msgid "Rekor%s: %d"
+msgstr "Rekord%s: %d"
+
+msgid "Replik!"
+msgstr "Spruch!"
+
+msgid "RÖVANŞ!"
+msgstr "REVANCHE!"
+
+msgid "Rövanş seni beklemeden başladı."
+msgstr "Die Revanche hat ohne dich angefangen."
+
+msgid "Rövanş: %d / %d"
+msgstr "Revanche: %d / %d"
+
+msgid "Rövanş: 0 / %d"
+msgstr "Revanche: 0 / %d"
+
+msgid "SERİ %d!"
+msgstr "SERIE %d!"
+
+msgid "SES"
+msgstr "LAUTSTÄRKE"
+
+msgid "SESLİ SOHBET"
+msgstr "SPRACHCHAT"
+
+msgid "SEVİYE %d: %s!"
+msgstr "LEVEL %d: %s!"
+
+msgid "SEÇİLİ!"
+msgstr "GEWÄHLT!"
+
+msgid "Sadece Dinle"
+msgstr "Nur zuhören"
+
+msgid "Satın Al"
+msgstr "Kaufen"
+
+msgid "Satın alma tamamlanamadı (%d). Para çekilmediyse tekrar deneyebilirsin."
+msgstr "Kauf konnte nicht abgeschlossen werden (%d). Wurde nichts abgebucht, versuch es nochmal."
+
+msgid "Satın alımlar kontrol edildi."
+msgstr "Käufe geprüft."
+
+msgid "Seed: %d"
+msgstr "Seed: %d"
+
+msgid "Seed: 0"
+msgstr "Seed: 0"
+
+msgid "Seri devam ediyor!"
+msgstr "Die Serie geht weiter!"
+
+msgid "Seri kurtarıldı! Bugün uçmayı unutma."
+msgstr "Serie gerettet! Vergiss nicht, heute zu fliegen."
+
+msgid "Seri: %d gün"
+msgstr "Serie: %d Tage"
+
+msgid "Seri: her gün 1 maç oyna"
+msgstr "Serie: spiel 1 Match am Tag"
+
+msgid "Seriyi Kurtar (reklam izle)"
+msgstr "Serie retten (Werbung)"
+
+msgid "Ses"
+msgstr "Ton"
+
+msgid "Ses duyulmadı ya da çok kısa. Biraz daha yüksek sesle tekrar dene."
+msgstr "Nichts gehört oder zu kurz. Versuch es etwas lauter."
+
+msgid "Ses etkinliği eşiği (sarı çizgi): konuşunca çubuk çizgiyi geçmeli."
+msgstr "Sprachschwelle (gelbe Linie): Beim Sprechen sollte der Balken die Linie überschreiten."
+
+msgid "Ses ve his"
+msgstr "Ton und Gefühl"
+
+msgid "Sesli Sohbet"
+msgstr "Sprachchat"
+
+msgid "Sesli Sohbet: %s"
+msgstr "Sprachchat: %s"
+
+msgid "Sesli sohbet ses seviyesi: %%%d"
+msgstr "Sprachchat-Lautstärke: %%%d"
+
+msgid "Sesli sohbete katılmadın (Ayarlar)."
+msgstr "Du bist dem Sprachchat nicht beigetreten (Einstellungen)."
+
+msgid "Sesli sohbeti dinliyorsun."
+msgstr "Du hörst dem Sprachchat zu."
+
+msgid "Seviye"
+msgstr "Level"
+
+msgid "Seviye: %s"
+msgstr "Level: %s"
+
+msgid "Seviyeler"
+msgstr "Level"
+
+msgid "Seç"
+msgstr "Wählen"
+
+msgid "Seçili"
+msgstr "Gewählt"
+
+msgid "Seçimini sonra Ayarlar > Sesli Sohbet'ten değiştirebilirsin."
+msgstr "Du kannst das später unter Einstellungen > Sprachchat ändern."
+
+msgid "Sil"
+msgstr "Löschen"
+
+msgid "Silindi."
+msgstr "Gelöscht."
+
+msgid "Silinemedi."
+msgstr "Löschen fehlgeschlagen."
+
+msgid "Siliniyor..."
+msgstr "Wird gelöscht..."
+
+msgid "Sistem: %s %s"
+msgstr "System: %s %s"
+
+msgid "Skor: 0"
+msgstr "Punkte: 0"
+
+msgid "Solak modu"
+msgstr "Linkshändermodus"
+
+msgid "Son Oynadıkların"
+msgstr "Zuletzt"
+
+msgid "Son oynadığın"
+msgstr "Zuletzt gespielt"
+
+msgid "Sonra"
+msgstr "Später"
+
+msgid "Sorulsun"
+msgstr "Fragen"
+
+msgid "Sunucu adresi"
+msgstr "Serveradresse"
+
+msgid "Sunucu modunda kullanılamaz."
+msgstr "Im Servermodus nicht verfügbar."
+
+msgid "Sunucu yanıt vermedi."
+msgstr "Der Server hat nicht geantwortet."
+
+msgid "Sunucu: %s"
+msgstr "Server: %s"
+
+msgid "Sunucudan geçersiz veri."
+msgstr "Ungültige Daten vom Server."
+
+msgid "Sunucudan geçersiz yanıt."
+msgstr "Ungültige Antwort vom Server."
+
+msgid "Sunucuya bağlanılıyor..."
+msgstr "Verbinde mit dem Server..."
+
+msgid "Sunucuya ulaşılamadı."
+msgstr "Server nicht erreichbar."
+
+msgid "Sunucuya ulaşılamadı. İnternetini kontrol et."
+msgstr "Server nicht erreichbar. Prüf dein Internet."
+
+msgid "Sustur"
+msgstr "Stumm"
+
+msgid "Susturma bu oturum boyunca geçerli: o kişinin sesli sohbeti, özel sesleri ve lafları çalmaz, görünmez."
+msgstr "Stummschalten gilt für diese Sitzung: Sprachchat, eigene Stimmen und Sprüche dieser Person werden weder abgespielt noch angezeigt."
+
+msgid "Susturuldu"
+msgstr "Stumm"
+
+msgid "Susturuldu (aç)"
+msgstr "Stumm (aufheben)"
+
+msgid "Sv %d"
+msgstr "Lv %d"
+
+msgid "Sv 1"
+msgstr "Lv 1"
+
+msgid "Süre: %02d:%02d  ·  Ödü Kopan: %d"
+msgstr "Zeit: %02d:%02d  ·  Erschreckt: %d"
+
+msgid "Sürprizi Aç!"
+msgstr "Überraschung öffnen!"
+
+msgid "Sürüm uyuşmazlığı! Oyunu güncelleyin."
+msgstr "Versionen passen nicht! Aktualisiere das Spiel."
+
+msgid "Sürüm: %s"
+msgstr "Version: %s"
+
+msgid "Sıra sende!  "
+msgstr "Du bist dran!  "
+
+msgid "Sıvıştın!"
+msgstr "Entwischt!"
+
+msgid "Tahtını koru!"
+msgstr "Verteidige deinen Thron!"
+
+msgid "Tamam"
+msgstr "OK"
+
+msgid "Tamam! Bi el daha!"
+msgstr "Gut! Noch eine Runde!"
+
+msgid "Tamam! Maç bitince otomatik katılacaksın."
+msgstr "OK! Nach dem Match trittst du automatisch bei."
+
+msgid "Tamamlama ödülleri"
+msgstr "Abschlussbelohnungen"
+
+msgid "Tanıtım turunu tekrar oynat"
+msgstr "Tutorial wiederholen"
+
+msgid "Tek Başına"
+msgstr "Solo"
+
+msgid "Tek Başına ve zorluk"
+msgstr "Solo und Schwierigkeit"
+
+msgid "Tek oyuncuda biraz daha affedici"
+msgstr "Im Einzelspiel etwas nachsichtiger"
+
+msgid "Tekrar Dene"
+msgstr "Nochmal versuchen"
+
+msgid "Tekrar Oyna"
+msgstr "Nochmal spielen"
+
+msgid "Terlik Mıknatısı"
+msgstr "Pantoffelmagnet"
+
+msgid "Terlik de bekliyor, acele etme."
+msgstr "Der Pantoffel wartet auch, keine Eile."
+
+msgid "Terlik seni yakaladı ama mutfak bitmedi. Kaldığın yerden devam et."
+msgstr "Der Pantoffel hat dich erwischt, aber die Küche ist nicht fertig. Mach weiter, wo du warst."
+
+msgid "Terlik yiyince telefon da sarsılsın"
+msgstr "Handy wackelt bei Pantoffeltreffer"
+
+msgid ""
+"Terlik\n"
+"At!"
+msgstr ""
+"Pantoffel\n"
+"werfen!"
+
+msgid "Terliklerin arasındaki boşluğa denk gel. Ne kadar yakından geçersen o kadar çok puan."
+msgstr "Triff die Lücke zwischen den Pantoffeln. Je knapper, desto mehr Punkte."
+
+msgid "Titreşim"
+msgstr "Vibration"
+
+msgid "Topladığın Kırıntılarla yeni böcek ve kostüm al."
+msgstr "Kauf neue Käfer und Kostüme mit deinen Krümeln."
+
+msgid "Toplam maç"
+msgstr "Matches gesamt"
+
+msgctxt "short_name"
+msgid "Usta"
+msgstr "Schrauber"
+
+msgid "Usta: 4. seviyeden önce kolay kolay düşmez."
+msgstr "Profi: fällt vor Level 4 kaum runter."
+
+msgid "Uzaktaki kankalarla oynamak için mutfağı hazırlıyoruz."
+msgstr "Wir machen die Küche fertig fürs Spielen mit Kumpels in der Ferne."
+
+msgid "Uzaktaki kankayla kodla buluş ya da rastgele sataş."
+msgstr "Triff einen Kumpel in der Ferne per Code oder leg dich mit Zufallsgegnern an."
+
+msgid "UÇ!"
+msgstr "FLIEG!"
+
+msgid "Uç!"
+msgstr "Flieg!"
+
+msgid "Uçacağın böceği buradan seç. Her böceğin yetenekleri farklı."
+msgstr "Wähl hier deinen Käfer. Jeder hat andere Fähigkeiten."
+
+msgid "Uçan Hamam Böceği. Mahallenin bütün terlikleri ve böcekleri bu mutfakta büyüdü."
+msgstr "Fliegende Kakerlake. Alle Pantoffeln und Käfer des Viertels sind in dieser Küche groß geworden."
+
+msgid "Vazgeç"
+msgstr "Abbrechen"
+
+msgid "Vazgeçtin, kasa seni bekler."
+msgstr "Abgebrochen, die Kasse wartet auf dich."
+
+msgid "YENİ REKOR%s: %d! Mahalle seni konuşuyor!"
+msgstr "NEUER REKORD%s: %d! Das Viertel redet über dich!"
+
+msgid "YEREL AĞ ODALARI"
+msgstr "RÄUME IM LOKALEN NETZ"
+
+msgid "YETENEK"
+msgstr "FÄHIGKEIT"
+
+msgid "Yakalandım!"
+msgstr "Erwischt!"
+
+msgid "Yalnızca Özel Oda ve LAN'da. Hızlı Oyun'da hiç çalmaz."
+msgstr "Nur im Privatraum und LAN. Im Schnellen Spiel nie."
+
+msgid "Yalnızca Özel Oda, arkadaş odaları ve LAN'da. Hızlı Oyun'da hiç açılmaz."
+msgstr "Nur im Privatraum, in Freundesräumen und LAN. Im Schnellen Spiel nie an."
+
+msgid "Yankı önleme"
+msgstr "Echounterdrückung"
+
+msgid "Yanıt bekleniyor"
+msgstr "Warte auf Antwort"
+
+msgid "Yardım"
+msgstr "Hilfe"
+
+msgid "Yardımcı mod"
+msgstr "Hilfsmodus"
+
+msgid "Yaz"
+msgstr "Schreiben"
+
+msgid "Yazı boyutu"
+msgstr "Textgröße"
+
+msgid "Yazı tipi: Baloo 2"
+msgstr "Schrift: Baloo 2"
+
+msgid "Yeni kayıt: %.1f sn. Beğendiysen Kaydet'e bas."
+msgstr "Neue Aufnahme: %.1f s. Gefällt's? Drück Speichern."
+
+msgid "Yeni kod üretince eskisi geçersiz olur. Kod bir kez gösterilir."
+msgstr "Ein neuer Code macht den alten ungültig. Der Code wird nur einmal angezeigt."
+
+msgid "Yeni kodun hazır; eski kod artık geçmez."
+msgstr "Dein neuer Code ist bereit; der alte gilt nicht mehr."
+
+msgid "Yeni komşu: %s!"
+msgstr "Neuer Nachbar: %s!"
+
+msgid "Yeni kostüm dolapta!"
+msgstr "Neues Kostüm im Schrank!"
+
+msgid "Yeni kostüm dolapta, yakıştı valla!"
+msgstr "Neues Kostüm im Schrank, steht dir echt gut!"
+
+msgid "Yerel IP: %s (Port %d)"
+msgstr "Lokale IP: %s (Port %d)"
+
+msgid "Yerel IP: 127.0.0.1"
+msgstr "Lokale IP: 127.0.0.1"
+
+msgid "Yetenek açıklaması"
+msgstr "Fähigkeitsbeschreibung"
+
+msgid "Yetenek butonu"
+msgstr "Fähigkeitsknopf"
+
+msgid "Yetenekler"
+msgstr "Fähigkeiten"
+
+msgid "Yeteneklerine Bak"
+msgstr "Fähigkeiten ansehen"
+
+msgid "Yeteneğin hazır!"
+msgstr "Deine Fähigkeit ist bereit!"
+
+msgid "Yolda çıkan kutuları topla, alttaki yuvarlak tepsiden dokunarak kullan. Dondurma, Turbo, Yedek Bacak, Mıknatıs seni kurtarır. Her böceğin kendine özel bir ödülü var. Gizemli kutuları topla!"
+msgstr "Sammle die Kisten unterwegs und tipp sie unten in der runden Leiste an. Eis, Turbo, Ersatzbein und Magnet retten dich. Jeder Käfer hat seine eigene Spezialbelohnung. Sammle die Wunderkisten!"
+
+msgid "Yukarı kaydır"
+msgstr "Nach oben wischen"
+
+msgid "Yükleniyor..."
+msgstr "Lädt..."
+
+msgid "[Oda sahibi] "
+msgstr "[Host] "
+
+msgid "\"%s\" unvanı"
+msgstr "Titel \"%s\""
+
+msgid "dokun ya da E"
+msgstr "tippen oder E"
+
+msgid "dokun ya da Q"
+msgstr "tippen oder Q"
+
+msgid "kendiliğinden"
+msgstr "automatisch"
+
+msgid "ÇEVRİMİÇİ OYUN"
+msgstr "ONLINE-SPIEL"
+
+msgid "Çevrimdışı"
+msgstr "Offline"
+
+msgid "Çevrimiçi"
+msgstr "Online"
+
+msgid "Çevrimiçi mod yakında"
+msgstr "Online-Modus kommt bald"
+
+msgid "Çevrimiçi ya da LAN maçında birlikte oynadığın son %d gerçek oyuncu burada görünür (botlar hariç)."
+msgstr "Hier stehen die letzten %d echten Spieler aus Online- oder LAN-Matches (ohne Bots)."
+
+msgid "Çevrimiçi · Yakında"
+msgstr "Online · Bald"
+
+msgid "Çizer böcek çiziyor…"
+msgstr "Der Zeichenkäfer malt…"
+
+msgid "Çığlık Ustası"
+msgstr "Schrei-Meister"
+
+msgid "Çığlığını dinle"
+msgstr "Schrei anhören"
+
+msgid "ÖHÖ ÖHÖ! BÖCEK İLACI!"
+msgstr "HUST HUST! KÄFERSPRAY!"
+
+msgid "ÖLÜM KARESİ"
+msgstr "K.-O.-KARTE"
+
+msgid "Ödeme onay bekliyor. Onaylanınca Kırıntıların gelecek."
+msgstr "Zahlung ausstehend. Deine Krümel kommen, sobald sie bestätigt ist."
+
+msgid "Ödü Kopan İnsan"
+msgstr "Erschreckte Menschen"
+
+msgid "Ödül alındı: %d Kırıntı. Yarın yeni görev."
+msgstr "Belohnung abgeholt: %d Krümel. Morgen neue Aufgabe."
+
+msgid "Ödül: %d Kırıntı"
+msgstr "Belohnung: %d Krümel"
+
+msgid "Ölmedim, buradayım!"
+msgstr "Nicht tot, noch da!"
+
+msgid "Ölüm Karesi"
+msgstr "K.-o.-Karte"
+
+msgid "Ölünce 3 kareli çizgi roman. Telefon zorlanırsa kapat."
+msgstr "Ein 3-Bilder-Comic, wenn's dich erwischt. Ausschalten, wenn dein Handy ruckelt."
+
+msgid "Önce bir IP yaz bakalım."
+msgstr "Gib erst mal eine IP ein."
+
+msgid "Önceki sen"
+msgstr "Dein früheres Ich"
+
+msgid "Özel Oda Kur"
+msgstr "Privatraum erstellen"
+
+msgid "Özel Oda, arkadaş odası ve LAN'da: ilk girişte Katıl, Sadece Dinle ya da Hayır seç. Sol üstteki mikrofona dokun, kendini sustur. Oyuncunun Ses düğmesi: sustur ve ses ayarı. Böcek sesi: Ayarlar'dan aç ya da oda sahibi herkese açar. Hızlı Oyun'da kapalı."
+msgstr "Im Privatraum, in Freundesräumen und LAN: Beim ersten Mal Beitreten, Nur zuhören oder Nein wählen. Tipp oben links aufs Mikro, um dich stummzuschalten. Lautstärke-Knopf eines Spielers: stumm und Lautstärke. Käferstimme: in den Einstellungen einschalten, oder der Host schaltet sie für alle ein. Im Schnellen Spiel aus."
+
+msgid "Özel kostüm"
+msgstr "Spezialkostüm"
+
+msgid "Özel oda: kim girebilir?"
+msgstr "Privatraum: Wer darf rein?"
+
+msgid "Özel sesler: %s"
+msgstr "Eigene Stimmen: %s"
+
+msgid "Özür dilerim pıttığım"
+msgstr "Sorry, mein kleiner Matsch"
+
+msgid "İLAÇLAMA"
+msgstr "SPRÜHAKTION"
+
+msgid "İMZA ÖDÜLÜ"
+msgstr "SIGNATUR-BELOHNUNG"
+
+msgid "İleri"
+msgstr "Weiter"
+
+msgid "İlk kez elendin! İstersen tekrar dene ya da arkadaşlarını izle."
+msgstr "Zum ersten Mal raus! Versuch es nochmal oder schau deinen Freunden zu."
+
+msgid "İmza ödülün çıktı! Her böceğin kendine özel bir ödülü var."
+msgstr "Deine Signatur-Belohnung ist da! Jeder Käfer hat seine eigene Spezialbelohnung."
+
+msgid "İnternet gelince istek gönderilecek."
+msgstr "Die Anfrage wird gesendet, sobald du online bist."
+
+msgid "İnternet yoksa mahallenin botlarıyla yarış."
+msgstr "Kein Internet? Tritt gegen die Bots aus dem Viertel an."
+
+msgid "İntikam Meleği"
+msgstr "Racheengel"
+
+msgid "İstek Gönder"
+msgstr "Anfrage senden"
+
+msgid "İstek gitti"
+msgstr "Anfrage gesendet"
+
+msgid "İstek gönderildi."
+msgstr "Anfrage gesendet."
+
+msgid "İstek gönderildi. Kabul edince listende görünür."
+msgstr "Anfrage gesendet. Sobald angenommen, erscheint die Person in deiner Liste."
+
+msgid "İstekler"
+msgstr "Anfragen"
+
+msgid "İstekler (%d)"
+msgstr "Anfragen (%d)"
+
+msgid "İzin verildi. Şimdi butonu basılı tutup konuş."
+msgstr "Erlaubt. Jetzt Knopf halten und sprechen."
+
+msgid "ŞURALARI AYDINLAT HELE!"
+msgstr "MACHT MAL LICHT HIER!"
+
+msgid "Şeker komasına girdin!"
+msgstr "Du bist im Zuckerkoma!"
+
+msgid "Şifre, e-posta ya da telefon istemiyoruz. Kimliğin sunucuda rastgele bir kod olarak durur."
+msgstr "Wir fragen nicht nach Passwort, E-Mail oder Telefon. Deine ID ist nur ein zufälliger Code auf dem Server."
+
+msgid "Şuraları Aydınlat Hele!"
+msgstr "Macht mal Licht hier!"
+
+msgid "Şuraları aydınlat hele!"
+msgstr "Macht mal Licht hier!"
