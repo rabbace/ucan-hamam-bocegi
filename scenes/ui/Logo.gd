@@ -12,9 +12,14 @@ extends Control
 
 const LINE_1: String = "UÇAN"
 const LINE_2: String = "HAMAM BÖCEĞİ"
-## İngilizcede görsel (Türkçe yazılı) yerine kodla çizilen "FLYING / COCKROACH"
-const LINE_1_EN: String = "FLYING"
-const LINE_2_EN: String = "COCKROACH"
+## Türkçe dışında görsel (Türkçe yazılı) yerine oyunun o dildeki adı kodla çizilir (L10n.game_title);
+## boşluklu ad en dengeli yerden iki satıra bölünür, satırlar genişliğe sığacak boyda.
+## Arap yazısında harfler bitişik olduğu için satır tek parça çizilir (harf harf eğilmez).
+const ROW_BASE_Y: Array[float] = [0.36, 0.82]
+const ROW_FS: Array[float] = [0.30, 0.42]
+const SINGLE_BASE_Y: float = 0.70
+const SINGLE_FS: float = 0.50
+const FIT_WIDTH: float = 0.96
 const FILL: Color = Color("#F6EFE4")
 const OUTLINE: Color = Color("#5B3A26")
 const SHADOW: Color = Color(0.141, 0.086, 0.055, 0.28)
@@ -29,7 +34,7 @@ var _float_y: float = 0.0
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if not L10n.is_english() and ResourceLoader.exists(GameConfig.LOGO_TEXTURE_PATH):
+	if L10n.current() == L10n.LANG_TR and ResourceLoader.exists(GameConfig.LOGO_TEXTURE_PATH):
 		_tex = load(GameConfig.LOGO_TEXTURE_PATH) as Texture2D
 	set_process(animated or floating)
 
@@ -84,28 +89,62 @@ func _draw() -> void:
 func _draw_code_logo(r: Rect2) -> void:
 	var font: Font = AssetHelper.get_title_font()
 	var idx: int = 0
-	var en: bool = L10n.is_english()
-	var rows: Array[Array] = [[LINE_1_EN if en else LINE_1, 0.36, 0.30], [LINE_2_EN if en else LINE_2, 0.82, 0.42]]
-	for row: Array in rows:
-		var text: String = str(row[0])
-		var fs: int = int(r.size.y * float(row[2]))
+	var lang: String = L10n.current()
+	var lines: PackedStringArray = PackedStringArray([LINE_1, LINE_2]) if lang == L10n.LANG_TR else title_lines(L10n.game_title(), lang)
+	var joined: bool = L10n.script_of(lang) == L10n.SCRIPT_ARABIC
+	for li: int in range(lines.size()):
+		var text: String = lines[li]
+		var single: bool = lines.size() == 1
+		var fs: int = int(r.size.y * (SINGLE_FS if single else ROW_FS[mini(li, 1)]))
+		var w1: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		if w1 > r.size.x * FIT_WIDTH:
+			fs = maxi(8, int(float(fs) * r.size.x * FIT_WIDTH / w1))
 		var total_w: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		var x: float = r.position.x + (r.size.x - total_w) * 0.5
-		var base_y: float = r.position.y + r.size.y * float(row[1])
+		var base_y: float = r.position.y + r.size.y * (SINGLE_BASE_Y if single else ROW_BASE_Y[mini(li, 1)])
+		if joined:
+			_draw_logo_piece(font, text, Vector2(x + total_w * 0.5, base_y), deg_to_rad(TILTS[li] * 0.5), total_w, fs)
+			continue
 		for ch: String in text:
 			var cw: float = font.get_string_size(ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 			if ch != " ":
 				var tilt: float = deg_to_rad(TILTS[idx % TILTS.size()])
 				var bob: float = BOBS[idx % BOBS.size()] * float(fs)
-				var pivot: Vector2 = Vector2(x + cw * 0.5, base_y + bob)
-				draw_set_transform(pivot, tilt, Vector2.ONE)
-				var o: Vector2 = Vector2(-cw * 0.5, 0.0)
-				draw_string(font, o + Vector2(0.0, float(fs) * 0.07), ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, SHADOW)
-				draw_string_outline(font, o, ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, maxi(6, fs / 7), OUTLINE)
-				draw_string(font, o, ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, FILL)
+				_draw_logo_piece(font, ch, Vector2(x + cw * 0.5, base_y + bob), tilt, cw, fs)
 				idx += 1
 			x += cw
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+## Bir harf (ya da bitişik yazıda tüm satır): pivot çevresinde eğik, gölge + kahve dış çizgi + krem dolgu.
+func _draw_logo_piece(font: Font, text: String, pivot: Vector2, tilt: float, w: float, fs: int) -> void:
+	draw_set_transform(pivot, tilt, Vector2.ONE)
+	var o: Vector2 = Vector2(-w * 0.5, 0.0)
+	draw_string(font, o + Vector2(0.0, float(fs) * 0.07), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, SHADOW)
+	draw_string_outline(font, o, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, maxi(6, fs / 7), OUTLINE)
+	draw_string(font, o, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, FILL)
+
+
+## Oyun adını büyük harfe çevirip (Türkçe/Azerice i → İ) en dengeli boşluktan iki satıra böler.
+static func title_lines(title: String, lang: String) -> PackedStringArray:
+	var t: String = title.strip_edges()
+	if L10n.script_of(lang) != L10n.SCRIPT_ARABIC:
+		if lang == L10n.LANG_TR or lang == "az":
+			t = t.replace("i", "İ")
+		t = t.to_upper()
+	var words: PackedStringArray = t.split(" ", false)
+	if words.size() < 2:
+		return PackedStringArray([t])
+	var best: int = 1
+	var best_diff: int = 1 << 30
+	for cut: int in range(1, words.size()):
+		var a: String = " ".join(words.slice(0, cut))
+		var b: String = " ".join(words.slice(cut))
+		var diff: int = absi(a.length() - b.length())
+		if diff < best_diff:
+			best_diff = diff
+			best = cut
+	return PackedStringArray([" ".join(words.slice(0, best)), " ".join(words.slice(best))])
 
 
 ## "Ç" üstündeki küçük böcek: yan duran gövde, kanat çizgisi, bacaklar, iri göz ve oynayan antenler.

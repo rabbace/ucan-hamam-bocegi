@@ -2171,3 +2171,15 @@ msgstr "Macht mal Licht hier!"
 
 msgid "Şuraları aydınlat hele!"
 msgstr "Macht mal Licht hier!"
+
+msgid "Uçan Hamam Böceği"
+msgstr "Fliegende Kakerlake"
+
+msgid "Kiril yazı tipi: Nunito"
+msgstr "Kyrillische Schrift: Nunito"
+
+msgid "Nunito Projesi yazarları. SIL Open Font License 1.1 ile kullanılıyor."
+msgstr "Die Autoren des Nunito-Projekts. Verwendet unter der SIL Open Font License 1.1."
+
+msgid "Arap yazı tipi: Baloo Bhaijaan 2"
+msgstr "Arabische Schrift: Baloo Bhaijaan 2"

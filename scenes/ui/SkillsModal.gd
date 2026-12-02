@@ -88,6 +88,8 @@ func _build_ui() -> void:
 
 	_margin = MarginContainer.new()
 	_margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	# #62: kap tabanlı pencere; sağdan sola dillerde içerik aynalanır
+	L10n.follow_locale_direction(_margin)
 	_margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_margin)
 
@@ -473,6 +475,8 @@ func _build_signature_row(sig_id: String, font: Font) -> PanelContainer:
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.size = Vector2(38.0, 38.0)
+	# Elle konumlu (sallanır): sağdan sola dilde kaymasın
+	icon.layout_direction = Control.LAYOUT_DIRECTION_LTR
 	icon.position = Vector2(8.0, 8.0)
 	plate.add_child(icon)
 	var bob: Tween = create_tween().set_loops()

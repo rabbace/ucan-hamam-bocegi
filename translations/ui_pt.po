@@ -2171,3 +2171,15 @@ msgstr "Acende essa luz aí!"
 
 msgid "Şuraları aydınlat hele!"
 msgstr "Acende essa luz aí!"
+
+msgid "Uçan Hamam Böceği"
+msgstr "Barata voadora"
+
+msgid "Kiril yazı tipi: Nunito"
+msgstr "Fonte cirílica: Nunito"
+
+msgid "Nunito Projesi yazarları. SIL Open Font License 1.1 ile kullanılıyor."
+msgstr "Autores do projeto Nunito. Usada sob a SIL Open Font License 1.1."
+
+msgid "Arap yazı tipi: Baloo Bhaijaan 2"
+msgstr "Fonte árabe: Baloo Bhaijaan 2"

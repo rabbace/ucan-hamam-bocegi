@@ -6,11 +6,15 @@ extends RefCounted
 const TURKISH_TEST: String = "ĞÜŞİÖÇ ğüşıöç"
 const FONT_LICENSE_PATH: String = "res://assets/fonts/Baloo2_OFL.txt"
 const EMOJI_LICENSE_PATH: String = "res://assets/sprites/items/LICENSE_NOTO_EMOJI.txt"
+const NUNITO_LICENSE_PATH: String = "res://assets/fonts/Nunito_OFL.txt"
+const BHAIJAAN_LICENSE_PATH: String = "res://assets/fonts/BalooBhaijaan2_OFL.txt"
 
 ## Her satır: [başlık, açıklama, lisans dosyası (boş olabilir)]
 const ENTRIES: Array[Array] = [
 	["Oyun", "Uçan Hamam Böceği. Mahallenin bütün terlikleri ve böcekleri bu mutfakta büyüdü.", ""],
 	["Yazı tipi: Baloo 2", "Ek Type ve Baloo 2 Projesi yazarları. SIL Open Font License 1.1 ile kullanılıyor.", FONT_LICENSE_PATH],
+	["Kiril yazı tipi: Nunito", "Nunito Projesi yazarları. SIL Open Font License 1.1 ile kullanılıyor.", NUNITO_LICENSE_PATH],
+	["Arap yazı tipi: Baloo Bhaijaan 2", "Ek Type ve Baloo 2 Projesi yazarları. SIL Open Font License 1.1 ile kullanılıyor.", BHAIJAAN_LICENSE_PATH],
 	["Eşya ikonları: Noto Emoji", "Google LLC. SIL Open Font License 1.1 ile kullanılıyor.", EMOJI_LICENSE_PATH],
 	["Oyun motoru: Godot Engine", "Juan Linietsky, Ariel Manzur ve Godot katkıcıları. MIT Lisansı.", ""],
 ]

@@ -487,6 +487,8 @@ func _build_top_bar(font: Font) -> void:
 	_top_bar.name = "TopBar"
 	_top_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_top_bar.add_theme_constant_override("separation", GameConfig.SP_XS)
+	# #62: profil/kırıntı/seri sırası sağdan sola dillerde aynalanır (_relayout önce boyutu verir)
+	L10n.follow_locale_direction(_top_bar)
 	_ui.add_child(_top_bar)
 
 	# Profil kartı: portre + ad + Böcek Kimliği; dokununca profil penceresi
@@ -668,6 +670,8 @@ func _build_nav() -> void:
 	_ui.add_child(_nav_panel)
 	var nav_row: HBoxContainer = HBoxContainer.new()
 	nav_row.add_theme_constant_override("separation", 2)
+	# #62: sekme sırası sağdan sola dillerde aynalanır (kap içi, konum kodla verilmez)
+	L10n.follow_locale_direction(nav_row)
 	_nav_panel.add_child(nav_row)
 	var icons: Dictionary = {"shop": "shop", "bugs": "bugs", "home": "home", "quests": "quests", "friends": "friends"}
 	for t: String in TAB_ORDER:
@@ -718,8 +722,9 @@ func _relayout() -> void:
 	_layout_rects = L
 	_kitchen.counter_y = float(L["counter_y"])
 	var tb: Rect2 = L["top_bar"] as Rect2
-	_top_bar.position = tb.position
+	# Önce boyut, sonra konum: sağdan sola düğümde konum boyuta göre aynalanır (ters sıra kaydırır)
 	_top_bar.size = tb.size
+	_top_bar.position = tb.position
 	for b: Button in [_profile_btn, _crumb_btn, _streak_btn]:
 		b.custom_minimum_size.y = tb.size.y
 	_fit_pill(_crumb_btn)
@@ -2147,7 +2152,7 @@ func _open_settings_modal() -> void:
 	# Dil: satır adı iki dilde de aynı; değişince menü yeniden kurulur (tr() ile kurulan yazılar yenilensin)
 	_add_setting_row(body, "Dil / Language", "",
 		func() -> Array: return [L10n.display_name(L10n.current()), true],
-		func() -> void: _cycle_language(), 180.0)
+		func() -> void: _open_language_picker(), 200.0)
 
 	_section_label(body, "Ses ve his")
 	_add_setting_row(body, "Ses", "Müzik, çığlık, terlik şaklaması",
@@ -2241,11 +2246,15 @@ func _cycle_font_scale() -> void:
 	get_tree().reload_current_scene()
 
 
-## Türkçe ↔ English. Yazı boyutundaki gibi menü yeniden kurulur ve Ayarlar yeniden açılır.
-func _cycle_language() -> void:
-	AudioManager.set_language(L10n.next_language(L10n.current()))
-	get_tree().root.set_meta("reopen_settings", true)
-	get_tree().reload_current_scene()
+## Dil seçici açılır; dil değişirse yazı boyutundaki gibi menü yeniden kurulur ve Ayarlar yeniden açılır.
+func _open_language_picker() -> void:
+	var before: String = L10n.current()
+	LanguagePicker.open(self, func(lang: String) -> void:
+		if lang == before or not is_inside_tree():
+			return
+		get_tree().root.set_meta("reopen_settings", true)
+		get_tree().reload_current_scene()
+	, true)
 
 
 func _send_feedback() -> void:

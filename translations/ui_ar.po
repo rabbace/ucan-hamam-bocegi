@@ -2171,3 +2171,15 @@ msgstr "نوّروا المكان شوي!"
 
 msgid "Şuraları aydınlat hele!"
 msgstr "نوّروا المكان شوي!"
+
+msgid "Uçan Hamam Böceği"
+msgstr "الصرصور الطائر"
+
+msgid "Kiril yazı tipi: Nunito"
+msgstr "خط السيريلية: Nunito"
+
+msgid "Nunito Projesi yazarları. SIL Open Font License 1.1 ile kullanılıyor."
+msgstr "مؤلفو مشروع Nunito. مستخدم بموجب رخصة SIL Open Font License 1.1."
+
+msgid "Arap yazı tipi: Baloo Bhaijaan 2"
+msgstr "الخط العربي: Baloo Bhaijaan 2"

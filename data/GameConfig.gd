@@ -448,8 +448,13 @@ const CENSOR_PATTERNS_EN: Array[String] = [
 	"ass", "asses", "asshole\\p{L}*", "smartass\\p{L}*", "dumbass\\p{L}*", "jackass\\p{L}*",
 	"bastard\\p{L}*", "bitch\\p{L}*", "piss\\p{L}*", "screw", "fuck\\p{L}*", "motherfuck\\p{L}*",
 ]
-## İngilizce metinde sıradan kelimelere takılan Türkçe kalıplar ("am", "sick"): İngilizcede uygulanmaz
-const CENSOR_TR_SKIP_IN_EN: Array[String] = ["[aA]m", "[sS]ik\\p{L}*"]
+## Türkçe dışı dillerde sıradan kelimelere takılan kısa Türkçe kalıplar ("am", "sick", "Sikh"...):
+## Türkçe dışındaki tüm dillerde uygulanmaz (#62; #61'de yalnız İngilizce içindi)
+const CENSOR_TR_SKIP_NON_TR: Array[String] = ["[aA]m", "[sS]ik\\p{L}*"]
+## #62: CI çeviri denetimi (tools/ci_check.gd _l10n_po_checks). false: İngilizce dışındaki dillerde eksik/boş
+## girdi, biçim belirteci farkı UYARI (print) olur; yer tutucu PO'lar hata vermez. Tüm dillerin çevirileri
+## birleştirilince true yapılmalı: o zaman her sorun push_error (eksik anahtar oyunda İngilizceye düşer).
+const L10N_STRICT: bool = true
 
 ## Seviye atlama şeridi ekranda bu kadar kalır (eskiden 2 sn, oyunu örtüyordu) ve yarı saydamdır
 const LEVEL_BANNER_SEC: float = 1.1
@@ -860,15 +865,16 @@ static func time_for_distance(dist: float) -> float:
 
 
 ## Argo modu kapalıysa metindeki küfürleri ilk harfi kalacak şekilde yıldızlar
-## (CENSOR_MAP + seslerde bip'lenen VoiceLines.CENSOR_PATTERNS; İngilizcede CENSOR_PATTERNS_EN).
+## (CENSOR_MAP + seslerde bip'lenen VoiceLines.CENSOR_PATTERNS; Türkçe dışında kısa kalıplar hariç,
+## İngilizcede ek olarak CENSOR_PATTERNS_EN).
 static func censor(text: String) -> String:
 	if not AudioManager.is_censor_enabled:
 		return text
 	return censor_for(text, TranslationServer.get_locale())
 
 
-## Argo modundan bağımsız yıldızlama. locale "en..." ise İngilizce kalıplar + İngilizcede yanlış
-## eşleşmeyen Türkçe kalıplar; diğer her dilde Türkçe kalıplar (seslerdeki bip ile aynı).
+## Argo modundan bağımsız yıldızlama. Türkçede tüm Türkçe kalıplar (seslerdeki bip ile aynı); diğer
+## dillerde yanlış eşleşmeyen Türkçe kalıplar, "en..." ise ek olarak İngilizce kalıplar.
 static func censor_for(text: String, locale: String) -> String:
 	var out: String = text
 	for word_key: String in CENSOR_MAP.keys():
@@ -876,18 +882,23 @@ static func censor_for(text: String, locale: String) -> String:
 		var rx: RegEx = RegEx.new()
 		rx.compile("(?i)\\b" + word_key + "\\b")
 		out = rx.sub(out, rep, true)
-	if not locale.begins_with("en"):
+	if locale.is_empty() or locale.begins_with("tr"):
 		if _censor_rx == null:
 			_censor_rx = _censor_compile("", VoiceLines.CENSOR_PATTERNS)
 		return _censor_stars(out, _censor_rx)
-	if _censor_rx_en == null:
-		_censor_rx_en = _censor_compile("(?i)", CENSOR_PATTERNS_EN)
+	# Türkçe dışı: kısa kalıplar hariç Türkçe kalıplar (ses Türkçe; altyazı yine de Türkçe kalabilir)
+	if _censor_rx_tr_safe == null:
 		var tr_safe: Array[String] = []
 		for p: String in VoiceLines.CENSOR_PATTERNS:
-			if not CENSOR_TR_SKIP_IN_EN.has(p):
+			if not CENSOR_TR_SKIP_NON_TR.has(p):
 				tr_safe.append(p)
-		_censor_rx_en_tr = _censor_compile("", tr_safe)
-	return _censor_stars(_censor_stars(out, _censor_rx_en), _censor_rx_en_tr)
+		_censor_rx_tr_safe = _censor_compile("", tr_safe)
+	out = _censor_stars(out, _censor_rx_tr_safe)
+	if not locale.begins_with("en"):
+		return out
+	if _censor_rx_en == null:
+		_censor_rx_en = _censor_compile("(?i)", CENSOR_PATTERNS_EN)
+	return _censor_stars(out, _censor_rx_en)
 
 
 ## Kalıpları kelime sınırlı tek ifadede birleştirir. Türkçe kalıplarda (?i) kullanılmaz (sık/sik).
@@ -910,7 +921,7 @@ static func _censor_stars(text: String, rx: RegEx) -> String:
 
 static var _censor_rx: RegEx = null
 static var _censor_rx_en: RegEx = null
-static var _censor_rx_en_tr: RegEx = null
+static var _censor_rx_tr_safe: RegEx = null
 
 
 # Ağ güvenliği

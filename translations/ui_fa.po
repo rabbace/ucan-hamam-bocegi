@@ -2171,3 +2171,15 @@ msgstr "یه کم این‌جاها رو روشن کن!"
 
 msgid "Şuraları aydınlat hele!"
 msgstr "یه کم این‌جاها رو روشن کن!"
+
+msgid "Uçan Hamam Böceği"
+msgstr "سوسک پرنده"
+
+msgid "Kiril yazı tipi: Nunito"
+msgstr "قلم سیریلیک: Nunito"
+
+msgid "Nunito Projesi yazarları. SIL Open Font License 1.1 ile kullanılıyor."
+msgstr "نویسندگان پروژه Nunito. با مجوز SIL Open Font License 1.1 استفاده شده است."
+
+msgid "Arap yazı tipi: Baloo Bhaijaan 2"
+msgstr "قلم عربی: Baloo Bhaijaan 2"

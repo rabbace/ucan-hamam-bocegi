@@ -2171,3 +2171,15 @@ msgstr "¡Que alguien encienda la luz!"
 
 msgid "Şuraları aydınlat hele!"
 msgstr "¡Que alguien encienda la luz!"
+
+msgid "Uçan Hamam Böceği"
+msgstr "Cucaracha voladora"
+
+msgid "Kiril yazı tipi: Nunito"
+msgstr "Fuente cirílica: Nunito"
+
+msgid "Nunito Projesi yazarları. SIL Open Font License 1.1 ile kullanılıyor."
+msgstr "Autores del proyecto Nunito. Usada bajo la SIL Open Font License 1.1."
+
+msgid "Arap yazı tipi: Baloo Bhaijaan 2"
+msgstr "Fuente árabe: Baloo Bhaijaan 2"

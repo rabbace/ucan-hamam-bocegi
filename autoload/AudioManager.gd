@@ -209,7 +209,7 @@ func load_audio_settings() -> void:
 		# Yazı boyutu sahneler kurulmadan önce uygulanır
 		GameConfig.apply_font_scale(int(cfg.get_value("ui", "font_scale", GameConfig.FONT_SCALE_NORMAL)))
 		var lang: String = str(cfg.get_value("ui", "language", ""))
-		language = lang if L10n.LANGUAGES.has(lang) else ""
+		language = lang if L10n.has_language(lang) else ""
 	# Dil de sahneler kurulmadan önce uygulanır (seçilmediyse cihaz dili)
 	L10n.apply(L10n.resolve(language))
 	_apply_mute_state()
@@ -354,7 +354,7 @@ func set_font_scale(level: int) -> void:
 
 ## Dili seçer ve kaydeder. Ekrana tam yansıması için sahne yeniden kurulmalı (tr() ile kurulan yazılar).
 func set_language(lang: String) -> void:
-	if not L10n.LANGUAGES.has(lang):
+	if not L10n.has_language(lang):
 		return
 	language = lang
 	L10n.apply(lang)

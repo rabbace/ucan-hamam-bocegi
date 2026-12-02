@@ -81,7 +81,8 @@ ability_2={
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://translations/ui_en.po", "res://translations/data_en.po")
+rendering/root_node_layout_direction=1
+locale/translations=PackedStringArray("res://translations/ui_en.po", "res://translations/data_en.po", "res://translations/ui_az.po", "res://translations/data_az.po", "res://translations/ui_ar.po", "res://translations/data_ar.po", "res://translations/ui_fa.po", "res://translations/data_fa.po", "res://translations/ui_kk.po", "res://translations/data_kk.po", "res://translations/ui_uz.po", "res://translations/data_uz.po", "res://translations/ui_tk.po", "res://translations/data_tk.po", "res://translations/ui_ky.po", "res://translations/data_ky.po", "res://translations/ui_ru.po", "res://translations/data_ru.po", "res://translations/ui_de.po", "res://translations/data_de.po", "res://translations/ui_es.po", "res://translations/data_es.po", "res://translations/ui_pt.po", "res://translations/data_pt.po")
 locale/fallback="tr"
 
 [layer_names]

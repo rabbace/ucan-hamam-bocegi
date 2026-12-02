@@ -201,6 +201,8 @@ static func build_modal(
 	var root: Control = Control.new()
 	root.name = "Modal"
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	# #62: pencereler tamamen kap tabanlı; sağdan sola dillerde içerik aynalanır
+	L10n.follow_locale_direction(root)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE if embed else Control.MOUSE_FILTER_STOP
 	root.z_index = 0 if embed else 95
 

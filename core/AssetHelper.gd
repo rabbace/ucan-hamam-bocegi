@@ -7,25 +7,117 @@ static var _texture_cache: Dictionary = {}
 static var _font_cache: Font = null
 static var _font_checked: bool = false
 static var _title_font_cache: Font = null
+static var _fallbacks_installed: bool = false
 
 const UI_FONT_PATH: String = "res://assets/fonts/Baloo2.ttf"
 const UI_FONT_WEIGHT: int = 600
 const TITLE_FONT_WEIGHT: int = 800
+## #62: Baloo 2'de olmayan yazı sistemleri (OFL, Google Fonts). Kiril: Nunito (yuvarlak, Baloo'ya yakın);
+## Arapça/Farsça: Baloo Bhaijaan 2 (aynı aile). İkisi de değişken ağırlıklı tek dosya.
+const CYRILLIC_FONT_PATH: String = "res://assets/fonts/Nunito.ttf"
+const ARABIC_FONT_PATH: String = "res://assets/fonts/BalooBhaijaan2.ttf"
+## Nunito daha ince çizildiği için Baloo ağırlığından kalın kesim
+const CYRILLIC_WEIGHT_BONUS: int = 200
+const NUNITO_MAX_WEIGHT: int = 1000
+const BHAIJAAN_MAX_WEIGHT: int = 800
+
+
+## Dil değişince birincil font yeniden seçilir (Arapça/Farsça → Baloo Bhaijaan 2).
+static func on_language_changed() -> void:
+	_font_cache = null
+	_font_checked = false
+	_title_font_cache = null
+	_install_theme_fallbacks()
+
+
+## Ağırlıklı değişken font kesimi (dosya yoksa null).
+static func _weighted(path: String, weight: int) -> FontVariation:
+	if not ResourceLoader.exists(path):
+		return null
+	var base: Resource = load(path)
+	if not (base is FontFile):
+		return null
+	var fv: FontVariation = FontVariation.new()
+	fv.base_font = base as FontFile
+	fv.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("weight"): weight}
+	return fv
+
+
+## Baloo 2'nin kapsamadığı harfler için yedek fontlar (Baloo ağırlığına uygun kesimlerle).
+## with_baloo: birincil font Arapça olduğunda Latin için Baloo 2 de eklenir (Arap fontu yerine).
+static func fallback_fonts(weight: int, with_baloo: bool = false) -> Array[Font]:
+	var out: Array[Font] = []
+	if with_baloo:
+		var baloo: FontVariation = _weighted(UI_FONT_PATH, weight)
+		if baloo != null:
+			out.append(baloo)
+	var cyr: FontVariation = _weighted(CYRILLIC_FONT_PATH, mini(weight + CYRILLIC_WEIGHT_BONUS, NUNITO_MAX_WEIGHT))
+	if cyr != null:
+		out.append(cyr)
+	if not with_baloo:
+		var ar: FontVariation = _weighted(ARABIC_FONT_PATH, mini(weight, BHAIJAAN_MAX_WEIGHT))
+		if ar != null:
+			out.append(ar)
+	return out
+
+
+## Verilen ağırlıkta arayüz fontu: Baloo 2 + yedekler; Arap yazılı dilde Baloo Bhaijaan 2 birincil.
+static func _build_font(weight: int, script: String) -> Font:
+	if script == L10n.SCRIPT_ARABIC:
+		var ar: FontVariation = _weighted(ARABIC_FONT_PATH, mini(weight, BHAIJAAN_MAX_WEIGHT))
+		if ar != null:
+			ar.fallbacks = fallback_fonts(weight, true)
+			return ar
+	var fv: FontVariation = _weighted(UI_FONT_PATH, weight)
+	if fv != null:
+		fv.fallbacks = fallback_fonts(weight)
+	return fv
+
+
+## Belirli bir dilin kendi fontu (dil seçicide her dil kendi yazısıyla).
+static func font_for_language(lang: String, title: bool = false) -> Font:
+	var f: Font = _build_font(TITLE_FONT_WEIGHT if title else UI_FONT_WEIGHT, L10n.script_of(lang))
+	if f != null:
+		return f
+	return get_title_font() if title else get_ui_font()
+
+
+## Proje temasındaki (ui/tema.tres) Baloo 2 kesimlerine de yedek fontlar eklenir; yalnız temadan
+## font alan yazılar da Kiril/Arap harflerini çizer. Temel FontFile'a da (ağırlıksız kullanım).
+static func _install_theme_fallbacks() -> void:
+	if _fallbacks_installed:
+		return
+	_fallbacks_installed = true
+	if not ResourceLoader.exists(UI_FONT_PATH):
+		return
+	var baloo: FontFile = load(UI_FONT_PATH) as FontFile
+	if baloo == null:
+		return
+	if baloo.fallbacks.is_empty():
+		baloo.fallbacks = fallback_fonts(UI_FONT_WEIGHT)
+	var theme: Theme = ThemeDB.get_project_theme()
+	if theme == null:
+		return
+	var tag: int = TextServerManager.get_primary_interface().name_to_tag("weight")
+	var fonts: Array[Font] = [theme.default_font]
+	for type_name: String in theme.get_font_type_list():
+		for font_name: String in theme.get_font_list(type_name):
+			fonts.append(theme.get_font(font_name, type_name))
+	for f: Font in fonts:
+		var fv: FontVariation = f as FontVariation
+		if fv == null or fv.base_font != baloo or not fv.fallbacks.is_empty():
+			continue
+		fv.fallbacks = fallback_fonts(int(fv.variation_opentype.get(tag, UI_FONT_WEIGHT)))
 
 
 ## Başlıklar için aynı ailenin daha kalın (ExtraBold) kesimi.
 static func get_title_font() -> Font:
 	if _title_font_cache != null:
 		return _title_font_cache
-	if ResourceLoader.exists(UI_FONT_PATH):
-		var base: Resource = load(UI_FONT_PATH)
-		if base is FontFile:
-			var fv: FontVariation = FontVariation.new()
-			fv.base_font = base as FontFile
-			fv.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("weight"): TITLE_FONT_WEIGHT}
-			_title_font_cache = fv
-			return _title_font_cache
-	_title_font_cache = get_ui_font()
+	_install_theme_fallbacks()
+	_title_font_cache = _build_font(TITLE_FONT_WEIGHT, L10n.script_of(L10n.current()))
+	if _title_font_cache == null:
+		_title_font_cache = get_ui_font()
 	return _title_font_cache
 
 
@@ -62,14 +154,10 @@ static func get_ui_font() -> Font:
 	_font_checked = true
 	# Birincil yol: açık dosya yolu (dışa aktarılmış APK'da .ttf yerine .import bulunur,
 	# bu yüzden klasör taraması Android'de fontu kaçırır; açık yol her yerde çalışır).
-	if ResourceLoader.exists(UI_FONT_PATH):
-		var base: Resource = load(UI_FONT_PATH)
-		if base is FontFile:
-			var fv: FontVariation = FontVariation.new()
-			fv.base_font = base as FontFile
-			fv.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("weight"): UI_FONT_WEIGHT}
-			_font_cache = fv
-			return _font_cache
+	_install_theme_fallbacks()
+	_font_cache = _build_font(UI_FONT_WEIGHT, L10n.script_of(L10n.current()))
+	if _font_cache != null:
+		return _font_cache
 	var dir: DirAccess = DirAccess.open("res://assets/fonts")
 	if dir != null:
 		dir.list_dir_begin()

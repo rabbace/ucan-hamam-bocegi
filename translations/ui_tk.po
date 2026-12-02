@@ -2155,3 +2155,15 @@ msgstr "Bu ýerleri ýagtylt-la!"
 
 msgid "Şuraları aydınlat hele!"
 msgstr "Bu ýerleri ýagtylt-la!"
+
+msgid "Uçan Hamam Böceği"
+msgstr "Uçýan tarakan"
+
+msgid "Kiril yazı tipi: Nunito"
+msgstr "Kiril şrifti: Nunito"
+
+msgid "Nunito Projesi yazarları. SIL Open Font License 1.1 ile kullanılıyor."
+msgstr "Nunito taslamasynyň awtorlary. SIL Open Font License 1.1 boýunça ulanylýar."
+
+msgid "Arap yazı tipi: Baloo Bhaijaan 2"
+msgstr "Arap şrifti: Baloo Bhaijaan 2"

@@ -65,6 +65,8 @@ func _build_ui() -> void:
 
 	_margin = MarginContainer.new()
 	_margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	# #62: kap tabanlı pencere; sağdan sola dillerde içerik aynalanır
+	L10n.follow_locale_direction(_margin)
 	_margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_margin)
 

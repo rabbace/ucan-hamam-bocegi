@@ -220,6 +220,8 @@ func _build() -> void:
 	var v: VBoxContainer = VBoxContainer.new()
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_theme_constant_override("separation", GameConfig.SP_XS)
+	# #62: balon içi (portre, yazı, düğmeler) sağdan sola dillerde aynalanır; balonun konumu kodla
+	L10n.follow_locale_direction(v)
 	_bubble.add_child(v)
 
 	var h: HBoxContainer = HBoxContainer.new()
@@ -268,6 +270,10 @@ func _build() -> void:
 	_count_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_count_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_count_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	# "2 / 8" sağdan sola paragrafta "8 / 2" okunmasın: sayaç hep soldan sağa, kenarı dilin yönünde
+	_count_lbl.text_direction = Control.TEXT_DIRECTION_LTR
+	if L10n.current_is_rtl():
+		_count_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	ComicUiHelper.style_label(_count_lbl, GameConfig.FS_TINY, GameConfig.COLOR_BROWN, true)
 	_btn_row.add_child(_count_lbl)
 

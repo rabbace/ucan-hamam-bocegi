@@ -2154,3 +2154,16 @@ msgstr "Light This Place Up!"
 
 msgid "Şuraları aydınlat hele!"
 msgstr "Light this place up!"
+
+# #62: logodaki oyun adı (Türkçe dışı dillerde kodla çizilir)
+msgid "Uçan Hamam Böceği"
+msgstr "Flying Cockroach"
+
+msgid "Kiril yazı tipi: Nunito"
+msgstr "Cyrillic font: Nunito"
+
+msgid "Nunito Projesi yazarları. SIL Open Font License 1.1 ile kullanılıyor."
+msgstr "The Nunito Project authors. Used under the SIL Open Font License 1.1."
+
+msgid "Arap yazı tipi: Baloo Bhaijaan 2"
+msgstr "Arabic font: Baloo Bhaijaan 2"

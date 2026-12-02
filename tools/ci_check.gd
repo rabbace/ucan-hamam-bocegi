@@ -73,6 +73,8 @@ func _run_smoke_test() -> void:
 	await _tour_checks(packed)
 	_data_translation_checks()
 	_ui_translation_checks()
+	_l10n_po_checks()
+	await _l10n_infra_checks()
 	get_tree().quit(0)
 
 
@@ -1350,49 +1352,23 @@ func _ui_translation_checks() -> void:
 	var fallback: String = str(ProjectSettings.get_setting("internationalization/locale/fallback", "en"))
 	if fallback != L10n.LANG_TR:
 		push_error("locale/fallback 'tr' olmalı (yoksa Türkçede İngilizce görünür): " + fallback)
-	var registered: PackedStringArray = ProjectSettings.get_setting("internationalization/locale/translations", PackedStringArray()) as PackedStringArray
-	for p: String in L10n.PO_FILES:
-		if not registered.has(p):
-			push_error("Çeviri dosyası proje ayarında kayıtlı değil: " + p)
 	var po: Translation = ResourceLoader.load("res://translations/ui_en.po", "", ResourceLoader.CACHE_MODE_IGNORE) as Translation
 	if po == null:
 		push_error("ui_en.po yüklenemedi")
 		return
-	var fmt: RegEx = RegEx.new()
-	fmt.compile("%(?:\\d+\\$)?[-+0]?\\d*(?:\\.\\d+)?[sdifcxXov]")
 	var count: int = 0
 	for id: String in po.get_message_list():
 		# Bağlamlı (msgctxt) girdiler "bağlammetin" olarak listelenir; onlar aşağıda ayrıca denenir
 		if id.is_empty() or id.contains(char(4)):
 			continue
 		count += 1
-		var en: String = String(po.get_message(id))
-		if en.strip_edges().is_empty():
-			push_error("ui_en.po boş çeviri: " + id)
-			continue
-		var a: String = id.replace("%%", "")
-		var b: String = en.replace("%%", "")
-		var ta: String = ""
-		var tb: String = ""
-		for m: RegExMatch in fmt.search_all(a):
-			ta += m.get_string().right(1)
-		for m: RegExMatch in fmt.search_all(b):
-			tb += m.get_string().right(1)
-		# Sayı ve sıra aynı olmalı (yoksa % biçimleme çöker ya da yanlış yere yazar)
-		if ta != tb or id.count("%%") != en.count("%%"):
-			push_error("ui_en.po biçim belirteçleri farklı: " + id)
-			continue
-		# Biçimleme çökmemeli: örnek değerlerle dene
-		var vals: Array = []
-		for ch: String in ta:
-			vals.append("x" if ch == "s" else 1)
-		if not vals.is_empty():
-			var _probe: String = en % vals
 	if count < 600:
 		push_error("ui_en.po çok az girdi: %d" % count)
-	# Cihaz diline göre öneri
-	if L10n.suggested_for("tr") != L10n.LANG_TR or L10n.suggested_for("az") != L10n.LANG_TR or L10n.suggested_for("de") != L10n.LANG_EN:
-		push_error("Cihaz diline göre dil önerisi hatalı")
+	# Cihaz diline göre öneri: listedeki dil kendisi, diğerleri İngilizce
+	var sugg: Dictionary = {"tr": "tr", "az": "az", "de": "de", "ar": "ar", "fa": "fa", "ru": "ru", "pt_BR": "pt", "es-MX": "es", "ja": "en", "xx": "en"}
+	for os_lang: String in sugg.keys():
+		if L10n.suggested_for(os_lang) != str(sugg[os_lang]):
+			push_error("Cihaz diline göre dil önerisi hatalı: %s -> %s" % [os_lang, L10n.suggested_for(os_lang)])
 	if L10n.resolve("en") != L10n.LANG_EN or L10n.resolve("xx") != L10n.device_language():
 		push_error("Kayıtlı dil çözümlemesi hatalı")
 	var old_locale: String = TranslationServer.get_locale()
@@ -1421,24 +1397,10 @@ func _data_translation_checks() -> void:
 	if po == null:
 		push_error("data_en.po yüklenemedi")
 		return
-	var fmt: RegEx = RegEx.new()
-	fmt.compile("%(?:\\d+\\$)?[-+0]?\\d*(?:\\.\\d+)?[sdifcxXov]")
-	var brace: RegEx = RegEx.new()
-	brace.compile("\\{[a-z]+\\}")
 	var count: int = 0
 	for id: String in po.get_message_list():
-		if id.is_empty():
-			continue
-		count += 1
-		var en: String = String(po.get_message(id))
-		if en.strip_edges().is_empty():
-			push_error("data_en.po boş çeviri: " + id)
-			continue
-		if fmt.search_all(id).size() != fmt.search_all(en).size():
-			push_error("data_en.po biçim belirteci sayısı farklı: " + id)
-		for m: RegExMatch in brace.search_all(en):
-			if not id.contains(m.get_string()):
-				push_error("data_en.po kaynakta olmayan yer tutucu %s: %s" % [m.get_string(), id])
+		if not id.is_empty():
+			count += 1
 	if count < 700:
 		push_error("data_en.po çok az girdi: %d" % count)
 	var old_locale: String = TranslationServer.get_locale()
@@ -1481,3 +1443,222 @@ func _data_translation_checks() -> void:
 	if GameConfig.translated("Klasik Böcek") != "Klasik Böcek" and not old_locale.begins_with("en"):
 		push_error("Dil geri alınamadı")
 	print("Veri çevirisi kontrolleri bitti: %d girdi." % count)
+
+
+## #62: kayıtlı tüm PO dosyaları en ile karşılaştırılır: msgid kümesi aynı (eksik/fazla yok), boş msgstr yok,
+## %d/%s sayısı ve sırası aynı, örnek değerlerle biçimleme çökmez, {yer_tutucu} kaynakta var, Language başlığı
+## doğru. İngilizce her zaman sıkı (push_error); diğer diller GameConfig.L10N_STRICT false iken UYARI (print).
+func _l10n_po_checks() -> void:
+	var registered: PackedStringArray = ProjectSettings.get_setting("internationalization/locale/translations", PackedStringArray()) as PackedStringArray
+	var files: Array[String] = L10n.po_files()
+	if files.size() != (L10n.codes().size() - 1) * L10n.PO_PREFIXES.size():
+		push_error("PO dosya listesi eksik: %d" % files.size())
+	for p: String in files:
+		if not registered.has(p):
+			push_error("Çeviri dosyası proje ayarında kayıtlı değil: " + p)
+		if not ResourceLoader.exists(p):
+			push_error("Çeviri dosyası yok: " + p)
+	var fmt: RegEx = RegEx.new()
+	fmt.compile("%(?:\\d+\\$)?[-+0]?\\d*(?:\\.\\d+)?[sdifcxXov]")
+	var brace: RegEx = RegEx.new()
+	brace.compile("\\{[a-z_]+\\}")
+	var ctx_sep: String = char(4)
+	var warned: int = 0
+	for prefix: String in L10n.PO_PREFIXES:
+		var en_po: Translation = ResourceLoader.load(L10n.po_path(prefix, L10n.LANG_EN), "", ResourceLoader.CACHE_MODE_IGNORE) as Translation
+		if en_po == null:
+			push_error("%s_en.po yüklenemedi" % prefix)
+			continue
+		var en_ids: Dictionary = {}
+		for id: String in en_po.get_message_list():
+			if not id.is_empty():
+				en_ids[id] = true
+		# Bağlamlı girdi biçimi (L10n._install_en_fill buna dayanır): "bağlam" + char(4) + "metin"
+		if prefix == "ui" and not en_ids.has("short_name" + ctx_sep + "Usta"):
+			push_error("Bağlamlı PO girdisi beklenen biçimde listelenmiyor (short_name/Usta)")
+		for code: String in L10n.codes():
+			if code == L10n.LANG_TR:
+				continue
+			var strict: bool = code == L10n.LANG_EN or GameConfig.L10N_STRICT
+			var fname: String = "%s_%s.po" % [prefix, code]
+			var po: Translation = en_po if code == L10n.LANG_EN else ResourceLoader.load(L10n.po_path(prefix, code), "", ResourceLoader.CACHE_MODE_IGNORE) as Translation
+			if po == null:
+				push_error(fname + " yüklenemedi")
+				continue
+			var issues: Array[String] = []
+			if po.locale.get_slice("_", 0) != code:
+				issues.append("Language başlığı '%s'" % po.locale)
+			var have: Dictionary = {}
+			for id: String in po.get_message_list():
+				if not id.is_empty():
+					have[id] = true
+			var missing: int = 0
+			for id: String in en_ids.keys():
+				if not have.has(id):
+					missing += 1
+					if missing <= 3:
+						issues.append("eksik: " + id.replace(ctx_sep, " | "))
+					continue
+				var is_ctx: bool = id.contains(ctx_sep)
+				var src: String = id.get_slice(ctx_sep, 1) if is_ctx else id
+				var msg: String = String(po.get_message(src, id.get_slice(ctx_sep, 0))) if is_ctx else String(po.get_message(id))
+				var bad: String = _l10n_entry_issue(src, msg, fmt, brace)
+				if not bad.is_empty():
+					issues.append(bad + ": " + src)
+			if missing > 3:
+				issues.append("... toplam %d eksik girdi" % missing)
+			for id: String in have.keys():
+				if not en_ids.has(id):
+					issues.append("en'de olmayan girdi: " + id.replace(ctx_sep, " | "))
+			if issues.is_empty():
+				continue
+			if strict:
+				for i: int in range(mini(issues.size(), 25)):
+					push_error("%s: %s" % [fname, issues[i]])
+			else:
+				warned += 1
+				print("UYARI (L10N_STRICT kapalı) %s: %d/%d girdi, %d eksik, %d sorun. İlk: %s" % [fname, have.size(), en_ids.size(), missing, issues.size(), issues[0]])
+	print("Çeviri dosyası kontrolleri bitti: %d dosya, %d uyarılı (L10N_STRICT=%s)." % [files.size(), warned, str(GameConfig.L10N_STRICT)])
+
+
+## Tek girdinin sorunu ("" = yok): boş çeviri, biçim belirteci farkı, biçimleme, kaynakta olmayan yer tutucu.
+func _l10n_entry_issue(src: String, msg: String, fmt: RegEx, brace: RegEx) -> String:
+	if msg.strip_edges().is_empty():
+		return "boş çeviri"
+	var ta: String = ""
+	var tb: String = ""
+	for m: RegExMatch in fmt.search_all(src.replace("%%", "")):
+		ta += m.get_string().right(1)
+	for m: RegExMatch in fmt.search_all(msg.replace("%%", "")):
+		tb += m.get_string().right(1)
+	# Sayı ve sıra aynı olmalı (yoksa % biçimleme çöker ya da yanlış yere yazar)
+	if ta != tb or src.count("%%") != msg.count("%%"):
+		return "biçim belirteçleri farklı"
+	if not ta.is_empty():
+		var vals: Array = []
+		for ch: String in ta:
+			vals.append("x" if ch == "s" else 1)
+		var _probe: String = msg % vals
+	for m: RegExMatch in brace.search_all(msg):
+		if not src.contains(m.get_string()):
+			return "kaynakta olmayan yer tutucu " + m.get_string()
+	return ""
+
+
+## #62: dil tablosu, cihaz dili, İngilizce dolgu, font kapsamı, RTL, logo adı, dil seçici, argo süzgeci.
+func _l10n_infra_checks() -> void:
+	var codes: Array[String] = L10n.codes()
+	var expect_codes: Array[String] = ["tr", "en", "az", "ar", "fa", "kk", "uz", "tk", "ky", "ru", "de", "es", "pt"]
+	if codes != expect_codes:
+		push_error("Dil tablosu beklenenden farklı: " + str(codes))
+	var ts: TextServer = TextServerManager.get_primary_interface()
+	for code: String in codes:
+		if L10n.display_name(code) == code or L10n.game_title(code).strip_edges().is_empty():
+			push_error("Dil adı/oyun adı eksik: " + code)
+		if L10n.is_rtl(code) != ts.is_locale_right_to_left(code):
+			push_error("RTL bayrağı TextServer ile uyuşmuyor: " + code)
+		if code != L10n.LANG_TR and L10n.game_title(code) == L10n.TITLE_KEY:
+			push_error("Logo adı Türkçe kaldı: " + code)
+	# Font kapsamı: her dilin adı, oyun adı ve özel harfleri üç fonttan en az birinde olmalı
+	var font_files: Array[FontFile] = []
+	for p: String in [AssetHelper.UI_FONT_PATH, AssetHelper.CYRILLIC_FONT_PATH, AssetHelper.ARABIC_FONT_PATH]:
+		var ff: FontFile = load(p) as FontFile
+		if ff == null:
+			push_error("Font yüklenemedi: " + p)
+		else:
+			font_files.append(ff)
+	var samples: Dictionary = {
+		"tr": "çğıİöşüÇĞÖŞÜâî", "az": "əƏçğıİöşü", "tk": "ňŇžŽýÝäÄçşü", "uz": "ʻʼOʻGʻoʻgʻ‘’",
+		"de": "äöüßÄÖÜ„“", "es": "ñÑáéíóú¿¡", "pt": "ãõçêôàÃÕ",
+		"ru": "абвгдеёжзийклмнопрстуфхцчшщъыьэюяЁЯ«»", "kk": "әғқңөұүһіӘҒҚҢӨҰҮҺІ", "ky": "ңөүҢӨҮ",
+		"ar": "ابتثجحخدذرزسشصضطظعغفقكلمنهويءآأؤإئةى٠١٢٣٤٥٦٧٨٩،؟", "fa": "پچژگکی۰۱۲۳۴۵۶۷۸۹",
+	}
+	for code: String in codes:
+		var text: String = L10n.display_name(code) + L10n.game_title(code) + str(samples.get(code, "")) + "0123456789%+·…"
+		var miss: String = ""
+		for ch: String in text:
+			var cp: int = ch.unicode_at(0)
+			if ch == " ":
+				continue
+			var ok: bool = false
+			for ff: FontFile in font_files:
+				if ff.has_char(cp):
+					ok = true
+					break
+			if not ok:
+				miss += ch
+		if not miss.is_empty():
+			push_error("Fontlarda olmayan harf (%s): %s" % [code, miss])
+	var old_lang: String = L10n.current()
+	# Arapça/Farsça birincil font Baloo Bhaijaan 2; diğerlerinde Baloo 2 + Nunito/Bhaijaan yedek
+	var ar_font: FontVariation = AssetHelper.font_for_language("ar") as FontVariation
+	if ar_font == null or ar_font.base_font == null or ar_font.base_font.resource_path != AssetHelper.ARABIC_FONT_PATH:
+		push_error("Arapça birincil font Baloo Bhaijaan 2 değil")
+	var ru_font: FontVariation = AssetHelper.font_for_language("ru") as FontVariation
+	if ru_font == null or ru_font.fallbacks.size() < 2:
+		push_error("Kiril/Arap yedek fontları eklenmemiş")
+	AssetHelper.get_ui_font()
+	var theme: Theme = ThemeDB.get_project_theme()
+	if theme != null and theme.default_font != null and theme.default_font.fallbacks.is_empty():
+		push_error("Tema fontuna yedek fontlar eklenmemiş")
+	# Eksik girdi İngilizceye düşer (Türkçe görünmez)
+	L10n.apply("de")
+	if L10n.current() != "de" or L10n.t("Ayarlar") == "Ayarlar" or String(TranslationServer.translate("Usta", "short_name")) == "Usta":
+		push_error("Türkçe dışı dilde eksik girdi Türkçe görünüyor (İngilizce dolgu çalışmıyor): " + L10n.t("Ayarlar"))
+	if L10n.t("+%d Kırıntı") % 3 == "+3 Kırıntı":
+		push_error("Dolgu biçimli metni çevirmedi")
+	# RTL: arayüz Arapça/Farsçada aynalanır, Türkçede aynalanmaz
+	var probe: Control = Control.new()
+	get_tree().root.add_child(probe)
+	var boxed: VBoxContainer = VBoxContainer.new()
+	L10n.follow_locale_direction(boxed)
+	probe.add_child(boxed)
+	if int(ProjectSettings.get_setting("internationalization/rendering/root_node_layout_direction", 0)) != 1:
+		push_error("Kök arayüz yönü LTR'ye sabit değil (elle konumlanan öğeler RTL'de kayar)")
+	L10n.apply("ar")
+	probe.notification(Control.NOTIFICATION_LAYOUT_DIRECTION_CHANGED)
+	boxed.notification(Control.NOTIFICATION_LAYOUT_DIRECTION_CHANGED)
+	if probe.is_layout_rtl() or not boxed.is_layout_rtl():
+		push_error("Arapçada kök LTR, kap tabanlı alt ağaç RTL olmalı: %s / %s" % [str(probe.is_layout_rtl()), str(boxed.is_layout_rtl())])
+	if L10n.current() != "ar" or (AssetHelper.get_ui_font() as FontVariation).base_font.resource_path != AssetHelper.ARABIC_FONT_PATH:
+		push_error("Arapçada etkin font Baloo Bhaijaan 2 değil")
+	if L10n.game_title() != L10n.game_title("ar") or L10n.game_title().is_empty():
+		push_error("Arapça logo adı İngilizceye düştü: " + L10n.game_title())
+	L10n.apply(L10n.LANG_TR)
+	boxed.notification(Control.NOTIFICATION_LAYOUT_DIRECTION_CHANGED)
+	if boxed.is_layout_rtl():
+		push_error("Türkçede arayüz sağdan sola kaldı")
+	if L10n.t("Ayarlar") != "Ayarlar" or L10n.en_fill_count() != 0:
+		push_error("Türkçeye dönünce İngilizce dolgu kaldırılmadı")
+	probe.free()
+	L10n.apply(old_lang)
+	# Logo: oyun adı iki satıra dengeli bölünür, Türkçe/Azerice i → İ
+	var cases: Dictionary = {"Flying Cockroach|en": "FLYING/COCKROACH", "Uçan Tarakan|az": "UÇAN/TARAKAN",
+		"Летающий таракан|ru": "ЛЕТАЮЩИЙ/ТАРАКАН", "Kakerlake|de": "KAKERLAKE", "الصرصور الطائر|ar": "الصرصور/الطائر"}
+	for k: String in cases.keys():
+		var got: String = "/".join(GameLogo.title_lines(k.get_slice("|", 0), k.get_slice("|", 1)))
+		if got != str(cases[k]):
+			push_error("Logo satırları hatalı: %s -> %s" % [k, got])
+	# Dil seçici: 13 düğme, cihaz dili en üstte
+	var host: Control = Control.new()
+	host.set_anchors_preset(Control.PRESET_FULL_RECT)
+	get_tree().root.add_child(host)
+	var picker: Control = LanguagePicker.open(host, Callable(), true)
+	var n_btn: int = picker.find_children("Lang_*", "Button", true, false).size()
+	if n_btn != codes.size():
+		push_error("Dil seçicide %d düğme var (%d olmalı)" % [n_btn, codes.size()])
+	if picker.find_child("Lang_" + L10n.device_language(), true, false) == null or picker.name != LanguagePicker.ROOT_NAME_SETTINGS:
+		push_error("Dil seçicide cihaz dili yok ya da Ayarlar kökü yanlış adlı")
+	for i: int in range(3):
+		await get_tree().process_frame
+	host.queue_free()
+	await get_tree().process_frame
+	# Argo süzgeci: Türkçe dışı dillerde kısa Türkçe kalıplar ("am", "sik") sıradan kelimelere takılmaz
+	for loc: String in ["de", "es", "pt", "az", "ru", "ar"]:
+		if GameConfig.censor_for("Ich am Sikh, Siko.", loc) != "Ich am Sikh, Siko.":
+			push_error("Argo süzgeci %s dilinde sıradan kelimeyi yıldızladı: %s" % [loc, GameConfig.censor_for("Ich am Sikh, Siko.", loc)])
+		if GameConfig.censor_for("Hassiktir, amına koyim!", loc) != "H********, a**** k****!":
+			push_error("Argo süzgeci %s dilinde Türkçe küfrü kaçırdı: %s" % [loc, GameConfig.censor_for("Hassiktir, amına koyim!", loc)])
+	if GameConfig.censor_for("Sik", "tr") == "Sik":
+		push_error("Türkçe kısa kalıplar Türkçede uygulanmalı")
+	print("Çok dil altyapısı kontrolleri bitti: %d dil." % codes.size())
