@@ -1309,7 +1309,7 @@ msgid "Lobiden Çık"
 msgstr "Sair do lobby"
 
 msgid "Lobiye Dön"
-msgstr "Voltar ao lobby"
+msgstr "Ao lobby"
 
 msgid "MAHALLE ALBÜMÜ"
 msgstr "ÁLBUM DO BAIRRO"

@@ -39,7 +39,7 @@ msgid "Oto Sanayi"
 msgstr "Автосервис"
 
 msgid "Kır Düğünü"
-msgstr "Деревенская свадьба"
+msgstr "Сельская свадьба"
 
 msgid "İKİ GÖZÜM ŞURALARI BİR AYDINLAT HELE!"
 msgstr "ДОРОГУША, ДА ВКЛЮЧИ ЖЕ ТЫ СВЕТ!"
@@ -471,7 +471,7 @@ msgid "Acemi"
 msgstr "Новичок"
 
 msgid "Mahalleli"
-msgstr "Местный"
+msgstr "Сосед"
 
 msgid "Usta"
 msgstr "Профи"
@@ -591,10 +591,10 @@ msgid "Davet gönderildi"
 msgstr "Приглашение отправлено"
 
 msgid "Ölüm Kareni paylaş"
-msgstr "Поделись карточкой нокаута"
+msgstr "Поделись нокаут-картой"
 
 msgid "Ölüm Karesi paylaşıldı"
-msgstr "Карточка нокаута отправлена"
+msgstr "Нокаут-карта отправлена"
 
 msgid "{n} maç oyna"
 msgstr "Сыграй забеги: {n}"
@@ -1020,7 +1020,7 @@ msgid "Her gün yeni görevler"
 msgstr "Каждый день новые задания"
 
 msgid "Klasik Böcek"
-msgstr "Классический таракан"
+msgstr "Таракан-классик"
 
 msgid "Mutfağın eskisi"
 msgstr "Кухонный старожил"
@@ -1170,7 +1170,7 @@ msgid "Gözlüğüm kırıldı @#%!"
 msgstr "У меня очки разбились, @#%!"
 
 msgid "Bu ne biçim terlik be ★★★!"
-msgstr "Это что за тапок такой, ★★★!"
+msgstr "Это что за тапок такой, ***!"
 
 msgid "Makyajım aktı lan!"
 msgstr "Макияж потёк, ну вот!"

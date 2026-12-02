@@ -1126,7 +1126,7 @@ msgid "Kendi sesinle 2 saniyelik laf kaydet. Yalnızca arkadaş odalarında (Öz
 msgstr "Graba una frase de 2 segundos con tu voz. Solo se oye en salas de amigos (Sala privada y LAN)."
 
 msgid "Kilitli: Pazar'dan aç"
-msgstr "Bloqueado: desbloquéalo en el Mercado"
+msgstr "Desbloquéalo en el Mercado"
 
 msgid "Kime atalım?"
 msgstr "¿A quién se lo tiramos?"

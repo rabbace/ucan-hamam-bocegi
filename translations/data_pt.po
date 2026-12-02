@@ -1170,7 +1170,7 @@ msgid "Gözlüğüm kırıldı @#%!"
 msgstr "Meus óculos quebraram, @#%!"
 
 msgid "Bu ne biçim terlik be ★★★!"
-msgstr "Que chinelo é esse, ★★★!"
+msgstr "Que chinelo é esse, ***!"
 
 msgid "Makyajım aktı lan!"
 msgstr "Minha maquiagem tá escorrendo, aff!"

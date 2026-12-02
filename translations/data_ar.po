@@ -1170,7 +1170,7 @@ msgid "Gözlüğüm kırıldı @#%!"
 msgstr "انكسرت نظارتي @#%!"
 
 msgid "Bu ne biçim terlik be ★★★!"
-msgstr "أي نعال هذا ★★★!"
+msgstr "أي نعال هذا ***!"
 
 msgid "Makyajım aktı lan!"
 msgstr "سال مكياجي، أوف!"

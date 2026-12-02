@@ -198,7 +198,7 @@ msgid "ANAHTAR SESİ! KÜÇÜL!"
 msgstr "ЗВЕНЯТ КЛЮЧИ! УМЕНЬШАЙСЯ!"
 
 msgid "ARANIYOR"
-msgstr "РАЗЫСКИВАЕТСЯ"
+msgstr "В РОЗЫСКЕ"
 
 msgid "ARKADAŞ DAVET ET"
 msgstr "ПРИГЛАСИТЬ ДРУГА"
@@ -501,7 +501,7 @@ msgid "Bir pasif, iki aktif yetenek. Ne işe yaradıklarını burada oku, oyunda
 msgstr "Одна пассивная и две активные способности. Здесь читай, что они делают, а в игре жми кнопку."
 
 msgid "Bitir"
-msgstr "Завершить"
+msgstr "Готово"
 
 msgid "Bizi değerlendir"
 msgstr "Оцените нас"
@@ -1163,7 +1163,7 @@ msgid "Kişiselleştirilmiş reklam onayını değiştir"
 msgstr "Изменить согласие на персонализированную рекламу"
 
 msgid "Klasik Böcek"
-msgstr "Классический таракан"
+msgstr "Таракан-классик"
 
 msgid "Kod alınamadı."
 msgstr "Не удалось получить код."
@@ -1571,7 +1571,7 @@ msgid "Pazar"
 msgstr "Рынок"
 
 msgid "Pazar'da daha\nfazla böcek"
-msgstr "Больше тараканов\nна Рынке"
+msgstr "Ещё тараканы\nна Рынке"
 
 msgid "Pek değil, yazayım"
 msgstr "Не очень, напишу"
@@ -1598,7 +1598,7 @@ msgid "Reddet"
 msgstr "Отклонить"
 
 msgid "Rehberi Aç"
-msgstr "Открыть справку"
+msgstr "Справка"
 
 msgid "Reklam açılıyor…"
 msgstr "Открываем рекламу…"
@@ -1923,7 +1923,7 @@ msgid "YEREL AĞ ODALARI"
 msgstr "КОМНАТЫ ЛОКАЛЬНОЙ СЕТИ"
 
 msgid "YETENEK"
-msgstr "СПОСОБНОСТЬ"
+msgstr "УМЕНИЕ"
 
 msgid "Yakalandım!"
 msgstr "Попался!"
@@ -1989,7 +1989,7 @@ msgid "Yetenekler"
 msgstr "Способности"
 
 msgid "Yeteneklerine Bak"
-msgstr "Способности"
+msgstr "Смотреть способности"
 
 msgid "Yeteneğin hazır!"
 msgstr "Способность готова!"
@@ -2067,7 +2067,7 @@ msgid "Ölmedim, buradayım!"
 msgstr "Я не умер, я здесь!"
 
 msgid "Ölüm Karesi"
-msgstr "Карточка нокаута"
+msgstr "Нокаут-карта"
 
 msgid "Ölünce 3 kareli çizgi roman. Telefon zorlanırsa kapat."
 msgstr "Комикс из 3 кадров при вылете. Выключи, если телефон тормозит."
