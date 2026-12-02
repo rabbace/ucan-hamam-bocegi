@@ -468,10 +468,10 @@ msgid "Teyze'nin Kâbusu"
 msgstr "Xolaning dahshatli tushi"
 
 msgid "Acemi"
-msgstr "Yangi boshlovchi"
+msgstr "Boshlovchi"
 
 msgid "Mahalleli"
-msgstr "Mahalladosh"
+msgstr "Qoʻshni"
 
 msgid "Usta"
 msgstr "Usta"
@@ -1170,7 +1170,7 @@ msgid "Gözlüğüm kırıldı @#%!"
 msgstr "Koʻzoynagim sindi, @#%!"
 
 msgid "Bu ne biçim terlik be ★★★!"
-msgstr "Bu qanaqa shippak, ★★★!"
+msgstr "Bu qanaqa shippak, ***!"
 
 msgid "Makyajım aktı lan!"
 msgstr "Pardozim oqib ketdi, eh!"

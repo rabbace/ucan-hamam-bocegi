@@ -198,7 +198,7 @@ msgid "ANAHTAR SESİ! KÜÇÜL!"
 msgstr "КІЛТ ДЫБЫСЫ! КІШІРЕЙ!"
 
 msgid "ARANIYOR"
-msgstr "ІЗДЕСТІРІЛУДЕ"
+msgstr "ІЗДЕУДЕ"
 
 msgid "ARKADAŞ DAVET ET"
 msgstr "ДОС ШАҚЫРУ"
@@ -249,7 +249,7 @@ msgid "Alımlar okunamadı, birazdan tekrar dene."
 msgstr "Сатып алулар оқылмады, сәлден соң қайтала."
 
 msgid "Alımları Geri Yükle"
-msgstr "Сатып алуларды қалпына келтіру"
+msgstr "Сатып алуды қайтару"
 
 msgid "Alımların geri yüklendi."
 msgstr "Сатып алуларың қалпына келтірілді."
@@ -303,7 +303,7 @@ msgid "Arkadaşlarla"
 msgstr "Достармен"
 
 msgid "Arkadaşlarla (Aynı Wi-Fi)"
-msgstr "Достармен (бір Wi-Fi)"
+msgstr "Достармен (Wi-Fi)"
 
 msgid "Arkadaşları böcek sesiyle duy"
 msgstr "Достарды тарақан дауысымен есту"
@@ -1163,7 +1163,7 @@ msgid "Kişiselleştirilmiş reklam onayını değiştir"
 msgstr "Жекелендірілген жарнамаға келісімді өзгерту"
 
 msgid "Klasik Böcek"
-msgstr "Классикалық тарақан"
+msgstr "Классик тарақан"
 
 msgid "Kod alınamadı."
 msgstr "Код алынбады."
@@ -1301,7 +1301,7 @@ msgid "Lobiden Çık"
 msgstr "Лоббиден шығу"
 
 msgid "Lobiye Dön"
-msgstr "Лоббиге оралу"
+msgstr "Лоббиге"
 
 msgid "MAHALLE ALBÜMÜ"
 msgstr "АУДАН АЛЬБОМЫ"
@@ -1553,7 +1553,7 @@ msgid "PROFİLİN"
 msgstr "ПРОФИЛІҢ"
 
 msgid "Paketler"
-msgstr "Жиынтықтар"
+msgstr "Пакеттер"
 
 msgid "Paketler yakında burada olacak. O zamana kadar kırıntılar uçarak toplanıyor."
 msgstr "Жиынтықтар жақында осында болады. Оған дейін үгінді ұшып жиналады."

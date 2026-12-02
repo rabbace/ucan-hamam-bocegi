@@ -468,10 +468,10 @@ msgid "Teyze'nin Kâbusu"
 msgstr "Эженин коркунучтуу түшү"
 
 msgid "Acemi"
-msgstr "Жаңы баштоочу"
+msgstr "Баштоочу"
 
 msgid "Mahalleli"
-msgstr "Жергиликтүү"
+msgstr "Коңшу"
 
 msgid "Usta"
 msgstr "Чебер"
@@ -1020,7 +1020,7 @@ msgid "Her gün yeni görevler"
 msgstr "Күн сайын жаңы тапшырмалар"
 
 msgid "Klasik Böcek"
-msgstr "Классикалык таракан"
+msgstr "Классик таракан"
 
 msgid "Mutfağın eskisi"
 msgstr "Ашкананын эски тургуну"
@@ -1170,7 +1170,7 @@ msgid "Gözlüğüm kırıldı @#%!"
 msgstr "Көз айнегим сынды, @#%!"
 
 msgid "Bu ne biçim terlik be ★★★!"
-msgstr "Бул кандай тапичке, ★★★!"
+msgstr "Бул кандай тапичке, ***!"
 
 msgid "Makyajım aktı lan!"
 msgstr "Макияжым агып кетти, ой!"

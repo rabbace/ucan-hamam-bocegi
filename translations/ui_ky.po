@@ -249,7 +249,7 @@ msgid "Alımlar okunamadı, birazdan tekrar dene."
 msgstr "Сатып алуулар окулган жок, бир аздан кийин кайтала."
 
 msgid "Alımları Geri Yükle"
-msgstr "Сатып алууларды калыбына келтирүү"
+msgstr "Сатып алууну кайтаруу"
 
 msgid "Alımların geri yüklendi."
 msgstr "Сатып алууларың калыбына келтирилди."
@@ -303,7 +303,7 @@ msgid "Arkadaşlarla"
 msgstr "Достор менен"
 
 msgid "Arkadaşlarla (Aynı Wi-Fi)"
-msgstr "Достор менен (бир Wi-Fi)"
+msgstr "Достор (Wi-Fi)"
 
 msgid "Arkadaşları böcek sesiyle duy"
 msgstr "Досторду таракан үнү менен угуу"
@@ -886,7 +886,7 @@ msgid "Görev: %s  %d/%d"
 msgstr "Тапшырма: %s  %d/%d"
 
 msgid "Görevler"
-msgstr "Тапшырмалар"
+msgstr "Милдеттер"
 
 msgid "Günün Mutfağı"
 msgstr "Күндүн ашканасы"
@@ -1163,7 +1163,7 @@ msgid "Kişiselleştirilmiş reklam onayını değiştir"
 msgstr "Жекелештирилген жарнамага макулдукту өзгөртүү"
 
 msgid "Klasik Böcek"
-msgstr "Классикалык таракан"
+msgstr "Классик таракан"
 
 msgid "Kod alınamadı."
 msgstr "Код алынган жок."
@@ -1301,7 +1301,7 @@ msgid "Lobiden Çık"
 msgstr "Лоббиден чыгуу"
 
 msgid "Lobiye Dön"
-msgstr "Лоббиге кайтуу"
+msgstr "Лоббиге"
 
 msgid "MAHALLE ALBÜMÜ"
 msgstr "РАЙОН АЛЬБОМУ"

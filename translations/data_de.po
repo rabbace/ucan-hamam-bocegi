@@ -1170,7 +1170,7 @@ msgid "Gözlüğüm kırıldı @#%!"
 msgstr "Meine Brille ist kaputt, @#%!"
 
 msgid "Bu ne biçim terlik be ★★★!"
-msgstr "Was ist das für ein Pantoffel, ★★★!"
+msgstr "Was ist das für ein Pantoffel, ***!"
 
 msgid "Makyajım aktı lan!"
 msgstr "Mein Make-up verläuft, bäh!"

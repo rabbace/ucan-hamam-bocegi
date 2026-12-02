@@ -303,7 +303,7 @@ msgid "Arkadaşlarla"
 msgstr "Mit Freunden"
 
 msgid "Arkadaşlarla (Aynı Wi-Fi)"
-msgstr "Mit Freunden (gleiches WLAN)"
+msgstr "Mit Freunden (WLAN)"
 
 msgid "Arkadaşları böcek sesiyle duy"
 msgstr "Freunde mit Käferstimme hören"
@@ -849,7 +849,7 @@ msgid "Geri yüklenemedi."
 msgstr "Wiederherstellen fehlgeschlagen."
 
 msgid "Geç"
-msgstr "Weiter"
+msgstr "Überspringen"
 
 msgid "Geçerli bir IP adresi girin."
 msgstr "Gib eine gültige IP-Adresse ein."
@@ -1126,7 +1126,7 @@ msgid "Kendi sesinle 2 saniyelik laf kaydet. Yalnızca arkadaş odalarında (Öz
 msgstr "Nimm einen 2-Sekunden-Spruch mit deiner Stimme auf. Nur in Freundesräumen zu hören (Privatraum und LAN)."
 
 msgid "Kilitli: Pazar'dan aç"
-msgstr "Gesperrt: im Markt freischalten"
+msgstr "Im Markt freischalten"
 
 msgid "Kime atalım?"
 msgstr "Wen erwischt's?"

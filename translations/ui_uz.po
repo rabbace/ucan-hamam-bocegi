@@ -303,7 +303,7 @@ msgid "Arkadaşlarla"
 msgstr "Doʻstlar bilan"
 
 msgid "Arkadaşlarla (Aynı Wi-Fi)"
-msgstr "Doʻstlar bilan (bir xil Wi-Fi)"
+msgstr "Doʻstlar bilan (Wi-Fi)"
 
 msgid "Arkadaşları böcek sesiyle duy"
 msgstr "Doʻstlarni suvarak ovozida eshit"
@@ -682,7 +682,7 @@ msgid "Dene"
 msgstr "Sinash"
 
 msgid "Destek"
-msgstr "Yordam"
+msgstr "Qoʻllab-quvvatlash"
 
 msgid "Devam Et"
 msgstr "Davom etish"
@@ -1301,7 +1301,7 @@ msgid "Lobiden Çık"
 msgstr "Lobbidan chiqish"
 
 msgid "Lobiye Dön"
-msgstr "Lobbiga qaytish"
+msgstr "Lobbiga"
 
 msgid "MAHALLE ALBÜMÜ"
 msgstr "MAHALLA ALBOMI"
