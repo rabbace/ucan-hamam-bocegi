@@ -126,6 +126,21 @@ en-US
 • New: larger text option, feedback and rating buttons.
 ```
 
+**Sürüm notu — 1.4 (kod 9, Faz 14 oynanış cilası; telefonda denendikten sonra kullan):**
+```
+tr-TR
+• Her böcek artık kendi tarzında elenir: Diva bayılır, Duktur irkilir, Halay Başı son kez sallanır.
+• "KIL PAYI!" anı, geçişte kısa ses, oyun içinde yeni rekor kutlaması.
+• Elenme ekranında skor büyük, Tekrar Dene öne çıktı; skor her mekânda daha okunur.
+• İlk maçlar biraz daha rahat; eğitim yazıları kısaldı.
+
+en-US
+• Every bug now gets knocked out in its own style: Diva faints, Duktur jumps, Halay Başı dances one last time.
+• "CLOSE CALL!" moments, a short pass sound and an in-run new record celebration.
+• Bigger score and a bolder Try Again on the knockout screen; the score reads better in every venue.
+• Your first matches are a bit gentler, and tutorial tips are shorter.
+```
+
 ## Uygulama içeriği formları
 
 | Form | Cevap |

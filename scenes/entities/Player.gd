@@ -93,6 +93,10 @@ var _pepper_smoke: CPUParticles2D = null
 var _fx_rng: RandomNumberGenerator = RandomNumberGenerator.new()
 # Faz 13A: sesli sohbette konuşuyor (ağız oynar, isim yanında dalga)
 var _voice_talking: bool = false
+# Faz 14: karaktere özgü elenme tepkisi
+var _death_style: String = "spin"
+var _death_t: float = 0.0
+var _death_fx: Node2D = null
 var _voice_wave: VoiceChatUi.WaveIcon = null
 
 @onready var back_aura: Node2D = $BackAura
@@ -409,6 +413,7 @@ func reset_for_countdown() -> void:
 	modulate = Color(1.0, 1.0, 1.0, 1.0 if is_local_player else GameConfig.REMOTE_PLAYER_ALPHA)
 	sprite.position = _base_sprite_pos
 	sprite.scale = _base_sprite_scale
+	_clear_death_reaction()
 	if is_local_player:
 		hitbox.set_deferred("disabled", false)
 	shield_ring.queue_redraw()
@@ -540,9 +545,7 @@ func _physics_process(delta: float) -> void:
 					_sync_timer = 0.0
 					sync_state.rpc(position.y, rotation, _ability_remaining > 0.0)
 		State.DEAD:
-			velocity_y = minf(velocity_y + GameConfig.GRAVITY * delta, GameConfig.MAX_FALL_SPEED * 1.4)
-			position.y += velocity_y * delta
-			rotation += GameConfig.DEATH_SPIN_SPEED * delta
+			_death_motion(delta)
 			if position.y > GameConfig.VIEWPORT_HEIGHT + 120.0:
 				visible = false
 
@@ -559,9 +562,7 @@ func _process_remote(delta: float) -> void:
 			position.y = lerpf(position.y, _target_y, weight)
 			rotation = lerp_angle(rotation, _target_rot, weight)
 		State.DEAD:
-			velocity_y = minf(velocity_y + GameConfig.GRAVITY * delta, GameConfig.MAX_FALL_SPEED * 1.4)
-			position.y += velocity_y * delta
-			rotation += GameConfig.DEATH_SPIN_SPEED * delta
+			_death_motion(delta)
 			if position.y > GameConfig.VIEWPORT_HEIGHT + 120.0:
 				visible = false
 
@@ -694,9 +695,11 @@ func flap() -> void:
 	if _squash_tween != null and _squash_tween.is_valid():
 		_squash_tween.kill()
 	var base_scale: Vector2 = _base_sprite_scale
+	# Faz 14: kısa basılma -> yukarı uzama -> yaylanarak oturma (yalnız görsel ölçek; hitbox ve fizik aynı)
 	sprite.scale = base_scale * GameConfig.FLAP_SQUASH_SCALE
 	_squash_tween = create_tween()
-	_squash_tween.tween_property(sprite, "scale", base_scale, GameConfig.FLAP_SQUASH_DURATION)
+	_squash_tween.tween_property(sprite, "scale", base_scale * GameConfig.FLAP_STRETCH_SCALE, GameConfig.FLAP_SQUASH_IN_SEC + GameConfig.FLAP_STRETCH_SEC).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_squash_tween.tween_property(sprite, "scale", base_scale, GameConfig.FLAP_SETTLE_SEC).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_wing_boost = 1.0
 	_spawn_flap_puff()
 	if is_local_player:
@@ -889,6 +892,11 @@ func revive_at(y: float, invuln_sec: float) -> void:
 	modulate = Color.WHITE
 	sprite.modulate.a = 1.0
 	_post_invuln_remaining = invuln_sec
+	_clear_death_reaction()
+	if _squash_tween != null and _squash_tween.is_valid():
+		_squash_tween.kill()
+	sprite.position = _base_sprite_pos
+	sprite.scale = _base_sprite_scale
 	hitbox.set_deferred("disabled", false)
 	speech_bubble.show_text("Ölmedim, buradayım!", 1.6)
 
@@ -917,6 +925,7 @@ func _apply_death_visuals(death_sound_path: String = "") -> void:
 	gray_tween.tween_property(self, "modulate", GameConfig.COLOR_DEAD_GRAY, 0.18)
 
 	_spawn_death_crumbs()
+	_start_death_reaction()
 	if is_local_player and AudioManager.is_vibration_enabled:
 		Input.vibrate_handheld(40)
 	if NetworkManager.is_multiplayer_match:
@@ -924,6 +933,168 @@ func _apply_death_visuals(death_sound_path: String = "") -> void:
 			AudioManager.play_sfx(death_sound_path, 0.96, 1.05)
 		else:
 			AudioManager.play_death_sfx(char_id)
+
+
+# ---------------------------------------------------------------------------
+# Faz 14: karaktere özgü elenme tepkileri (yalnız görsel; çarpışma zaten kapalı)
+# ---------------------------------------------------------------------------
+
+## Elenme anında stile göre ilk itki, ölçek oyunu ve küçük efektler.
+func _start_death_reaction() -> void:
+	_clear_death_reaction()
+	_death_style = GameConfig.death_style(char_id)
+	_death_t = 0.0
+	if _squash_tween != null and _squash_tween.is_valid():
+		_squash_tween.kill()
+	var b: Vector2 = _base_sprite_scale
+	var tw: Tween = create_tween()
+	_squash_tween = tw
+	match _death_style:
+		"faint":
+			# Dramatik bayılma: havada bir an asılı kalır, uzar, sonra süzülerek düşer
+			velocity_y = -260.0
+			tw.tween_property(sprite, "scale", b * Vector2(0.82, 1.22), 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			tw.tween_property(sprite, "scale", b * Vector2(1.08, 0.92), 0.22).set_trans(Tween.TRANS_SINE)
+		"shock":
+			# Teşhis eder gibi irkilme: gözler fal taşı, büyüyüp titrer
+			velocity_y = -320.0
+			tw.tween_property(sprite, "scale", b * 1.32, 0.08).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			tw.tween_property(sprite, "scale", b, 0.25).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+		"dance":
+			velocity_y = -300.0
+			tw.tween_property(sprite, "scale", b * Vector2(1.15, 0.85), 0.09)
+			tw.tween_property(sprite, "scale", b * Vector2(0.9, 1.1), 0.09)
+			tw.tween_property(sprite, "scale", b, 0.12)
+		"resign":
+			# Bezgin: zıplamaz, omuzlar düşer, yavaşça süzülür
+			velocity_y = 40.0
+			tw.tween_property(sprite, "scale", b * Vector2(1.12, 0.84), 0.3).set_trans(Tween.TRANS_SINE)
+		"breakdown":
+			velocity_y = -200.0
+			tw.tween_property(sprite, "scale", b * Vector2(1.2, 0.8), 0.06)
+			tw.tween_property(sprite, "scale", b * Vector2(0.9, 1.12), 0.06)
+			tw.tween_property(sprite, "scale", b, 0.1)
+			_spawn_death_smoke()
+		"confused":
+			velocity_y = -220.0
+			tw.tween_property(sprite, "scale", b * Vector2(1.06, 0.94), 0.2).set_trans(Tween.TRANS_SINE)
+			tw.tween_property(sprite, "scale", b, 0.2).set_trans(Tween.TRANS_SINE)
+		_:
+			# Klasik çizgi film ezilmesi
+			tw.tween_property(sprite, "scale", b * Vector2(1.3, 0.7), 0.06)
+			tw.tween_property(sprite, "scale", b, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_death_fx = Node2D.new()
+	_death_fx.name = "DeathFx"
+	_death_fx.z_index = 2
+	_death_fx.draw.connect(_on_death_fx_draw)
+	add_child(_death_fx)
+
+
+func _clear_death_reaction() -> void:
+	_death_t = 0.0
+	_death_style = "spin"
+	if _death_fx != null and is_instance_valid(_death_fx):
+		_death_fx.queue_free()
+	_death_fx = null
+
+
+## Elenmiş böceğin hareketi: yerçekimi aynı, dönüş biçimi karaktere göre.
+func _death_motion(delta: float) -> void:
+	_death_t += delta
+	var g: float = GameConfig.GRAVITY
+	match _death_style:
+		"faint":
+			# İlk anda yavaş, sonra yan yatıp süzülür
+			g *= 0.55 if _death_t < GameConfig.DEATH_REACT_SEC else 0.85
+			rotation = lerp_angle(rotation, deg_to_rad(-100.0) + sin(_death_t * 5.0) * 0.12, clampf(delta * 6.0, 0.0, 1.0))
+		"shock":
+			if _death_t < 0.3:
+				sprite.position = _base_sprite_pos + Vector2(_fx_rng.randf_range(-3.0, 3.0), _fx_rng.randf_range(-3.0, 3.0))
+			else:
+				sprite.position = _base_sprite_pos
+				rotation += GameConfig.DEATH_SPIN_SPEED * 0.45 * delta
+		"dance":
+			rotation = sin(_death_t * 16.0) * 0.55
+		"resign":
+			g *= 0.5
+			rotation = lerp_angle(rotation, deg_to_rad(28.0), clampf(delta * 4.0, 0.0, 1.0))
+		"breakdown":
+			if _death_t < 0.4:
+				sprite.position = _base_sprite_pos + Vector2(_fx_rng.randf_range(-5.0, 5.0), _fx_rng.randf_range(-2.0, 2.0))
+				rotation = _fx_rng.randf_range(-0.2, 0.2)
+			else:
+				sprite.position = _base_sprite_pos
+				rotation += GameConfig.DEATH_SPIN_SPEED * 0.6 * delta
+		"confused":
+			g *= 0.75
+			rotation += GameConfig.DEATH_SPIN_SPEED * 0.3 * delta
+		_:
+			rotation += GameConfig.DEATH_SPIN_SPEED * (1.5 if char_id == "deli" else 1.0) * delta
+	velocity_y = minf(velocity_y + g * delta, GameConfig.MAX_FALL_SPEED * 1.4)
+	position.y += velocity_y * delta
+	if _death_fx != null and is_instance_valid(_death_fx):
+		# Efekt dik kalsın: gövde dönse de yıldızlar başın üstünde
+		_death_fx.rotation = -rotation
+		if _death_t > GameConfig.DEATH_STARS_SEC:
+			_death_fx.queue_free()
+			_death_fx = null
+		else:
+			_death_fx.queue_redraw()
+
+
+## Başın üstünde dönen yıldızlar; şaşkın tiplerde "?", şokta "!" işareti.
+## Oyuncu gri modüle edildiği için renkler güçlendirilir (gri ile çarpınca canlı kalsın).
+func _on_death_fx_draw() -> void:
+	if _death_fx == null:
+		return
+	var boost: float = 1.0 / GameConfig.COLOR_DEAD_GRAY.r
+	var fade: float = clampf(1.0 - (_death_t - (GameConfig.DEATH_STARS_SEC - 0.25)) / 0.25, 0.0, 1.0)
+	var star_col: Color = Color(1.0 * boost, 0.84 * boost, 0.25 * boost, fade)
+	var ink: Color = Color(0.17 * boost, 0.10 * boost, 0.07 * boost, fade)
+	var center: Vector2 = Vector2(0.0, -58.0)
+	var n: int = 3
+	for i: int in range(n):
+		var a: float = _death_t * 7.0 + TAU * float(i) / float(n)
+		var p: Vector2 = center + Vector2(cos(a) * 34.0, sin(a) * 11.0)
+		var pts: PackedVector2Array = PackedVector2Array()
+		for k: int in range(10):
+			var r: float = 9.0 if k % 2 == 0 else 4.0
+			var ang: float = -PI * 0.5 + TAU * float(k) / 10.0
+			pts.append(p + Vector2(cos(ang), sin(ang)) * r)
+		_death_fx.draw_colored_polygon(pts, star_col)
+		pts.append(pts[0])
+		_death_fx.draw_polyline(pts, ink, 1.5, true)
+	var mark: String = ""
+	if _death_style == "confused":
+		mark = "?"
+	elif _death_style == "shock":
+		mark = "!"
+	if not mark.is_empty():
+		var f: Font = AssetHelper.get_title_font()
+		var pos: Vector2 = Vector2(40.0, -70.0 - minf(_death_t, 0.4) * 30.0)
+		_death_fx.draw_string_outline(f, pos, mark, HORIZONTAL_ALIGNMENT_LEFT, -1.0, 44, 8, ink)
+		_death_fx.draw_string(f, pos, mark, HORIZONTAL_ALIGNMENT_LEFT, -1.0, 44, Color(1.0 * boost, 1.0 * boost, 1.0 * boost, fade))
+
+
+## Arıza tipi: gri duman bulutu.
+func _spawn_death_smoke() -> void:
+	var p: CPUParticles2D = CPUParticles2D.new()
+	p.position = Vector2(0.0, -20.0)
+	p.one_shot = true
+	p.emitting = true
+	p.explosiveness = 0.6
+	p.amount = 10
+	p.lifetime = 0.7
+	p.direction = Vector2(0.0, -1.0)
+	p.spread = 40.0
+	p.gravity = Vector2(0.0, -60.0)
+	p.initial_velocity_min = 40.0
+	p.initial_velocity_max = 90.0
+	p.scale_amount_min = 10.0
+	p.scale_amount_max = 18.0
+	p.color = Color(0.35, 0.35, 0.38, 0.6)
+	add_child(p)
+	p.finished.connect(p.queue_free)
 
 
 func _spawn_death_crumbs() -> void:

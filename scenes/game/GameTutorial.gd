@@ -76,7 +76,7 @@ func begin_flap_wait() -> void:
 		"target": _player_rect,
 		"char": cid,
 		"title": "Kanat çırp!",
-		"text": "Ekrana dokun, böcek kanat çırpsın. Her dokunuş biraz yukarı; dokunmazsan düşersin.",
+		"text": "Dokun, kanat çırp. Dokunmazsan düşersin.",
 		"wait": true,
 		"dim": GameConfig.COACH_GAME_DIM_ALPHA,
 	}
@@ -261,7 +261,7 @@ func _show_gap_hint(obs: Node2D) -> void:
 		"place": "bottom",
 		"char": _char_id(),
 		"title": "Arasından geç!",
-		"text": "Terliklerin arasındaki boşluğa denk gel. Ne kadar yakından geçersen o kadar çok puan.",
+		"text": "Terliklerin arasından geç. Ne kadar yakından, o kadar çok puan.",
 		"auto_sec": GameConfig.TUT_HINT_SEC,
 		"dim": GameConfig.COACH_HINT_DIM_ALPHA,
 	}

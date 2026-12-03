@@ -119,6 +119,11 @@ const ROT_DOWN_DEG: float = 70.0
 const ROT_LERP_SPEED: float = 10.0
 const FLAP_SQUASH_SCALE: Vector2 = Vector2(1.1, 0.9)
 const FLAP_SQUASH_DURATION: float = 0.12
+## Faz 14: dokunuşta önce kısa basılma, sonra yukarı uzama ve yaylanarak dönüş (yalnız görsel; hitbox değişmez)
+const FLAP_STRETCH_SCALE: Vector2 = Vector2(0.86, 1.16)
+const FLAP_SQUASH_IN_SEC: float = 0.035
+const FLAP_STRETCH_SEC: float = 0.06
+const FLAP_SETTLE_SEC: float = 0.16
 
 # Çarpışma katmanları
 const LAYER_PLAYER: int = 1
@@ -196,6 +201,20 @@ const DEATH_SHAKE_DURATION: float = 0.25
 const DEATH_SHAKE_STRENGTH: float = 14.0
 const DEATH_SPIN_SPEED: float = 10.0
 const DEATH_PANEL_DELAY: float = 0.55
+## Faz 14: karaktere özgü elenme tepkisi (yalnız görsel, ~0.5 sn; panel gecikmesi değişmez).
+## spin: klasik takla · faint: dramatik bayılma · shock: teşhis eder gibi irkilme · dance: halay sallanması
+## resign: bezgin süzülme · breakdown: arıza sarsıntısı + duman · confused: ne olduğunu anlamama
+const DEATH_STYLES: Dictionary = {
+	"klasik": "spin", "diva": "faint", "duktur": "shock", "halaybasi": "dance",
+	"plaza": "resign", "usta": "breakdown", "emlakci": "resign", "siber": "breakdown",
+	"yurt": "confused", "dayi": "faint", "taraftar": "dance", "saftirik": "confused", "deli": "spin",
+}
+const DEATH_REACT_SEC: float = 0.55
+const DEATH_STARS_SEC: float = 1.1
+
+
+static func death_style(char_id: String) -> String:
+	return str(DEATH_STYLES.get(char_id, "spin"))
 
 # Varsayılan varlık yolları
 const BG_TEXTURE_PATH: String = "res://assets/sprites/bg_mutfak.png"
@@ -205,10 +224,10 @@ const SLIPPER_BOTTOM_PATH: String = "res://assets/sprites/terlik_alt.png"
 
 const BG_THEMES: Array[Dictionary] = [
 	{"id": "mutfak", "name": "Mutfak", "path": "res://assets/sprites/bg_mutfak.png", "kind": "bg_mutfak"},
-	{"id": "pavyon", "name": "Pavyon", "path": "res://assets/sprites/bg_pavyon.png", "kind": "bg_salon"},
+	{"id": "pavyon", "name": "Pavyon", "path": "res://assets/sprites/bg_pavyon.png", "kind": "bg_salon", "scrim": 0.46},
 	{"id": "banyo", "name": "Banyo", "path": "res://assets/sprites/bg_banyo.png", "kind": "bg_banyo"},
 	{"id": "sokak", "name": "Gece Sokağı", "path": "res://assets/sprites/bg_sokak.png", "kind": "bg_gece"},
-	{"id": "kahvehane", "name": "Kahvehane", "path": "res://assets/sprites/bg_kahvehane.png", "kind": "bg_mutfak"},
+	{"id": "kahvehane", "name": "Kahvehane", "path": "res://assets/sprites/bg_kahvehane.png", "kind": "bg_mutfak", "scrim": 0.42},
 	{"id": "otobus", "name": "Belediye Otobüsü", "path": "res://assets/sprites/bg_otobus.png", "kind": "bg_salon"},
 	{"id": "sanayi", "name": "Oto Sanayi", "path": "res://assets/sprites/bg_sanayi.png", "kind": "bg_gece"},
 	{"id": "dugun", "name": "Kır Düğünü", "path": "res://assets/sprites/bg_dugun.png", "kind": "bg_salon"},
@@ -216,6 +235,11 @@ const BG_THEMES: Array[Dictionary] = [
 
 
 ## Arka plan kimliğine göre tema sözlüğünü döner.
+## Faz 14: oyun sırasında arka planı yumuşatan perdenin varsayılan koyuluğu; çok canlı ya da kalabalık
+## mekânlar (Pavyon neon, Kahvehane) BG_THEMES içinde "scrim" ile biraz daha koyu perde alır.
+const BG_SCRIM_ALPHA: float = 0.36
+
+
 static func get_bg_theme(bg_id: String) -> Dictionary:
 	for theme: Dictionary in BG_THEMES:
 		if str(theme["id"]) == bg_id:
@@ -418,6 +442,14 @@ static func get_level_config_for(level_num: int, difficulty: String) -> Dictiona
 
 
 const WARMUP_PAIR_COUNT: int = 3
+## Faz 14: ilk birkaç tek başına maçta ısınma (geniş aralık) daha uzun sürer; Günün Mutfağı ve çok oyunculu etkilenmez
+const NEWCOMER_MATCHES: int = 3
+const NEWCOMER_WARMUP_PAIRS: int = 6
+## Faz 14: normal geçiş sesi (dosya yoksa AudioManager kısa bir tık sentezler)
+const PASS_SFX: String = "res://assets/sounds/gecis.ogg"
+## Faz 14: bu klipler aynı karakterde bu süre içinde ikinci kez çalmaz
+const VOICE_REPEAT_GUARD_CLIPS: Array[String] = ["yetenek", "kucul", "satasma"]
+const VOICE_REPEAT_GAP_SEC: float = 8.0
 const WARMUP_GAP_BONUS: float = 40.0
 const SOPALI_GAP_MIN: float = 240.0
 const SURPRISE_MIN_NORMAL_BETWEEN: int = 3
@@ -1907,7 +1939,7 @@ const KITCHEN_NIGHT_LAMP: Color = Color(1.0, 0.72, 0.38, 0.55)
 const KITCHEN_COUNTER_WOOD: Color = Color("#C98F58")
 const KITCHEN_COUNTER_EDGE: Color = Color("#9C6A3E")
 const KITCHEN_CABINET: Color = Color("#B57E4B")
-const KITCHEN_ACTOR_PX: float = 184.0          # tezgâhtaki karakterin boyu
+const KITCHEN_ACTOR_PX: float = 212.0          # tezgâhtaki karakterin boyu
 ## Ana menü yerleşimi (720 genişlikli tuval birimi)
 const MENU_TOP_BAR_H: float = 84.0
 const MENU_NAV_H: float = 108.0

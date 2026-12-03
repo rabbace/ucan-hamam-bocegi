@@ -2231,3 +2231,15 @@ msgstr "Lapashang"
 msgctxt "short_name"
 msgid "Deli"
 msgstr "Telba"
+
+msgid "KIL PAYI!"
+msgstr "QIL USTIDA!"
+
+msgid "YENİ REKOR!"
+msgstr "YANGI REKORD!"
+
+msgid "Dokun, kanat çırp. Dokunmazsan düşersin."
+msgstr "Bos, qanot qoq. Bosmasang tushib ketasan."
+
+msgid "Terliklerin arasından geç. Ne kadar yakından, o kadar çok puan."
+msgstr "Shippaklar orasidan oʻt. Qanchalik yaqin, shuncha koʻp ball."

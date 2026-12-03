@@ -2243,3 +2243,15 @@ msgstr "Простачок"
 msgctxt "short_name"
 msgid "Deli"
 msgstr "Чокнутый"
+
+msgid "KIL PAYI!"
+msgstr "НА ВОЛОСКЕ!"
+
+msgid "YENİ REKOR!"
+msgstr "НОВЫЙ РЕКОРД!"
+
+msgid "Dokun, kanat çırp. Dokunmazsan düşersin."
+msgstr "Нажимай — машешь крыльями. Перестанешь — упадёшь."
+
+msgid "Terliklerin arasından geç. Ne kadar yakından, o kadar çok puan."
+msgstr "Пролетай между тапками. Чем ближе, тем больше очков."

@@ -2247,3 +2247,15 @@ msgstr "Dussel"
 msgctxt "short_name"
 msgid "Deli"
 msgstr "Spinner"
+
+msgid "KIL PAYI!"
+msgstr "KNAPP!"
+
+msgid "YENİ REKOR!"
+msgstr "NEUER REKORD!"
+
+msgid "Dokun, kanat çırp. Dokunmazsan düşersin."
+msgstr "Tippen zum Flattern. Ohne Tippen fällst du."
+
+msgid "Terliklerin arasından geç. Ne kadar yakından, o kadar çok puan."
+msgstr "Flieg zwischen den Pantoffeln durch. Je knapper, desto mehr Punkte."

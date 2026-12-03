@@ -2247,3 +2247,15 @@ msgstr "ساده‌لوح"
 msgctxt "short_name"
 msgid "Deli"
 msgstr "دیوانه"
+
+msgid "KIL PAYI!"
+msgstr "نزدیک بود!"
+
+msgid "YENİ REKOR!"
+msgstr "رکورد جدید!"
+
+msgid "Dokun, kanat çırp. Dokunmazsan düşersin."
+msgstr "لمس کن تا بال بزنی. لمس نکنی می‌افتی."
+
+msgid "Terliklerin arasından geç. Ne kadar yakından, o kadar çok puan."
+msgstr "از بین دمپایی‌ها رد شو. هرچه نزدیک‌تر، امتیاز بیشتر."

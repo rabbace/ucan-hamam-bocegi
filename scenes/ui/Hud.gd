@@ -178,6 +178,7 @@ var _kirinti_label: Label = null
 var _quest_label: Label = null
 
 @onready var score_label: Label = $ScoreLabel
+var _big_score_label: Label = null
 @onready var countdown_label: Label = $CountdownLabel
 @onready var seed_label: Label = $SeedLabel
 @onready var char_badge_label: Label = $CharBadgeLabel
@@ -384,6 +385,7 @@ func show_death_panel(final_score: int, char_id: String = "klasik", death_cause:
 	var death_entry: Dictionary = CharacterData.get_random_death_entry(char_id)
 	_death_line = str(death_entry["text"])
 	death_title.text = "ELENDİN!"
+	_big_score_label.text = str(final_score)
 	var cause_line: String = ""
 	if not death_cause.is_empty():
 		cause_line = "\n" + GameConfig.get_random_death_cause_line(death_cause, NetworkManager.local_player_name) + cause_suffix
@@ -415,8 +417,13 @@ func show_death_panel(final_score: int, char_id: String = "klasik", death_cause:
 	_death_host.modulate.a = 0.0
 	_layout_death_panel(DEATH_PORTRAIT_MAX)
 	# Satır kaydırmalı yazılar ölçülsün diye iki kare bekle, sığmazsa portreyi küçült
+	# (bu arada sahne değiştiyse — ör. çok hızlı Tekrar Dene — yarıda bırak)
 	await get_tree().process_frame
+	if not is_inside_tree():
+		return
 	await get_tree().process_frame
+	if not is_inside_tree():
+		return
 	_fit_death_portrait()
 	_death_host.modulate.a = 1.0
 	_death_host.pivot_offset = _death_host.size * 0.5
@@ -620,9 +627,14 @@ func _apply_styles() -> void:
 
 	score_label.add_theme_font_override("font", title_font)
 	score_label.add_theme_font_size_override("font_size", GameConfig.FS_HERO)
-	score_label.add_theme_color_override("font_color", GameConfig.COLOR_INK)
-	score_label.add_theme_color_override("font_outline_color", GameConfig.COLOR_CREAM)
-	score_label.add_theme_constant_override("outline_size", SCORE_OUTLINE)
+	# Faz 14: açık dolgu + kalın koyu kontur + gölge; açık terlik kolunda da koyu mekânda da okunur
+	score_label.add_theme_color_override("font_color", GameConfig.COLOR_CREAM)
+	score_label.add_theme_color_override("font_outline_color", GameConfig.COLOR_INK)
+	score_label.add_theme_constant_override("outline_size", SCORE_OUTLINE + 4)
+	score_label.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.45))
+	score_label.add_theme_constant_override("shadow_offset_x", 0)
+	score_label.add_theme_constant_override("shadow_offset_y", 5)
+	score_label.add_theme_constant_override("shadow_outline_size", SCORE_OUTLINE + 4)
 	score_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	countdown_label.add_theme_font_override("font", title_font)
@@ -667,7 +679,7 @@ func _apply_styles() -> void:
 	final_score_label.add_theme_color_override("font_color", GameConfig.COLOR_DARK_TEXT)
 	final_score_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
-	retry_button.custom_minimum_size = Vector2(0.0, 72.0)
+	retry_button.custom_minimum_size = Vector2(0.0, 84.0)
 	menu_button.custom_minimum_size = Vector2(0.0, 60.0)
 	menu_button.text = "Ana Menü"
 	ComicUiHelper.style_bitten_button(retry_button, GameConfig.COLOR_GREEN_GO, title_font, GameConfig.FS_BUTTON + 2, 31)
@@ -1192,6 +1204,8 @@ func _build_same_course_button() -> void:
 	vbox.move_child(row, retry_button.get_index())
 	retry_button.reparent(row, false)
 	retry_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	# Faz 14: TEKRAR OYNA en baskın düğme (Aynı Parkur yanında daha dar)
+	retry_button.size_flags_stretch_ratio = 1.7
 	_same_course_btn = Button.new()
 	_same_course_btn.name = "SameCourseButton"
 	_same_course_btn.text = "Aynı Parkur"
@@ -1225,6 +1239,20 @@ func _build_death_extras() -> void:
 		if death_panel.visible:
 			_fit_death_portrait.call_deferred()
 	)
+
+	# Faz 14: büyük skor (panelin ilk okunan bilgisi), başlığın hemen altında
+	_big_score_label = Label.new()
+	_big_score_label.name = "BigScoreLabel"
+	_big_score_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_big_score_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_big_score_label.add_theme_font_override("font", AssetHelper.get_title_font())
+	_big_score_label.add_theme_font_size_override("font_size", GameConfig.FS_HERO + 16)
+	_big_score_label.add_theme_color_override("font_color", GameConfig.COLOR_INK)
+	_big_score_label.add_theme_color_override("font_outline_color", GameConfig.COLOR_GOLD.lightened(0.3))
+	_big_score_label.add_theme_constant_override("outline_size", 10)
+	_big_score_label.add_theme_constant_override("line_spacing", -12)
+	vbox.add_child(_big_score_label)
+	vbox.move_child(_big_score_label, death_title.get_index() + 1)
 
 	var insert_at: int = final_score_label.get_index() + 1
 
@@ -1684,6 +1712,40 @@ func show_level_up_banner(level_num: int, level_name: String) -> void:
 	var g_tw: Tween = create_tween()
 	g_tw.tween_property(_edge_glow, "color:a", 0.0, 0.3)
 	AudioManager.play_sfx("res://assets/sounds/seviye.ogg")
+
+
+## Faz 14: maç sırasında kişisel rekor geçildi. Skor altında kısa "YENİ REKOR!" etiketi,
+## kenarda altın parıltı; skor maç boyunca altın renkte kalır. Böceği ve engelleri örtmez.
+func show_record_flash() -> void:
+	score_label.add_theme_color_override("font_color", GameConfig.COLOR_GOLD)
+	var lbl: Label = Label.new()
+	lbl.name = "RecordFlash"
+	lbl.text = "YENİ REKOR!"
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lbl.add_theme_font_override("font", AssetHelper.get_title_font())
+	lbl.add_theme_font_size_override("font_size", GameConfig.FS_H2)
+	lbl.add_theme_color_override("font_color", GameConfig.COLOR_GOLD)
+	lbl.add_theme_color_override("font_outline_color", GameConfig.COLOR_INK)
+	lbl.add_theme_constant_override("outline_size", 10)
+	add_child(lbl)
+	var w: float = maxf(lbl.get_combined_minimum_size().x, 220.0)
+	lbl.size = Vector2(w, lbl.get_combined_minimum_size().y)
+	lbl.position = Vector2(score_label.position.x + (score_label.size.x - w) * 0.5, score_label.position.y + score_label.size.y - 4.0)
+	lbl.pivot_offset = lbl.size * 0.5
+	lbl.scale = Vector2(0.4, 0.4)
+	var tw: Tween = create_tween()
+	tw.tween_property(lbl, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(1.1)
+	tw.tween_property(lbl, "modulate:a", 0.0, 0.3)
+	tw.tween_callback(lbl.queue_free)
+	score_label.pivot_offset = score_label.size * 0.5
+	score_label.scale = Vector2(1.5, 1.5)
+	var s_tw: Tween = create_tween()
+	s_tw.tween_property(score_label, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_edge_glow.color = Color(1.0, 0.85, 0.35, 0.3)
+	var g_tw: Tween = create_tween()
+	g_tw.tween_property(_edge_glow, "color:a", 0.0, 0.45)
 
 
 ## Normal'in anahtarı eski kayıtlarla aynı kalır.

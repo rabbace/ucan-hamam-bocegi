@@ -2247,3 +2247,15 @@ msgstr "Tonta"
 msgctxt "short_name"
 msgid "Deli"
 msgstr "Pirada"
+
+msgid "KIL PAYI!"
+msgstr "POR UM TRIZ!"
+
+msgid "YENİ REKOR!"
+msgstr "NOVO RECORDE!"
+
+msgid "Dokun, kanat çırp. Dokunmazsan düşersin."
+msgstr "Toque para bater as asas. Sem tocar, você cai."
+
+msgid "Terliklerin arasından geç. Ne kadar yakından, o kadar çok puan."
+msgstr "Passe entre os chinelos. Quanto mais perto, mais pontos."

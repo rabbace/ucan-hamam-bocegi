@@ -10,6 +10,8 @@ var seed_value: int = 1
 var is_multiplayer: bool = false
 ## Zorluk kimliği (GameConfig.DIFFICULTIES); generate() öncesi atanır
 var difficulty: String = GameConfig.DIFFICULTY_NORMAL
+## Geniş aralıklı ısınma çifti sayısı (GameWorld yeni oyuncuda artırır)
+var warmup_pairs: int = GameConfig.WARMUP_PAIR_COUNT
 var slippers: Array[Dictionary] = []
 var dark_phases: Array[Dictionary] = []
 var missiles: Array[Dictionary] = []
@@ -195,7 +197,7 @@ func _generate_slippers(rng: RandomNumberGenerator) -> void:
 		var lv: int = GameConfig.level_for_passed_pairs(idx)
 		var lv_cfg: Dictionary = GameConfig.get_level_config_for(lv, difficulty)
 		var gap_size: float = float(lv_cfg["gap"])
-		if idx < GameConfig.WARMUP_PAIR_COUNT:
+		if idx < warmup_pairs:
 			gap_size += GameConfig.WARMUP_GAP_BONUS
 		if lv > 1 and (idx - int(lv_cfg["start_pairs"])) < GameConfig.LEVEL_BREATH_PAIRS:
 			gap_size += GameConfig.LEVEL_BREATH_GAP_BONUS

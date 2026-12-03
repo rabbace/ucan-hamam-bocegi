@@ -2231,3 +2231,15 @@ msgstr "Аңқау"
 msgctxt "short_name"
 msgid "Deli"
 msgstr "Есуас"
+
+msgid "KIL PAYI!"
+msgstr "ҚЫЛ ҮСТІНДЕ!"
+
+msgid "YENİ REKOR!"
+msgstr "ЖАҢА РЕКОРД!"
+
+msgid "Dokun, kanat çırp. Dokunmazsan düşersin."
+msgstr "Бас, қанат қақ. Баспасаң құлайсың."
+
+msgid "Terliklerin arasından geç. Ne kadar yakından, o kadar çok puan."
+msgstr "Тәпішкелер арасынан өт. Неғұрлым жақын, соғұрлым көп ұпай."

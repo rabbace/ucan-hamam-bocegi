@@ -2231,3 +2231,15 @@ msgstr "Аңкоо"
 msgctxt "short_name"
 msgid "Deli"
 msgstr "Жинди"
+
+msgid "KIL PAYI!"
+msgstr "КЫЛ УЧУНДА!"
+
+msgid "YENİ REKOR!"
+msgstr "ЖАҢЫ РЕКОРД!"
+
+msgid "Dokun, kanat çırp. Dokunmazsan düşersin."
+msgstr "Бас, канат как. Баспасаң кулайсың."
+
+msgid "Terliklerin arasından geç. Ne kadar yakından, o kadar çok puan."
+msgstr "Тапичкелердин арасынан өт. Канчалык жакын, ошончолук көп упай."

@@ -385,6 +385,9 @@ func _draw_small_bug(c: Control, at: Vector2, s: float, t: float) -> void:
 # ---------------------------------------------------------------------------
 
 func _draw_glow(c: Control) -> void:
+	# Faz 14: gündüz de seçili böceğin arkasında hafif sıcak hale (detaylı mutfakta kaybolmasın)
+	if show_actor and actor != null:
+		_soft_light(c, actor_home() + actor_offset, GameConfig.KITCHEN_ACTOR_PX * 0.62, Color(1.0, 0.93, 0.74, 0.42))
 	if not is_night():
 		return
 	var xf: Transform2D = image_xform()

@@ -18,6 +18,9 @@ var match_difficulty: String = GameConfig.DIFFICULTY_NORMAL
 var revives_used: int = 0
 ## "Tekrar Dene" ile gelinmişse geri sayım kısa olur (ölümden yeni oyuna ~1 sn); sahne yeniden yüklenince okunur.
 static var _quick_restart: bool = false
+## Faz 14: maç başındaki kişisel rekor (tek başına); geçilince bir kez kutlanır
+var _run_best: int = 0
+var _record_flash_done: bool = false
 var ad_revives_used: int = 0
 var match_active: bool = false
 var match_ended: bool = false
@@ -111,7 +114,7 @@ func _ready() -> void:
 		bg_scrim.name = "BgScrim"
 		bg_scrim.position = Vector2.ZERO
 		bg_scrim.size = GameConfig.BG_SIZE
-		bg_scrim.color = Color(0.06, 0.05, 0.06, 0.36)
+		bg_scrim.color = Color(0.06, 0.05, 0.06, float(bg_theme.get("scrim", GameConfig.BG_SCRIM_ALPHA)))
 		bg_scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		bg_layer.add_child(bg_scrim)
 
@@ -202,7 +205,14 @@ func _start_new_run() -> void:
 		match_difficulty = AudioManager.difficulty
 	timeline.difficulty = match_difficulty
 	hud.set("match_difficulty", match_difficulty)
+	# Faz 14: yeni oyuncunun ilk tek başına maçlarında ısınma daha uzun (Günün Mutfağı herkese aynı kalır)
+	timeline.warmup_pairs = GameConfig.WARMUP_PAIR_COUNT
+	if not NetworkManager.is_multiplayer_match and not NetworkManager.is_daily_match:
+		if int(NetworkManager.get_local_profile().y) < GameConfig.NEWCOMER_MATCHES:
+			timeline.warmup_pairs = GameConfig.NEWCOMER_WARMUP_PAIRS
 	timeline.generate(world_seed, NetworkManager.is_multiplayer_match)
+	_record_flash_done = NetworkManager.is_multiplayer_match
+	_run_best = 0 if NetworkManager.is_multiplayer_match else hud._load_best_score()
 	if events_dir != null:
 		events_dir.reset()
 	if tutorial != null:
@@ -574,9 +584,14 @@ func _update_active_slippers(current_dist: float) -> void:
 					var combo_title: String = GameConfig.get_combo_title(combo_count)
 					if not combo_title.is_empty():
 						local_player.show_combo_title("x%d %s" % [combo_count, tr(combo_title)])
+					else:
+						# Faz 14: kombo unvanı yokken de yakın geçiş görünür olsun (engel başına bir kez)
+						local_player.show_combo_title(tr("KIL PAYI!"))
 					_record_album_scare(obs.type_for_side(side))
 				else:
 					combo_count = 0
+					# Faz 14: her başarılı geçişte kısa, hafif "tık"
+					AudioManager.play_sfx(GameConfig.PASS_SFX, 0.97, 1.05)
 				var close_pts: int = 4 if local_player.sig_bread_remaining > 0.0 else 2
 				# Misafir Var: Ödü Kopan puanı x2
 				var mult: int = GameConfig.EVENT_GUEST_SCORE_MULT if events_dir.is_guest_active() else 1
@@ -584,6 +599,12 @@ func _update_active_slippers(current_dist: float) -> void:
 				score += gained
 				Monetization.quest_event("scare", gained)
 				hud.set_score(score)
+				if not _record_flash_done and _run_best > 0 and score > _run_best:
+					_record_flash_done = true
+					hud.show_record_flash()
+					var cheer: Dictionary = CharacterData.get_random_win_entry(local_player.char_id)
+					local_player.speech_bubble.show_text(str(cheer["text"]), 1.6)
+					AudioManager.play_sfx(str(cheer["sound"]), 0.98, 1.04)
 				if NetworkManager.is_multiplayer_match:
 					NetworkManager.report_score_update.rpc_id(1, score)
 

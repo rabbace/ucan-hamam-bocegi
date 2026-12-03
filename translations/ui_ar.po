@@ -2295,3 +2295,15 @@ msgstr "الدرويش"
 msgctxt "short_name"
 msgid "Deli"
 msgstr "المجنون"
+
+msgid "KIL PAYI!"
+msgstr "كانت قريبة!"
+
+msgid "YENİ REKOR!"
+msgstr "رقم قياسي جديد!"
+
+msgid "Dokun, kanat çırp. Dokunmazsan düşersin."
+msgstr "المس لترفرف. إن توقفت سقطت."
+
+msgid "Terliklerin arasından geç. Ne kadar yakından, o kadar çok puan."
+msgstr "مرّ بين النعال. كلما اقتربت زادت النقاط."

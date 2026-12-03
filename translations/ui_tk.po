@@ -2231,3 +2231,15 @@ msgstr "Sada"
 msgctxt "short_name"
 msgid "Deli"
 msgstr "Däli"
+
+msgid "KIL PAYI!"
+msgstr "AZAJYK GALDY!"
+
+msgid "YENİ REKOR!"
+msgstr "TÄZE REKORD!"
+
+msgid "Dokun, kanat çırp. Dokunmazsan düşersin."
+msgstr "Bas, ganat kak. Basmasaň ýykylarsyň."
+
+msgid "Terliklerin arasından geç. Ne kadar yakından, o kadar çok puan."
+msgstr "Şypbyklaryň arasyndan geç. Näçe ýakyn, şonça köp utuk."

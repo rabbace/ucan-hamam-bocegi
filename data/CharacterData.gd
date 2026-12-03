@@ -320,6 +320,8 @@ const WIN_VIRAL_DIVA: Array[Dictionary] = [
 ]
 ## Karakterin kendi havuzu varsa ondan seçilme olasılığı (kalanı ortak havuz)
 const OWN_LINE_CHANCE: float = 0.5
+## Faz 14: en son seçilen kaydın sesi (aynı replik art arda gelmesin)
+static var _last_pick_sound: String = ""
 
 
 ## Karakterin VoiceLines klibinden {text, sound, clip} listesi (ör. önek "kufur_", "sinir_").
@@ -371,7 +373,14 @@ static func _pick(own_in: Array[Dictionary], shared_in: Array[Dictionary], fallb
 		pool = shared
 	if pool.is_empty():
 		return {"text": GameConfig.translated(fallback_text), "sound": "", "clip": ""}
-	return _localized(pool[rng.randi_range(0, pool.size() - 1)])
+	# Faz 14: son seçilen replik art arda gelmesin (havuzda başka seçenek varsa)
+	var pick: Dictionary = pool[rng.randi_range(0, pool.size() - 1)]
+	var tries: int = 0
+	while pool.size() > 1 and str(pick.get("sound", "")) == _last_pick_sound and tries < 4:
+		pick = pool[rng.randi_range(0, pool.size() - 1)]
+		tries += 1
+	_last_pick_sound = str(pick.get("sound", ""))
+	return _localized(pick)
 
 
 ## Elenmede ekrandaki yazı ile birebir eşleşen replik + ses çiftini döner.

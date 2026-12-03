@@ -668,6 +668,11 @@ func _build_home_page(page: Control) -> void:
 	_play_btn.pressed.connect(func() -> void:
 		if bool(_play_hold["fired"]):
 			return
+		# Faz 14: hiç maç oynamamış oyuncu ilk OYNA'da doğrudan Tek Başına'ya girer (mod seçimi sonra)
+		var touring: bool = _tour != null and is_instance_valid(_tour) and _tour.is_running()
+		if not touring and int(NetworkManager.get_local_profile().y) == 0:
+			_on_solo_pressed()
+			return
 		_open_mode_sheet()
 	)
 	page.add_child(_play_btn)

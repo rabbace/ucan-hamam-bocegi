@@ -2232,3 +2232,15 @@ msgstr "Silly"
 msgctxt "short_name"
 msgid "Deli"
 msgstr "Nutty"
+
+msgid "KIL PAYI!"
+msgstr "CLOSE CALL!"
+
+msgid "YENİ REKOR!"
+msgstr "NEW RECORD!"
+
+msgid "Dokun, kanat çırp. Dokunmazsan düşersin."
+msgstr "Tap to flap. Stop tapping and you fall."
+
+msgid "Terliklerin arasından geç. Ne kadar yakından, o kadar çok puan."
+msgstr "Fly between the slippers. The closer, the more points."

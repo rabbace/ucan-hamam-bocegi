@@ -54,6 +54,7 @@ var _duck_amount: float = 0.0
 var _duck_target: float = 0.0
 var _music_base_db: float = 0.0
 var _sfx_base_db: float = 0.0
+var _voice_last_ms: Dictionary = {}
 
 
 func _ready() -> void:
@@ -160,6 +161,13 @@ func get_mic_record() -> AudioEffectRecord:
 func play_character_voice(char_id: String, clip_name: String) -> void:
 	if is_muted or voice_volume <= 0.01:
 		return
+	# Faz 14: oyun içi yetenek/sataşma repliği kısa sürede aynen tekrar çalmasın (dokunarak çalınanlar serbest)
+	if GameConfig.VOICE_REPEAT_GUARD_CLIPS.has(clip_name):
+		var key: String = char_id + "/" + clip_name
+		var now_ms: int = Time.get_ticks_msec()
+		if now_ms - int(_voice_last_ms.get(key, -100000)) < int(GameConfig.VOICE_REPEAT_GAP_SEC * 1000.0):
+			return
+		_voice_last_ms[key] = now_ms
 	var stream: AudioStream = null
 	for ext: String in [".ogg", ".wav"]:
 		var path: String = "res://assets/sounds/chars/%s/%s%s" % [char_id, clip_name, ext]
@@ -626,6 +634,8 @@ func _build_fallback_sfx(path: String) -> AudioStream:
 		return _synth_sequence([2400.0, 3100.0, 2700.0, 3300.0, 2500.0], 0.07, 0.16, true)
 	if path.ends_with("siren.ogg"):
 		return _synth_sequence([660.0, 880.0, 660.0, 880.0], 0.28, 0.18, false)
+	if path.ends_with("gecis.ogg"):
+		return _synth_tone(880.0, 1320.0, 0.06, 0.11, false)
 	if path.ends_with("tik.ogg"):
 		return _synth_tone(1500.0, 1150.0, 0.028, 0.12, false)
 	if path.ends_with("klik.ogg"):

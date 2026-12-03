@@ -2231,3 +2231,15 @@ msgstr "Sadəlövh"
 msgctxt "short_name"
 msgid "Deli"
 msgstr "Dəli"
+
+msgid "KIL PAYI!"
+msgstr "AZ QALDI!"
+
+msgid "YENİ REKOR!"
+msgstr "YENİ REKORD!"
+
+msgid "Dokun, kanat çırp. Dokunmazsan düşersin."
+msgstr "Toxun, qanad çal. Toxunmasan düşərsən."
+
+msgid "Terliklerin arasından geç. Ne kadar yakından, o kadar çok puan."
+msgstr "Başmaqların arasından keç. Nə qədər yaxından, o qədər çox xal."

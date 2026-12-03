@@ -2247,3 +2247,15 @@ msgstr "Despistado"
 msgctxt "short_name"
 msgid "Deli"
 msgstr "Chiflado"
+
+msgid "KIL PAYI!"
+msgstr "¡POR LOS PELOS!"
+
+msgid "YENİ REKOR!"
+msgstr "¡NUEVO RÉCORD!"
+
+msgid "Dokun, kanat çırp. Dokunmazsan düşersin."
+msgstr "Toca para aletear. Si no tocas, caes."
+
+msgid "Terliklerin arasından geç. Ne kadar yakından, o kadar çok puan."
+msgstr "Pasa entre las chanclas. Cuanto más cerca, más puntos."
