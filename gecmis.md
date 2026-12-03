@@ -698,3 +698,9 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 - **Test:** içe aktarma hatasız; betik yükleme `CHECKED 88 BAD 0`; CiCheck push_error 0 (L10N_STRICT). 20 ardışık Tekrar Dene: tıklamadan uçuşa ort. 0.91 sn, düğüm sayısı sabit (196), bellek +0.6 MB. 13 karakterin hepsi: uçuş, 2 yetenek, elenme hatasız. 13 dil duman testi + dil değiştirme hatasız. Eski kayıt (1 Aralık yedeği, test klasöründe): rekor 37, 46 maç, 225 kırıntı aynen okunuyor, ısınma 3. Sıfır kurulum: ısınma 6. 8 mekân ve elenme görüntüleri kontrol edildi (PC, 540×960).
 - **Bilinen:** başsız bot maçında "Lambda capture at index 0 was freed" hatası bir kez çıkıyor; değişiklikten önce de var. Telefonda (FPS, titreşim, gerçek dokunma gecikmesi, Android paylaşım) denenmedi. Çevrimiçi/LAN çok oyunculu ve reklam/satın alma akışları elle denenmedi (kodlarına dokunulmadı). Otobüs mekânının arka planı düz bloklardan oluşuyor; görsel üretimi bu fazın dışında.
 - export_presets: version/code=9, version/name="1.4".
+
+## #67 — Bot maçında "Lambda capture at index 0 was freed" hatası
+- Neden: botlar aynı anda elenince olay akışına 3'ten fazla satır geliyor; `push_event_feed` en eski satırı silerken onun kaybolma tween'i Hud'a bağlı kalıyor, 2,7 sn sonra silinmiş etiketi yakalayan lambda çağrılıyordu.
+- Düzeltme (`Hud.gd`): tween etiketin kendisine bağlandı (`lbl.create_tween()`), geri çağrı doğrudan `lbl.queue_free`; etiket erken silinirse tween de biter. Aynı kalıp yetenek özeti kartında (`hide_match_skill_summary`) ve kaydırma okunda (`show_swipe_arrow`) da düzeltildi.
+- export_presets: version/code=10, version/name="1.4.1".
+- Test: bot maçı 4 koşuda hatasız (önce her koşuda 1 hata); betik yükleme 88/88; CiCheck 0 hata; 20 ardışık Tekrar Dene ort. 0,95 sn, düğüm sayısı sabit; tr/ar/ru duman testi hatasız.

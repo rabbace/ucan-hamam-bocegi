@@ -1803,13 +1803,12 @@ func push_event_feed(text: String) -> void:
 	lbl.add_theme_color_override("font_color", GameConfig.COLOR_INK)
 	lbl.add_theme_stylebox_override("normal", _hud_panel_style(12, 10, 3))
 	_event_feed_vbox.add_child(lbl)
-	var tw: Tween = create_tween()
+	# Tween etikete bağlı: satır sınırı yüzünden erken silinirse tween de onunla biter
+	# (Hud'a bağlı lambda silinmiş etiketi yakalayıp "Lambda capture was freed" hatası veriyordu)
+	var tw: Tween = lbl.create_tween()
 	tw.tween_interval(EVENT_FEED_LIFE)
 	tw.tween_property(lbl, "modulate:a", 0.0, 0.3)
-	tw.tween_callback(func() -> void:
-		if is_instance_valid(lbl):
-			lbl.queue_free()
-	)
+	tw.tween_callback(lbl.queue_free)
 
 
 ## Sataşma güçlendirmesi seçilince rakip hedef butonlarını açar (süre dolunca lideri seçer).
@@ -2226,13 +2225,10 @@ func hide_match_skill_summary() -> void:
 	if _skill_summary_card != null and is_instance_valid(_skill_summary_card):
 		var card: PanelContainer = _skill_summary_card
 		_skill_summary_card = null
-		var tw: Tween = create_tween()
+		var tw: Tween = card.create_tween()
 		tw.tween_property(card, "modulate:a", 0.0, 0.25)
 		tw.parallel().tween_property(card, "position:y", card.position.y + 60.0, 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-		tw.tween_callback(func() -> void:
-			if is_instance_valid(card):
-				card.queue_free()
-		)
+		tw.tween_callback(card.queue_free)
 
 
 ## Cihaz başına bir kez gösterilen 2 sn'lik ipucu.
@@ -2383,12 +2379,9 @@ func show_swipe_arrow(from_pos: Vector2, to_pos: Vector2) -> void:
 	arrow.add_point(from_pos)
 	arrow.add_point(to_pos)
 	add_child(arrow)
-	var tw: Tween = create_tween()
+	var tw: Tween = arrow.create_tween()
 	tw.tween_property(arrow, "modulate:a", 0.0, 0.28)
-	tw.tween_callback(func() -> void:
-		if is_instance_valid(arrow):
-			arrow.queue_free()
-	)
+	tw.tween_callback(arrow.queue_free)
 
 
 # ---------------------------------------------------------------------------
