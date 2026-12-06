@@ -1328,6 +1328,8 @@ func _faz13b_checks() -> void:
 
 ## #59: geri bildirim adresi, değerlendirme kartı sabitleri ve yazı ölçeği
 func _support_checks() -> void:
+	if GameConfig.STORE_SHARE_URL != GameConfig.STORE_WEB_URL % GameConfig.ANDROID_PACKAGE_NAME:
+		push_error("STORE_SHARE_URL Play sayfasıyla aynı değil")
 	if not GameConfig.FEEDBACK_EMAIL.contains("@") or GameConfig.ANDROID_PACKAGE_NAME.is_empty():
 		push_error("FEEDBACK_EMAIL / ANDROID_PACKAGE_NAME geçersiz")
 	var mail: String = SupportHelper.feedback_mailto()

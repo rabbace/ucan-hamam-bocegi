@@ -718,3 +718,9 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 - Tester raporu (uan_feedback.pdf) yeniden okundu: ASO, etkileşimli eğitim, dil, geri bildirim, yazı boyutu maddeleri #58–#62'de karşılanmıştı; yeni madde yok.
 - `project.godot` `config/version="1.4.2"` (geri bildirimde sürüm artık 1.0 görünmüyor). export_presets: Android kod 11 / 1.4.2, iOS 1.4.2 / 11.
 - Test: CiCheck 0 hata; boş kayıtla iki açılış: hediye bir kez (1000 + günlük 25). İmzalı AAB `jar verified`, play_teslim'e kopyalandı. Telefonda denenmedi.
+
+## #70 — Paylaş bağlantısı Play sayfasına; AAB 1.4.2 (kod 12)
+- Paylaş metinleri (solo skor, Mahallenin Kralı, ölüm kartı) var olmayan aykut.github.io yerine `GameConfig.STORE_SHARE_URL` (Play sayfası) veriyor. Paylaşılan görsellerdeki yazı (ölüm kartı şeridi, portre kartı) "Google Play: <oyunun o dildeki adı>".
+- Çevrimiçi oda/arkadaş davet bağlantıları (oda.html, arkadas.html) değişmedi; yalnız ONLINE_ENABLED açıkken kullanılıyor.
+- CiCheck: STORE_SHARE_URL == STORE_WEB_URL % paket adı. 
+- Test: CiCheck 0 hata; ölüm kartı tr/ar çizildi, şerit yazısı sığıyor. AAB kod 12 imzalı, AD_ID izni var, play_teslim'de (kod 11 yerine bunu yükle).

@@ -341,6 +341,8 @@ const STORE_PACKS: Array[Array] = [
 ]
 const STORE_RECONNECT_SEC: float = 20.0
 const SHARE_SITE_URL: String = "https://aykut.github.io/hamam-bocegi"
+## Paylaş metinlerindeki bağlantı: oyunun Play sayfası (STORE_WEB_URL % ANDROID_PACKAGE_NAME ile aynı).
+const STORE_SHARE_URL: String = "https://play.google.com/store/apps/details?id=com.aykut.ucanhamambocegi"
 const ANDROID_PACKAGE_NAME: String = "com.aykut.ucanhamambocegi"
 # --- Destek: geri bildirim ve değerlendirme ---
 const FEEDBACK_EMAIL: String = "aykutdiren2@gmail.com"

@@ -2531,7 +2531,7 @@ func show_results_ranking(results: Array, local_pid: int, _is_host: bool) -> voi
 	ComicUiHelper.style_bitten_button(share_btn, GameConfig.COLOR_DUST_BLUE, font, GameConfig.FS_BODY, 643)
 	share_btn.pressed.connect(func() -> void:
 		var my_scare: int = int(my_row.get("score", 0))
-		var txt: String = tr(GameConfig.SHARE_TEXT_KING).replace("{n}", str(my_scare)).replace("{link}", GameConfig.SHARE_SITE_URL)
+		var txt: String = tr(GameConfig.SHARE_TEXT_KING).replace("{n}", str(my_scare)).replace("{link}", GameConfig.STORE_SHARE_URL)
 		share_portrait_card(my_cid, my_expr, my_line, tr("%d. oldum · %d kişiyi korkuttum") % [my_rank, my_scare], txt, share_btn)
 	)
 	footer_h.add_child(share_btn)
@@ -2805,7 +2805,7 @@ func _ensure_death_share_button() -> void:
 	_death_share_btn.custom_minimum_size = Vector2(0.0, 60.0)
 	ComicUiHelper.style_bitten_button(_death_share_btn, GameConfig.COLOR_DUST_BLUE, font, GameConfig.FS_BUTTON, 644)
 	_death_share_btn.pressed.connect(func() -> void:
-		var txt: String = tr(GameConfig.SHARE_TEXT_SOLO).replace("{skor}", str(_death_score)).replace("{link}", GameConfig.SHARE_SITE_URL)
+		var txt: String = tr(GameConfig.SHARE_TEXT_SOLO).replace("{skor}", str(_death_score)).replace("{link}", GameConfig.STORE_SHARE_URL)
 		share_portrait_card(_death_char_id, CharacterPortrait.EXPR_ANGRY, _death_line, tr("%d kişiyi sandalyeye çıkardım") % _death_score, txt, _death_share_btn)
 	)
 	var vbox: Node = menu_button.get_parent()
@@ -2915,7 +2915,7 @@ func share_portrait_card(char_id: String, expression: String, line: String, stat
 	vp.add_child(stat)
 
 	var cta: Label = Label.new()
-	cta.text = tr("Sıra sende!  ") + GameConfig.SHARE_SITE_URL.replace("https://", "")
+	cta.text = tr("Sıra sende!  ") + "Google Play: " + L10n.game_title()
 	cta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	cta.position = Vector2(40.0, 1240.0)
 	cta.size = Vector2(1000.0, 60.0)
@@ -3066,7 +3066,7 @@ func _share_death_card(btn: Button) -> void:
 		return
 	# Her seferinde yazılır: eskiden dosya varsa yazılmıyor, önceki maçın karesi paylaşılıyordu
 	_death_card_img.save_png(GameConfig.DEATH_CARD_PATH)
-	var txt: String = tr(GameConfig.SHARE_TEXT_DEATH_CARD).replace("{link}", GameConfig.SHARE_SITE_URL)
+	var txt: String = tr(GameConfig.SHARE_TEXT_DEATH_CARD).replace("{link}", GameConfig.STORE_SHARE_URL)
 	if not ShareHelper.share_image(GameConfig.DEATH_CARD_PATH, txt):
 		DisplayServer.clipboard_set(txt)
 		if btn != null:
