@@ -35,7 +35,7 @@ func _ready() -> void:
 	var am: Node = get_node("/root/AudioManager")
 	am.set("guide_seen", true)
 	am.set("intro_seen", true)
-	_nm.set("local_player_name", "Aykut")
+	_nm.set("local_player_name", "Böcek")
 	set_physics_process(true)
 	if OS.get_cmdline_user_args().has("raw"):
 		await _run_raw()
@@ -110,7 +110,7 @@ func _run_all() -> void:
 	_nm.set("room_voice_chat_enabled", true)
 	_nm.set("is_offline_bots", false)
 	_nm.set("players", {
-		1: {"name": "Aykut", "char_id": "klasik", "uid": "7NF6P22R", "total_points": 6, "wins": 1, "vc": 2, "is_alive": true},
+		1: {"name": "Böcek", "char_id": "klasik", "uid": "7NF6P22R", "total_points": 6, "wins": 1, "vc": 2, "is_alive": true},
 		2: {"name": "Ayşe", "char_id": "diva", "uid": "AB12CD34", "total_points": 3, "wins": 0, "vc": 2, "is_alive": true},
 		3: {"name": "Mehmet", "char_id": "duktur", "uid": "QW7EPL9N", "total_points": 1, "wins": 0, "vc": 1, "is_alive": true},
 	})
@@ -241,7 +241,7 @@ func _run_raw() -> void:
 	_nm.set("room_voice_chat_enabled", true)
 	_nm.set("is_offline_bots", false)
 	_nm.set("players", {
-		1: {"name": "Aykut", "char_id": "taraftar", "uid": "7NF6P22R", "total_points": 6, "wins": 1, "vc": 2, "is_alive": true},
+		1: {"name": "Böcek", "char_id": "taraftar", "uid": "7NF6P22R", "total_points": 6, "wins": 1, "vc": 2, "is_alive": true},
 		2: {"name": "Ayşe", "char_id": "diva", "uid": "AB12CD34", "total_points": 3, "wins": 0, "vc": 2, "is_alive": true},
 		3: {"name": "Mehmet", "char_id": "saftirik", "uid": "QW7EPL9N", "total_points": 1, "wins": 0, "vc": 1, "is_alive": true},
 	})
