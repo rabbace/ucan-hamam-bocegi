@@ -181,3 +181,72 @@ Oyun bize hiçbir veri göndermez. Ama aynı Wi-Fi'de ses ve oyuncu adı başka 
 - Seslerin çoğu henüz yok (Flow videoları bekleniyor).
 - Çevrimiçi mod "Yakında"; aynı Wi-Fi ve botlar çalışıyor.
 - 7 mahalle insanı görselinin bir yarısı kodla çizilmiş yedek.
+
+**Sürüm notu — 1.4.2 (kod 11):** Play Console'a yapıştırmaya hazır, dil etiketli tam metin `play_teslim/SURUM_NOTU_1.4.2.txt` içinde (13 dil; Türkmence Play listesinde olmadığı için yok).
+```
+<tr-TR>
+• Yeni uygulama ikonu.
+• Yeni oyunculara hoş geldin hediyesi: 1000 Kırıntı.
+• Küçük düzeltmeler ve iyileştirmeler.
+</tr-TR>
+<en-US>
+• New app icon.
+• Welcome gift for new players: 1000 Crumbs.
+• Minor fixes and improvements.
+</en-US>
+<az-AZ>
+• Yeni tətbiq ikonu.
+• Yeni oyunçulara xoş gəldin hədiyyəsi: 1000 Qırıntı.
+• Kiçik düzəlişlər və təkmilləşdirmələr.
+</az-AZ>
+<ar>
+• أيقونة جديدة للتطبيق.
+• هدية ترحيب للاعبين الجدد: 1000 فتات.
+• إصلاحات وتحسينات بسيطة.
+</ar>
+<fa>
+• آیکون جدید برنامه.
+• هدیهٔ خوشامد برای بازیکنان تازه: ۱۰۰۰ خرده‌نان.
+• رفع اشکالات و بهبودهای جزئی.
+</fa>
+<kk>
+• Қосымшаның жаңа белгішесі.
+• Жаңа ойыншыларға сәлемдеме сыйлық: 1000 үгінді.
+• Шағын түзетулер мен жақсартулар.
+</kk>
+<uz>
+• Yangi ilova belgisi.
+• Yangi oʻyinchilarga xush kelibsiz sovgʻasi: 1000 Ushoq.
+• Kichik tuzatishlar va yaxshilanishlar.
+</uz>
+<ky-KG>
+• Колдонмонун жаңы сүрөтчөсү.
+• Жаңы оюнчуларга куттуктоо белеги: 1000 күкүм.
+• Майда оңдоолор жана жакшыртуулар.
+</ky-KG>
+<ru-RU>
+• Новая иконка приложения.
+• Приветственный подарок новым игрокам: 1000 крошек.
+• Небольшие исправления и улучшения.
+</ru-RU>
+<de-DE>
+• Neues App-Symbol.
+• Willkommensgeschenk für neue Spieler: 1000 Krümel.
+• Kleinere Fehlerbehebungen und Verbesserungen.
+</de-DE>
+<es-ES>
+• Nuevo icono de la app.
+• Regalo de bienvenida para nuevos jugadores: 1000 Migajas.
+• Pequeñas correcciones y mejoras.
+</es-ES>
+<es-419>
+• Nuevo ícono de la app.
+• Regalo de bienvenida para nuevos jugadores: 1000 Migajas.
+• Pequeñas correcciones y mejoras.
+</es-419>
+<pt-BR>
+• Novo ícone do app.
+• Presente de boas-vindas para novos jogadores: 1000 Migalhas.
+• Pequenas correções e melhorias.
+</pt-BR>
+```
