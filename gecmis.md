@@ -724,3 +724,9 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 - Çevrimiçi oda/arkadaş davet bağlantıları (oda.html, arkadas.html) değişmedi; yalnız ONLINE_ENABLED açıkken kullanılıyor.
 - CiCheck: STORE_SHARE_URL == STORE_WEB_URL % paket adı. 
 - Test: CiCheck 0 hata; ölüm kartı tr/ar çizildi, şerit yazısı sığıyor. AAB kod 12 imzalı, AD_ID izni var, play_teslim'de (kod 11 yerine bunu yükle).
+
+## #71 — Play üretim başvurusu (2026-12-06)
+- Kullanıcı üretime başvurdu: AAB 1.4.2 (kod 12), sürüm notları 13 dilde (`play_teslim/SURUM_NOTU_1.4.2.txt`, PLAY_STORE.md).
+- Reklam kimliği beyanı: Evet; amaçlar Analiz, Reklam veya pazarlama, Sahtekarlığı önleme/güvenlik. AD_ID izni AdMob kütüphanesinden manifeste geliyor (kod 12'de doğrulandı). Play'in "AD_ID içermeyen etkin yapı" uyarısı AdMob öncesi eski sürümlerden (kod ≤5); eski sürümler kanallardan kalkınca biter. Sürüm engelleme hatalarını kapatma kutusu işaretlenmemeli.
+- Mağaza: yeni ikon (ikon_512), 6 ekran + tanıtım görseli (oyuncu adı "Böcek").
+- Sıradaki AAB kodu 13. Kod 12 telefonda henüz denenmedi (ikon, paylaş bağlantısı, hoş geldin Kırıntısı).
