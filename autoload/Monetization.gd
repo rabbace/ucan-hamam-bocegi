@@ -80,6 +80,10 @@ static func _today_str() -> String:
 func load_save() -> void:
 	var cfg: ConfigFile = _load_cfg()
 	if not cfg.has_section("eco"):
+		# Hiç kaydı olmayan yeni oyuncu: tek seferlik hoş geldin Kırıntısı (eski kayıtlar almaz).
+		kirinti = GameConfig.KIRINTI_WELCOME_GIFT
+		save_data()
+		LocalStats.bump("kirinti_in", GameConfig.KIRINTI_WELCOME_GIFT)
 		return
 	kirinti = int(cfg.get_value("eco", "kirinti", 0))
 	var uc: Variant = cfg.get_value("eco", "unlocked_chars", ["klasik", "diva", "duktur", "halaybasi"])
@@ -143,6 +147,7 @@ func add_kirinti(amount: int) -> void:
 	kirinti += amount
 	save_data()
 	kirinti_changed.emit(kirinti)
+	LocalStats.bump("kirinti_in", amount)
 
 
 func spend_kirinti(amount: int) -> bool:
@@ -151,6 +156,7 @@ func spend_kirinti(amount: int) -> bool:
 	kirinti -= amount
 	save_data()
 	kirinti_changed.emit(kirinti)
+	LocalStats.bump("kirinti_out", amount)
 	return true
 
 
@@ -191,6 +197,7 @@ func unlock_char_with_kirinti(char_id: String, price: int) -> bool:
 		return false
 	unlocked_chars.append(char_id)
 	save_data()
+	LocalStats.bump("unlock")
 	return true
 
 

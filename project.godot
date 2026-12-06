@@ -19,6 +19,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Uçan Hamam Böceği"
+config/version="1.4.2"
 run/main_scene="res://scenes/ui/Intro.tscn"
 config/quit_on_go_back=false
 config/features=PackedStringArray("4.7", "GL Compatibility")

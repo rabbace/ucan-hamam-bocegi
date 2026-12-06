@@ -826,6 +826,7 @@ func _finish_single_death(cause: String) -> void:
 		earned = int(ceilf(float(earned) * 1.2))
 	earned = int(ceilf(float(earned) * float(GameConfig.get_difficulty(match_difficulty)["reward"])))
 	Monetization.add_kirinti(earned)
+	LocalStats.note_solo_match(score)
 	Monetization.quest_match_end({
 		"char": NetworkManager.selected_char_id,
 		"mp": false,
@@ -1258,6 +1259,7 @@ func _on_results_ready(results: Array) -> void:
 			if NetworkManager.selected_char_id == "emlakci":
 				tot_k = int(ceilf(float(tot_k) * 1.2))
 			Monetization.add_kirinti(tot_k)
+			LocalStats.bump("mp")
 			break
 	Monetization.quest_match_end({
 		"char": NetworkManager.selected_char_id,
@@ -1309,6 +1311,7 @@ func _on_winner_announced(winner_id: int, is_draw: bool) -> void:
 
 
 func _on_retry_requested() -> void:
+	LocalStats.bump("retry")
 	Monetization.show_interstitial_if_due(func() -> void:
 		_quick_restart = true
 		NetworkManager.prepare_single_player_seed()

@@ -85,6 +85,8 @@ func begin_flap_wait() -> void:
 
 ## Oyuncu ilk kez dokundu: adım tamam, uçuş başlıyor.
 func flap_done() -> void:
+	if _waiting_flap:
+		LocalStats.bump("tut_flap")
 	_waiting_flap = false
 	_mark(GameConfig.TUT_FLAP_KEY)
 	_close_current()
@@ -170,6 +172,7 @@ func on_dark_phase() -> void:
 
 ## "Eğitimi geç": tüm oyun ipuçları görüldü sayılır.
 func skip_all() -> void:
+	LocalStats.bump("tut_skip")
 	for k: String in GameConfig.TUT_KEYS:
 		_mark(k)
 	var was_waiting: bool = _waiting_flap

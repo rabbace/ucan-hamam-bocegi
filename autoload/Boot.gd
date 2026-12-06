@@ -12,6 +12,7 @@ func _ready() -> void:
 	elif DisplayServer.get_name() != "headless":
 		# Faz 13B: her butona basma hissi (ölçek + tık + titreşim)
 		get_tree().node_added.connect(_on_node_added)
+		LocalStats.note_open()
 
 
 func _on_node_added(node: Node) -> void:

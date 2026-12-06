@@ -298,6 +298,8 @@ const ONLINE_SOON_TITLE: String = "Çevrimiçi mod yakında!"
 const ONLINE_SOON_TEXT: String = "Uzaktaki kankalarla oynamak için mutfağı hazırlıyoruz. Şimdilik botlarla ya da aynı Wi-Fi'deki arkadaşlarınla oynayabilirsin."
 const SAVE_PATH: String = "user://save.cfg"
 const KIRINTI_DAILY_BONUS: int = 25
+## İlk kurulumda bir kez verilir: ilk ücretli böcek (Saftirik 2000) birkaç günde açılabilsin.
+const KIRINTI_WELCOME_GIFT: int = 1000
 ## Dirilme (yalnızca Tek Başına; Günün Mutfağı ve çok oyunculuda yok): kırıntıyla ya da ödüllü reklamla,
 ## maç başına en fazla REVIVE_MAX_PER_RUN kez, skor en az REVIVE_MIN_SCORE ise teklif edilir.
 

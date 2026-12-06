@@ -704,3 +704,17 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 - Düzeltme (`Hud.gd`): tween etiketin kendisine bağlandı (`lbl.create_tween()`), geri çağrı doğrudan `lbl.queue_free`; etiket erken silinirse tween de biter. Aynı kalıp yetenek özeti kartında (`hide_match_skill_summary`) ve kaydırma okunda (`show_swipe_arrow`) da düzeltildi.
 - export_presets: version/code=10, version/name="1.4.1".
 - Test: bot maçı 4 koşuda hatasız (önce her koşuda 1 hata); betik yükleme 88/88; CiCheck 0 hata; 20 ardışık Tekrar Dene ort. 0,95 sn, düğüm sayısı sabit; tr/ar/ru duman testi hatasız.
+
+## #68 — Yeni uygulama ikonu (ChatGPT) ve iOS ön hazırlığı
+- İkon: ChatGPT ile çizildi (sarı-turuncu zemin, yakın plan sırıtan Klasik Böcek, sol üstte pembe terlik). Kaynak `ikon_kaynak/ikon_chatgpt_1254.png` (.gdignore). Turkuaz zeminli ikinci deneme seçilmedi.
+- `tools/ikon_uret.py`: icon_192, adaptive_bg_432 (resim görünen alanın %88'ini dolduruyor, kenarlar resmin bulanık hali), adaptive_fg_432 (şeffaf), `assets/sprites/app_icon.png` 1024 opak RGB (iOS alfa kabul etmez; Windows da bunu kullanır), `play_teslim/ikon_512.png`. monochrome_432 ve splash değişmedi (IconMaker).
+- Önizleme: yuvarlak maskede yüz tam, terlik köşede kısmen kesiliyor; 36 px'te okunur.
+- iOS preset: sürüm 1.4.1 / derleme 10, `ITSAppUsesNonExemptEncryption=false` (ihracat uyumluluğu sorusu çıkmasın).
+
+## #69 — Yerel istatistik, hoş geldin Kırıntısı, mağaza görselleri; AAB 1.4.2 (kod 11)
+- `core/LocalStats.gd`: cihazda kalan sayaçlar (`user://istatistik.cfg`, SDK/sunucu yok): açılış, oynanan gün, tek başına maç ve skor toplamı, ilk gün maçı, Tekrar Dene, çok oyunculu maç, kazanılan/harcanan Kırıntı, açılan böcek, eğitim (ilk kanat / geç). Geri bildirim e-postasının sonuna tek satır `stats: ...` eklenir (çevrilmez). Kancalar: Boot, Monetization (add/spend/unlock), GameWorld (tek/çok maç sonu, Tekrar Dene), GameTutorial.
+- Ekonomi: tahmini günlük gelir ~300 Kırıntı, ilk ücretli böcek (Saftirik 2000) 6.–7. günde açılıyordu. Kullanıcı kararı: `KIRINTI_WELCOME_GIFT = 1000`, yalnız hiç kaydı olmayan yeni kurulumda bir kez (eski kayıtlar almaz). Fiyatlar değişmedi.
+- Mağaza: `StoreShots` + `magaza_kompozit.py` ile 6 ekran + tanıtım görseli güncel arayüzle yeniden üretildi (play_teslim). Eskileri yalnız scratchpad'de yedeklendi.
+- Tester raporu (uan_feedback.pdf) yeniden okundu: ASO, etkileşimli eğitim, dil, geri bildirim, yazı boyutu maddeleri #58–#62'de karşılanmıştı; yeni madde yok.
+- `project.godot` `config/version="1.4.2"` (geri bildirimde sürüm artık 1.0 görünmüyor). export_presets: Android kod 11 / 1.4.2, iOS 1.4.2 / 11.
+- Test: CiCheck 0 hata; boş kayıtla iki açılış: hediye bir kez (1000 + günlük 25). İmzalı AAB `jar verified`, play_teslim'e kopyalandı. Telefonda denenmedi.

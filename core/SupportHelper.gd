@@ -27,6 +27,7 @@ static func feedback_body() -> String:
 		L10n.t("Cihaz: %s") % OS.get_model_name(),
 		L10n.t("Sistem: %s %s") % [OS.get_name(), OS.get_version()],
 		L10n.t("Dil: %s") % OS.get_locale(),
+		LocalStats.summary_line(),
 	])
 	return "\n".join(lines)
 
