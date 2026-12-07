@@ -736,3 +736,10 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 - Üretim erişimi onaylandı. Play Console'da üretim kanalına AAB 1.4.2 (kod 12) yüklendi, 12 dilde sürüm notu eklendi (Özbekçe `uz` Play sürüm notunda desteklenmiyor; dosyadan çıkarıldı) ve incelemeye gönderildi. Tam kullanıma sunum, 178 ülke, yönetilen yayınlama kapalı (onaylanınca hemen yayında).
 - "Etkin yapıda AD_ID izni yok" hatasının kaynağı dahili test kanalındaki kod 1 (1.0, reklam öncesi) idi; dahili test kanalı duraklatıldı. Kod 12 manifestinde `com.google.android.gms.permission.AD_ID` var (doğrulandı).
 - Kalan uyarılar (hata ayıklama sembolü ve kod gösterme dosyası yok) yayını engellemiyor.
+
+## #73 — Reklamlar geçici olarak kapatıldı; AAB 1.4.3 (kod 13) (2026-12-07)
+
+- AdMob hesabı Google tarafından kapatılmış (gerekçe bilinmiyor). `GameConfig.ADS_ENABLED = false`: reklam SDK'sı ve UMP onay formu başlamaz, ödüllü reklam düğmeleri (dirilme, seri kurtarma, görev değiştirme, Pazar'da dene) görünmez, geçiş reklamı yok, Pazar'da "Reklamsız" satılmaz (önceden alan "Alındı" görür; ürün kimliği geri yükleme için listede kalır).
+- AdMob eklentisi ve AD_ID izni pakette duruyor (Play'deki reklam kimliği beyanı değişmesin diye).
+- İtiraz taslağı: `play_teslim/ADMOB_ITIRAZ.md` (git dışı). Hesap açılınca: ADS_ENABLED=true, gerçek ADMOB_APP_ID / REWARDED_ID / INTERSTITIAL_ID + project.godot admob app_id, app-ads.txt.
+- Test: CiCheck 0 hata, 13 dil; reklam/Pazar kontrolü (rewarded_available=false, SDK başlamadı, Reklamsız gizli, sahibi için görünür).

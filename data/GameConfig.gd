@@ -360,6 +360,9 @@ const RATE_PROMPT_DELAY_SEC: float = 0.8
 const SHARE_TEXT_KING: String = "Mahallenin Kralı oldum! {n} kişiyi sandalyeye çıkardım. Sıra sende: {link}"
 const SHARE_TEXT_SOLO: String = "Uçan Hamam Böceği'nde {skor} puan yaptım! Sen kaç geçersin? {link}"
 # --- AdMob ---
+## Reklamlar açık mı? AdMob hesabı kapalıyken (2026-12-07) false: SDK başlamaz, onay formu çıkmaz,
+## ödüllü/geçiş reklamı yok, Pazar'da "Reklamsız" satılmaz (daha önce alan "Alındı" görür).
+const ADS_ENABLED: bool = false
 # Gerçek kimlikler AdMob panelinden alınıp BURAYA yazılır. App ID ayrıca project.godot'taki
 # admob/general/android/app_id ayarına da yazılmalı (manifest oradan üretilir).
 # Gerçek birim kimliği boşken yayın sürümünde reklam yüklenmez (ödüllü butonlar gizlenir);

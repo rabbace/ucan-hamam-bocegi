@@ -49,7 +49,7 @@ func _ready() -> void:
 		purchase_completed.emit(pid, ok, msg))
 	_store.prices_updated.connect(func() -> void: store_prices_updated.emit())
 	# Eklentiler yalnızca Android'de var; masaüstünde ikisi de hiçbir şey yapmaz
-	if not ad_free_platform():
+	if GameConfig.ADS_ENABLED and not ad_free_platform():
 		_ads.start()
 	_store.start()
 
@@ -238,7 +238,7 @@ func ad_free_platform() -> bool:
 
 ## Ödüllü reklam bu platformda kullanılabilir mi?
 func is_rewarded_ad_available() -> bool:
-	if ad_free_platform():
+	if not GameConfig.ADS_ENABLED or ad_free_platform():
 		return false
 	if AdService.rewarded_configured():
 		return _ads != null and _ads.initialized
@@ -277,7 +277,7 @@ func show_rewarded_ad(on_done: Callable) -> void:
 func record_match_end_and_check_interstitial() -> bool:
 	total_matches += 1
 	matches_since_interstitial += 1
-	if ad_free or ad_free_platform() or total_matches <= 2 or matches_since_interstitial < 3:
+	if not GameConfig.ADS_ENABLED or ad_free or ad_free_platform() or total_matches <= 2 or matches_since_interstitial < 3:
 		save_data()
 		return false
 	matches_since_interstitial = 0
