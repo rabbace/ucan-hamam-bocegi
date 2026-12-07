@@ -730,3 +730,9 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 - Reklam kimliği beyanı: Evet; amaçlar Analiz, Reklam veya pazarlama, Sahtekarlığı önleme/güvenlik. AD_ID izni AdMob kütüphanesinden manifeste geliyor (kod 12'de doğrulandı). Play'in "AD_ID içermeyen etkin yapı" uyarısı AdMob öncesi eski sürümlerden (kod ≤5); eski sürümler kanallardan kalkınca biter. Sürüm engelleme hatalarını kapatma kutusu işaretlenmemeli.
 - Mağaza: yeni ikon (ikon_512), 6 ekran + tanıtım görseli (oyuncu adı "Böcek").
 - Sıradaki AAB kodu 13. Kod 12 telefonda henüz denenmedi (ikon, paylaş bağlantısı, hoş geldin Kırıntısı).
+
+## #72 — Üretim sürümü incelemeye gönderildi (2026-12-07)
+
+- Üretim erişimi onaylandı. Play Console'da üretim kanalına AAB 1.4.2 (kod 12) yüklendi, 12 dilde sürüm notu eklendi (Özbekçe `uz` Play sürüm notunda desteklenmiyor; dosyadan çıkarıldı) ve incelemeye gönderildi. Tam kullanıma sunum, 178 ülke, yönetilen yayınlama kapalı (onaylanınca hemen yayında).
+- "Etkin yapıda AD_ID izni yok" hatasının kaynağı dahili test kanalındaki kod 1 (1.0, reklam öncesi) idi; dahili test kanalı duraklatıldı. Kod 12 manifestinde `com.google.android.gms.permission.AD_ID` var (doğrulandı).
+- Kalan uyarılar (hata ayıklama sembolü ve kod gösterme dosyası yok) yayını engellemiyor.

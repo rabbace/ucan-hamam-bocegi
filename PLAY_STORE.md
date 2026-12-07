@@ -182,7 +182,7 @@ Oyun bize hiçbir veri göndermez. Ama aynı Wi-Fi'de ses ve oyuncu adı başka 
 - Çevrimiçi mod "Yakında"; aynı Wi-Fi ve botlar çalışıyor.
 - 7 mahalle insanı görselinin bir yarısı kodla çizilmiş yedek.
 
-**Sürüm notu — 1.4.2 (kod 11):** Play Console'a yapıştırmaya hazır, dil etiketli tam metin `play_teslim/SURUM_NOTU_1.4.2.txt` içinde (13 dil; Türkmence Play listesinde olmadığı için yok).
+**Sürüm notu — 1.4.2 (kod 11):** Play Console'a yapıştırmaya hazır, dil etiketli tam metin `play_teslim/SURUM_NOTU_1.4.2.txt` içinde (12 dil; Türkmence ve Özbekçe Play sürüm notunda desteklenmediği için yok).
 ```
 <tr-TR>
 • Yeni uygulama ikonu.
@@ -214,11 +214,6 @@ Oyun bize hiçbir veri göndermez. Ama aynı Wi-Fi'de ses ve oyuncu adı başka 
 • Жаңа ойыншыларға сәлемдеме сыйлық: 1000 үгінді.
 • Шағын түзетулер мен жақсартулар.
 </kk>
-<uz>
-• Yangi ilova belgisi.
-• Yangi oʻyinchilarga xush kelibsiz sovgʻasi: 1000 Ushoq.
-• Kichik tuzatishlar va yaxshilanishlar.
-</uz>
 <ky-KG>
 • Колдонмонун жаңы сүрөтчөсү.
 • Жаңы оюнчуларга куттуктоо белеги: 1000 күкүм.
