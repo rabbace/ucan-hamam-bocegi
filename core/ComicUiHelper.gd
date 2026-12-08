@@ -9,6 +9,14 @@ static var _tex_normal: ImageTexture = null
 static var _tex_pressed: ImageTexture = null
 
 
+## Düğmenin en küçük boyutunu GameConfig.TOUCH_MIN_SIZE'a çıkarır (iOS 44 pt / Android ~48 dp yönergesi).
+static func enforce_touch_size(btn: Control) -> void:
+	if btn == null or not is_instance_valid(btn):
+		return
+	var m: float = GameConfig.TOUCH_MIN_SIZE
+	btn.custom_minimum_size = Vector2(maxf(btn.custom_minimum_size.x, m), maxf(btn.custom_minimum_size.y, m))
+
+
 static func style_bitten_button(btn: Button, bg: Color, font: Font, font_size: int = 24, _seed_val: int = 1) -> void:
 	btn.focus_mode = Control.FOCUS_NONE
 	btn.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
@@ -34,6 +42,11 @@ static func style_bitten_button(btn: Button, bg: Color, font: Font, font_size: i
 	btn.add_theme_stylebox_override("hover_pressed", pressed)
 	btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	btn.add_theme_stylebox_override("disabled", disabled_sb)
+	# En küçük dokunma alanı: boyut çoğu zaman bu çağrıdan sonra verildiği için ağaca girince uygulanır
+	if btn.is_node_ready():
+		enforce_touch_size(btn)
+	elif not btn.ready.is_connected(enforce_touch_size.bind(btn)):
+		btn.ready.connect(enforce_touch_size.bind(btn), CONNECT_ONE_SHOT)
 
 
 static func style_bitten_panel(panel: PanelContainer, bg: Color, _seed_val: int = 17, pad: int = 24) -> void:
@@ -148,6 +161,12 @@ static func _build_master_texture(is_pressed: bool) -> ImageTexture:
 # Ortak yerleşim yardımcıları (her telefona uyum)
 # ---------------------------------------------------------------------------
 
+## Masaüstünde iPhone güvenli alanını denemek için (tools/ios_preview.gd). Pencere pikseli; boşsa gerçek cihaz değeri.
+static var sim_safe_area: Rect2i = Rect2i()
+## sim_safe_area ile birlikte: taklit edilen pencere boyutu (pt).
+static var sim_window_size: Vector2i = Vector2i()
+
+
 ## Cihazın güvenli alan boşluklarını (çentik, kamera deliği, alt jest çubuğu)
 ## kanvas birimine çevirip döner: {top, bottom, left, right}. Masaüstünde 0'dır.
 static func safe_insets(node: CanvasItem) -> Dictionary:
@@ -157,6 +176,9 @@ static func safe_insets(node: CanvasItem) -> Dictionary:
 	var vis: Rect2 = node.get_viewport().get_visible_rect()
 	var win: Vector2i = DisplayServer.window_get_size()
 	var safe: Rect2i = DisplayServer.get_display_safe_area()
+	if sim_safe_area.size.x > 0:
+		safe = sim_safe_area
+		win = sim_window_size
 	if win.x <= 0 or win.y <= 0 or safe.size.x <= 0 or safe.size.y <= 0:
 		return res
 	# Güvenli alan tüm pencereyle aynıysa (masaüstü) boşluk yok.

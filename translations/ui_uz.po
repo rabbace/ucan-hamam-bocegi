@@ -2243,3 +2243,39 @@ msgstr "Bos, qanot qoq. Bosmasang tushib ketasan."
 
 msgid "Terliklerin arasından geç. Ne kadar yakından, o kadar çok puan."
 msgstr "Shippaklar orasidan oʻt. Qanchalik yaqin, shuncha koʻp ball."
+
+msgid "App Store'da puan ver, mahalle büyüsün"
+msgstr "App Storeʼda baho ber, mahalla kattalashsin"
+
+msgid "Rekor kırdın, mahalle seni konuşuyor! Hoşuna gittiyse App Store'da bir puan bırakır mısın? Beğenmediysen derdini bize yaz."
+msgstr "Rekord yangilading, butun mahalla sen haqingda gapiryapti! Yoqqan boʻlsa, App Storeʼda baho qoldirasanmi? Yoqmagan boʻlsa, dardingni bizga yoz."
+
+msgid "Arkadaşlarla · Yakında"
+msgstr "Doʻstlar bilan · Tez orada"
+
+msgid "Aynı Wi-Fi'de oynama iPhone'a yakında geliyor."
+msgstr "Bir xil Wi-Fiʼda oʻynash tez orada iPhoneʼga keladi."
+
+msgid "Uzaktaki kankalarla oynamak için mutfağı hazırlıyoruz. Şimdilik botlarla oynayabilirsin."
+msgstr "Uzoqdagi oshnalar bilan oʻynash uchun oshxonani tayyorlayapmiz. Hozircha botlar bilan oʻynashing mumkin."
+
+msgid "TERLİK KAZANDI!"
+msgstr "SHIPPAK YUTDI!"
+
+msgid "MAHALLE AFFETMEDİ!"
+msgstr "MAHALLA KECHIRMADI!"
+
+msgid "SÜRPRİZE YAKALANDIN!"
+msgstr "SYURPRIZGA ILINDING!"
+
+msgid "FÜZE ISKALAMADI!"
+msgstr "RAKETA ADASHMADI!"
+
+msgid "TEZGÂHA ÇAKILDIN!"
+msgstr "PESHTAXTAGA URILDING!"
+
+msgid "TAVANA YAPIŞTIN!"
+msgstr "SHIFTGA YOPISHDING!"
+
+msgid "BELEDİYE YAKALADI!"
+msgstr "HOKIMIYAT USHLADI!"

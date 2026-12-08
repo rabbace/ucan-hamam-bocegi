@@ -54,7 +54,7 @@ const LEVEL_BAR_H: float = 16.0           # seviye ilerleme çubuğu yüksekliğ
 const SCORE_BOX_W: float = 200.0          # skor etiketi kutusu
 const SCORE_BOX_H: float = 80.0
 const SCORE_OUTLINE: int = 10
-const PAUSE_BTN_SIZE: float = 64.0        # duraklat dokunma alanı
+const PAUSE_BTN_SIZE: float = GameConfig.TOUCH_MIN_SIZE   # duraklat dokunma alanı (iOS 44 pt)
 const PAUSE_BAR_W: float = 9.0            # duraklat ikonundaki çubuklar
 const PAUSE_BAR_H: float = 26.0
 const PAUSE_BAR_GAP: float = 8.0
@@ -176,6 +176,7 @@ var _winner_host: MarginContainer = null
 var _record_label: Label = null
 var _kirinti_label: Label = null
 var _quest_label: Label = null
+var _quest_bar: ProgressBar = null
 
 @onready var score_label: Label = $ScoreLabel
 var _big_score_label: Label = null
@@ -384,7 +385,7 @@ func show_death_panel(final_score: int, char_id: String = "klasik", death_cause:
 
 	var death_entry: Dictionary = CharacterData.get_random_death_entry(char_id)
 	_death_line = str(death_entry["text"])
-	death_title.text = "ELENDİN!"
+	death_title.text = str(GameConfig.DEATH_TITLES.get(death_cause, "ELENDİN!"))
 	_big_score_label.text = str(final_score)
 	var cause_line: String = ""
 	if not death_cause.is_empty():
@@ -394,7 +395,7 @@ func show_death_panel(final_score: int, char_id: String = "klasik", death_cause:
 	# Rekor satırı (yeni rekorda vurgulu altın şerit)
 	if is_new_record and final_score > 0:
 		SupportHelper.note_new_record()
-		_record_label.text = tr("YENİ REKOR%s: %d! Mahalle seni konuşuyor!") % [_difficulty_tag(), best]
+		_record_label.text = tr("YENİ REKOR!") + "\n" + tr("Rekor%s: %d") % [_difficulty_tag(), best]
 		_record_label.add_theme_stylebox_override("normal", _pill_style(GameConfig.COLOR_GOLD, GameConfig.COLOR_INK))
 		_record_label.add_theme_color_override("font_color", GameConfig.COLOR_INK)
 	else:
@@ -410,6 +411,9 @@ func show_death_panel(final_score: int, char_id: String = "klasik", death_cause:
 	var quest_text: String = _quest_progress_text()
 	_quest_label.visible = not quest_text.is_empty()
 	_quest_label.text = quest_text
+	var q_ratio: float = _quest_progress_ratio()
+	_quest_bar.visible = _quest_label.visible and q_ratio >= 0.0
+	_quest_bar.value = clampf(q_ratio, 0.0, 1.0) * 100.0
 
 	_death_dim.visible = true
 	_death_dim.modulate.a = 0.0
@@ -673,16 +677,17 @@ func _apply_styles() -> void:
 	death_title.add_theme_font_override("font", title_font)
 	death_title.add_theme_font_size_override("font_size", GameConfig.FS_H1)
 	death_title.add_theme_color_override("font_color", GameConfig.COLOR_WARN_RED)
+	death_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 	final_score_label.add_theme_font_override("font", font)
 	final_score_label.add_theme_font_size_override("font_size", GameConfig.FS_BODY)
 	final_score_label.add_theme_color_override("font_color", GameConfig.COLOR_DARK_TEXT)
 	final_score_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
-	retry_button.custom_minimum_size = Vector2(0.0, 84.0)
-	menu_button.custom_minimum_size = Vector2(0.0, 60.0)
+	retry_button.custom_minimum_size = Vector2(0.0, GameConfig.DEATH_RETRY_H)
+	menu_button.custom_minimum_size = Vector2(0.0, GameConfig.TOUCH_MIN_SIZE)
 	menu_button.text = "Ana Menü"
-	ComicUiHelper.style_bitten_button(retry_button, GameConfig.COLOR_GREEN_GO, title_font, GameConfig.FS_BUTTON + 2, 31)
+	ComicUiHelper.style_bitten_button(retry_button, GameConfig.COLOR_GREEN_GO, title_font, GameConfig.FS_H2, 31)
 	ComicUiHelper.style_bitten_button(menu_button, GameConfig.COLOR_CREAM.darkened(0.04), font, GameConfig.FS_BUTTON, 32)
 	ComicUiHelper.style_bitten_button(replay_button, GameConfig.COLOR_GREEN_GO, font, GameConfig.FS_BUTTON, 33)
 	ComicUiHelper.style_bitten_button(lobby_button, GameConfig.COLOR_PEACH, font, GameConfig.FS_BUTTON, 34)
@@ -1204,17 +1209,22 @@ func _build_same_course_button() -> void:
 	vbox.move_child(row, retry_button.get_index())
 	retry_button.reparent(row, false)
 	retry_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	# Faz 14: TEKRAR OYNA en baskın düğme (Aynı Parkur yanında daha dar)
-	retry_button.size_flags_stretch_ratio = 1.7
+	# Tasarım denetimi (IOS_GECIS.md): Tekrar Dene tek başına, tam genişlik, en büyük düğme
+	var second: HBoxContainer = HBoxContainer.new()
+	second.name = "SecondaryRow"
+	second.add_theme_constant_override("separation", GameConfig.SP_S)
+	L10n.follow_locale_direction(second)
+	vbox.add_child(second)
+	vbox.move_child(second, row.get_index() + 1)
 	_same_course_btn = Button.new()
 	_same_course_btn.name = "SameCourseButton"
 	_same_course_btn.text = "Aynı Parkur"
 	_same_course_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_same_course_btn.custom_minimum_size = Vector2(0.0, retry_button.custom_minimum_size.y)
+	_same_course_btn.custom_minimum_size = Vector2(0.0, GameConfig.TOUCH_MIN_SIZE)
 	ComicUiHelper.style_bitten_button(_same_course_btn, GameConfig.COLOR_GOLD, AssetHelper.get_ui_font(), GameConfig.FS_BUTTON, 645)
 	_same_course_btn.pressed.connect(func() -> void: same_course_requested.emit())
 	_connect_button_tween(_same_course_btn)
-	row.add_child(_same_course_btn)
+	second.add_child(_same_course_btn)
 
 
 ## Ölüm paneline rekor, kırıntı ve görev satırlarını ve arka karartmayı ekler.
@@ -1256,26 +1266,36 @@ func _build_death_extras() -> void:
 
 	var insert_at: int = final_score_label.get_index() + 1
 
+	# Rekor ve kazanılan Kırıntı yan yana iki kutu (biri yoksa diğeri tam genişlik)
+	var stats_row: HBoxContainer = HBoxContainer.new()
+	stats_row.name = "StatsRow"
+	stats_row.add_theme_constant_override("separation", GameConfig.SP_S)
+	L10n.follow_locale_direction(stats_row)
+	vbox.add_child(stats_row)
+	vbox.move_child(stats_row, insert_at)
+
 	_record_label = Label.new()
 	_record_label.name = "RecordLabel"
 	_record_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_record_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_record_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_record_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_record_label.custom_minimum_size = Vector2(0.0, GameConfig.DEATH_STAT_BOX_H)
 	_record_label.add_theme_font_override("font", AssetHelper.get_title_font())
 	_record_label.add_theme_font_size_override("font_size", GameConfig.FS_BODY)
-	vbox.add_child(_record_label)
-	vbox.move_child(_record_label, insert_at)
+	stats_row.add_child(_record_label)
 
 	_kirinti_label = Label.new()
 	_kirinti_label.name = "KirintiLabel"
 	_kirinti_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_kirinti_label.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	_kirinti_label.custom_minimum_size = Vector2(240.0, 0.0)
+	_kirinti_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_kirinti_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_kirinti_label.custom_minimum_size = Vector2(0.0, GameConfig.DEATH_STAT_BOX_H)
 	_kirinti_label.add_theme_font_override("font", AssetHelper.get_title_font())
 	_kirinti_label.add_theme_font_size_override("font_size", GameConfig.FS_H2)
 	_kirinti_label.add_theme_color_override("font_color", GameConfig.COLOR_INK)
 	_kirinti_label.add_theme_stylebox_override("normal", _pill_style(GameConfig.COLOR_GOLD.lightened(0.25), GameConfig.COLOR_BROWN))
-	vbox.add_child(_kirinti_label)
-	vbox.move_child(_kirinti_label, insert_at + 1)
+	stats_row.add_child(_kirinti_label)
 
 	_quest_label = Label.new()
 	_quest_label.name = "QuestLabel"
@@ -1283,7 +1303,24 @@ func _build_death_extras() -> void:
 	_quest_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	ComicUiHelper.style_label(_quest_label, GameConfig.FS_SMALL, GameConfig.COLOR_BROWN)
 	vbox.add_child(_quest_label)
-	vbox.move_child(_quest_label, insert_at + 2)
+	vbox.move_child(_quest_label, insert_at + 1)
+
+	_quest_bar = ProgressBar.new()
+	_quest_bar.name = "QuestBar"
+	_quest_bar.show_percentage = false
+	_quest_bar.custom_minimum_size = Vector2(0.0, GameConfig.DEATH_QUEST_BAR_H)
+	_quest_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var bar_bg: StyleBoxFlat = StyleBoxFlat.new()
+	bar_bg.bg_color = Color(0.48, 0.36, 0.29, 0.16)
+	bar_bg.set_corner_radius_all(int(GameConfig.DEATH_QUEST_BAR_H * 0.5))
+	var bar_fill: StyleBoxFlat = bar_bg.duplicate() as StyleBoxFlat
+	bar_fill.bg_color = GameConfig.COLOR_GREEN_GO.darkened(0.1)
+	_quest_bar.add_theme_stylebox_override("background", bar_bg)
+	_quest_bar.add_theme_stylebox_override("fill", bar_fill)
+	if L10n.current_is_rtl():
+		_quest_bar.fill_mode = ProgressBar.FILL_END_TO_BEGIN
+	vbox.add_child(_quest_bar)
+	vbox.move_child(_quest_bar, insert_at + 2)
 
 
 # ---------------------------------------------------------------------------
@@ -1462,6 +1499,20 @@ func _fit_death_portrait() -> void:
 		want = minf(DEATH_PORTRAIT_MAX, cur + (sr.size.y - h))
 	if absf(want - cur) >= 1.0:
 		_layout_death_panel(want)
+
+
+## _quest_progress_text ile aynı görevin doluluk oranı (0..1); gösterilecek görev yoksa -1.
+func _quest_progress_ratio() -> float:
+	var best_ratio: float = -1.0
+	for q: Dictionary in Monetization.get_daily_quests():
+		if bool(q.get("claimed", false)):
+			continue
+		var goal: int = maxi(int(q.get("goal", 1)), 1)
+		var ratio: float = float(int(q.get("progress", 0))) / float(goal)
+		if ratio >= 1.0:
+			return 1.0
+		best_ratio = maxf(best_ratio, ratio)
+	return best_ratio
 
 
 ## Günlük görev satırı: önce alınmamış ödül, yoksa en yakın tamamlanmamış görev.
@@ -2531,7 +2582,7 @@ func show_results_ranking(results: Array, local_pid: int, _is_host: bool) -> voi
 	ComicUiHelper.style_bitten_button(share_btn, GameConfig.COLOR_DUST_BLUE, font, GameConfig.FS_BODY, 643)
 	share_btn.pressed.connect(func() -> void:
 		var my_scare: int = int(my_row.get("score", 0))
-		var txt: String = tr(GameConfig.SHARE_TEXT_KING).replace("{n}", str(my_scare)).replace("{link}", GameConfig.STORE_SHARE_URL)
+		var txt: String = tr(GameConfig.SHARE_TEXT_KING).replace("{n}", str(my_scare)).replace("{link}", Platform.share_url())
 		share_portrait_card(my_cid, my_expr, my_line, tr("%d. oldum · %d kişiyi korkuttum") % [my_rank, my_scare], txt, share_btn)
 	)
 	footer_h.add_child(share_btn)
@@ -2802,10 +2853,10 @@ func _ensure_death_share_button() -> void:
 	_death_share_btn = Button.new()
 	_death_share_btn.text = "Paylaş"
 	_death_share_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_death_share_btn.custom_minimum_size = Vector2(0.0, 60.0)
+	_death_share_btn.custom_minimum_size = Vector2(0.0, GameConfig.TOUCH_MIN_SIZE)
 	ComicUiHelper.style_bitten_button(_death_share_btn, GameConfig.COLOR_DUST_BLUE, font, GameConfig.FS_BUTTON, 644)
 	_death_share_btn.pressed.connect(func() -> void:
-		var txt: String = tr(GameConfig.SHARE_TEXT_SOLO).replace("{skor}", str(_death_score)).replace("{link}", GameConfig.STORE_SHARE_URL)
+		var txt: String = tr(GameConfig.SHARE_TEXT_SOLO).replace("{skor}", str(_death_score)).replace("{link}", Platform.share_url())
 		share_portrait_card(_death_char_id, CharacterPortrait.EXPR_ANGRY, _death_line, tr("%d kişiyi sandalyeye çıkardım") % _death_score, txt, _death_share_btn)
 	)
 	var vbox: Node = menu_button.get_parent()
@@ -2818,8 +2869,12 @@ func _ensure_death_share_button() -> void:
 	vbox.move_child(share_row, menu_button.get_index())
 	share_row.add_child(_death_share_btn)
 	_connect_button_tween(_death_share_btn)
+	# Ana Menü Paylaş'ın yanına (ikincil satır); Ölüm Karesi Aynı Parkur'un yanına
+	menu_button.reparent(share_row, false)
+	menu_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_death_card_btn = _make_death_card_button(font)
-	share_row.add_child(_death_card_btn)
+	var second: Node = vbox.get_node_or_null("SecondaryRow")
+	(second if second != null else share_row).add_child(_death_card_btn)
 	_death_card_btn.visible = has_death_card()
 
 
@@ -2915,7 +2970,7 @@ func share_portrait_card(char_id: String, expression: String, line: String, stat
 	vp.add_child(stat)
 
 	var cta: Label = Label.new()
-	cta.text = tr("Sıra sende!  ") + "Google Play: " + L10n.game_title()
+	cta.text = tr("Sıra sende!  ") + Platform.store_name() + ": " + L10n.game_title()
 	cta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	cta.position = Vector2(40.0, 1240.0)
 	cta.size = Vector2(1000.0, 60.0)
@@ -2974,7 +3029,7 @@ func _make_death_card_button(font: Font) -> Button:
 	b.name = "DeathCardButton"
 	b.text = "Ölüm Karesi"
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b.custom_minimum_size = Vector2(0.0, 60.0)
+	b.custom_minimum_size = Vector2(0.0, GameConfig.TOUCH_MIN_SIZE)
 	ComicUiHelper.style_bitten_button(b, GameConfig.COLOR_DUST_PINK, font, GameConfig.FS_BUTTON, 648)
 	b.pressed.connect(open_death_card_preview)
 	_connect_button_tween(b)
@@ -3066,7 +3121,7 @@ func _share_death_card(btn: Button) -> void:
 		return
 	# Her seferinde yazılır: eskiden dosya varsa yazılmıyor, önceki maçın karesi paylaşılıyordu
 	_death_card_img.save_png(GameConfig.DEATH_CARD_PATH)
-	var txt: String = tr(GameConfig.SHARE_TEXT_DEATH_CARD).replace("{link}", GameConfig.STORE_SHARE_URL)
+	var txt: String = tr(GameConfig.SHARE_TEXT_DEATH_CARD).replace("{link}", Platform.share_url())
 	if not ShareHelper.share_image(GameConfig.DEATH_CARD_PATH, txt):
 		DisplayServer.clipboard_set(txt)
 		if btn != null:

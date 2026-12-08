@@ -2243,3 +2243,39 @@ msgstr "Бас, қанат қақ. Баспасаң құлайсың."
 
 msgid "Terliklerin arasından geç. Ne kadar yakından, o kadar çok puan."
 msgstr "Тәпішкелер арасынан өт. Неғұрлым жақын, соғұрлым көп ұпай."
+
+msgid "App Store'da puan ver, mahalle büyüsün"
+msgstr "App Store-да баға бер, аудан өссін"
+
+msgid "Rekor kırdın, mahalle seni konuşuyor! Hoşuna gittiyse App Store'da bir puan bırakır mısın? Beğenmediysen derdini bize yaz."
+msgstr "Рекорд жаңарттың, бүкіл аудан сен туралы айтып жүр! Ұнаса, App Store-да баға қалдырасың ба? Ұнамаса, мұңыңды бізге жаз."
+
+msgid "Arkadaşlarla · Yakında"
+msgstr "Достармен · Жақында"
+
+msgid "Aynı Wi-Fi'de oynama iPhone'a yakında geliyor."
+msgstr "Бір Wi-Fi желісінде ойнау iPhone-ға жақында келеді."
+
+msgid "Uzaktaki kankalarla oynamak için mutfağı hazırlıyoruz. Şimdilik botlarla oynayabilirsin."
+msgstr "Алыстағы достармен ойнау үшін ас үйді дайындап жатырмыз. Әзірге боттармен ойнай аласың."
+
+msgid "TERLİK KAZANDI!"
+msgstr "ТӘПІШКЕ ЖЕҢДІ!"
+
+msgid "MAHALLE AFFETMEDİ!"
+msgstr "АУДАН КЕШІРМЕДІ!"
+
+msgid "SÜRPRİZE YAKALANDIN!"
+msgstr "КЕНЕТТЕН ҰСТАЛДЫҢ!"
+
+msgid "FÜZE ISKALAMADI!"
+msgstr "ЗЫМЫРАН ҚАТЕЛЕСПЕДІ!"
+
+msgid "TEZGÂHA ÇAKILDIN!"
+msgstr "ҮСТЕЛГЕ СОҒЫЛДЫҢ!"
+
+msgid "TAVANA YAPIŞTIN!"
+msgstr "ТӨБЕГЕ ЖАБЫСТЫҢ!"
+
+msgid "BELEDİYE YAKALADI!"
+msgstr "ӘКІМДІК ҰСТАДЫ!"

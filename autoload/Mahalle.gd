@@ -1290,6 +1290,9 @@ func _show_notice(text: String, from_id: String) -> void:
 func _top_inset() -> float:
 	var win: Vector2i = DisplayServer.window_get_size()
 	var safe: Rect2i = DisplayServer.get_display_safe_area()
+	if ComicUiHelper.sim_safe_area.size.x > 0:
+		safe = ComicUiHelper.sim_safe_area
+		win = ComicUiHelper.sim_window_size
 	var vis: Vector2 = get_viewport().get_visible_rect().size
 	if win.y <= 0 or safe.size.y <= 0 or (safe.size.x >= win.x and safe.size.y >= win.y):
 		return 0.0

@@ -195,6 +195,9 @@ const RESUME_COUNTDOWN_FROM: int = 3
 const RESUME_COUNTDOWN_STEP_SEC: float = 0.6
 ## Kaydırma listelerinde parmak bu kadar kaymadan kaydırma başlamaz (dokunuş buton basışı sayılır)
 const TOUCH_SCROLL_DEADZONE_PX: int = 12
+## En küçük dokunma alanı (kanvas birimi). 720 genişlikte en dar iPhone (SE, 375 pt) 44,8 pt (Apple: en az 44 pt).
+## ComicUiHelper.style_bitten_button bütün düğmelerde uygular; tools/ios_preview.gd denetler.
+const TOUCH_MIN_SIZE: float = 86.0
 const COUNTDOWN_FLOAT_AMP: float = 14.0
 const COUNTDOWN_FLOAT_SPEED: float = 4.0
 const DEATH_SHAKE_DURATION: float = 0.25
@@ -296,6 +299,8 @@ const DEFAULT_SERVER_HOST: String = "127.0.0.1"
 const ONLINE_ENABLED: bool = false
 const ONLINE_SOON_TITLE: String = "Çevrimiçi mod yakında!"
 const ONLINE_SOON_TEXT: String = "Uzaktaki kankalarla oynamak için mutfağı hazırlıyoruz. Şimdilik botlarla ya da aynı Wi-Fi'deki arkadaşlarınla oynayabilirsin."
+## iOS'ta Wi-Fi oyunu kapalıyken (Platform.lan_available false)
+const ONLINE_SOON_TEXT_NO_LAN: String = "Uzaktaki kankalarla oynamak için mutfağı hazırlıyoruz. Şimdilik botlarla oynayabilirsin."
 const SAVE_PATH: String = "user://save.cfg"
 const KIRINTI_DAILY_BONUS: int = 25
 ## İlk kurulumda bir kez verilir: ilk ücretli böcek (Saftirik 2000) birkaç günde açılabilsin.
@@ -350,6 +355,14 @@ const FEEDBACK_SUBJECT: String = "Uçan Hamam Böceği geri bildirim"
 const GAME_VERSION_FALLBACK: String = "1.0"
 const STORE_MARKET_URL: String = "market://details?id=%s"
 const STORE_WEB_URL: String = "https://play.google.com/store/apps/details?id=%s"
+# --- iOS (IOS_GECIS.md) ---
+## App Store Connect > Uygulama Bilgileri > Apple Kimliği (yalnız rakam). Boşken paylaşımda site, değerlendirmede hiçbir şey açılmaz.
+const IOS_APP_ID: String = ""
+const IOS_STORE_WEB_URL: String = "https://apps.apple.com/app/id%s"
+const IOS_REVIEW_URL: String = "itms-apps://itunes.apple.com/app/id%s?action=write-review"
+const IOS_SHARE_FALLBACK_URL: String = "https://rabbace.github.io/ucan-hamam-bocegi/"
+## Wi-Fi'de oyun iOS'ta Apple multicast izni gelene kadar kapalı ("Yakında").
+const IOS_LAN_ENABLED: bool = false
 # "Oyunu sevdin mi?" kartı: en az bu kadar maçtan sonra, rekor kırılınca, ana menüye dönüşte
 const RATE_PROMPT_MIN_MATCHES: int = 15
 const RATE_PROMPT_MAX_SHOWS: int = 2
@@ -611,6 +624,22 @@ const POWERUP_WEIGHTS_LATE: Array[Dictionary] = [
 	{"id": "miknatis", "weight": 10},
 ]
 
+## Elenme kartı başlığı ölüm sebebine göre (tasarım denetimi, IOS_GECIS.md). Bilinmeyen sebep: "ELENDİN!".
+const DEATH_TITLES: Dictionary = {
+	"terlik": "TERLİK KAZANDI!",
+	"hayalet_terlik": "TERLİK KAZANDI!",
+	"ust_engel": "TERLİK KAZANDI!",
+	"alt_engel": "MAHALLE AFFETMEDİ!",
+	"surpriz": "SÜRPRİZE YAKALANDIN!",
+	"fuze": "FÜZE ISKALAMADI!",
+	"zemin": "TEZGÂHA ÇAKILDIN!",
+	"tavan": "TAVANA YAPIŞTIN!",
+	"belediye": "BELEDİYE YAKALADI!",
+}
+## Elenme kartı ölçüleri: Tekrar Dene en büyük düğme; Rekor/Kırıntı kutusu; görev çubuğu
+const DEATH_RETRY_H: float = 108.0
+const DEATH_STAT_BOX_H: float = 72.0
+const DEATH_QUEST_BAR_H: float = 14.0
 const DEATH_CAUSE_LINES: Dictionary = {
 	"terlik": [
 		"{isim} uçan terliği göremedi, terlik onu gördü.",
@@ -1953,7 +1982,7 @@ const MENU_NAV_H: float = 108.0
 const MENU_PLAY_H: float = 112.0
 const MENU_LOGO_MAX_W: float = 560.0
 const MENU_LOGO_ASPECT: float = 0.30            # yükseklik / genişlik
-const MENU_GEAR_SIZE: float = 64.0
+const MENU_GEAR_SIZE: float = TOUCH_MIN_SIZE
 const MENU_CONTENT_MAX_W: float = 680.0         # tablette içerik sütunu en fazla bu kadar geniş
 const MENU_PLAY_MAX_W: float = 560.0
 const MENU_COUNTER_GAP: float = 30.0            # tezgâh üst kenarı OYNA'nın bu kadar üstünde

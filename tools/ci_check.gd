@@ -77,6 +77,7 @@ func _run_smoke_test() -> void:
 	await _l10n_infra_checks()
 	await _rtl_align_checks()
 	await _audit64_checks()
+	_ios_checks()
 	get_tree().quit(0)
 
 
@@ -1802,3 +1803,110 @@ func _audit64_checks() -> void:
 	GameConfig.apply_font_scale(old_scale)
 	L10n.apply(old_lang)
 	print("Denetim (#64) kontrolleri bitti: %d kısa ad" % shorts.size())
+
+
+## IOS_GECIS.md Faz 1: iOS dalları Android'i değiştirmemeli; iOS dışa aktarma ve ses oturumu ayarları.
+func _ios_checks() -> void:
+	# Android (varsayılan) davranışı aynı kalmalı
+	Platform.force_ios = false
+	if not Platform.lan_available() or Platform.share_url() != GameConfig.STORE_SHARE_URL or Platform.store_name() != "Google Play":
+		push_error("Platform: Android/masaüstü davranışı değişti")
+	if GuideModal._visible_pages().size() != GuideModal.PAGES.size():
+		push_error("Rehber: iOS dışında sayfa eksik")
+	# iOS görünümü
+	Platform.force_ios = true
+	if Platform.lan_available() != GameConfig.IOS_LAN_ENABLED or Platform.custom_voice_available() != GameConfig.IOS_LAN_ENABLED:
+		push_error("Platform: iOS'ta Wi-Fi/özel ses durumu IOS_LAN_ENABLED ile uyuşmuyor")
+	if Platform.store_name() != "App Store" or Platform.share_url().contains("play.google"):
+		push_error("Platform: iOS mağaza adı/bağlantısı Google Play gösteriyor")
+	if GameConfig.IOS_APP_ID.is_empty():
+		if SupportHelper.can_rate():
+			push_error("iOS: App Store kimliği yokken değerlendirme açık")
+		print("UYARI: GameConfig.IOS_APP_ID boş (App Store Connect kaydından sonra doldurulacak).")
+	elif not GameConfig.IOS_APP_ID.is_valid_int():
+		push_error("iOS: IOS_APP_ID yalnız rakam olmalı")
+	if not GameConfig.IOS_LAN_ENABLED:
+		for pg: Dictionary in GuideModal._visible_pages():
+			if str(pg.get("kind", "")) in ["multi", "voice"]:
+				push_error("Rehber: iOS'ta Wi-Fi sayfası görünüyor")
+	Platform.force_ios = false
+	# Oyuncuya görünen "Google Play" / "Play'de" metni yalnız Platform.pick içinde olabilir (Apple 2.3.10)
+	var leak_re: RegEx = RegEx.create_from_string("\"[^\"]*(Google Play|Play'de|Play Store)[^\"]*\"")
+	for path: String in _gd_files("res://scenes") + _gd_files("res://core") + _gd_files("res://autoload") + _gd_files("res://data"):
+		if path.ends_with("StoreService.gd") or path.ends_with("Platform.gd") or path.ends_with("Monetization.gd"):
+			continue  # Android'e özel faturalama metinleri ve platform yardımcısı
+		var lines: PackedStringArray = FileAccess.get_file_as_string(path).split("
+")
+		for i: int in range(lines.size()):
+			var ln: String = lines[i].strip_edges()
+			if ln.begins_with("#") or ln.contains("Platform.pick") or ln.contains("STORE_SHARE_URL") or ln.contains("STORE_WEB_URL"):
+				continue
+			if leak_re.search(ln) != null and not lines[maxi(i - 1, 0)].contains("Platform.pick"):
+				push_error("iOS'ta görünecek mağaza adı (Platform.pick kullan): %s:%d" % [path, i + 1])
+	# Ses oturumu: iOS'ta sessiz tuşuna uyulmalı (Ambient). enable_input açık kalırsa Godot PlayAndRecord'a geçer.
+	if bool(ProjectSettings.get_setting("audio/driver/enable_input.ios", true)):
+		push_error("project.godot: audio/driver/enable_input.ios=false olmalı (sessiz tuşu)")
+	if int(ProjectSettings.get_setting("audio/general/ios/session_category", -1)) != 0:
+		push_error("project.godot: audio/general/ios/session_category Ambient (0) olmalı")
+	if not GameConfig.ADS_ENABLED and bool(ProjectSettings.get_setting("admob/general/ios/enabled", true)):
+		push_error("Reklam kapalıyken AdMob iOS eklentisi açık")
+	# iOS dışa aktarma ön ayarı
+	var cfg: ConfigFile = ConfigFile.new()
+	if cfg.load("res://export_presets.cfg") != OK:
+		push_error("export_presets.cfg okunamadı")
+		return
+	var ios_sec: String = ""
+	var aab_name: String = ""
+	for sec: String in cfg.get_sections():
+		if sec.ends_with(".options") or not sec.begins_with("preset."):
+			continue
+		if str(cfg.get_value(sec, "platform", "")) == "iOS":
+			ios_sec = sec + ".options"
+		elif str(cfg.get_value(sec, "name", "")).contains("AAB"):
+			aab_name = str(cfg.get_value(sec + ".options", "version/name", ""))
+	if ios_sec.is_empty():
+		push_error("iOS dışa aktarma ön ayarı yok")
+		return
+	var proj_ver: String = str(ProjectSettings.get_setting("application/config/version", ""))
+	var ios_ver: String = str(cfg.get_value(ios_sec, "application/short_version", ""))
+	if ios_ver != proj_ver or ios_ver != aab_name:
+		push_error("Sürüm uyuşmuyor: iOS %s, proje %s, AAB %s" % [ios_ver, proj_ver, aab_name])
+	if str(cfg.get_value(ios_sec, "application/min_ios_version", "")) != "15.0":
+		push_error("iOS: min_ios_version 15.0 olmalı")
+	if int(cfg.get_value(ios_sec, "application/targeted_device_family", 2)) != 0:
+		push_error("iOS: yalnız iPhone (targeted_device_family=0) olmalı")
+	if str(cfg.get_value(ios_sec, "application/bundle_identifier", "")) != GameConfig.ANDROID_PACKAGE_NAME:
+		push_error("iOS paket kimliği Android ile aynı olmalı")
+	if str(cfg.get_value(ios_sec, "privacy/microphone_usage_description", "")).is_empty():
+		push_error("iOS: mikrofon açıklaması boş (Godot ikili dosyası mikrofon API'sine bağlı, Apple ister)")
+	var plist: String = str(cfg.get_value(ios_sec, "application/additional_plist_content", ""))
+	if plist.contains("NSBonjourServices") or plist.contains("ITSAppUsesNonExemptEncryption") or plist.contains("UIRequiresFullScreen"):
+		push_error("iOS ek plist: NSBonjourServices kullanılmıyor; ITSAppUsesNonExemptEncryption ve UIRequiresFullScreen Godot tarafından zaten ekleniyor (çift anahtar)")
+	if bool(cfg.get_value(ios_sec, "privacy/tracking_enabled", false)):
+		push_error("iOS: izleme (ATT) açık ama reklam yok")
+	# Bu işte eklenen metinler İngilizce PO'da olmalı (diğer diller _l10n_po_checks ile eşitlenir)
+	var en_po: Translation = ResourceLoader.load("res://translations/ui_en.po", "", ResourceLoader.CACHE_MODE_IGNORE) as Translation
+	var must: Array[String] = [GameConfig.ONLINE_SOON_TEXT_NO_LAN, "App Store'da puan ver, mahalle büyüsün",
+		"Arkadaşlarla · Yakında", "Aynı Wi-Fi'de oynama iPhone'a yakında geliyor.", "YENİ REKOR!"]
+	for t_v: Variant in GameConfig.DEATH_TITLES.values():
+		must.append(str(t_v))
+	for m_txt: String in must:
+		if en_po == null or String(en_po.get_message(m_txt)).is_empty():
+			push_error("ui_en.po'da yok: " + m_txt)
+	# Elenme kartı: Tekrar Dene en büyük, diğer düğmeler en az dokunma boyutunda
+	if GameConfig.DEATH_RETRY_H <= GameConfig.TOUCH_MIN_SIZE:
+		push_error("Tekrar Dene diğer düğmelerden büyük olmalı")
+	print("iOS kontrolleri bitti.")
+
+
+func _gd_files(dir_path: String) -> PackedStringArray:
+	var out: PackedStringArray = []
+	var dir: DirAccess = DirAccess.open(dir_path)
+	if dir == null:
+		return out
+	for f: String in dir.get_files():
+		if f.ends_with(".gd"):
+			out.append(dir_path.path_join(f))
+	for d: String in dir.get_directories():
+		out.append_array(_gd_files(dir_path.path_join(d)))
+	return out

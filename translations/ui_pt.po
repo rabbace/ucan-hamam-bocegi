@@ -2259,3 +2259,39 @@ msgstr "Toque para bater as asas. Sem tocar, você cai."
 
 msgid "Terliklerin arasından geç. Ne kadar yakından, o kadar çok puan."
 msgstr "Passe entre os chinelos. Quanto mais perto, mais pontos."
+
+msgid "App Store'da puan ver, mahalle büyüsün"
+msgstr "Avalie na App Store e faça o bairro crescer"
+
+msgid "Rekor kırdın, mahalle seni konuşuyor! Hoşuna gittiyse App Store'da bir puan bırakır mısın? Beğenmediysen derdini bize yaz."
+msgstr "Novo recorde, o bairro todo está falando de você! Se gostou, deixa uma avaliação na App Store? Se não, conta pra gente o que deu errado."
+
+msgid "Arkadaşlarla · Yakında"
+msgstr "Com amigos · Em breve"
+
+msgid "Aynı Wi-Fi'de oynama iPhone'a yakında geliyor."
+msgstr "Jogar no mesmo Wi-Fi chega em breve ao iPhone."
+
+msgid "Uzaktaki kankalarla oynamak için mutfağı hazırlıyoruz. Şimdilik botlarla oynayabilirsin."
+msgstr "Estamos preparando a cozinha para jogar com os parças de longe. Por enquanto, jogue com bots."
+
+msgid "TERLİK KAZANDI!"
+msgstr "O CHINELO VENCEU!"
+
+msgid "MAHALLE AFFETMEDİ!"
+msgstr "O BAIRRO NÃO PERDOOU!"
+
+msgid "SÜRPRİZE YAKALANDIN!"
+msgstr "PEGO PELA SURPRESA!"
+
+msgid "FÜZE ISKALAMADI!"
+msgstr "O MÍSSIL NÃO ERROU!"
+
+msgid "TEZGÂHA ÇAKILDIN!"
+msgstr "BATEU NA BANCADA!"
+
+msgid "TAVANA YAPIŞTIN!"
+msgstr "GRUDOU NO TETO!"
+
+msgid "BELEDİYE YAKALADI!"
+msgstr "A DEDETIZAÇÃO TE PEGOU!"

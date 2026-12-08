@@ -2259,3 +2259,39 @@ msgstr "لمس کن تا بال بزنی. لمس نکنی می‌افتی."
 
 msgid "Terliklerin arasından geç. Ne kadar yakından, o kadar çok puan."
 msgstr "از بین دمپایی‌ها رد شو. هرچه نزدیک‌تر، امتیاز بیشتر."
+
+msgid "App Store'da puan ver, mahalle büyüsün"
+msgstr "در App Store امتیاز بده تا محله بزرگ شود"
+
+msgid "Rekor kırdın, mahalle seni konuşuyor! Hoşuna gittiyse App Store'da bir puan bırakır mısın? Beğenmediysen derdini bize yaz."
+msgstr "رکورد زدی، کل محله درباره‌ات حرف می‌زند! اگر خوشت آمد، در App Store یک امتیاز می‌گذاری؟ اگر نه، دردت را برایمان بنویس."
+
+msgid "Arkadaşlarla · Yakında"
+msgstr "با دوستان · به‌زودی"
+
+msgid "Aynı Wi-Fi'de oynama iPhone'a yakında geliyor."
+msgstr "بازی در همان وای‌فای به‌زودی به iPhone می‌آید."
+
+msgid "Uzaktaki kankalarla oynamak için mutfağı hazırlıyoruz. Şimdilik botlarla oynayabilirsin."
+msgstr "داریم آشپزخانه را برای بازی با رفقای دور آماده می‌کنیم. فعلاً می‌توانی با ربات‌ها بازی کنی."
+
+msgid "TERLİK KAZANDI!"
+msgstr "دمپایی برد!"
+
+msgid "MAHALLE AFFETMEDİ!"
+msgstr "محله رحم نکرد!"
+
+msgid "SÜRPRİZE YAKALANDIN!"
+msgstr "گیر غافلگیری افتادی!"
+
+msgid "FÜZE ISKALAMADI!"
+msgstr "موشک خطا نرفت!"
+
+msgid "TEZGÂHA ÇAKILDIN!"
+msgstr "به کابینت خوردی!"
+
+msgid "TAVANA YAPIŞTIN!"
+msgstr "به سقف چسبیدی!"
+
+msgid "BELEDİYE YAKALADI!"
+msgstr "سم‌پاشی شهرداری گیرت انداخت!"

@@ -41,6 +41,8 @@ const PAGES: Array[Dictionary] = [
 ]
 
 var _page_idx: int = 0
+## PAGES'in bu platformda gösterilenleri (iOS'ta Wi-Fi kapalıyken çok oyunculu ve sesli sohbet sayfaları yok)
+var _pages: Array[Dictionary] = _visible_pages()
 var _margin: MarginContainer = null
 var _panel: PanelContainer = null
 var _title_lbl: Label = null
@@ -56,6 +58,16 @@ var _events_box: VBoxContainer = null
 var _argo_btn: Button = null
 var _drag_start_x: float = 0.0
 var _dragging: bool = false
+
+
+static func _visible_pages() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for p: Dictionary in PAGES:
+		var kind: String = str(p.get("kind", ""))
+		if not Platform.lan_available() and (kind == "multi" or kind == "voice"):
+			continue
+		out.append(p)
+	return out
 
 
 func _ready() -> void:
@@ -233,7 +245,7 @@ func _build_ui() -> void:
 	_next_btn.custom_minimum_size = Vector2(0.0, FOOTER_BTN_HEIGHT)
 	ComicUiHelper.style_bitten_button(_next_btn, GameConfig.COLOR_GREEN_GO, font, GameConfig.FS_BUTTON, 502)
 	_next_btn.pressed.connect(func() -> void:
-		if _page_idx >= PAGES.size() - 1:
+		if _page_idx >= _pages.size() - 1:
 			_finish_guide()
 		else:
 			_page_idx += 1
@@ -294,12 +306,12 @@ func _input(event: InputEvent) -> void:
 		if absf(dx) > SWIPE_MIN_PX:
 			# Sağdan sola dilde sayfalar ters yönde kayar
 			var fwd: bool = dx > 0.0 if L10n.current_is_rtl() else dx < 0.0
-			_page_idx = clampi(_page_idx + (1 if fwd else -1), 0, PAGES.size() - 1)
+			_page_idx = clampi(_page_idx + (1 if fwd else -1), 0, _pages.size() - 1)
 			_refresh_page()
 
 
 func _refresh_page() -> void:
-	var p: Dictionary = PAGES[_page_idx]
+	var p: Dictionary = _pages[_page_idx]
 	_title_lbl.text = str(p["title"])
 	_body_lbl.text = str(p["body"])
 	var is_events: bool = str(p["kind"]) == "events"
@@ -309,7 +321,7 @@ func _refresh_page() -> void:
 	_argo_btn.visible = str(p["kind"]) == "argo"
 	if _argo_btn.visible:
 		_refresh_argo_btn()
-	_next_btn.text = "Başla!" if _page_idx >= PAGES.size() - 1 else "İleri"
+	_next_btn.text = "Başla!" if _page_idx >= _pages.size() - 1 else "İleri"
 
 	_sprite_a.texture = AssetHelper.texture("res://assets/sprites/char_klasik.png", "char_klasik", GameConfig.PLAYER_SPRITE_SIZE)
 	var kind: String = str(p["kind"])
@@ -327,7 +339,7 @@ func _refresh_page() -> void:
 	for child: Node in _dots_box.get_children():
 		_dots_box.remove_child(child)
 		child.queue_free()
-	for i: int in range(PAGES.size()):
+	for i: int in range(_pages.size()):
 		var on: bool = i == _page_idx
 		var dot: Panel = Panel.new()
 		dot.custom_minimum_size = Vector2(DOT_BIG if on else DOT_SMALL, DOT_BIG if on else DOT_SMALL)

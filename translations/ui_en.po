@@ -2244,3 +2244,39 @@ msgstr "Tap to flap. Stop tapping and you fall."
 
 msgid "Terliklerin arasından geç. Ne kadar yakından, o kadar çok puan."
 msgstr "Fly between the slippers. The closer, the more points."
+
+msgid "App Store'da puan ver, mahalle büyüsün"
+msgstr "Rate us on the App Store, grow the neighbourhood"
+
+msgid "Rekor kırdın, mahalle seni konuşuyor! Hoşuna gittiyse App Store'da bir puan bırakır mısın? Beğenmediysen derdini bize yaz."
+msgstr "New record, the whole neighbourhood is talking! If you liked it, would you leave a rating on the App Store? If not, tell us what's wrong."
+
+msgid "Arkadaşlarla · Yakında"
+msgstr "With Friends · Coming Soon"
+
+msgid "Aynı Wi-Fi'de oynama iPhone'a yakında geliyor."
+msgstr "Playing on the same Wi-Fi is coming to iPhone soon."
+
+msgid "Uzaktaki kankalarla oynamak için mutfağı hazırlıyoruz. Şimdilik botlarla oynayabilirsin."
+msgstr "We're getting the kitchen ready for playing with far-away pals. For now you can play with bots."
+
+msgid "TERLİK KAZANDI!"
+msgstr "THE SLIPPER WON!"
+
+msgid "MAHALLE AFFETMEDİ!"
+msgstr "THE NEIGHBOURS SHOWED NO MERCY!"
+
+msgid "SÜRPRİZE YAKALANDIN!"
+msgstr "CAUGHT BY A SURPRISE!"
+
+msgid "FÜZE ISKALAMADI!"
+msgstr "THE MISSILE DIDN'T MISS!"
+
+msgid "TEZGÂHA ÇAKILDIN!"
+msgstr "CRASHED INTO THE COUNTER!"
+
+msgid "TAVANA YAPIŞTIN!"
+msgstr "STUCK TO THE CEILING!"
+
+msgid "BELEDİYE YAKALADI!"
+msgstr "PEST CONTROL GOT YOU!"

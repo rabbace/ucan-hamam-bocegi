@@ -1003,12 +1003,13 @@ func _build_online_soon_page(page: Control) -> void:
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	ComicUiHelper.style_label(title, GameConfig.FS_H2, GameConfig.COLOR_INK, true)
 	body.add_child(title)
-	_hint_label(body, GameConfig.ONLINE_SOON_TEXT)
+	_hint_label(body, GameConfig.ONLINE_SOON_TEXT if Platform.lan_available() else GameConfig.ONLINE_SOON_TEXT_NO_LAN)
 	var bots_btn: Button = _modal_button("Botlarla Oyna", GameConfig.COLOR_GREEN_GO, 60.0, GameConfig.FS_BUTTON)
 	bots_btn.pressed.connect(_open_bots_modal)
 	body.add_child(bots_btn)
 	var lan_btn: Button = _modal_button("Aynı Wi-Fi'de Oyna", GameConfig.COLOR_SAGE, 60.0, GameConfig.FS_BUTTON)
 	lan_btn.pressed.connect(_open_lan_sheet)
+	lan_btn.visible = Platform.lan_available()
 	body.add_child(lan_btn)
 
 
@@ -1555,6 +1556,9 @@ static func _menu_cfg_set(key: String, value: Variant) -> void:
 
 static func last_mode() -> String:
 	var m: String = str(_menu_cfg_get("last_mode", "solo"))
+	# Kayıt başka cihazdan/sürümden gelmiş olabilir: bu platformda kapalı mod hatırlanmaz
+	if m == "lan" and not Platform.lan_available():
+		return "solo"
 	return m if MODE_NAMES.has(m) else "solo"
 
 
@@ -1590,7 +1594,12 @@ func _open_mode_sheet() -> void:
 	(solo_card.get_node("V") as VBoxContainer).add_child(daily)
 	body.add_child(solo_card)
 	body.add_child(_mode_card(root, "bots", "Botlarla Oyna", "İnternet yoksa mahallenin botlarıyla yarış.", last == "bots", _open_bots_modal))
-	body.add_child(_mode_card(root, "lan", "Arkadaşlarla (Aynı Wi-Fi)", "Aynı modemdeyseniz biri oda kursun.", last == "lan", _open_lan_sheet))
+	if Platform.lan_available():
+		body.add_child(_mode_card(root, "lan", "Arkadaşlarla (Aynı Wi-Fi)", "Aynı modemdeyseniz biri oda kursun.", last == "lan", _open_lan_sheet))
+	else:
+		var lan_soon: PanelContainer = _mode_card(root, "lan", "Arkadaşlarla · Yakında", "Aynı Wi-Fi'de oynama iPhone'a yakında geliyor.", false, func() -> void: _show_notice("Aynı Wi-Fi'de oynama iPhone'a yakında geliyor."))
+		lan_soon.modulate.a = 0.7
+		body.add_child(lan_soon)
 	var online: PanelContainer = null
 	if GameConfig.ONLINE_ENABLED:
 		online = _mode_card(root, "online", "Çevrimiçi", "Uzaktaki kankayla kodla buluş ya da rastgele sataş.", last == "online", _open_online_modal)
@@ -1741,6 +1750,9 @@ func _start_last_mode() -> void:
 
 ## Aynı Wi-Fi: Oda Kur / Odaya Katıl
 func _open_lan_sheet() -> void:
+	if not Platform.lan_available():
+		_show_notice("Aynı Wi-Fi'de oynama iPhone'a yakında geliyor.")
+		return
 	_remember_mode("lan")
 	_commit_name()
 	var m: Dictionary = ComicUiHelper.build_modal(self, "AYNI WI-FI'DE", GameConfig.COLOR_CREAM, 0.0, true, true)
@@ -2215,17 +2227,18 @@ func _open_settings_modal() -> void:
 		func() -> Array: return [GameConfig.FONT_SCALE_NAMES[GameConfig.font_scale_level], GameConfig.font_scale_level > GameConfig.FONT_SCALE_NORMAL],
 		func() -> void: _cycle_font_scale(), 180.0)
 
-	_section_label(body, "Benim Lafım")
-	var filled: int = 0
-	for slot: String in GameConfig.VOICE_SLOTS:
-		if VoiceClip.has_slot(slot):
-			filled += 1
-	_add_setting_row(body, tr("Kendi sesini kaydet"), tr("Laf atma, sataşma ve zafer için 2 sn'lik sesin (%d / 3 dolu)") % filled,
-		func() -> Array: return ["Aç", true],
-		func() -> void: VoiceRecorderModal.open(self))
-	_add_setting_row(body, "Arkadaşların özel seslerini çal", "Yalnızca Özel Oda ve LAN'da. Hızlı Oyun'da hiç çalmaz." if GameConfig.ONLINE_ENABLED else "Aynı Wi-Fi'deki odalarda arkadaşlarının kaydettiği sesler çalar.",
-		func() -> Array: return _on_off(AudioManager.friend_voices_enabled),
-		func() -> void: AudioManager.set_friend_voices_enabled(not AudioManager.friend_voices_enabled))
+	if Platform.custom_voice_available():
+		_section_label(body, "Benim Lafım")
+		var filled: int = 0
+		for slot: String in GameConfig.VOICE_SLOTS:
+			if VoiceClip.has_slot(slot):
+				filled += 1
+		_add_setting_row(body, tr("Kendi sesini kaydet"), tr("Laf atma, sataşma ve zafer için 2 sn'lik sesin (%d / 3 dolu)") % filled,
+			func() -> Array: return ["Aç", true],
+			func() -> void: VoiceRecorderModal.open(self))
+		_add_setting_row(body, "Arkadaşların özel seslerini çal", "Yalnızca Özel Oda ve LAN'da. Hızlı Oyun'da hiç çalmaz." if GameConfig.ONLINE_ENABLED else "Aynı Wi-Fi'deki odalarda arkadaşlarının kaydettiği sesler çalar.",
+			func() -> Array: return _on_off(AudioManager.friend_voices_enabled),
+			func() -> void: AudioManager.set_friend_voices_enabled(not AudioManager.friend_voices_enabled))
 
 	# Faz 13A: sesli sohbet (TwoVoip eklentisi yoksa bölüm gizli)
 	if VoiceChat.ui_available():
@@ -2263,9 +2276,10 @@ func _open_settings_modal() -> void:
 	_add_setting_row(body, "Geri bildirim gönder", "Hata, öneri, dert: e-posta taslağı açılır",
 		func() -> Array: return ["Yaz", true],
 		func() -> void: _send_feedback())
-	_add_setting_row(body, "Bizi değerlendir", "Google Play'de puan ver, mahalle büyüsün",
-		func() -> Array: return ["Puanla", true],
-		func() -> void: SupportHelper.open_store_page())
+	if SupportHelper.can_rate():
+		_add_setting_row(body, "Bizi değerlendir", Platform.pick("Google Play'de puan ver, mahalle büyüsün", "App Store'da puan ver, mahalle büyüsün"),
+			func() -> Array: return ["Puanla", true],
+			func() -> void: SupportHelper.open_store_page())
 
 	_add_close_button(m, "Tamam")
 
@@ -2313,7 +2327,8 @@ func _open_rate_prompt() -> void:
 	var root: Control = m["root"] as Control
 	root.name = "ModalRatePrompt"
 	var body: VBoxContainer = m["body"] as VBoxContainer
-	_hint_label(body, "Rekor kırdın, mahalle seni konuşuyor! Hoşuna gittiyse Play'de bir puan bırakır mısın? Beğenmediysen derdini bize yaz.")
+	_hint_label(body, Platform.pick("Rekor kırdın, mahalle seni konuşuyor! Hoşuna gittiyse Play'de bir puan bırakır mısın? Beğenmediysen derdini bize yaz.",
+		"Rekor kırdın, mahalle seni konuşuyor! Hoşuna gittiyse App Store'da bir puan bırakır mısın? Beğenmediysen derdini bize yaz."))
 	var footer: VBoxContainer = m["footer"] as VBoxContainer
 	var yes_btn: Button = _modal_button("Evet, puanlayayım", GameConfig.COLOR_GREEN_GO)
 	yes_btn.pressed.connect(func() -> void:

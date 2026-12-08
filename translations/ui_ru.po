@@ -2255,3 +2255,39 @@ msgstr "Нажимай — машешь крыльями. Перестанешь
 
 msgid "Terliklerin arasından geç. Ne kadar yakından, o kadar çok puan."
 msgstr "Пролетай между тапками. Чем ближе, тем больше очков."
+
+msgid "App Store'da puan ver, mahalle büyüsün"
+msgstr "Оцени нас в App Store, пусть район растёт"
+
+msgid "Rekor kırdın, mahalle seni konuşuyor! Hoşuna gittiyse App Store'da bir puan bırakır mısın? Beğenmediysen derdini bize yaz."
+msgstr "Новый рекорд, весь район о тебе говорит! Если нравится, оставишь оценку в App Store? Если нет, напиши нам, что не так."
+
+msgid "Arkadaşlarla · Yakında"
+msgstr "С друзьями · Скоро"
+
+msgid "Aynı Wi-Fi'de oynama iPhone'a yakında geliyor."
+msgstr "Игра в одной Wi-Fi-сети скоро появится на iPhone."
+
+msgid "Uzaktaki kankalarla oynamak için mutfağı hazırlıyoruz. Şimdilik botlarla oynayabilirsin."
+msgstr "Готовим кухню для игры с далёкими друзьями. Пока можно играть с ботами."
+
+msgid "TERLİK KAZANDI!"
+msgstr "ТАПОК ПОБЕДИЛ!"
+
+msgid "MAHALLE AFFETMEDİ!"
+msgstr "РАЙОН НЕ ПРОСТИЛ!"
+
+msgid "SÜRPRİZE YAKALANDIN!"
+msgstr "ПОПАЛСЯ НА СЮРПРИЗ!"
+
+msgid "FÜZE ISKALAMADI!"
+msgstr "РАКЕТА НЕ ПРОМАХНУЛАСЬ!"
+
+msgid "TEZGÂHA ÇAKILDIN!"
+msgstr "ВРЕЗАЛСЯ В СТОЛЕШНИЦУ!"
+
+msgid "TAVANA YAPIŞTIN!"
+msgstr "ПРИЛИП К ПОТОЛКУ!"
+
+msgid "BELEDİYE YAKALADI!"
+msgstr "ДЕЗИНСЕКЦИЯ ДОСТАЛА!"

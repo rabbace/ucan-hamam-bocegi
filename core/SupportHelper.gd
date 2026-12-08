@@ -45,13 +45,14 @@ static func open_feedback_email() -> bool:
 	return OS.shell_open(feedback_mailto()) == OK
 
 
-## Play mağaza sayfası: Android'de market://, açılmazsa web adresi.
+## Mağazadaki oyun sayfası (Android: Play, iOS: App Store; ayrıntı Platform.gd).
 static func open_store_page() -> bool:
-	var pkg: String = GameConfig.ANDROID_PACKAGE_NAME
-	if OS.get_name() == "Android":
-		if OS.shell_open(GameConfig.STORE_MARKET_URL % pkg) == OK:
-			return true
-	return OS.shell_open(GameConfig.STORE_WEB_URL % pkg) == OK
+	return Platform.open_store_page()
+
+
+## Değerlendirme açılabilir mi? (iOS'ta App Store kimliği girilmeden hayır)
+static func can_rate() -> bool:
+	return not Platform.is_ios() or not GameConfig.IOS_APP_ID.is_empty()
 
 
 ## Tekli maçta rekor kırılınca çağrılır; kart bir sonraki ana menüde değerlendirilir.
@@ -61,6 +62,8 @@ static func note_new_record() -> void:
 
 ## Ana menüye dönüşte: kart şimdi gösterilmeli mi? (rekor bekleniyor + maç sayısı + sınırlar)
 static func should_show_rate_prompt(total_matches: int) -> bool:
+	if not can_rate():
+		return false
 	var cfg: ConfigFile = _load()
 	if not bool(cfg.get_value(CFG_SECTION, "record_pending", false)):
 		return false

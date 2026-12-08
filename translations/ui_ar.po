@@ -2307,3 +2307,39 @@ msgstr "المس لترفرف. إن توقفت سقطت."
 
 msgid "Terliklerin arasından geç. Ne kadar yakından, o kadar çok puan."
 msgstr "مرّ بين النعال. كلما اقتربت زادت النقاط."
+
+msgid "App Store'da puan ver, mahalle büyüsün"
+msgstr "قيّمنا على App Store ليكبر الحي"
+
+msgid "Rekor kırdın, mahalle seni konuşuyor! Hoşuna gittiyse App Store'da bir puan bırakır mısın? Beğenmediysen derdini bize yaz."
+msgstr "رقم قياسي جديد، والحي كله يتحدث عنك! إن أعجبتك، هل تترك تقييمًا على App Store؟ وإن لم تعجبك، أخبرنا بما يزعجك."
+
+msgid "Arkadaşlarla · Yakında"
+msgstr "مع الأصدقاء · قريبًا"
+
+msgid "Aynı Wi-Fi'de oynama iPhone'a yakında geliyor."
+msgstr "اللعب على نفس واي فاي سيصل إلى iPhone قريبًا."
+
+msgid "Uzaktaki kankalarla oynamak için mutfağı hazırlıyoruz. Şimdilik botlarla oynayabilirsin."
+msgstr "نجهّز المطبخ للعب مع الأصحاب البعيدين. حاليًا يمكنك اللعب مع البوتات."
+
+msgid "TERLİK KAZANDI!"
+msgstr "فاز الشبشب!"
+
+msgid "MAHALLE AFFETMEDİ!"
+msgstr "الحي لم يرحمك!"
+
+msgid "SÜRPRİZE YAKALANDIN!"
+msgstr "وقعت في المفاجأة!"
+
+msgid "FÜZE ISKALAMADI!"
+msgstr "الصاروخ لم يخطئ!"
+
+msgid "TEZGÂHA ÇAKILDIN!"
+msgstr "ارتطمت بطاولة المطبخ!"
+
+msgid "TAVANA YAPIŞTIN!"
+msgstr "التصقت بالسقف!"
+
+msgid "BELEDİYE YAKALADI!"
+msgstr "البلدية أمسكت بك!"
