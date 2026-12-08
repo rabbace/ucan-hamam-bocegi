@@ -757,3 +757,11 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 - **Çeviri:** 12 yeni metin × 12 dil (`ui_*.po`).
 - **CiCheck:** yeni `_ios_checks` (Android/iOS platform dalları, mağaza adı sızıntısı taraması, ses oturumu, iOS ön ayarı, yeni metinler İngilizce PO'da).
 - **Test:** CiCheck 0 hata (yalnız IOS_APP_ID boş uyarısı); IosPreview iPhone 15/SE/16 Pro Max 0 sorun; elenme kartı tr/de/ar SE'de çizildi. Telefonda (Android) henüz denenmedi; APK/AAB üretilmedi.
+
+
+## #75 — Apple kaydı: Bundle ID + App Store Connect (2026-12-08)
+- **Apple Developer:** `com.aykut.ucanhamambocegi` App ID kaydedildi (Team ID `LA555S3S4T`, bireysel hesap).
+- **App Store Connect:** yeni uygulama "Uçan Hamam Böceği: Terlik Kaç" (iOS, Türkçe, SKU ucanhamambocegi), Apple ID `6844635156`.
+- **Kod:** `GameConfig.IOS_APP_ID`, `export_presets.cfg` iOS `app_store_team_id`. iOS'ta Bizi Değerlendir artık görünür, paylaş linki App Store sayfası.
+- **CiCheck:** Pazar kartı denetimi kayıtta tüm böcekler alınmışsa atlanıyor (önceden bu bilgisayarın kaydına bağlı yanlış hata veriyordu).
+- **Test:** CiCheck 0 hata; iOS Xcode projesi gerçek Team ID ile dışa aktarıldı (DEVELOPMENT_TEAM, iOS 15, yalnız iPhone). Debug APK `play_teslim/` içinde (Android telefonda denenecek).

@@ -357,7 +357,7 @@ const STORE_MARKET_URL: String = "market://details?id=%s"
 const STORE_WEB_URL: String = "https://play.google.com/store/apps/details?id=%s"
 # --- iOS (IOS_GECIS.md) ---
 ## App Store Connect > Uygulama Bilgileri > Apple Kimliği (yalnız rakam). Boşken paylaşımda site, değerlendirmede hiçbir şey açılmaz.
-const IOS_APP_ID: String = ""
+const IOS_APP_ID: String = "6844635156"
 const IOS_STORE_WEB_URL: String = "https://apps.apple.com/app/id%s"
 const IOS_REVIEW_URL: String = "itms-apps://itunes.apple.com/app/id%s?action=write-review"
 const IOS_SHARE_FALLBACK_URL: String = "https://rabbace.github.io/ucan-hamam-bocegi/"

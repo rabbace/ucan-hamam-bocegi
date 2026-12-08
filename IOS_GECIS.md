@@ -126,8 +126,9 @@ Kural: ChatGPT'ye yalnız oyun görselleri/ekran görüntüleri gider; kişisel 
 - [x] Faz 3'ün bir kısmı: min iOS 15, yalnız iPhone, sürüm 1.4.3/1, plist çift anahtar temizliği; Xcode projesi Windows'ta dışa aktarılıp doğrulandı
 - [x] Tasarım 1: 44 pt dokunma alanı + güvenli alan denetimi (`tools/ios_preview.gd`, üç iPhone'da 0 sorun)
 - [x] Tasarım 2: yeni elenme kartı
-- [ ] Android telefonda duman testi (APK) → sonra AAB kod 14
-- [ ] App Store Connect kaydı → `GameConfig.IOS_APP_ID`, Team ID (export_presets), Codemagic kurulumu (Faz 0/4)
+- [ ] Android telefonda duman testi (debug APK 2026-12-08 play_teslim'de) → sonra AAB kod 14
+- [x] Bundle ID `com.aykut.ucanhamambocegi` kaydı, App Store Connect kaydı (ad "Uçan Hamam Böceği: Terlik Kaç", birincil dil Türkçe, SKU ucanhamambocegi) → `IOS_APP_ID=6844635156`, Team ID `LA555S3S4T` (2026-12-08)
+- [ ] Codemagic kurulumu (Faz 0/4): App Store Connect API anahtarı (kullanıcı oluşturur), kategori/yaş derecesi/gizlilik formları, AB tüccar (DSA) bilgisi
 - [ ] Faz 2: StoreKit eklentisi, iOS paylaş, multicast izni başvurusu
 - [ ] Faz 3 kalan: izin metinleri ve ana ekran adının 13 dile çevirisi (InfoPlist.strings şu an hepsi Türkçe), Destek URL'si
 

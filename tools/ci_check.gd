@@ -1263,7 +1263,8 @@ func _faz13b_checks() -> void:
 			await get_tree().process_frame
 		if menu.find_child(str(expect_tab[t]), true, false) == null:
 			push_error("Sekme içeriği eksik: %s/%s" % [t, str(expect_tab[t])])
-	if menu.find_child("MoreBugsCard", true, false) == null and CharacterData.ALL_ORDER.size() > 4:
+	var owned_n: int = (menu.call("_owned_char_ids") as Array).size()
+	if menu.find_child("MoreBugsCard", true, false) == null and owned_n < CharacterData.ALL_ORDER.size():
 		push_error("Böcekler sekmesinde Pazar kartı yok")
 	menu.call("_switch_tab", "home")
 	for i: int in range(8):
