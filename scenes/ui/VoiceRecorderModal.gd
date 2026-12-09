@@ -285,7 +285,22 @@ func _on_mic_down() -> void:
 	if OS.get_name() == "Android" and not _android_mic_granted():
 		_ask_android_permission()
 		return
+	if AppleBridge.available() and AppleBridge.record_permission() != 2:
+		_ask_ios_permission()
+		return
 	_start_recording()
+
+
+## iOS: sistem izin penceresi. Reddedildiyse iOS bir daha sormaz; Ayarlar'dan açılabilir.
+func _ask_ios_permission() -> void:
+	if _waiting_perm:
+		return
+	_waiting_perm = true
+	_show_msg("Mikrofon izni isteniyor...", false)
+	AppleBridge.request_record_permission(func(granted: bool) -> void:
+		if not is_inside_tree():
+			return
+		_on_permission_result(ANDROID_MIC_PERMISSION, granted))
 
 
 func _on_mic_up() -> void:
@@ -337,6 +352,8 @@ func _start_recording() -> void:
 		_show_msg("Mikrofon başlatılamadı.")
 		return
 	capture.clear_buffer()
+	# iOS: oyun sesi Ambient'te (sessiz tuşu); kayıt için mikrofonlu oturuma geçilir, sesler hoparlörden çıkar
+	AppleBridge.set_audio_session(true)
 	_mic_player = AudioStreamPlayer.new()
 	_mic_player.name = "MicPlayer"
 	_mic_player.stream = AudioStreamMicrophone.new()
@@ -385,6 +402,7 @@ func _shutdown_mic() -> void:
 	if _mic_player != null and is_instance_valid(_mic_player):
 		_mic_player.stop()
 		_mic_player.queue_free()
+		AppleBridge.set_audio_session(false)
 	_mic_player = null
 	if _recording:
 		_recording = false

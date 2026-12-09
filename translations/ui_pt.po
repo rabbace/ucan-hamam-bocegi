@@ -2295,3 +2295,9 @@ msgstr "GRUDOU NO TETO!"
 
 msgid "BELEDİYE YAKALADI!"
 msgstr "A DEDETIZAÇÃO TE PEGOU!"
+
+msgid "Bu cihazda satın alma kapalı (Ekran Süresi kısıtlaması olabilir)."
+msgstr "As compras estão desativadas neste aparelho (talvez uma restrição de Tempo de Uso)."
+
+msgid "App Store'a bağlanılamadı. İnterneti kontrol edip tekrar dene."
+msgstr "Não foi possível conectar à App Store. Verifique a internet e tente de novo."

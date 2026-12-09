@@ -6,6 +6,7 @@ extends RefCounted
 ## Resim, Godot'un hazır FileProvider'ı (<paket>.fileprovider, "filesRoot" = user://) ile verilir.
 ## Eskiden "GodotShare" eklentisi bekleniyordu ama projede hiç yoktu; telefonda Paylaş yalnızca
 ## yazıyı panoya kopyalıyordu (2026-11-29).
+## iOS: AppleBridge (UIActivityViewController) ile aynı davranış.
 
 const CHOOSER_TITLE: String = "Paylaş"
 
@@ -19,6 +20,8 @@ static func _activity() -> Object:
 
 ## user:// altındaki bir PNG'yi yazıyla birlikte paylaşır. Paylaş penceresi açıldıysa true.
 static func share_image(user_path: String, text: String) -> bool:
+	if AppleBridge.available():
+		return AppleBridge.share(text, user_path)
 	var activity: Object = _activity()
 	if activity == null:
 		return false
@@ -33,6 +36,8 @@ static func share_image(user_path: String, text: String) -> bool:
 
 ## Yalnız yazı paylaşır (oda daveti vb.).
 static func share_text(text: String) -> bool:
+	if AppleBridge.available():
+		return AppleBridge.share(text)
 	var activity: Object = _activity()
 	if activity == null:
 		return false

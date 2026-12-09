@@ -290,6 +290,10 @@ const MISSILE_ANGLE_MAX_DEG: float = 60.0
 # Faz 4: Çok oyunculu ağ ve yeni engel sabitleri
 const NET_PORT: int = 7777
 const DISCOVERY_PORT: int = 7778
+## Oda sorgusu (unicast): istemci alt ağdaki her adrese sorar, oda sahibi bu porttan cevap verir.
+## iOS yayın (broadcast) gönderip alamaz (Apple multicast izni); sorgu ile odalar yine bulunur.
+const DISCOVERY_PROBE_PORT: int = 7779
+const DISCOVERY_PROBE_INTERVAL: float = 2.0
 const MATCHMAKER_PORT: int = 7700
 const ROOM_PORT_MIN: int = 7801
 const ROOM_PORT_MAX: int = 7850
@@ -361,8 +365,9 @@ const IOS_APP_ID: String = "6844635156"
 const IOS_STORE_WEB_URL: String = "https://apps.apple.com/app/id%s"
 const IOS_REVIEW_URL: String = "itms-apps://itunes.apple.com/app/id%s?action=write-review"
 const IOS_SHARE_FALLBACK_URL: String = "https://rabbace.github.io/ucan-hamam-bocegi/"
-## Wi-Fi'de oyun iOS'ta Apple multicast izni gelene kadar kapalı ("Yakında").
-const IOS_LAN_ENABLED: bool = false
+## Wi-Fi'de oyun iOS'ta açık: oda arama yayın (broadcast) yerine alt ağa tek tek sorarak yapılır
+## (LanDiscovery, Apple multicast izni gerekmez; yalnız yerel ağ izni). false yapılırsa iOS'ta "Yakında".
+const IOS_LAN_ENABLED: bool = true
 # "Oyunu sevdin mi?" kartı: en az bu kadar maçtan sonra, rekor kırılınca, ana menüye dönüşte
 const RATE_PROMPT_MIN_MATCHES: int = 15
 const RATE_PROMPT_MAX_SHOWS: int = 2
@@ -385,6 +390,15 @@ const REWARDED_ID: String = ""
 const INTERSTITIAL_ID: String = ""
 const TEST_REWARDED_ID: String = "ca-app-pub-3940256099942544/5224354917"
 const TEST_INTERSTITIAL_ID: String = "ca-app-pub-3940256099942544/1033173712"
+## iOS reklamları (Android'den ayrı açılır). AdMob hesabı açılınca: IOS_ADS_ENABLED=true, gerçek iOS kimlikleri
+## ve project.godot admob/general/ios/app_id. TestFlight denemesi: Codemagic "ios_test_ads" özelliğiyle derler,
+## o derlemede Google test reklamları çıkar (mağaza derlemesinde bu özellik yok).
+const IOS_ADS_ENABLED: bool = false
+const IOS_ADMOB_APP_ID: String = "ca-app-pub-3940256099942544~1458002511"
+const IOS_REWARDED_ID: String = ""
+const IOS_INTERSTITIAL_ID: String = ""
+const IOS_TEST_REWARDED_ID: String = "ca-app-pub-3940256099942544/1712485313"
+const IOS_TEST_INTERSTITIAL_ID: String = "ca-app-pub-3940256099942544/4411468910"
 ## Reklam içerik sınırı (13+ kitle): G, PG, T, MA
 const AD_MAX_CONTENT_RATING: String = "T"
 ## Ödüllü reklam henüz yüklenmemişse butona basınca en fazla bu kadar beklenir

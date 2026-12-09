@@ -2295,3 +2295,9 @@ msgstr "¡PEGADO AL TECHO!"
 
 msgid "BELEDİYE YAKALADI!"
 msgstr "¡TE PILLÓ LA FUMIGACIÓN!"
+
+msgid "Bu cihazda satın alma kapalı (Ekran Süresi kısıtlaması olabilir)."
+msgstr "Las compras están desactivadas en este dispositivo (quizá por una restricción de Tiempo de uso)."
+
+msgid "App Store'a bağlanılamadı. İnterneti kontrol edip tekrar dene."
+msgstr "No se pudo conectar con la App Store. Revisa tu internet e inténtalo de nuevo."

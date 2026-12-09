@@ -8,10 +8,6 @@
 
 config_version=5
 
-[admob]
-
-general/ios/enabled=false
-
 [animation]
 
 compatibility/default_parent_skeleton_in_mesh_instance_3d=true
@@ -30,7 +26,6 @@ config/icon="res://assets/icon/icon_192.png"
 [audio]
 
 driver/enable_input=true
-driver/enable_input.ios=false
 
 [autoload]
 

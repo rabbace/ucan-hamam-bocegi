@@ -1,0 +1,5 @@
+/godot-cpp/
+/build/
+/bin/
+/.sconsign*
+/hamam_ios.gdextension

@@ -1,0 +1,19 @@
+#!/usr/bin/env python
+# HamamIOS: iOS yerel köprüsü (yalnız macOS'ta, build_ios.sh içinden çağrılır).
+# godot-cpp derleme betiği ios_native/godot-cpp altına klonlanır.
+import os
+
+env = SConscript("godot-cpp/SConstruct")
+env.Append(CPPPATH=["src/"])
+
+objs = []
+for src in Glob("src/*.cpp"):
+    objs.append(env.Object(src))
+for src in Glob("src/*.mm"):
+    objs.append(env.Object(src, CCFLAGS=env["CCFLAGS"] + ["-fobjc-arc"]))
+
+library = env.StaticLibrary(
+    "build/libhamamios.{}.{}.a".format(env["platform"], env["target"]),
+    source=objs,
+)
+Default(library)

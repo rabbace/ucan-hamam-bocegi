@@ -2280,3 +2280,9 @@ msgstr "STUCK TO THE CEILING!"
 
 msgid "BELEDİYE YAKALADI!"
 msgstr "PEST CONTROL GOT YOU!"
+
+msgid "Bu cihazda satın alma kapalı (Ekran Süresi kısıtlaması olabilir)."
+msgstr "Purchases are turned off on this device (maybe a Screen Time restriction)."
+
+msgid "App Store'a bağlanılamadı. İnterneti kontrol edip tekrar dene."
+msgstr "Couldn't reach the App Store. Check your internet and try again."

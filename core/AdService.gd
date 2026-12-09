@@ -1,7 +1,8 @@
 class_name AdService
 extends Node
 
-## Gerçek AdMob (Poing Studios eklentisi, Google Next-Gen SDK). Yalnızca Android'de eklenti varken çalışır.
+## Gerçek AdMob (Poing Studios eklentisi, Google Next-Gen SDK). Android ve iOS'ta eklenti varken çalışır.
+## iOS'ta onay formundan sonra reklam takip izni (ATT) sorulur, sonra SDK başlar.
 ## Akış: onay formu (UMP, AB/İngiltere'de zorunlu) -> SDK başlatma -> ödüllü + geçiş reklamını önceden yükleme.
 ## Ödüllü reklam ASLA kendiliğinden açılmaz: yalnızca oyuncu butona basınca show_rewarded çağrılır.
 ## Eklenti geri çağrıları ana iş parçacığına ertelenmiş gelir (call_deferred), arayüz güvenle güncellenebilir.
@@ -18,15 +19,31 @@ var _interstitial_loader: InterstitialAdLoader = null
 
 
 static func plugin_present() -> bool:
-	return OS.get_name() == "Android" and Engine.has_singleton("PoingGodotAdMob")
+	return (OS.get_name() == "Android" or OS.get_name() == "iOS") and Engine.has_singleton("PoingGodotAdMob")
+
+
+## Reklamlar bu platformda açık mı? Android: ADS_ENABLED. iOS: IOS_ADS_ENABLED ya da TestFlight test derlemesi.
+static func ads_enabled() -> bool:
+	if Platform.is_ios():
+		return GameConfig.IOS_ADS_ENABLED or ios_test_ads()
+	return GameConfig.ADS_ENABLED
+
+
+## Codemagic TestFlight test derlemesi (özel özellik "ios_test_ads"): Google test reklamları.
+static func ios_test_ads() -> bool:
+	return OS.has_feature("ios_test_ads")
 
 
 ## Debug sürümde daima Google test kimlikleri; yayın sürümünde GameConfig'deki gerçek kimlik (boşsa reklam yok).
 static func rewarded_unit_id() -> String:
+	if Platform.is_ios():
+		return GameConfig.IOS_TEST_REWARDED_ID if OS.is_debug_build() or ios_test_ads() else GameConfig.IOS_REWARDED_ID
 	return GameConfig.TEST_REWARDED_ID if OS.is_debug_build() else GameConfig.REWARDED_ID
 
 
 static func interstitial_unit_id() -> String:
+	if Platform.is_ios():
+		return GameConfig.IOS_TEST_INTERSTITIAL_ID if OS.is_debug_build() or ios_test_ads() else GameConfig.IOS_INTERSTITIAL_ID
 	return GameConfig.TEST_INTERSTITIAL_ID if OS.is_debug_build() else GameConfig.INTERSTITIAL_ID
 
 
@@ -79,6 +96,14 @@ func _initialize_sdk() -> void:
 	if initialized:
 		return
 	initialized = true
+	if AppleBridge.available():
+		# Apple: IDFA kullanılmadan önce izin sorulmalı; cevap ne olursa olsun reklam başlar (izinsizse kişiselleştirilmemiş)
+		AppleBridge.request_tracking(func(_status: int) -> void: _start_mobile_ads())
+		return
+	_start_mobile_ads()
+
+
+func _start_mobile_ads() -> void:
 	var cfg: RequestConfiguration = RequestConfiguration.new()
 	cfg.max_ad_content_rating = GameConfig.AD_MAX_CONTENT_RATING
 	MobileAds.set_request_configuration(cfg)

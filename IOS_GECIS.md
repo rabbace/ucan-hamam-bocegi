@@ -129,7 +129,11 @@ Kural: ChatGPT'ye yalnız oyun görselleri/ekran görüntüleri gider; kişisel 
 - [ ] Android telefonda duman testi (debug APK 2026-12-08 play_teslim'de) → sonra AAB kod 14
 - [x] Bundle ID `com.aykut.ucanhamambocegi` kaydı, App Store Connect kaydı (ad "Uçan Hamam Böceği: Terlik Kaç", birincil dil Türkçe, SKU ucanhamambocegi) → `IOS_APP_ID=6844635156`, Team ID `LA555S3S4T` (2026-12-08)
 - [ ] Codemagic kurulumu (Faz 0/4): App Store Connect API anahtarı (kullanıcı oluşturur), kategori/yaş derecesi/gizlilik formları, AB tüccar (DSA) bilgisi
-- [ ] Faz 2: StoreKit eklentisi, iOS paylaş, multicast izni başvurusu
+- [x] Faz 2 (gecmis #76, 2026-12-09): kendi yerel köprümüz `ios_native/` (StoreKit, paylaş, ATT, mikrofon/ses oturumu);
+  Wi-Fi'de oyun iOS'ta açık (multicast izni yerine alt ağ sorgusu); Benim Lafım açık; AdMob iOS hazır ama kapalı
+  (`IOS_ADS_ENABLED`), TestFlight test derlemesinde Google test reklamları; `codemagic.yaml`
+- [ ] App Store Connect: Ücretli Uygulamalar Sözleşmesi (banka/vergi), uygulama içi ürünler
+  (kirinti_kesesi_kucuk/orta/buyuk = Tüketilebilir, reklamsiz = Tüketilemez), iPhone'da sandbox satın alma denemesi
 - [ ] Faz 3 kalan: izin metinleri ve ana ekran adının 13 dile çevirisi (InfoPlist.strings şu an hepsi Türkçe), Destek URL'si
 
 ## ChatGPT arayüz denetimi (2026-12-07) — süzülmüş öneriler
@@ -152,3 +156,12 @@ Uygulamaya değer (önerdiğim sıra):
 Almadıklarım: ChatGPT'nin verdiği hex paleti (mevcut GameConfig renkleri korunur, yalnız elenme kırmızısı
 koyulaştırılabilir), arka planın doygunluğunu düşürme (önce oyun içinde denenmeli), analitik/KPI önerileri
 (analitik yok, gizlilik etiketi "veri toplanmıyor" kalsın).
+
+## Codemagic (2026-12-09)
+- Repo: GitHub rabbace/ucan-hamam-bocegi, `codemagic.yaml` kökte. İş akışları: `ios-testflight` (test reklamlı, incelemeye
+  gönderilmez), `ios-appstore` (mağaza).
+- Gerekenler (Codemagic arayüzü): Team integrations > Developer Portal'da App Store Connect API anahtarı; adı yaml'daki
+  `integrations.app_store_connect` ile aynı olmalı ("Ucan Hamam ASC"). Code signing identities: App Store dağıtım
+  sertifikası + com.aykut.ucanhamambocegi App Store profili (Codemagic API anahtarıyla oluşturup çekebilir).
+- Derleme: Godot 4.7.2 macOS + iOS şablonu indirilir, `ios_native/build_ios.sh` (scons + godot-cpp), Godot dışa aktarma,
+  `xcode-project use-profiles`, `build-ipa`, TestFlight yüklemesi. Derleme numarası TestFlight'taki son + 1.

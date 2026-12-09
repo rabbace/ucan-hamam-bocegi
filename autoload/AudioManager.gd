@@ -59,6 +59,9 @@ var _voice_last_ms: Dictionary = {}
 
 func _ready() -> void:
 	_rng.randomize()
+	# iOS: mikrofon açık derlendiği için Godot PlayAndRecord ile başlar; oyun sesi Ambient'e alınır
+	# (sessiz tuşuna uyar, başka uygulamanın müziğiyle karışır). Kayıt ekranı geçici olarak açar.
+	AppleBridge.set_audio_session(false)
 	for i: int in range(SFX_POOL_SIZE):
 		var p: AudioStreamPlayer = AudioStreamPlayer.new()
 		p.bus = &"SFX"

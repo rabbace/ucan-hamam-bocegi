@@ -2279,3 +2279,9 @@ msgstr "TAVANA YAPIŞDIN!"
 
 msgid "BELEDİYE YAKALADI!"
 msgstr "BƏLƏDİYYƏ YAXALADI!"
+
+msgid "Bu cihazda satın alma kapalı (Ekran Süresi kısıtlaması olabilir)."
+msgstr "Bu cihazda alış bağlıdır (Ekran Vaxtı məhdudiyyəti ola bilər)."
+
+msgid "App Store'a bağlanılamadı. İnterneti kontrol edip tekrar dene."
+msgstr "App Store-a qoşulmaq olmadı. İnterneti yoxlayıb yenidən cəhd et."

@@ -1,0 +1,76 @@
+# Uçan Hamam Böceği — iOS derleme ve TestFlight yüklemesi (Codemagic, macOS).
+# Kurulum: Codemagic > Team settings > Integrations > Developer Portal'da App Store Connect API anahtarı
+# (aşağıdaki "integrations.app_store_connect" adı onunla aynı olmalı) ve Code signing identities'te
+# App Store dağıtım sertifikası + com.aykut.ucanhamambocegi App Store profili.
+# Ayrıntı: IOS_GECIS.md "Codemagic".
+
+definitions:
+  env: &env
+    ios_signing:
+      distribution_type: app_store
+      bundle_identifier: com.aykut.ucanhamambocegi
+    vars:
+      GODOT_VERSION: "4.7.2"
+      APP_STORE_APPLE_ID: "6844635156"
+      XCODE_PROJECT: "build/ios/UcanHamamBocegi.xcodeproj"
+      XCODE_SCHEME: "UcanHamamBocegi"
+    xcode: latest
+    cocoapods: default
+  scripts: &scripts
+    - name: Derleme numarası
+      script: |
+        LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
+        echo "BUILD_NUMBER_OVERRIDE=$((LATEST + 1))" >> $CM_ENV
+    - name: Godot, HamamIOS ve Xcode projesi
+      script: bash tools/ios_ci_build.sh
+    - name: İmza dosyaları
+      script: xcode-project use-profiles --project "$XCODE_PROJECT"
+    - name: IPA
+      script: |
+        xcode-project build-ipa \
+          --project "$XCODE_PROJECT" \
+          --scheme "$XCODE_SCHEME" \
+          --config Release
+  artifacts: &artifacts
+    - build/ios/ipa/*.ipa
+    - build/ios/godot_export.log
+    - /tmp/xcodebuild_logs/*.log
+
+workflows:
+  # TestFlight denemesi: AdMob hesabı kapalıyken bile Google test reklamları görünür (ios_test_ads).
+  # Bu derlemeyi App Store incelemesine GÖNDERME (test reklamı içerir).
+  ios-testflight:
+    name: iOS TestFlight (test reklamlı)
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+    integrations:
+      app_store_connect: Ucan Hamam ASC
+    environment:
+      <<: *env
+      vars:
+        GODOT_VERSION: "4.7.2"
+        APP_STORE_APPLE_ID: "6844635156"
+        XCODE_PROJECT: "build/ios/UcanHamamBocegi.xcodeproj"
+        XCODE_SCHEME: "UcanHamamBocegi"
+        TEST_ADS: "1"
+    scripts: *scripts
+    artifacts: *artifacts
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+
+  # Mağaza derlemesi: reklam GameConfig.IOS_ADS_ENABLED'e göre (şu an kapalı). İncelemeye bu gider.
+  ios-appstore:
+    name: iOS App Store
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+    integrations:
+      app_store_connect: Ucan Hamam ASC
+    environment: *env
+    scripts: *scripts
+    artifacts: *artifacts
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

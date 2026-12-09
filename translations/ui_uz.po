@@ -2279,3 +2279,9 @@ msgstr "SHIFTGA YOPISHDING!"
 
 msgid "BELEDİYE YAKALADI!"
 msgstr "HOKIMIYAT USHLADI!"
+
+msgid "Bu cihazda satın alma kapalı (Ekran Süresi kısıtlaması olabilir)."
+msgstr "Bu qurilmada xarid oʻchirilgan (Ekran vaqti cheklovi boʻlishi mumkin)."
+
+msgid "App Store'a bağlanılamadı. İnterneti kontrol edip tekrar dene."
+msgstr "App Storega ulanib boʻlmadi. Internetni tekshirib, qayta urinib koʻr."

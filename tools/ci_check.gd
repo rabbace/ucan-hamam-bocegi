@@ -1844,13 +1844,36 @@ func _ios_checks() -> void:
 				continue
 			if leak_re.search(ln) != null and not lines[maxi(i - 1, 0)].contains("Platform.pick"):
 				push_error("iOS'ta görünecek mağaza adı (Platform.pick kullan): %s:%d" % [path, i + 1])
-	# Ses oturumu: iOS'ta sessiz tuşuna uyulmalı (Ambient). enable_input açık kalırsa Godot PlayAndRecord'a geçer.
-	if bool(ProjectSettings.get_setting("audio/driver/enable_input.ios", true)):
-		push_error("project.godot: audio/driver/enable_input.ios=false olmalı (sessiz tuşu)")
-	if int(ProjectSettings.get_setting("audio/general/ios/session_category", -1)) != 0:
+	# Ses oturumu: mikrofon (Benim Lafım) iOS'ta da açık; oyun sesi AppleBridge ile Ambient'e alınır
+	# (sessiz tuşu), kayıt sırasında PlayAndRecord. Bu çağrılar kaybolursa sessiz tuşu yok sayılır.
+	if not bool(ProjectSettings.get_setting("audio/driver/enable_input.ios", ProjectSettings.get_setting("audio/driver/enable_input", false))):
+		push_error("project.godot: iOS'ta mikrofon girişi kapalı (Benim Lafım çalışmaz)")
+	if int(ProjectSettings.get_setting("audio/general/ios/session_category", 0)) != 0:
 		push_error("project.godot: audio/general/ios/session_category Ambient (0) olmalı")
-	if not GameConfig.ADS_ENABLED and bool(ProjectSettings.get_setting("admob/general/ios/enabled", true)):
-		push_error("Reklam kapalıyken AdMob iOS eklentisi açık")
+	if not FileAccess.get_file_as_string("res://autoload/AudioManager.gd").contains("AppleBridge.set_audio_session(false)"):
+		push_error("AudioManager: iOS ses oturumu açılışta Ambient'e alınmıyor")
+	var rec_src: String = FileAccess.get_file_as_string("res://scenes/ui/VoiceRecorderModal.gd")
+	if not rec_src.contains("AppleBridge.set_audio_session(true)") or not rec_src.contains("_ask_ios_permission"):
+		push_error("VoiceRecorderModal: iOS mikrofon izni / ses oturumu geçişi yok")
+	# AdMob iOS: eklenti açık (reklam altyapısı hazır), App ID GameConfig ile aynı. Reklam IOS_ADS_ENABLED ile açılır.
+	# Varsayılan değerler project.godot'a yazılmaz (eklentinin varsayılanı: açık, Google test App ID)
+	if not bool(ProjectSettings.get_setting("admob/general/ios/enabled", true)):
+		push_error("AdMob iOS eklentisi kapalı")
+	if str(ProjectSettings.get_setting("admob/general/ios/app_id", "ca-app-pub-3940256099942544~1458002511")) != GameConfig.IOS_ADMOB_APP_ID:
+		push_error("project.godot admob/general/ios/app_id ile GameConfig.IOS_ADMOB_APP_ID farklı")
+	if GameConfig.IOS_ADS_ENABLED and (GameConfig.IOS_REWARDED_ID.is_empty() or GameConfig.IOS_ADMOB_APP_ID.contains("3940256099942544")):
+		push_error("iOS reklam açık ama gerçek AdMob kimlikleri yok")
+	# iOS'ta Android'deki her özellik olmalı: satın alma, paylaş, Wi-Fi, Benim Lafım
+	Platform.force_ios = true
+	if not Platform.lan_available() or not Platform.custom_voice_available():
+		push_error("iOS: Wi-Fi / Benim Lafım kapalı (Android ile aynı olmalı)")
+	Platform.force_ios = false
+	for need: Array in [["res://core/StoreService.gd", "_start_apple"], ["res://core/ShareHelper.gd", "AppleBridge.share"],
+			["res://core/AdService.gd", "AppleBridge.request_tracking"], ["res://net/LanDiscovery.gd", "_answer_probes"]]:
+		if not FileAccess.get_file_as_string(str(need[0])).contains(str(need[1])):
+			push_error("iOS karşılığı eksik: %s (%s)" % [need[0], need[1]])
+	if LanDiscovery.get_probe_targets().size() > 3 * 254:
+		push_error("LanDiscovery: sorgu hedefi çok fazla")
 	# iOS dışa aktarma ön ayarı
 	var cfg: ConfigFile = ConfigFile.new()
 	if cfg.load("res://export_presets.cfg") != OK:
@@ -1883,8 +1906,10 @@ func _ios_checks() -> void:
 	var plist: String = str(cfg.get_value(ios_sec, "application/additional_plist_content", ""))
 	if plist.contains("NSBonjourServices") or plist.contains("ITSAppUsesNonExemptEncryption") or plist.contains("UIRequiresFullScreen"):
 		push_error("iOS ek plist: NSBonjourServices kullanılmıyor; ITSAppUsesNonExemptEncryption ve UIRequiresFullScreen Godot tarafından zaten ekleniyor (çift anahtar)")
-	if bool(cfg.get_value(ios_sec, "privacy/tracking_enabled", false)):
+	if bool(cfg.get_value(ios_sec, "privacy/tracking_enabled", false)) and not GameConfig.IOS_ADS_ENABLED:
 		push_error("iOS: izleme (ATT) açık ama reklam yok")
+	if not plist.contains("NSLocalNetworkUsageDescription"):
+		push_error("iOS: yerel ağ izin metni yok (Wi-Fi'de oda arama)")
 	# Bu işte eklenen metinler İngilizce PO'da olmalı (diğer diller _l10n_po_checks ile eşitlenir)
 	var en_po: Translation = ResourceLoader.load("res://translations/ui_en.po", "", ResourceLoader.CACHE_MODE_IGNORE) as Translation
 	var must: Array[String] = [GameConfig.ONLINE_SOON_TEXT_NO_LAN, "App Store'da puan ver, mahalle büyüsün",

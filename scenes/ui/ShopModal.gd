@@ -458,7 +458,7 @@ func _build_pack_rows() -> void:
 	var packs: Array[Array] = GameConfig.STORE_PACKS
 	for pk: Array in packs:
 		var p_id: String = str(pk[0])
-		if p_id == "reklamsiz" and not GameConfig.ADS_ENABLED and not Monetization.ad_free:
+		if p_id == "reklamsiz" and not AdService.ads_enabled() and not Monetization.ad_free:
 			continue
 		var parts: Dictionary = _make_row(COLOR_ROW, null, str(pk[1]), str(pk[2]))
 		var box: HBoxContainer = parts["buttons"] as HBoxContainer

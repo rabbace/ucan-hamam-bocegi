@@ -2,6 +2,8 @@ class_name StoreService
 extends Node
 
 ## Google Play satın alma (godot-google-play-billing 3.3.0, Billing Library 9.1). Yalnızca Android'de eklenti varken.
+## iOS'ta aynı arayüz StoreKit ile çalışır (AppleBridge / ios_native HamamIOS): ürün kimlikleri aynı,
+## işlem ödül verildikten SONRA kapatılır (finish_transaction), yarıda kalan alım sonraki açılışta yeniden gelir.
 ## Kırıntı keseleri tüketilir (tekrar alınabilir); Reklamsız kalıcıdır (onaylanır, geri yüklenir).
 ## Çift verme koruması: verilen her alımın jetonu kayda yazılır (Monetization.store_granted_tokens);
 ## tüketme yarıda kalsa bile açılışta query_purchases ile tamamlanır, ödül ikinci kez verilmez.
@@ -15,14 +17,22 @@ var _client: BillingClient = null
 var prices: Dictionary = {}
 var _queried: bool = false
 var _restore_requested: bool = false
+## iOS: HamamIOS köprüsü (yoksa null)
+var _apple: Object = null
+var _apple_restored_any: bool = false
 
 
 static func plugin_present() -> bool:
+	if AppleBridge.available():
+		return true
 	return OS.get_name() == "Android" and Engine.has_singleton("GodotGooglePlayBilling")
 
 
 func start() -> void:
-	if _client != null or not plugin_present():
+	if _client != null or _apple != null or not plugin_present():
+		return
+	if AppleBridge.available():
+		_start_apple()
 		return
 	_client = BillingClient.new()
 	add_child(_client)
@@ -38,6 +48,8 @@ func start() -> void:
 
 
 func is_ready() -> bool:
+	if _apple != null:
+		return bool(_apple.call("can_make_payments"))
 	return _client != null and _client.is_ready()
 
 
@@ -75,6 +87,9 @@ func _on_product_details(resp: Dictionary) -> void:
 
 ## Oyuncu "Satın Al"a bastı.
 func purchase(product_id: String) -> void:
+	if _apple != null:
+		_apple_purchase(product_id)
+		return
 	if not is_ready():
 		purchase_finished.emit(product_id, false, "Google Play'e bağlanılamadı. İnterneti kontrol edip tekrar dene.")
 		if _client != null:
@@ -92,6 +107,11 @@ func purchase(product_id: String) -> void:
 
 
 func restore() -> void:
+	if _apple != null:
+		_restore_requested = true
+		_apple_restored_any = false
+		_apple.call("restore_purchases")
+		return
 	if not is_ready():
 		purchase_finished.emit("restore", false, "Google Play'e bağlanılamadı, birazdan tekrar dene.")
 		return
@@ -172,3 +192,89 @@ static func _error_text(code: int) -> String:
 		BillingClient.BillingResponseCode.ITEM_UNAVAILABLE:
 			return "Bu paket şu an satışta değil."
 	return L10n.t("Satın alma tamamlanamadı (%d). Para çekilmediyse tekrar deneyebilirsin.") % code
+
+
+# --------------------------------------------------------------------------- iOS (StoreKit)
+
+func _start_apple() -> void:
+	_apple = AppleBridge.native()
+	_apple.connect("products_received", _on_apple_products, CONNECT_DEFERRED)
+	_apple.connect("products_failed", func(_msg: String) -> void: _retry_apple_products(), CONNECT_DEFERRED)
+	_apple.connect("transaction_updated", _on_apple_transaction, CONNECT_DEFERRED)
+	_apple.connect("restore_finished", _on_apple_restore_finished, CONNECT_DEFERRED)
+	_apple.call("request_products", PackedStringArray(GameConfig.PRODUCT_IDS))
+	# Önceki açılışta ödülü verilmeden kalan alımlar (çökme, kapanma)
+	for t_v: Variant in (_apple.call("pending_transactions") as Array):
+		_on_apple_transaction(t_v as Dictionary)
+
+
+func _retry_apple_products() -> void:
+	var t: SceneTreeTimer = get_tree().create_timer(GameConfig.STORE_RECONNECT_SEC, true)
+	t.timeout.connect(func() -> void:
+		if _apple != null and prices.is_empty():
+			_apple.call("request_products", PackedStringArray(GameConfig.PRODUCT_IDS))
+	)
+
+
+func _on_apple_products(products: Array, _invalid: PackedStringArray) -> void:
+	for p_v: Variant in products:
+		var p: Dictionary = p_v as Dictionary
+		prices[str(p.get("id", ""))] = str(p.get("price", ""))
+	_queried = true
+	prices_updated.emit()
+	if prices.is_empty():
+		_retry_apple_products()
+
+
+func _apple_purchase(product_id: String) -> void:
+	if not bool(_apple.call("can_make_payments")):
+		purchase_finished.emit(product_id, false, "Bu cihazda satın alma kapalı (Ekran Süresi kısıtlaması olabilir).")
+		return
+	if not prices.has(product_id):
+		_apple.call("request_products", PackedStringArray(GameConfig.PRODUCT_IDS))
+		purchase_finished.emit(product_id, false, "Bu paket şu an kasada yok, birazdan tekrar dene.")
+		return
+	if not bool(_apple.call("purchase", product_id)):
+		purchase_finished.emit(product_id, false, "App Store'a bağlanılamadı. İnterneti kontrol edip tekrar dene.")
+
+
+func _on_apple_transaction(t: Dictionary) -> void:
+	var pid: String = str(t.get("product_id", ""))
+	var state: String = str(t.get("state", ""))
+	var tid: String = str(t.get("transaction_id", ""))
+	match state:
+		"purchased", "restored":
+			if pid.is_empty() or tid.is_empty():
+				return
+			if GameConfig.CONSUMABLE_KIRINTI.has(pid):
+				var token: String = "apple:" + tid
+				if not Monetization.store_token_granted(token):
+					purchase_finished.emit(pid, true, Monetization.grant_store_product(pid, token))
+			else:
+				# Kalıcı ürün: asıl işlem kimliğiyle tek kez sayılır, geri yüklemede yeniden verilir
+				var token2: String = "apple:" + str(t.get("original_id", tid))
+				var already: bool = Monetization.store_token_granted(token2)
+				var msg: String = Monetization.grant_store_product(pid, token2)
+				if not already:
+					purchase_finished.emit(pid, true, msg)
+				_apple_restored_any = true
+			_apple.call("finish_transaction", tid)
+		"deferred":
+			purchase_finished.emit(pid, false, "Ödeme onay bekliyor. Onaylanınca Kırıntıların gelecek.")
+		"failed":
+			if bool(t.get("cancelled", false)):
+				purchase_finished.emit(pid, false, "Vazgeçtin, kasa seni bekler.")
+			else:
+				purchase_finished.emit(pid, false, "Bağlantı koptu, satın alma olmadı. Tekrar dene.")
+
+
+func _on_apple_restore_finished(ok: bool, msg: String) -> void:
+	if not _restore_requested:
+		return
+	_restore_requested = false
+	if ok:
+		purchase_finished.emit("restore", true, "Alımların geri yüklendi." if _apple_restored_any or Monetization.ad_free else "Geri yüklenecek alım bulunamadı.")
+	elif msg == "cancelled":
+		purchase_finished.emit("restore", false, "Vazgeçtin, kasa seni bekler.")
+	else:
+		purchase_finished.emit("restore", false, "Alımlar okunamadı, birazdan tekrar dene.")
