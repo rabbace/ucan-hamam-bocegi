@@ -795,3 +795,9 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 - **Müzik:** `muzik_oyun.ogg` (oyun içi, önceden yoktu) ve üç menü seçeneği (`muzik_menu_mahalle/yesilcam/kovalamaca.ogg`, Gemini Müzik, kesintisiz döngü). Ayarlar > Menü müziği (Klasik = Veo, varsayılan) kaydedilir ve hemen çalar. Yeni metinler 12 dilde.
 - **Araç:** `tools/ios_preview.gd` Böcekler ve Görevler sekmelerini de çizer.
 - **Test:** CiCheck 0 derleme hatası, duman testi ve çeviri kontrolleri geçti; IosPreview tüm menü ekranları kontrol edildi. Telefonda denenmedi.
+
+## #79 — Ana menü "Aksiyon" yönü (Brawl Stars tarzı)
+- Üst bar koyu hap şeritler, yan kısayol karoları (Görevler, Albüm, Pazar, Ayarlar), turuncu büyük OYNA + mod seçici çip.
+- Ana sayfada seçili böcek büyük uçuş görseliyle platform üstünde (KitchenScene hero modu, assets/sprites/hero, ui/platform.png).
+- Alt gezinme tam genişlik koyu bar, aktif sekme altın ve yükseltilmiş. Mutfak arka planı hafif karartıldı.
+- Yeni özellik eklenmedi; sadece mevcut özellikler. CiCheck: 0 hata, duman testi OK.

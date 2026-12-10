@@ -25,6 +25,17 @@ var show_actor: bool = true
 var actor_offset: Vector2 = Vector2.ZERO
 var actor_scared: bool = false
 var actor: Sprite2D = null
+## Ana menü (yön A): karakter yüksek çözünürlüklü uçuş görseliyle, parlayan platformun üstünde
+## süzülür. Yalnız MainMenu açar (eklenmeden önce); intro eski tezgâh görünümünü kullanır.
+var hero_mode: bool = false
+var hero_center: Vector2 = Vector2(360.0, 760.0)
+var hero_px: float = 340.0
+var _stage: Control = null
+var _sparks: Array[Vector3] = []   # x (platforma göre), yükselme, yaş
+var _spark_timer: float = 0.0
+var _actor_char_id: String = ""
+var _platform_tex: Texture2D = null
+const PLATFORM_PATH: String = "res://assets/sprites/ui/platform.png"
 
 var _tex: Texture2D = null
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -71,6 +82,7 @@ func _ready() -> void:
 	_glow.material = add_mat
 	_front = _layer("Front", _draw_front)
 	_front.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	_stage = _layer("Stage", _draw_stage)
 	actor = Sprite2D.new()
 	actor.name = "Actor"
 	add_child(actor)
@@ -129,16 +141,27 @@ static func menu_layout(vis: Vector2, ins: Dictionary) -> Dictionary:
 func set_actor(char_id: String) -> void:
 	if actor == null:
 		return
+	_actor_char_id = char_id
 	var cdata: Dictionary = CharacterData.get_character(char_id)
-	actor.texture = AssetHelper.texture(str(cdata["sprite_path"]), str(cdata["fallback_kind"]), GameConfig.PLAYER_SPRITE_SIZE)
+	var tex: Texture2D = null
+	if hero_mode:
+		var hp: String = "res://assets/sprites/hero/hero_%s.png" % char_id
+		if ResourceLoader.exists(hp):
+			tex = load(hp) as Texture2D
+	if tex == null:
+		tex = AssetHelper.texture(str(cdata["sprite_path"]), str(cdata["fallback_kind"]), GameConfig.PLAYER_SPRITE_SIZE)
+	actor.texture = tex
 	var md: float = maxf(actor.texture.get_size().x, actor.texture.get_size().y)
-	var sc: float = GameConfig.KITCHEN_ACTOR_PX / md if md > 0.0 else 1.0
+	var target: float = hero_px if hero_mode else GameConfig.KITCHEN_ACTOR_PX
+	var sc: float = target / md if md > 0.0 else 1.0
 	_actor_base_scale = Vector2(sc, sc)
 	actor.scale = _actor_base_scale
 
 
 ## Karakterin tezgâhtaki yeri (ekran koordinatı, gövde merkezi).
 func actor_home() -> Vector2:
+	if hero_mode:
+		return hero_center
 	return Vector2(size.x * 0.5, counter_y - GameConfig.KITCHEN_ACTOR_PX * 0.36)
 
 
@@ -157,7 +180,7 @@ func _process(delta: float) -> void:
 	_update_timers(delta)
 	if actor != null:
 		actor.visible = show_actor
-		var bob: float = sin(t * 2.4) * 4.0
+		var bob: float = sin(t * 2.4) * (11.0 if hero_mode else 4.0)
 		var breathe: float = sin(t * 2.4) * 0.025
 		actor.position = actor_home() + actor_offset + Vector2(0.0, bob)
 		if actor_scared:
@@ -170,8 +193,97 @@ func _process(delta: float) -> void:
 		else:
 			actor.rotation = sin(t * 1.3) * deg_to_rad(4.0)
 			actor.scale = _actor_base_scale * Vector2(1.0 - breathe * 0.6, 1.0 + breathe)
-	for c: Control in [_back, _glow, _front, _shade, _crack, _flash]:
+	if hero_mode:
+		_update_sparks(delta)
+	for c: Control in [_back, _glow, _front, _stage, _shade, _crack, _flash]:
 		c.queue_redraw()
+
+
+## Kahraman konumu/boyu (MainMenu yerleşimi verir); boy değişince görsel yeniden ölçeklenir.
+func set_hero_layout(center: Vector2, px: float) -> void:
+	hero_center = center
+	if not is_equal_approx(px, hero_px):
+		hero_px = px
+		if not _actor_char_id.is_empty():
+			set_actor(_actor_char_id)
+
+
+## Kahramanın boyu (dokunma alanı ve konuşma balonu için).
+func actor_px() -> float:
+	return hero_px if hero_mode else GameConfig.KITCHEN_ACTOR_PX
+
+
+func _platform_center() -> Vector2:
+	return hero_center + Vector2(0.0, hero_px * 0.44)
+
+
+func _update_sparks(delta: float) -> void:
+	_spark_timer -= delta
+	if _spark_timer <= 0.0:
+		_spark_timer = 0.22
+		_sparks.append(Vector3(_rng.randf_range(-0.55, 0.55), 0.0, 0.0))
+	for i: int in range(_sparks.size() - 1, -1, -1):
+		var p: Vector3 = _sparks[i]
+		p.z += delta
+		p.y += delta * _rng.randf_range(38.0, 60.0)
+		_sparks[i] = p
+		if p.z > 2.4:
+			_sparks.remove_at(i)
+
+
+func _ellipse(c: Control, center: Vector2, rx: float, ry: float, col: Color) -> void:
+	c.draw_set_transform(center, 0.0, Vector2(1.0, ry / rx))
+	c.draw_circle(Vector2.ZERO, rx, col)
+	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+## Kahraman platformu: arka ışık halesi, yukarı vuran ışık, zemin gölgesi, ahşap kaide,
+## altın kenar halkası, süzülen kahramanın gölgesi ve yükselen kıvılcımlar.
+func _draw_stage(c: Control) -> void:
+	if not hero_mode or not show_actor:
+		return
+	var t: float = _time()
+	var pc: Vector2 = _platform_center()
+	var rx: float = hero_px * 0.47
+	var ry: float = rx * 0.30
+	var side_h: float = ry * 0.95
+	var ink: Color = GameConfig.COLOR_INK
+	var gold: Color = Color("#F6C962")
+	var pulse: float = 0.5 + 0.5 * sin(t * 2.2)
+	# Kahramanın arkasında yumuşak ışık halesi
+	var halo_c: Vector2 = hero_center + Vector2(0.0, -hero_px * 0.04)
+	var halo_r: float = hero_px * 0.62
+	for i: int in range(10):
+		var k: float = float(i) / 10.0
+		c.draw_circle(halo_c, halo_r * (1.0 - k * 0.75), Color(1.0, 0.82, 0.45, 0.045 + 0.01 * pulse))
+	# Yukarı vuran ışık sütunu
+	var beam_h: float = hero_px * 1.0
+	c.draw_polygon(PackedVector2Array([
+		pc + Vector2(-rx * 0.80, 0.0), pc + Vector2(rx * 0.80, 0.0),
+		pc + Vector2(rx * 0.45, -beam_h), pc + Vector2(-rx * 0.45, -beam_h),
+	]), PackedColorArray([Color(gold, 0.20 + 0.06 * pulse), Color(gold, 0.20 + 0.06 * pulse), Color(gold, 0.0), Color(gold, 0.0)]))
+	# Kaide görseli (assets/sprites/ui/platform.png: üst elips merkezi y=%40, yarıçap genişliğin %40'ı)
+	if _platform_tex == null:
+		_platform_tex = load(PLATFORM_PATH) as Texture2D if ResourceLoader.exists(PLATFORM_PATH) else null
+	if _platform_tex != null:
+		var tw: float = rx / 0.40
+		var th: float = tw * float(_platform_tex.get_height()) / float(_platform_tex.get_width())
+		c.draw_texture_rect(_platform_tex, Rect2(pc.x - tw * 0.5, pc.y - th * 0.40, tw, th), false)
+		for i: int in range(5):
+			var k2: float = float(i) / 5.0
+			_ellipse(c, pc, rx * (0.70 - k2 * 0.5), ry * (0.62 - k2 * 0.45), Color(1.0, 0.92, 0.65, 0.07 + 0.05 * pulse))
+	else:
+		_ellipse(c, pc + Vector2(0.0, side_h), rx, ry, Color("#4E2E1B"))
+		c.draw_rect(Rect2(pc.x - rx, pc.y, rx * 2.0, side_h), Color("#5E3820"))
+		_ellipse(c, pc, rx, ry, gold)
+	# Süzülen kahramanın gölgesi (yükseldikçe küçülür)
+	var lift: float = (sin(t * 2.4) + 1.0) * 0.5
+	_ellipse(c, pc + Vector2(0.0, ry * 0.05), rx * (0.50 - 0.08 * lift), ry * (0.34 - 0.06 * lift), Color(0.30, 0.15, 0.05, 0.22))
+	# Kıvılcımlar
+	for p: Vector3 in _sparks:
+		var a: float = clampf(1.0 - p.z / 2.4, 0.0, 1.0)
+		var sp: Vector2 = pc + Vector2(p.x * rx * 1.2, -p.y)
+		c.draw_circle(sp, 3.2 * a + 1.0, Color(1.0, 0.93, 0.6, 0.85 * a))
 
 
 func _update_steam(delta: float) -> void:
