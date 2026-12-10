@@ -9,6 +9,7 @@ extends Control
 const CARD_SCENE: PackedScene = preload("res://scenes/ui/CharacterCard.tscn")
 
 const TAB_ORDER: Array[String] = ["shop", "bugs", "home", "quests", "friends"]
+const PLAY_GREEN: Color = Color("#7DCB5F")
 const TAB_NAMES: Dictionary = {"shop": "Pazar", "bugs": "Böcekler", "home": "Ana Sayfa", "quests": "Görevler", "friends": "Arkadaşlar"}
 const MODE_NAMES: Dictionary = {"solo": "Tek Başına", "daily": "Günün Mutfağı", "bots": "Botlarla Oyna", "lan": "Arkadaşlarla (Aynı Wi-Fi)", "online": "Çevrimiçi"}
 const MENU_CFG_SECTION: String = "menu"
@@ -199,9 +200,23 @@ class MenuIcon extends Control:
 		_seg(head, head + Vector2(-s * 0.5, -s * 0.6))
 		_seg(head, head + Vector2(s * 0.5, -s * 0.6))
 
+	## Görsel ikon (assets/sprites/ui/icon_<tür>.png) varsa onu çizer; yoksa çizgi ikon.
+	static var _tex_cache: Dictionary = {}
+
+	static func icon_texture(p_kind: String) -> Texture2D:
+		if not _tex_cache.has(p_kind):
+			var path: String = "res://assets/sprites/ui/icon_%s.png" % p_kind
+			_tex_cache[p_kind] = load(path) as Texture2D if ResourceLoader.exists(path) else null
+		return _tex_cache[p_kind] as Texture2D
+
 	func _draw() -> void:
 		var s: float = minf(size.x, size.y)
 		var c: Vector2 = size * 0.5
+		var tex: Texture2D = icon_texture(kind)
+		if tex != null:
+			var ts: float = s * 1.12
+			draw_texture_rect(tex, Rect2(c - Vector2(ts, ts) * 0.5, Vector2(ts, ts)), false)
+			return
 		match kind:
 			"gear":
 				var r: float = s * 0.27
@@ -632,7 +647,7 @@ func _build_home_page(page: Control) -> void:
 	_play_btn = Button.new()
 	_play_btn.name = "PlayButton"
 	_play_btn.focus_mode = Control.FOCUS_NONE
-	ComicUiHelper.style_bitten_button(_play_btn, GameConfig.COLOR_GREEN_GO, AssetHelper.get_title_font(), GameConfig.FS_H1, 103)
+	ComicUiHelper.style_bitten_button(_play_btn, PLAY_GREEN, AssetHelper.get_title_font(), GameConfig.FS_H1, 103)
 	_play_btn.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
 	var pv: VBoxContainer = VBoxContainer.new()
 	pv.name = "Box"
@@ -646,16 +661,21 @@ func _build_home_page(page: Control) -> void:
 	pl.text = "OYNA"
 	pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	pl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ComicUiHelper.style_label(pl, PLAY_FONT, GameConfig.COLOR_INK, true)
-	pl.add_theme_color_override("font_outline_color", Color(1.0, 0.97, 0.9, 0.6))
-	pl.add_theme_constant_override("outline_size", 4)
+	ComicUiHelper.style_label(pl, PLAY_FONT, Color("#FFFDF5"), true)
+	pl.add_theme_color_override("font_outline_color", GameConfig.COLOR_INK)
+	pl.add_theme_constant_override("outline_size", 12)
+	pl.add_theme_color_override("font_shadow_color", Color(GameConfig.COLOR_INK, 0.55))
+	pl.add_theme_constant_override("shadow_offset_y", 4)
+	pl.add_theme_constant_override("shadow_outline_size", 12)
 	pv.add_child(pl)
 	_play_sub = Label.new()
 	_play_sub.name = "PlaySub"
 	_play_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_play_sub.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_play_sub.clip_text = true
-	ComicUiHelper.style_label(_play_sub, GameConfig.FS_TINY, Color(GameConfig.COLOR_INK, 0.75), false)
+	ComicUiHelper.style_label(_play_sub, GameConfig.FS_TINY, Color("#FFFDF5"), false)
+	_play_sub.add_theme_color_override("font_outline_color", Color(GameConfig.COLOR_INK, 0.85))
+	_play_sub.add_theme_constant_override("outline_size", 5)
 	pv.add_child(_play_sub)
 	_play_btn.button_down.connect(func() -> void:
 		_play_hold["down"] = true
@@ -714,11 +734,10 @@ func _style_nav() -> void:
 		nb.flat = false
 		nb.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
 		var empty: StyleBoxEmpty = StyleBoxEmpty.new()
-		var on_sb: StyleBoxFlat = StyleBoxFlat.new()
-		on_sb.bg_color = Color(GameConfig.COLOR_PEACH, 0.75)
-		on_sb.border_color = Color(GameConfig.COLOR_INK, 0.35)
-		on_sb.set_border_width_all(2)
-		on_sb.set_corner_radius_all(18)
+		# Seçili sekme: düğmelerle aynı parlak, hacimli doku (iç boşluk eski düz kutu gibi sıfır)
+		var on_sb: StyleBoxTexture = ComicUiHelper.make_bitten_stylebox(GameConfig.COLOR_PEACH, 18, 14, false)
+		for side: int in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]:
+			on_sb.set_content_margin(side, 0.0)
 		var base: StyleBox = on_sb if active else empty
 		nb.add_theme_stylebox_override("normal", base)
 		nb.add_theme_stylebox_override("hover", base)

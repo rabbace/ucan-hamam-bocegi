@@ -7,6 +7,7 @@ const INK_COLOR: Color = Color("#24160E")
 
 static var _tex_normal: ImageTexture = null
 static var _tex_pressed: ImageTexture = null
+static var _tex_panel: ImageTexture = null
 
 
 ## Düğmenin en küçük boyutunu GameConfig.TOUCH_MIN_SIZE'a çıkarır (iOS 44 pt / Android ~48 dp yönergesi).
@@ -50,7 +51,7 @@ static func style_bitten_button(btn: Button, bg: Color, font: Font, font_size: i
 
 
 static func style_bitten_panel(panel: PanelContainer, bg: Color, _seed_val: int = 17, pad: int = 24) -> void:
-	var sb: StyleBoxTexture = make_bitten_stylebox(bg, 22, 18, false)
+	var sb: StyleBoxTexture = make_panel_stylebox(bg)
 	sb.content_margin_left = pad
 	sb.content_margin_right = pad
 	sb.content_margin_top = pad
@@ -79,81 +80,139 @@ static func make_bitten_stylebox(
 	return sb
 
 
+## Panel zemini: düğmeden farklı olarak alt "dudak" yok; ince kontur, üstte ışık, yumuşak gölge.
+static func make_panel_stylebox(bg: Color) -> StyleBoxTexture:
+	_ensure_master_textures()
+	var sb: StyleBoxTexture = StyleBoxTexture.new()
+	sb.texture = _tex_panel
+	sb.modulate_color = bg
+	sb.texture_margin_left = 22
+	sb.texture_margin_right = 22
+	sb.texture_margin_top = 18
+	sb.texture_margin_bottom = 18
+	return sb
+
+
 static func _ensure_master_textures() -> void:
 	if _tex_normal == null:
 		_tex_normal = _build_master_texture(false)
 	if _tex_pressed == null:
 		_tex_pressed = _build_master_texture(true)
+	if _tex_panel == null:
+		_tex_panel = _build_panel_texture()
 
 
+## Yuvarlatılmış dikdörtgenin işaretli uzaklık alanı (içeride negatif).
+static func _rr_sdf(px: float, py: float, cx: float, cy: float, hw: float, hh: float, r: float) -> float:
+	var qx: float = absf(px - cx) - (hw - r)
+	var qy: float = absf(py - cy) - (hh - r)
+	return Vector2(maxf(qx, 0.0), maxf(qy, 0.0)).length() + minf(maxf(qx, qy), 0.0) - r
+
+
+## Beyaz tonlu ana düğme dokusu (modulate ile renklenir): kenar yumuşatmalı kontur,
+## üstte parlak bant, aşağı doğru koyulaşan gövde, altta 3B "dudak" ve yumuşak gölge.
+## Tüm katmanlar 9-patch köşe bölgelerine (yatay 18, dikey 14 px) göre yerleştirilir.
 static func _build_master_texture(is_pressed: bool) -> ImageTexture:
 	var w: int = 96
 	var h: int = 48
 	var img: Image = Image.create(w, h, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0.0, 0.0, 0.0, 0.0))
-
-	var shadow_h: int = 0 if is_pressed else 4
-	var top_offset: int = 2 if is_pressed else 0
-	var body_h: int = h - shadow_h - top_offset
-	var radius: float = 12.0
-
-	# Küçük köşe ısırıkları (şeffaf oyuklar). Hepsi 9-patch köşe bölgelerinin
-	# (yatay 18 px, dikey 14 px) TAMAMEN içinde kalır; böylece geniş butonlarda
-	# gerilip uzun oyuğa dönüşmez, her boyutta yuvarlak ısırık olarak görünür.
-	var bites: Array[Vector3] = [
-		Vector3(float(w) - 10.0, float(top_offset) + 6.0, 6.0),
-		Vector3(10.0, float(top_offset + body_h) - 4.0, 5.5),
-		Vector3(float(w) - 7.0, float(top_offset + body_h) - 2.0, 3.5),
-	]
-
-	var mask: PackedByteArray = PackedByteArray()
-	mask.resize(w * h)
-	for y: int in range(top_offset, top_offset + body_h):
+	var ink: Color = Color(0.20, 0.13, 0.09, 1.0)
+	var top: float = 3.0 if is_pressed else 0.5
+	var bottom: float = 43.0
+	var lip: float = 2.5 if is_pressed else 6.0
+	var radius: float = 13.0
+	var cx: float = float(w) * 0.5
+	var cy: float = (top + bottom) * 0.5
+	var hw: float = float(w) * 0.5 - 0.5
+	var hh: float = (bottom - top) * 0.5
+	var face_bottom: float = bottom - lip
+	for y: int in range(h):
 		for x: int in range(w):
-			if _inside_rounded_rect(float(x), float(y - top_offset), float(w), float(body_h), radius):
-				var bitten: bool = false
-				for b: Vector3 in bites:
-					var dx: float = float(x) - b.x
-					var dy: float = float(y) - b.y
-					if dx * dx + dy * dy <= b.z * b.z:
-						bitten = true
-						break
-				if not bitten:
-					mask[y * w + x] = 1
+			var px: float = float(x) + 0.5
+			var py: float = float(y) + 0.5
+			var d: float = _rr_sdf(px, py, cx, cy, hw, hh, radius)
+			var out_c: Color = Color(0.0, 0.0, 0.0, 0.0)
+			# Yumuşak gölge (basılıyken yok)
+			if not is_pressed:
+				var ds: float = _rr_sdf(px, py, cx, cy + 3.5, hw - 1.0, hh, radius)
+				var sa: float = clampf(1.0 - (ds + 0.5) / 3.5, 0.0, 1.0) * 0.30
+				if sa > 0.0:
+					out_c = Color(ink.r, ink.g, ink.b, sa)
+			var cov: float = clampf(0.5 - d, 0.0, 1.0)
+			if cov > 0.0:
+				var col: Color
+				if d > -2.4:
+					col = ink
+				elif py > face_bottom:
+					# Alt dudak: koyu bant, üstünde ince koyu çizgi
+					var b: float = 0.62 if py < face_bottom + 1.2 else 0.70
+					col = Color(b, b, b, 1.0)
+				else:
+					var t: float = clampf((py - top) / maxf(face_bottom - top, 1.0), 0.0, 1.0)
+					var b2: float = lerpf(0.95, 0.80, t)
+					# Üst parlak bant: içeriden 4 px, yüzün üst %42'si
+					var gloss_bottom: float = top + (face_bottom - top) * 0.42
+					var dg: float = _rr_sdf(px, py, cx, (top + 3.0 + gloss_bottom) * 0.5, hw - 5.0, (gloss_bottom - top - 3.0) * 0.5, 8.0)
+					var g: float = clampf(0.5 - dg, 0.0, 1.0)
+					b2 = lerpf(b2, 1.0, g * 0.9)
+					# Kontur içi ince ışık çizgisi
+					if d > -3.6 and py < top + 6.0:
+						b2 = 1.0
+					col = Color(b2, b2, b2, 1.0)
+				# Gövdeyi gölgenin üstüne yumuşak kenarla bindir
+				var a: float = cov + out_c.a * (1.0 - cov)
+				if a > 0.0:
+					var rr: float = (col.r * cov + out_c.r * out_c.a * (1.0 - cov)) / a
+					var gg: float = (col.g * cov + out_c.g * out_c.a * (1.0 - cov)) / a
+					var bb: float = (col.b * cov + out_c.b * out_c.a * (1.0 - cov)) / a
+					out_c = Color(rr, gg, bb, a)
+			if out_c.a > 0.0:
+				img.set_pixel(x, y, out_c)
+	return ImageTexture.create_from_image(img)
 
-	var dark_ink: Color = Color(0.22, 0.15, 0.11, 1.0)
-	var body_white: Color = Color(1.0, 1.0, 1.0, 1.0)
-	var top_hi: Color = Color(1.0, 1.0, 1.0, 1.0)
-	var bot_bevel: Color = Color(0.84, 0.82, 0.80, 1.0)
 
-	# Alt gölge (tek piksel adım)
-	if shadow_h > 0:
-		for y: int in range(top_offset, top_offset + body_h):
-			var sy: int = mini(y + shadow_h, h - 1)
-			for x: int in range(w):
-				if mask[y * w + x] == 1 and mask[sy * w + x] == 0:
-					img.set_pixel(x, sy, dark_ink)
-
-	# Hızlı 2 px kenar konturu + gövde
-	for y: int in range(top_offset, top_offset + body_h):
-		var rel_y: int = y - top_offset
+## Panel dokusu: kalın yuvarlak köşe, 2 px kontur, üstte hafif ışık, altta yumuşak gölge.
+static func _build_panel_texture() -> ImageTexture:
+	var w: int = 96
+	var h: int = 48
+	var img: Image = Image.create(w, h, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0.0, 0.0, 0.0, 0.0))
+	var ink: Color = Color(0.20, 0.13, 0.09, 1.0)
+	var top: float = 0.5
+	var bottom: float = 44.5
+	var radius: float = 16.0
+	var cx: float = float(w) * 0.5
+	var cy: float = (top + bottom) * 0.5
+	var hw: float = float(w) * 0.5 - 0.5
+	var hh: float = (bottom - top) * 0.5
+	for y: int in range(h):
 		for x: int in range(w):
-			if mask[y * w + x] == 0:
-				continue
-			var edge: bool = (
-				x < 2 or x >= w - 2 or y < top_offset + 2 or y >= top_offset + body_h - 2
-				or mask[y * w + (x - 2)] == 0 or mask[y * w + (x + 2)] == 0
-				or mask[(y - 2) * w + x] == 0 or mask[(y + 2) * w + x] == 0
-			)
-			if edge:
-				img.set_pixel(x, y, dark_ink)
-			elif rel_y < 6:
-				img.set_pixel(x, y, top_hi)
-			elif rel_y > body_h - 6:
-				img.set_pixel(x, y, bot_bevel)
-			else:
-				img.set_pixel(x, y, body_white)
-
+			var px: float = float(x) + 0.5
+			var py: float = float(y) + 0.5
+			var d: float = _rr_sdf(px, py, cx, cy, hw, hh, radius)
+			var ds: float = _rr_sdf(px, py, cx, cy + 2.5, hw - 1.0, hh, radius)
+			var sa: float = clampf(1.0 - (ds + 0.5) / 3.0, 0.0, 1.0) * 0.22
+			var out_c: Color = Color(ink.r, ink.g, ink.b, sa)
+			var cov: float = clampf(0.5 - d, 0.0, 1.0)
+			if cov > 0.0:
+				var col: Color
+				if d > -2.0:
+					col = ink
+				else:
+					var t: float = clampf((py - top) / (bottom - top), 0.0, 1.0)
+					var b: float = lerpf(1.0, 0.95, t)
+					if d > -4.0 and py < top + 7.0:
+						b = 1.0
+					col = Color(b, b, b, 1.0)
+				var a: float = cov + out_c.a * (1.0 - cov)
+				out_c = Color(
+					(col.r * cov + out_c.r * out_c.a * (1.0 - cov)) / a,
+					(col.g * cov + out_c.g * out_c.a * (1.0 - cov)) / a,
+					(col.b * cov + out_c.b * out_c.a * (1.0 - cov)) / a,
+					a)
+			if out_c.a > 0.0:
+				img.set_pixel(x, y, out_c)
 	return ImageTexture.create_from_image(img)
 
 
