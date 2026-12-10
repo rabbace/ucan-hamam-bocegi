@@ -2301,3 +2301,9 @@ msgstr "Retro Film"
 
 msgid "Kovalamaca"
 msgstr "Chase"
+
+msgid "Günlük Ödül"
+msgstr "Daily Reward"
+
+msgid "Kırıntı"
+msgstr "Crumbs"

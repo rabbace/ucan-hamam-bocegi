@@ -28,13 +28,17 @@ const TILTS: Array[float] = [-4.0, 3.0, -2.0, 5.0, -3.0, 2.0, -5.0, 4.0, -1.5, 3
 const BOBS: Array[float] = [0.0, -0.05, 0.03, -0.02, 0.04, -0.04, 0.02, 0.0, -0.03, 0.05, -0.01, 0.02]
 
 var _tex: Texture2D = null
+## Ana sayfa (yön A): kanatlı logo görseli; verilirse Türkçede onu çizer, "Ç" böceği çizilmez
+var texture_override: Texture2D = null
 var _t: float = 0.0
 var _float_y: float = 0.0
 
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if L10n.current() == L10n.LANG_TR and ResourceLoader.exists(GameConfig.LOGO_TEXTURE_PATH):
+	if L10n.current() == L10n.LANG_TR and texture_override != null:
+		_tex = texture_override
+	elif L10n.current() == L10n.LANG_TR and ResourceLoader.exists(GameConfig.LOGO_TEXTURE_PATH):
 		_tex = load(GameConfig.LOGO_TEXTURE_PATH) as Texture2D
 	set_process(animated or floating)
 
@@ -81,6 +85,8 @@ func _draw() -> void:
 		draw_texture_rect(_tex, r, false)
 	else:
 		_draw_code_logo(r)
+	if texture_override != null and _tex == texture_override:
+		return
 	var anchor: Vector2 = r.position + r.size * GameConfig.LOGO_C_ANCHOR
 	_draw_bug(anchor, r.size.x * GameConfig.LOGO_BUG_SIZE_RATIO)
 

@@ -2316,3 +2316,9 @@ msgstr "Cine retro"
 
 msgid "Kovalamaca"
 msgstr "Persecución"
+
+msgid "Günlük Ödül"
+msgstr "Premio diario"
+
+msgid "Kırıntı"
+msgstr "Migajas"

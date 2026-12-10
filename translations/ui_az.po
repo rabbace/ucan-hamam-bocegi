@@ -2300,3 +2300,9 @@ msgstr "Retro film"
 
 msgid "Kovalamaca"
 msgstr "Qovhaqov"
+
+msgid "Günlük Ödül"
+msgstr "Günlük mükafat"
+
+msgid "Kırıntı"
+msgstr "Qırıntı"

@@ -2316,3 +2316,9 @@ msgstr "Filme retrô"
 
 msgid "Kovalamaca"
 msgstr "Perseguição"
+
+msgid "Günlük Ödül"
+msgstr "Prêmio diário"
+
+msgid "Kırıntı"
+msgstr "Migalhas"

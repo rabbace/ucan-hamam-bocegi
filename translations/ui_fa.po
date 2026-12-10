@@ -2316,3 +2316,9 @@ msgstr "فیلم قدیمی"
 
 msgid "Kovalamaca"
 msgstr "تعقیب"
+
+msgid "Günlük Ödül"
+msgstr "جایزه روزانه"
+
+msgid "Kırıntı"
+msgstr "خرده‌نان"

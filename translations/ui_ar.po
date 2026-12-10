@@ -2364,3 +2364,9 @@ msgstr "فيلم قديم"
 
 msgid "Kovalamaca"
 msgstr "مطاردة"
+
+msgid "Günlük Ödül"
+msgstr "مكافأة اليوم"
+
+msgid "Kırıntı"
+msgstr "الفتات"

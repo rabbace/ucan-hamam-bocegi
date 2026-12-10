@@ -2300,3 +2300,9 @@ msgstr "Retro film"
 
 msgid "Kovalamaca"
 msgstr "Kowalaşmak"
+
+msgid "Günlük Ödül"
+msgstr "Gündelik sylag"
+
+msgid "Kırıntı"
+msgstr "Owuntyk"

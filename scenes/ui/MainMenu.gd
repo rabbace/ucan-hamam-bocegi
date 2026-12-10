@@ -12,6 +12,19 @@ const TAB_ORDER: Array[String] = ["shop", "bugs", "home", "quests", "friends"]
 const PLAY_GREEN: Color = Color("#7DCB5F")
 ## Yön A: ana menü ölçüleri ve renkleri
 const PLAY_ORANGE: Color = Color("#FFB23F")
+## Yön A (Gemini taslağı): açık cam kartlar, altın OYNA, arduvaz alt çubuk
+const PLAY_GOLD: Color = Color("#FFE15A")
+const GLASS_BG: Color = Color(0.98, 0.94, 0.86, 0.62)
+const GLASS_PRESSED: Color = Color(1.0, 0.90, 0.74, 0.85)
+const GLASS_BORDER: Color = Color(1.0, 1.0, 1.0, 0.75)
+const HOME_OUTLINE: Color = Color("#4A2A14")
+const HOME_DARK_TEXT: Color = Color("#3B2414")
+const NAV_BG: Color = Color("#2F3947")
+const NAV_ACTIVE: Color = Color("#4A5970")
+const NAV_LINE: Color = Color("#232B36")
+const NAV_TEXT: Color = Color("#C9D2DE")
+const AVATAR_RING: Color = Color("#3A7BD5")
+const HOME_LOGO_PATH: String = "res://assets/sprites/home/logo_kanat.png"
 const DARK_PILL_BG: Color = Color(0.11, 0.07, 0.05, 0.74)
 const DARK_BAR_BG: Color = Color("#2A1B14")
 const CREAM_TEXT: Color = Color("#FFF6E6")
@@ -77,10 +90,17 @@ var _side_tiles: Array[Button] = []
 var _mode_chip: Button = null
 var _mode_chip_label: Label = null
 var _logo: GameLogo = null
+var _home_profile: Button = null
+var _home_avatar: Control = null
+var _home_name: Label = null
+var _home_bar: Control = null
+var _home_crumb: Button = null
+var _home_crumb_label: Label = null
 var _play_btn: Button = null
 var _play_sub: Label = null
 var _play_hold: Dictionary = {"down": false, "fired": false, "t": 0.0}
 var _layout_rects: Dictionary = {}
+var _page_off: float = 0.0
 var _bg_thumbs: Dictionary = {}
 
 # Tezgâhtaki karakter: dokunma, laf balonu, 10 dokunuşta kaçış
@@ -162,9 +182,35 @@ class StreakBugIcon extends Control:
 		draw_line(head, head + Vector2(s * 0.16 + sway, -s * 0.16), ink, lw * 0.7, true)
 
 
+## Ana sayfa profil kartındaki seri çubuğu (7 günlük seri ilerlemesi).
+class StreakBar extends Control:
+	var ratio: float = 0.0
+
+	func _init() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _pill(col: Color, rad: float) -> StyleBoxFlat:
+		var sb: StyleBoxFlat = StyleBoxFlat.new()
+		sb.bg_color = col
+		sb.set_corner_radius_all(int(rad))
+		return sb
+
+	func _draw() -> void:
+		var rad: float = size.y * 0.5
+		draw_style_box(_pill(Color("#2B3442"), rad), Rect2(Vector2.ZERO, size))
+		if ratio <= 0.0:
+			return
+		var fw: float = maxf(size.y - 4.0, (size.x - 4.0) * clampf(ratio, 0.0, 1.0))
+		var fr: Rect2 = Rect2(Vector2(2.0, 2.0), Vector2(fw, size.y - 4.0))
+		draw_style_box(_pill(Color("#FFC22E"), rad - 2.0), fr)
+		draw_style_box(_pill(Color(1.0, 0.95, 0.7, 0.55), (rad - 2.0) * 0.5), Rect2(fr.position + Vector2(fr.size.y * 0.4, 2.0), Vector2(maxf(0.0, fr.size.x - fr.size.y * 0.8), fr.size.y * 0.32)))
+
+
 ## Yuvarlak karakter portresi (profil kartı): krem zemin, mürekkep halka, karakter görseli.
 class Avatar extends Control:
 	var tex: Texture2D = null
+	var ring: Color = GameConfig.COLOR_INK
+	var ring_w: float = 3.0
 
 	func _init(p_size: float = 60.0) -> void:
 		custom_minimum_size = Vector2(p_size, p_size)
@@ -182,7 +228,9 @@ class Avatar extends Control:
 		if tex != null:
 			var s: float = r * 1.7
 			draw_texture_rect(tex, Rect2(c - Vector2(s, s) * 0.5, Vector2(s, s)), false)
-		draw_arc(c, r - 1.5, 0.0, TAU, 32, GameConfig.COLOR_INK, 3.0, true)
+		draw_arc(c, r - ring_w * 0.5, 0.0, TAU, 40, ring, ring_w, true)
+		if ring_w > 3.0:
+			draw_arc(c, r + 1.0, 0.0, TAU, 40, Color.WHITE, 2.5, true)
 
 
 ## Basit çizgi ikonları: tek aile, aynı kalınlık, yuvarlak uçlar.
@@ -412,7 +460,7 @@ func _ready() -> void:
 		# Logo ve mutfak intro'daki yerinde kalır; diğer öğeler belirir
 		var tw: Tween = create_tween()
 		tw.set_parallel(true)
-		var fade_in: Array[Control] = [_top_bar, _nav_panel, _play_btn, _gear_btn, _mode_chip]
+		var fade_in: Array[Control] = [_top_bar, _nav_panel, _play_btn, _gear_btn, _mode_chip, _home_profile, _home_crumb, _logo]
 		for st: Button in _side_tiles:
 			fade_in.append(st)
 		for c: Control in fade_in:
@@ -481,25 +529,6 @@ func _build_layout() -> void:
 	_kitchen.name = "Kitchen"
 	_kitchen.hero_mode = true
 	add_child(_kitchen)
-
-	# Üst ve altta yumuşak karartma: yazılar ve düğmeler mutfağın üstünde okunur kalsın
-	var shade: TextureRect = TextureRect.new()
-	shade.name = "HomeShade"
-	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	shade.stretch_mode = TextureRect.STRETCH_SCALE
-	var grad: Gradient = Gradient.new()
-	grad.offsets = PackedFloat32Array([0.0, 0.17, 0.58, 1.0])
-	grad.colors = PackedColorArray([Color(0.08, 0.05, 0.03, 0.66), Color(0.08, 0.05, 0.03, 0.22), Color(0.08, 0.05, 0.03, 0.22), Color(0.08, 0.05, 0.03, 0.72)])
-	var gt: GradientTexture2D = GradientTexture2D.new()
-	gt.gradient = grad
-	gt.fill_from = Vector2(0.0, 0.0)
-	gt.fill_to = Vector2(0.0, 1.0)
-	gt.width = 4
-	gt.height = 256
-	shade.texture = gt
-	add_child(shade)
 
 	# Tezgâhtaki karaktere dokunma alanı (görünmez)
 	_bug_tap_btn = Button.new()
@@ -640,13 +669,11 @@ func _build_top_bar(font: Font) -> void:
 
 	# Yön A: koyu yarı saydam haplar, krem yazı; kırıntıya yeşil "+" (Pazar'ı açar)
 	for b: Button in [_profile_btn, _crumb_btn, _streak_btn]:
-		_style_dark_pill(b)
-	_profile_name.add_theme_color_override("font_color", CREAM_TEXT)
-	_profile_id.add_theme_color_override("font_color", Color(CREAM_TEXT, 0.72))
-	for l: Label in [_crumb_label, _streak_label]:
-		l.add_theme_color_override("font_color", CREAM_TEXT)
-		l.add_theme_color_override("font_outline_color", GameConfig.COLOR_INK)
-		l.add_theme_constant_override("outline_size", 6)
+		_style_glass(b, 22)
+	for l: Label in [_profile_name, _profile_id, _crumb_label, _streak_label]:
+		l.add_theme_color_override("font_color", Color.WHITE)
+		l.add_theme_color_override("font_outline_color", HOME_OUTLINE)
+		l.add_theme_constant_override("outline_size", 7 if l != _profile_id else 5)
 	var plus: MenuIcon = MenuIcon.new("plus", PILL_ICON * 0.8, 3.0)
 	plus.name = "Plus"
 	plus.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -672,20 +699,46 @@ func _style_dark_pill(b: Button) -> void:
 	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 
 
-## Yan kolon düğmesi (yön A): koyu yuvarlak kare, büyük ikon, altında krem etiket.
+## Açık cam kart (yön A): yarı saydam krem zemin, beyaz kenar, yumuşak gölge.
+func _style_glass(b: Button, radius: int) -> void:
+	var sb: StyleBoxFlat = StyleBoxFlat.new()
+	sb.bg_color = GLASS_BG
+	sb.border_color = GLASS_BORDER
+	sb.set_border_width_all(3)
+	sb.set_corner_radius_all(radius)
+	sb.shadow_color = Color(0.25, 0.13, 0.05, 0.30)
+	sb.shadow_size = 8
+	sb.shadow_offset = Vector2(0.0, 4.0)
+	var pressed_sb: StyleBoxFlat = sb.duplicate() as StyleBoxFlat
+	pressed_sb.bg_color = GLASS_PRESSED
+	for st: String in ["normal", "hover", "disabled"]:
+		b.add_theme_stylebox_override(st, sb)
+	b.add_theme_stylebox_override("pressed", pressed_sb)
+	b.add_theme_stylebox_override("hover_pressed", pressed_sb)
+	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+
+
+## Beyaz, kalın kahve dış çizgili oyun yazısı.
+func _home_label(lbl: Label, fs: int, col: Color = Color.WHITE, outline: int = 8) -> void:
+	ComicUiHelper.style_label(lbl, fs, col, true)
+	lbl.add_theme_color_override("font_outline_color", HOME_OUTLINE)
+	lbl.add_theme_constant_override("outline_size", outline)
+
+
+## Yan kolon düğmesi (yön A): açık cam kare, büyük renkli ikon, altında büyük harf etiket.
 func _make_side_tile(node_name: String, icon_kind: String, text: String, on_press: Callable) -> Button:
 	var b: Button = Button.new()
 	b.name = node_name
 	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = SIDE_TILE
-	b.size = SIDE_TILE
-	_style_dark_pill(b)
+	_style_glass(b, 20)
 	var box: VBoxContainer = VBoxContainer.new()
 	box.name = "Box"
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
-	box.add_theme_constant_override("separation", -2)
+	box.add_theme_constant_override("separation", -8)
 	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	box.offset_top = 4.0
+	box.offset_bottom = -6.0
 	b.add_child(box)
 	var ic: MenuIcon = MenuIcon.new(icon_kind, SIDE_ICON, 3.5)
 	ic.name = "Icon"
@@ -694,15 +747,103 @@ func _make_side_tile(node_name: String, icon_kind: String, text: String, on_pres
 	var lbl: Label = Label.new()
 	lbl.name = "Label"
 	lbl.text = text
+	lbl.uppercase = true
 	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	ComicUiHelper.style_label(lbl, GameConfig.FS_TINY, CREAM_TEXT, true)
-	lbl.add_theme_color_override("font_outline_color", GameConfig.COLOR_INK)
-	lbl.add_theme_constant_override("outline_size", 6)
+	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_home_label(lbl, mini(GameConfig.FS_TINY, GameConfig.FS_BASE_TINY), Color.WHITE, 7)
+	lbl.add_theme_constant_override("line_spacing", -8)
 	box.add_child(lbl)
-	ComicUiHelper.fit_text(lbl, GameConfig.FS_TINY, 1, GameConfig.FS_BASE_TINY)
 	b.pressed.connect(on_press)
 	return b
+
+
+## Ana sayfa profil kartı ve kırıntı kartı (logonun altında, taslaktaki gibi).
+func _build_home_pills(page: Control) -> void:
+	_home_profile = Button.new()
+	_home_profile.name = "HomeProfile"
+	_home_profile.focus_mode = Control.FOCUS_NONE
+	_style_glass(_home_profile, 24)
+	_home_profile.pressed.connect(_open_profile_sheet)
+	page.add_child(_home_profile)
+	var av: Avatar = Avatar.new(AVATAR_SIZE)
+	av.name = "Avatar"
+	av.ring = AVATAR_RING
+	av.ring_w = 6.0
+	_home_profile.add_child(av)
+	_home_avatar = av
+	_home_name = Label.new()
+	_home_name.name = "Name"
+	_home_name.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_home_name.clip_text = true
+	_home_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_home_label(_home_name, GameConfig.FS_BUTTON, Color.WHITE, 8)
+	_home_profile.add_child(_home_name)
+	var bar: StreakBar = StreakBar.new()
+	bar.name = "StreakBar"
+	_home_profile.add_child(bar)
+	_home_bar = bar
+	_home_profile.tooltip_text = tr("Seri: her gün 1 maç oyna")
+
+	_home_crumb = Button.new()
+	_home_crumb.name = "HomeCrumb"
+	_home_crumb.focus_mode = Control.FOCUS_NONE
+	_home_crumb.tooltip_text = tr("Kırıntı bakiyen")
+	_style_glass(_home_crumb, 24)
+	_home_crumb.pressed.connect(_open_shop)
+	page.add_child(_home_crumb)
+	var ci: MenuIcon = MenuIcon.new("crumb", PILL_ICON, 3.0)
+	ci.name = "Icon"
+	_home_crumb.add_child(ci)
+	_home_crumb_label = Label.new()
+	_home_crumb_label.name = "Amount"
+	_home_crumb_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_home_crumb_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_home_label(_home_crumb_label, GameConfig.FS_BUTTON, Color.WHITE, 8)
+	_home_crumb.add_child(_home_crumb_label)
+	var unit: Label = Label.new()
+	unit.name = "Unit"
+	unit.text = "Kırıntı"
+	unit.uppercase = true
+	unit.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	unit.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_home_label(unit, GameConfig.FS_BASE_TINY, Color("#FFD34D"), 5)
+	_home_crumb.add_child(unit)
+	var plus: MenuIcon = MenuIcon.new("plus", PILL_ICON, 3.0)
+	plus.name = "Plus"
+	_home_crumb.add_child(plus)
+
+
+## Profil ve kırıntı kartlarının iç yerleşimi (boyut _relayout'tan gelir).
+func _layout_home_pills(prof: Rect2, crumb: Rect2) -> void:
+	_home_profile.position = prof.position
+	_home_profile.size = prof.size
+	var h: float = prof.size.y
+	var av_s: float = h * 1.22
+	_home_avatar.custom_minimum_size = Vector2(av_s, av_s)
+	_home_avatar.size = Vector2(av_s, av_s)
+	_home_avatar.position = Vector2(-h * 0.16, (h - av_s) * 0.5)
+	var tx: float = av_s - h * 0.16 + 8.0
+	_home_name.position = Vector2(tx, h * 0.06)
+	_home_name.size = Vector2(prof.size.x - tx - 14.0, h * 0.48)
+	_home_bar.position = Vector2(tx, h * 0.58)
+	_home_bar.size = Vector2(prof.size.x - tx - 18.0, h * 0.24)
+	_home_crumb.position = crumb.position
+	_home_crumb.size = crumb.size
+	var ch: float = crumb.size.y
+	var ci: Control = _home_crumb.get_node("Icon") as Control
+	ci.size = Vector2(ch * 0.78, ch * 0.78)
+	ci.position = Vector2(10.0, ch * 0.11)
+	var pl: Control = _home_crumb.get_node("Plus") as Control
+	pl.size = Vector2(ch * 0.66, ch * 0.66)
+	pl.position = Vector2(crumb.size.x - ch * 0.66 - 10.0, ch * 0.17)
+	var mid_x: float = ci.position.x + ci.size.x + 2.0
+	var mid_w: float = pl.position.x - mid_x - 2.0
+	_home_crumb_label.position = Vector2(mid_x, ch * 0.02)
+	_home_crumb_label.size = Vector2(mid_w, ch * 0.58)
+	var unit: Label = _home_crumb.get_node("Unit") as Label
+	unit.position = Vector2(mid_x, ch * 0.56)
+	unit.size = Vector2(mid_w, ch * 0.36)
 
 
 func _build_pages() -> void:
@@ -726,14 +867,17 @@ func _build_pages() -> void:
 func _build_home_page(page: Control) -> void:
 	_logo = GameLogo.create(true, true)
 	_logo.name = "Logo"
+	if ResourceLoader.exists(HOME_LOGO_PATH):
+		_logo.texture_override = load(HOME_LOGO_PATH) as Texture2D
 	page.add_child(_logo)
+	_build_home_pills(page)
 
 	# Yön A: yan kolonlar (sol: Görevler, Albüm; sağ: Pazar, Ayarlar). Dişli düğmesi sağ alttaki karodur.
 	_side_tiles.clear()
-	_side_tiles.append(_make_side_tile("SideQuests", "quests", "Görevler", func() -> void: _switch_tab("quests")))
-	_side_tiles.append(_make_side_tile("SideAlbum", "album", "Albüm", _open_album))
-	_side_tiles.append(_make_side_tile("SideShop", "shop", "Pazar", func() -> void: _switch_tab("shop")))
-	_gear_btn = _make_side_tile("GearButton", "gear", "Ayarlar", _open_more_sheet)
+	_side_tiles.append(_make_side_tile("SideQuests", "scroll", "Görevler", func() -> void: _switch_tab("quests")))
+	_side_tiles.append(_make_side_tile("SideDaily", "gift", "Günlük Ödül", func() -> void: _switch_tab("quests")))
+	_side_tiles.append(_make_side_tile("SideShop", "market", "Pazar", func() -> void: _switch_tab("shop")))
+	_gear_btn = _make_side_tile("GearButton", "gear2", "Ayarlar", _open_more_sheet)
 	_gear_btn.tooltip_text = tr("Ayarlar ve daha fazlası")
 	_side_tiles.append(_gear_btn)
 	for st: Button in _side_tiles:
@@ -754,7 +898,7 @@ func _build_home_page(page: Control) -> void:
 	_play_btn = Button.new()
 	_play_btn.name = "PlayButton"
 	_play_btn.focus_mode = Control.FOCUS_NONE
-	ComicUiHelper.style_bitten_button(_play_btn, PLAY_ORANGE, AssetHelper.get_title_font(), GameConfig.FS_H1, 103)
+	ComicUiHelper.style_bitten_button(_play_btn, PLAY_GOLD, AssetHelper.get_title_font(), GameConfig.FS_H1, 103)
 	_play_btn.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
 	var pv: VBoxContainer = VBoxContainer.new()
 	pv.name = "Box"
@@ -768,10 +912,11 @@ func _build_home_page(page: Control) -> void:
 	pl.text = "OYNA"
 	pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	pl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ComicUiHelper.style_label(pl, PLAY_FONT, Color("#FFFDF5"), true)
-	pl.add_theme_color_override("font_outline_color", GameConfig.COLOR_INK)
-	pl.add_theme_constant_override("outline_size", 12)
-	pl.add_theme_color_override("font_shadow_color", Color(GameConfig.COLOR_INK, 0.55))
+	pl.name = "PlayLabel"
+	ComicUiHelper.style_label(pl, PLAY_FONT + 6, Color("#FFFDF5"), true)
+	pl.add_theme_color_override("font_outline_color", Color("#8A4A10"))
+	pl.add_theme_constant_override("outline_size", 14)
+	pl.add_theme_color_override("font_shadow_color", Color(0.45, 0.2, 0.02, 0.6))
 	pl.add_theme_constant_override("shadow_offset_y", 4)
 	pl.add_theme_constant_override("shadow_outline_size", 12)
 	pv.add_child(pl)
@@ -814,7 +959,7 @@ func _build_home_page(page: Control) -> void:
 	_mode_chip.name = "ModeChip"
 	_mode_chip.focus_mode = Control.FOCUS_NONE
 	_mode_chip.tooltip_text = tr("NASIL OYNAYALIM?")
-	_style_dark_pill(_mode_chip)
+	_style_glass(_mode_chip, 22)
 	var mh: HBoxContainer = HBoxContainer.new()
 	mh.name = "Box"
 	mh.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -831,16 +976,17 @@ func _build_home_page(page: Control) -> void:
 	_mode_chip_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_mode_chip_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_mode_chip_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	ComicUiHelper.style_label(_mode_chip_label, GameConfig.FS_SMALL, CREAM_TEXT, true)
-	_mode_chip_label.add_theme_color_override("font_outline_color", GameConfig.COLOR_INK)
-	_mode_chip_label.add_theme_constant_override("outline_size", 6)
+	_mode_chip_label.uppercase = true
+	ComicUiHelper.style_label(_mode_chip_label, GameConfig.FS_BODY, HOME_DARK_TEXT, true)
+	_mode_chip_label.add_theme_color_override("font_outline_color", Color(1.0, 1.0, 1.0, 0.55))
+	_mode_chip_label.add_theme_constant_override("outline_size", 4)
 	mh.add_child(_mode_chip_label)
-	ComicUiHelper.fit_text(_mode_chip_label, GameConfig.FS_SMALL, 2, GameConfig.FS_BASE_TINY)
+	ComicUiHelper.fit_text(_mode_chip_label, GameConfig.FS_BODY, 2, GameConfig.FS_BASE_TINY)
 	var arrow: Label = Label.new()
 	arrow.name = "Arrow"
 	arrow.text = "▾"
 	arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ComicUiHelper.style_label(arrow, GameConfig.FS_BODY, Color("#FFD27A"), true)
+	ComicUiHelper.style_label(arrow, GameConfig.FS_BODY, HOME_DARK_TEXT, true)
 	mh.add_child(arrow)
 	_mode_chip.pressed.connect(_open_mode_sheet)
 	page.add_child(_mode_chip)
@@ -850,32 +996,34 @@ func _build_home_page(page: Control) -> void:
 func _build_nav() -> void:
 	_nav_panel = PanelContainer.new()
 	_nav_panel.name = "NavBar"
-	# Yön A: koyu, üst kenarı altın çizgili tam genişlik çubuk (iç boşluklar _relayout'ta)
+	# Yön A: arduvaz renkli, tam genişlik alt çubuk; sekmeler ince çizgilerle ayrılır (iç boşluklar _relayout'ta)
 	var nav_sb: StyleBoxFlat = StyleBoxFlat.new()
-	nav_sb.bg_color = DARK_BAR_BG
-	nav_sb.border_color = Color(GameConfig.COLOR_GOLD, 0.7)
+	nav_sb.bg_color = NAV_BG
+	nav_sb.border_color = Color("#5C6D85")
 	nav_sb.border_width_top = 3
-	nav_sb.corner_radius_top_left = 26
-	nav_sb.corner_radius_top_right = 26
-	nav_sb.shadow_color = Color(0.0, 0.0, 0.0, 0.35)
-	nav_sb.shadow_size = 14
+	nav_sb.shadow_color = Color(0.0, 0.0, 0.0, 0.30)
+	nav_sb.shadow_size = 12
 	_nav_panel.add_theme_stylebox_override("panel", nav_sb)
 	_ui.add_child(_nav_panel)
 	var nav_row: HBoxContainer = HBoxContainer.new()
-	nav_row.add_theme_constant_override("separation", 2)
+	nav_row.add_theme_constant_override("separation", 0)
 	# #62: sekme sırası sağdan sola dillerde aynalanır (kap içi, konum kodla verilmez)
 	L10n.follow_locale_direction(nav_row)
 	_nav_panel.add_child(nav_row)
-	var icons: Dictionary = {"shop": "shop", "bugs": "bugs", "home": "home", "quests": "quests", "friends": "friends"}
+	var icons: Dictionary = {"shop": "market", "bugs": "bugface", "home": "emblem", "quests": "scroll", "friends": "friends"}
 	for t: String in TAB_ORDER:
 		var is_home: bool = t == "home"
-		# Büyük yazıda etiket uzar; ikon o kadar küçülür ki seçili sekme çubuğun altına inmesin
+		# Büyük yazıda etiket uzar; ikon o kadar küçülür ki çubuğa sığsın
 		var grow: float = float(GameConfig.FS_TINY - GameConfig.FS_BASE_TINY) * NAV_ICON_FONT_SHRINK
-		var nb: Button = _make_icon_button(str(icons[t]), str(TAB_NAMES[t]), GameConfig.FS_TINY, true, (NAV_HOME_ICON if is_home else NAV_ICON_SIZE) - grow)
+		var nb: Button = _make_icon_button(str(icons[t]), str(TAB_NAMES[t]), GameConfig.FS_TINY, true, (NAV_HOME_ICON * 1.7 if is_home else NAV_ICON_SIZE * 1.15) - grow)
 		nb.name = "Nav_%s" % t
 		nb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		nb.size_flags_stretch_ratio = 1.25 if is_home else 1.0
 		nb.pressed.connect(_switch_tab.bind(t))
+		if is_home:
+			# Ana Sayfa amblemi çubuğun üstüne taşar
+			(nb.get_node("Box") as Control).offset_top = -46.0
+		(nb.get_node("Box/Label") as Label).uppercase = true
 		nav_row.add_child(nb)
 		_nav_buttons[t] = nb
 		if t == "quests":
@@ -886,27 +1034,30 @@ func _build_nav() -> void:
 
 
 func _style_nav() -> void:
-	for t: String in TAB_ORDER:
+	for i: int in range(TAB_ORDER.size()):
+		var t: String = TAB_ORDER[i]
 		var nb: Button = _nav_buttons[t] as Button
 		var active: bool = t == _tab
 		nb.flat = false
 		nb.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
-		var empty: StyleBoxEmpty = StyleBoxEmpty.new()
-		# Seçili sekme: düğmelerle aynı parlak, hacimli doku (iç boşluk eski düz kutu gibi sıfır)
-		# Seçili sekme: altın, parlak, çubuğun üstüne taşan kalkık karo
-		var on_sb: StyleBoxTexture = ComicUiHelper.make_bitten_stylebox(GameConfig.COLOR_GOLD, 18, 14, false)
-		for side: int in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]:
-			on_sb.set_content_margin(side, 0.0)
-		on_sb.expand_margin_top = 18.0
-		on_sb.expand_margin_bottom = 2.0
-		var base: StyleBox = on_sb if active else empty
-		nb.add_theme_stylebox_override("normal", base)
-		nb.add_theme_stylebox_override("hover", base)
-		nb.add_theme_stylebox_override("focus", empty)
-		nb.add_theme_stylebox_override("pressed", on_sb)
-		nb.add_theme_stylebox_override("hover_pressed", on_sb)
+		var sb: StyleBoxFlat = StyleBoxFlat.new()
+		sb.bg_color = NAV_ACTIVE if active else Color(0.0, 0.0, 0.0, 0.0)
+		sb.border_color = NAV_LINE
+		if i < TAB_ORDER.size() - 1:
+			sb.border_width_right = 2
+		sb.expand_margin_top = 8.0
+		sb.expand_margin_bottom = 40.0
+		var pressed_sb: StyleBoxFlat = sb.duplicate() as StyleBoxFlat
+		pressed_sb.bg_color = NAV_ACTIVE
+		nb.add_theme_stylebox_override("normal", sb)
+		nb.add_theme_stylebox_override("hover", sb)
+		nb.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+		nb.add_theme_stylebox_override("pressed", pressed_sb)
+		nb.add_theme_stylebox_override("hover_pressed", pressed_sb)
 		var lbl: Label = nb.get_node("Box/Label") as Label
-		ComicUiHelper.style_label(lbl, GameConfig.FS_TINY, GameConfig.COLOR_INK if active else Color(CREAM_TEXT, 0.82), active)
+		ComicUiHelper.style_label(lbl, GameConfig.FS_TINY, Color.WHITE if active else NAV_TEXT, true)
+		lbl.add_theme_color_override("font_outline_color", Color("#161C24"))
+		lbl.add_theme_constant_override("outline_size", 5)
 		# Uzun dillerde / büyük yazıda dar sekmeye sığsın (en az 18)
 		ComicUiHelper.fit_text(lbl, GameConfig.FS_TINY, 1, GameConfig.FS_BASE_TINY)
 
@@ -928,58 +1079,86 @@ func _relayout() -> void:
 		b.custom_minimum_size.y = tb.size.y
 	_fit_pill(_crumb_btn)
 	_fit_pill(_streak_btn)
+	# Ana Sayfa'da üst çubuk yok (profil/kırıntı logonun altındaki kartlarda)
+	_top_bar.visible = _tab != "home"
 	var nav: Rect2 = L["nav"] as Rect2
-	# Yön A: alt gezinme ekranın altına yapışık, tam genişlik koyu çubuk (içerik eski sütunda)
-	var nav_top: float = nav.position.y - 8.0
+	# Alt gezinme ekranın altına yapışık, tam genişlik çubuk (içerik eski sütunda)
+	var nav_top: float = nav.position.y - 4.0
 	var nav_full: Rect2 = Rect2(0.0, nav_top, vis.x, vis.y - nav_top)
 	var nsb: StyleBox = _nav_panel.get_theme_stylebox("panel")
 	if nsb != null:
 		nsb.content_margin_left = nav.position.x
 		nsb.content_margin_right = vis.x - nav.end.x
-		nsb.content_margin_top = 8.0
+		nsb.content_margin_top = 4.0
 		nsb.content_margin_bottom = vis.y - nav.end.y
 	_nav_panel.position = nav_full.position
 	_nav_panel.size = nav_full.size
 	_nav_panel.custom_minimum_size = nav_full.size
-	var pr: Rect2 = L["pages"] as Rect2
+	# Sayfa alanı güvenli üstten başlar; diğer sekmelerin içeriği üst çubuğun altına kaydırılır
+	var pr0: Rect2 = L["pages"] as Rect2
+	var safe_top: float = float(ins.get("top", 0.0))
+	var pr: Rect2 = Rect2(pr0.position.x, safe_top, pr0.size.x, pr0.end.y - safe_top)
+	_page_off = pr0.position.y - safe_top
 	_pages_clip.position = pr.position
 	_pages_clip.size = pr.size
 	for t: String in TAB_ORDER:
 		var page: Control = _pages[t] as Control
-		page.size = pr.size
+		var off: float = 0.0 if t == "home" else _page_off
+		page.size = Vector2(pr.size.x, pr.size.y - off)
+		page.position.y = off
 		if t == _tab:
-			page.position = Vector2.ZERO
-	# Ana Sayfa öğeleri (sayfa koordinatı)
-	var lr: Rect2 = L["logo"] as Rect2
-	_logo.position = lr.position - pr.position
-	_logo.size = lr.size
-	var play: Rect2 = L["play"] as Rect2
-	# Yön A: solda mod çipi, sağda büyük OYNA
-	var gap: float = float(GameConfig.SP_S)
-	var chip_w: float = floorf(play.size.x * 0.36)
-	_mode_chip.position = play.position - pr.position + Vector2(0.0, play.size.y * 0.14)
-	_mode_chip.size = Vector2(chip_w, play.size.y * 0.72)
-	_play_btn.position = play.position - pr.position + Vector2(chip_w + gap, 0.0)
-	_play_btn.size = Vector2(play.size.x - chip_w - gap, play.size.y)
-	# Yan kolonlar: logonun altından başlar
-	var logo_bottom: float = _logo.position.y + _logo.size.y
-	var col_y: float = logo_bottom + float(GameConfig.SP_M)
-	var tile: Vector2 = SIDE_TILE
+			page.position.x = 0.0
+	# --- Ana Sayfa (Gemini taslağı A oranları; sayfa koordinatı) ---
+	var W: float = pr.size.x
+	var H: float = vis.y
+	var ox: float = -pr.position.x   # sayfa → ekran kenarı (karolar ekran kenarına yakın)
+	var full_w: float = vis.x
+	var top0: float = H * 0.018
+	var logo_h: float = H * 0.185
+	var logo_w: float = minf(full_w * 0.66, logo_h / 0.683)
+	_logo.size = Vector2(logo_w, logo_w * 0.683)
+	_logo.position = Vector2((W - logo_w) * 0.5, top0)
+	var pill_h: float = clampf(H * 0.052, 62.0, 84.0)
+	var pill_y: float = _logo.position.y + _logo.size.y + H * 0.012
+	var mx: float = ox + full_w * 0.045
+	var prof_w: float = full_w * 0.40
+	var crumb_w: float = full_w * 0.31
+	_layout_home_pills(Rect2(mx + pill_h * 0.16, pill_y, prof_w, pill_h), Rect2(ox + full_w * 0.955 - crumb_w, pill_y, crumb_w, pill_h))
+	# OYNA satırı: alt çubuğun hemen üstü
+	var play_h: float = clampf(H * 0.085, 96.0, 140.0)
+	var play_y: float = (nav_top - pr.position.y) - H * 0.022 - play_h
+	var chip_w: float = full_w * 0.33
+	var gap: float = full_w * 0.045
+	var play_w: float = full_w * 0.40
+	var row_w: float = chip_w + gap + play_w
+	var row_x: float = ox + (full_w - row_w) * 0.5
+	_mode_chip.position = Vector2(row_x, play_y + play_h * 0.16)
+	_mode_chip.size = Vector2(chip_w, play_h * 0.70)
+	_play_btn.position = Vector2(row_x + chip_w + gap, play_y)
+	_play_btn.size = Vector2(play_w, play_h)
+	# Yan karolar
+	var tile: Vector2 = Vector2(full_w * 0.15, H * 0.072)
+	tile.y = maxf(tile.y, tile.x * 1.02)
+	var tgap: float = H * 0.012
+	var col_y: float = pill_y + pill_h + H * 0.11
+	var tx_l: float = ox + full_w * 0.035
+	var tx_r: float = ox + full_w * 0.965 - tile.x
 	var slots: Array[Vector2] = [
-		Vector2(0.0, col_y), Vector2(0.0, col_y + tile.y + gap),
-		Vector2(pr.size.x - tile.x, col_y), Vector2(pr.size.x - tile.x, col_y + tile.y + gap),
+		Vector2(tx_l, col_y), Vector2(tx_l, col_y + tile.y + tgap),
+		Vector2(tx_r, col_y), Vector2(tx_r, col_y + tile.y + tgap),
 	]
 	for i: int in range(mini(_side_tiles.size(), slots.size())):
 		_side_tiles[i].size = tile
 		_side_tiles[i].position = slots[i]
-	notice_label.size = Vector2(pr.size.x - 2.0 * (tile.x + gap), 0.0)
-	notice_label.position = Vector2(tile.x + gap, logo_bottom + GameConfig.SP_XS)
-	# Kahraman: logo ile OYNA arasında, yan kolonların ortasında süzülür
-	var top_y: float = lr.end.y
-	var span: float = play.position.y - top_y
-	var hero_px: float = clampf(minf(pr.size.x - 2.0 * tile.x - 2.0 * gap, span * 0.52), 200.0, HERO_MAX_PX)
-	var hero_c: Vector2 = Vector2(pr.position.x + pr.size.x * 0.5, top_y + span * 0.46)
-	_kitchen.set_hero_layout(hero_c, hero_px)
+		var ic: Control = _side_tiles[i].get_node("Box/Icon") as Control
+		ic.custom_minimum_size = Vector2(tile.x * 0.62, tile.x * 0.62)
+	notice_label.size = Vector2(W - 2.0 * (tile.x + full_w * 0.05), 0.0)
+	notice_label.position = Vector2((W - notice_label.size.x) * 0.5, pill_y + pill_h + H * 0.01)
+	# Kaide ve kahraman: OYNA satırının üstünde
+	var podium_w: float = full_w * 0.70
+	var podium_c: Vector2 = Vector2(vis.x * 0.5, pr.position.y + play_y - H * 0.085)
+	var hero_px: float = clampf(podium_c.y - (pr.position.y + pill_y + pill_h) - H * 0.03, 220.0, H * 0.36)
+	_kitchen.set_hero_layout(podium_c, podium_w, hero_px)
 	_place_actor_tap()
 	for t: String in TAB_ORDER:
 		if t != "home" and (_pages[t] as Control).get_child_count() > 0:
@@ -989,9 +1168,9 @@ func _relayout() -> void:
 func _place_actor_tap() -> void:
 	if _kitchen == null:
 		return
-	var home: Vector2 = _kitchen.actor_home()
+	var home: Vector2 = _kitchen.actor_center()
 	var apx: float = _kitchen.actor_px()
-	_bug_tap_btn.size = Vector2(apx, apx * 0.8)
+	_bug_tap_btn.size = Vector2(apx * 0.7, apx * 0.9)
 	_bug_tap_btn.position = home - _bug_tap_btn.size * 0.5
 	_bug_tap_btn.visible = _tab == "home" and not _bug_fled
 
@@ -1093,7 +1272,8 @@ func _switch_tab(t: String) -> void:
 	if L10n.current_is_rtl():
 		dir = -dir
 	new_page.visible = true
-	new_page.position = Vector2(w * dir, 0.0)
+	new_page.position = Vector2(w * dir, 0.0 if t == "home" else _page_off)
+	_top_bar.visible = t != "home"
 	if _tab_tween != null and _tab_tween.is_valid():
 		_tab_tween.kill()
 		for other: String in TAB_ORDER:
@@ -1250,7 +1430,7 @@ func _show_bug_bubble(line_txt: String) -> void:
 	_bug_bubble.text = line_txt
 	_bug_bubble.size = Vector2.ZERO
 	var bsz: Vector2 = _bug_bubble.get_combined_minimum_size()
-	var home: Vector2 = _kitchen.actor_home() - _pages_clip.position
+	var home: Vector2 = _kitchen.actor_center() - _pages_clip.position
 	var bx: float = clampf(home.x - bsz.x * 0.5, 0.0, page.size.x - bsz.x)
 	_bug_bubble.position = Vector2(bx, home.y - _kitchen.actor_px() * 0.5 - bsz.y)
 	_bug_bubble.visible = true
@@ -1334,6 +1514,9 @@ func _refresh_profile() -> void:
 	var nm: String = NetworkManager.local_player_name.strip_edges()
 	_profile_name.text = GameConfig.shown_name(nm if not nm.is_empty() else GameConfig.DEFAULT_PLAYER_NAME)
 	(_avatar as Avatar).set_char(NetworkManager.selected_char_id)
+	if _home_name != null:
+		_home_name.text = _profile_name.text
+		(_home_avatar as Avatar).set_char(NetworkManager.selected_char_id)
 	if _kitchen != null:
 		_kitchen.set_actor(NetworkManager.selected_char_id)
 	_refresh_identity()
@@ -1355,6 +1538,8 @@ func _update_crumbs(pop: bool) -> void:
 	if _crumb_label == null:
 		return
 	_crumb_label.text = _format_thousands(Monetization.kirinti)
+	if _home_crumb_label != null:
+		_home_crumb_label.text = _crumb_label.text
 	_fit_pill.call_deferred(_crumb_btn)
 	if pop:
 		_pop_control(_crumb_btn, 1.12)
@@ -1781,7 +1966,8 @@ func _refresh_play_sub() -> void:
 	if _play_sub != null:
 		_play_sub.text = tr("Basılı tut: %s") % tr(str(MODE_NAMES[last_mode()]))
 	if _mode_chip_label != null:
-		_mode_chip_label.text = str(MODE_NAMES[last_mode()])
+		var lm: String = last_mode()
+		_mode_chip_label.text = "Aynı Wi-Fi'de Oyna" if lm == "lan" else str(MODE_NAMES[lm])
 
 
 func _open_mode_sheet() -> void:
@@ -3037,6 +3223,10 @@ func _refresh_streak_pill() -> void:
 	if _streak_label == null:
 		return
 	_streak_label.text = str(Monetization.get_streak())
+	if _home_bar != null:
+		var sd: int = Monetization.get_streak()
+		(_home_bar as StreakBar).ratio = 0.0 if sd <= 0 else float(((sd - 1) % 7) + 1) / 7.0
+		_home_bar.queue_redraw()
 	_fit_pill.call_deferred(_streak_btn)
 
 

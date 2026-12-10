@@ -2300,3 +2300,9 @@ msgstr "Ретро фильм"
 
 msgid "Kovalamaca"
 msgstr "Қуғын"
+
+msgid "Günlük Ödül"
+msgstr "Күнделікті сыйлық"
+
+msgid "Kırıntı"
+msgstr "Үгінді"

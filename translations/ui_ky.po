@@ -2300,3 +2300,9 @@ msgstr "Ретро тасма"
 
 msgid "Kovalamaca"
 msgstr "Куугунчу"
+
+msgid "Günlük Ödül"
+msgstr "Күнүмдүк сыйлык"
+
+msgid "Kırıntı"
+msgstr "Күкүм"

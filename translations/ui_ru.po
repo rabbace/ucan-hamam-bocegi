@@ -2312,3 +2312,9 @@ msgstr "Ретро-кино"
 
 msgid "Kovalamaca"
 msgstr "Погоня"
+
+msgid "Günlük Ödül"
+msgstr "Награда дня"
+
+msgid "Kırıntı"
+msgstr "Крошки"

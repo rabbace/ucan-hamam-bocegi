@@ -801,3 +801,11 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 - Ana sayfada seçili böcek büyük uçuş görseliyle platform üstünde (KitchenScene hero modu, assets/sprites/hero, ui/platform.png).
 - Alt gezinme tam genişlik koyu bar, aktif sekme altın ve yükseltilmiş. Mutfak arka planı hafif karartıldı.
 - Yeni özellik eklenmedi; sadece mevcut özellikler. CiCheck: 0 hata, duman testi OK.
+
+## #80 — Ana sayfa birebir Gemini "A" taslağına göre yeniden yapıldı
+- Arka plan: yumuşak odaklı sıcak mutfak + ahşap masa (assets/sprites/home); mutfak artık baskın değil.
+- Kanatlı logo, logonun altında açık cam profil (seri çubuklu) ve kırıntı kartları.
+- Karakter taslaktaki gibi ayakta, ışıklı kaidenin üstünde (klasik/siber/taraftar tam boy; diğerleri kaidenin üstünde süzülür).
+- Yan karolar: Görevler, Günlük Ödül, Pazar, Ayarlar (taslak ikonları). Açık cam mod çipi + altın OYNA.
+- Alt çubuk arduvaz renk, Ana Sayfa'da kanatlı yıldız amblemi. Diğer sekmelerin üst çubuğu da açık cam.
+- Yeni metinler: "Günlük Ödül", "Kırıntı" (12 dil). CiCheck: 0 hata, duman testi OK.
