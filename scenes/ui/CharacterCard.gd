@@ -6,7 +6,7 @@ signal card_selected(char_id: String)
 
 ## Kompakt (menü şeridi) kart boyutu
 const COMPACT_SIZE: Vector2 = Vector2(150.0, 172.0)
-const COMPACT_ICON: Vector2 = Vector2(84.0, 84.0)
+const COMPACT_ICON: Vector2 = Vector2(96.0, 96.0)
 ## Dokunma ile kaydırmayı ayırmak için en fazla parmak kayması (px)
 const TAP_SLOP_PX: float = 18.0
 
@@ -93,11 +93,7 @@ func set_compact_wanted(enabled: bool) -> void:
 func setup(p_char_id: String, extra_line: String = "") -> void:
 	char_id = p_char_id
 	var data: Dictionary = CharacterData.get_character(char_id)
-	icon_rect.texture = AssetHelper.texture(
-		str(data["sprite_path"]),
-		str(data["fallback_kind"]),
-		GameConfig.PLAYER_SPRITE_SIZE
-	)
+	icon_rect.texture = CharacterData.portrait_texture(char_id)
 	name_label.text = str(data["display_name"])
 
 	var desc: String = tr(str(data["ability_name"])) + ": " + tr(str(data["ability_text"]))

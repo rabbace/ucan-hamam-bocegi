@@ -14,7 +14,7 @@ const TAB_HEIGHT: float = 56.0
 const STATUS_HEIGHT: float = 56.0
 const FOOTER_BTN_HEIGHT: float = 60.0
 const CLOSE_BTN_WIDTH: float = 176.0
-const ROW_ICON_SIZE: float = 72.0
+const ROW_ICON_SIZE: float = 88.0
 const ROW_BTN_HEIGHT: float = 56.0
 const ROW_BTN_MIN_W: float = 140.0
 const BUY_BTN_MIN_W: float = 168.0
@@ -95,6 +95,7 @@ func _build_ui() -> void:
 	title_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	ComicUiHelper.style_label(title_lbl, GameConfig.FS_H2, GameConfig.COLOR_WARN_RED, true)
 	top_h.add_child(title_lbl)
+	ComicUiHelper.add_title_ribbon(title_lbl)
 
 	var pill: PanelContainer = PanelContainer.new()
 	pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -371,7 +372,7 @@ func _build_char_rows() -> void:
 		var on_trial: bool = not owned and Monetization.trial_char == cid
 		var usable: bool = owned or on_trial
 		var selected: bool = usable and NetworkManager.selected_char_id == cid
-		var tex: Texture2D = AssetHelper.texture(str(cdata["sprite_path"]), str(cdata["fallback_kind"]), GameConfig.PLAYER_SPRITE_SIZE)
+		var tex: Texture2D = CharacterData.portrait_texture(cid)
 		var sub: String = str(cdata.get("tagline", ""))
 		if on_trial:
 			sub = tr("1 maçlık deneme hakkın var. ") + sub

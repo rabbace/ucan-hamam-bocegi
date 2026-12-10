@@ -2349,3 +2349,18 @@ msgstr "الشراء متوقف على هذا الجهاز (ربما بسبب ق
 
 msgid "App Store'a bağlanılamadı. İnterneti kontrol edip tekrar dene."
 msgstr "تعذّر الاتصال بـ App Store. تحقّق من الإنترنت وحاول مرة أخرى."
+
+msgid "Menü müziği"
+msgstr "موسيقى القائمة"
+
+msgid "Menüde çalan müziği seçer"
+msgstr "تختار الموسيقى في القائمة"
+
+msgid "Mahalle"
+msgstr "الحارة"
+
+msgid "Yeşilçam"
+msgstr "فيلم قديم"
+
+msgid "Kovalamaca"
+msgstr "مطاردة"

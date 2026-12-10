@@ -2285,3 +2285,18 @@ msgstr "Bu cihazda alış bağlıdır (Ekran Vaxtı məhdudiyyəti ola bilər)."
 
 msgid "App Store'a bağlanılamadı. İnterneti kontrol edip tekrar dene."
 msgstr "App Store-a qoşulmaq olmadı. İnterneti yoxlayıb yenidən cəhd et."
+
+msgid "Menü müziği"
+msgstr "Menyu musiqisi"
+
+msgid "Menüde çalan müziği seçer"
+msgstr "Menyuda çalan musiqini seçir"
+
+msgid "Mahalle"
+msgstr "Məhəllə"
+
+msgid "Yeşilçam"
+msgstr "Retro film"
+
+msgid "Kovalamaca"
+msgstr "Qovhaqov"

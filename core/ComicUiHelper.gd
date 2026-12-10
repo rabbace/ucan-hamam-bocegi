@@ -366,6 +366,7 @@ static func build_modal(
 	style_label(title, GameConfig.FS_H2, GameConfig.COLOR_DARK_TEXT, true)
 	title.visible = not title_text.is_empty()
 	outer.add_child(title)
+	add_title_ribbon(title)
 
 	var scroll: ScrollContainer = ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -504,6 +505,20 @@ static func close_modal(root: Control) -> void:
 
 
 ## Etikete font, boyut ve renk uygular (başlıklar için kalın kesim).
+## Başlığı kurdele üstünde beyaz, koyu konturlu yazı yapar (kurdele görseli yoksa dokunmaz).
+static func add_title_ribbon(lbl: Label) -> void:
+	if TitleRibbon.texture() == null or lbl.get_node_or_null("TitleRibbon") != null:
+		return
+	lbl.add_theme_color_override("font_color", Color("#FFFDF5"))
+	lbl.add_theme_color_override("font_outline_color", INK_COLOR)
+	lbl.add_theme_constant_override("outline_size", 9)
+	lbl.custom_minimum_size.y = maxf(lbl.custom_minimum_size.y, float(lbl.get_theme_font_size("font_size")) * 1.9)
+	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var rb: TitleRibbon = TitleRibbon.new()
+	rb.name = "TitleRibbon"
+	lbl.add_child(rb)
+
+
 static func style_label(lbl: Control, size: int, color: Color = GameConfig.COLOR_DARK_TEXT, is_title: bool = false) -> void:
 	lbl.add_theme_font_override("font", AssetHelper.get_title_font() if is_title else AssetHelper.get_ui_font())
 	lbl.add_theme_font_size_override("font_size", size)

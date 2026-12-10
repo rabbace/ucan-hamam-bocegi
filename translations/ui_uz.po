@@ -2285,3 +2285,18 @@ msgstr "Bu qurilmada xarid oʻchirilgan (Ekran vaqti cheklovi boʻlishi mumkin).
 
 msgid "App Store'a bağlanılamadı. İnterneti kontrol edip tekrar dene."
 msgstr "App Storega ulanib boʻlmadi. Internetni tekshirib, qayta urinib koʻr."
+
+msgid "Menü müziği"
+msgstr "Menyu musiqasi"
+
+msgid "Menüde çalan müziği seçer"
+msgstr "Menyuda chalinadigan musiqani tanlaydi"
+
+msgid "Mahalle"
+msgstr "Mahalla"
+
+msgid "Yeşilçam"
+msgstr "Retro film"
+
+msgid "Kovalamaca"
+msgstr "Quvlashmachoq"

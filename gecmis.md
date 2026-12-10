@@ -785,3 +785,13 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 - **Logo/ikon:** `title_logo.png` (960x300, "UÇAN / HAMAM BÖCEĞİ"), `app_icon.png` (1024, iOS), `icon_192.png`, uyarlanabilir `adaptive_fg_432` (böcek) + `adaptive_bg_432` (turuncu ışık geçişi). `monochrome_432` ve `splash` aynı kaldı.
 - **Arka planlar:** yeni `bg_banyo`, `bg_otobus` (eskisi düz taslaktı), `bg_pavyon`, `bg_sanayi`. `bg_mutfak` BİLEREK eski: KitchenScene perde/buzdolabı/saat/buhar bölgelerini bu görselin koordinatlarından kesiyor. `bg_kahvehane`, `bg_sokak` (tema "Gece Sokağı"), `bg_dugun` (tema "Kır Düğünü") eskisi daha uygun olduğu için korundu.
 - **Test:** GitHub Actions CiCheck: derleme 0 hata, GameWorld 8 sn duman testi hatasız; hata listesi main ile birebir aynı. APK adımı main'de de olduğu gibi "Android build template not installed" ile düşüyor (önceden var olan sorun). Telefonda denenmedi.
+
+## #78 — Menü görünümü: parlak düğmeler, 3B ikonlar, kurdele başlıklar, portreler; müzikler (2026-12-10)
+- **Düğme/panel dokusu (ComicUiHelper):** kenar yumuşatmalı kontur, üstte parlak bant, aşağı koyulaşan gövde, 3B alt dudak ve yumuşak gölge; paneller için ayrı dudaksız doku (`make_panel_stylebox`). 129 çağrı noktası kod değişmeden yenilendi.
+- **İkonlar:** Gemini ile 18 renkli 3B ikon (`assets/sprites/ui/icon_<tür>.png`); `MenuIcon` dosya varsa onu çizer, yoksa eski çizgi ikon. Seri sayacı (StreakBugIcon) aynı böcek ikonuyla zıplayıp sallanır.
+- **Kurdele başlıklar:** yeni `core/TitleRibbon.gd` (etiketin arkasına `show_behind_parent` ile, yazı genişliğine göre uzayan kurdele; uçlar sabit). `build_modal` başlıkları ve Böcek Pazarı başlığı beyaz, koyu konturlu yazı.
+- **Portreler:** kartlar, pazar satırları ve profil yuvarlağı önden portre kullanır (`CharacterData.portrait_texture`); kompakt kart ikonu 96, pazar satırı 88.
+- **OYNA:** biraz daha canlı yeşil, beyaz yazı + kalın kontur + gölge. Seçili alt sekme parlak dokuyla.
+- **Müzik:** `muzik_oyun.ogg` (oyun içi, önceden yoktu) ve üç menü seçeneği (`muzik_menu_mahalle/yesilcam/kovalamaca.ogg`, Gemini Müzik, kesintisiz döngü). Ayarlar > Menü müziği (Klasik = Veo, varsayılan) kaydedilir ve hemen çalar. Yeni metinler 12 dilde.
+- **Araç:** `tools/ios_preview.gd` Böcekler ve Görevler sekmelerini de çizer.
+- **Test:** CiCheck 0 derleme hatası, duman testi ve çeviri kontrolleri geçti; IosPreview tüm menü ekranları kontrol edildi. Telefonda denenmedi.

@@ -285,6 +285,15 @@ const CHARACTERS: Dictionary = {
 
 
 ## Verilen kimliğe ait karakter sözlüğünü döner (yoksa klasik).
+## Kart/profil için önden portre (char_<id>_front.png); yoksa yandan uçuş görseli.
+static func portrait_texture(char_id: String) -> Texture2D:
+	var p: String = "res://assets/sprites/char_%s_front.png" % char_id
+	if ResourceLoader.exists(p):
+		return load(p) as Texture2D
+	var cdata: Dictionary = get_character(char_id)
+	return AssetHelper.texture(str(cdata["sprite_path"]), str(cdata["fallback_kind"]), GameConfig.PLAYER_SPRITE_SIZE)
+
+
 static func get_character(char_id: String) -> Dictionary:
 	if CHARACTERS.has(char_id):
 		return CHARACTERS[char_id] as Dictionary

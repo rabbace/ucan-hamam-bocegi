@@ -1965,6 +1965,13 @@ const INTRO_PRELOAD: Array[String] = [
 const MENU_MUSIC_FADE_SEC: float = 1.0
 const MENU_MUSIC_START_DB: float = -30.0
 ## Canlı mutfak: görsel boyutu (bg_mutfak.png), yavaş kayma, perde, saat, buhar, şakalar
+## Menü müziği seçenekleri (Ayarlar > Menü müziği). İlki varsayılan.
+const MENU_MUSIC_TRACKS: Array[Dictionary] = [
+	{"name": "Klasik", "path": "res://assets/sounds/muzik_menu.ogg"},
+	{"name": "Mahalle", "path": "res://assets/sounds/muzik_menu_mahalle.ogg"},
+	{"name": "Yeşilçam", "path": "res://assets/sounds/muzik_menu_yesilcam.ogg"},
+	{"name": "Kovalamaca", "path": "res://assets/sounds/muzik_menu_kovalamaca.ogg"},
+]
 const KITCHEN_IMG_SIZE: Vector2 = Vector2(720.0, 1280.0)
 const KITCHEN_IMG_COUNTER_Y: float = 940.0     # görselde tezgâh üst kenarı (ön katman buraya oturur)
 const KITCHEN_OVERSCAN: float = 1.05            # kayma payı

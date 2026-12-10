@@ -2286,3 +2286,18 @@ msgstr "Purchases are turned off on this device (maybe a Screen Time restriction
 
 msgid "App Store'a bağlanılamadı. İnterneti kontrol edip tekrar dene."
 msgstr "Couldn't reach the App Store. Check your internet and try again."
+
+msgid "Menü müziği"
+msgstr "Menu music"
+
+msgid "Menüde çalan müziği seçer"
+msgstr "Picks the music in the menu"
+
+msgid "Mahalle"
+msgstr "Neighbourhood"
+
+msgid "Yeşilçam"
+msgstr "Retro Film"
+
+msgid "Kovalamaca"
+msgstr "Chase"

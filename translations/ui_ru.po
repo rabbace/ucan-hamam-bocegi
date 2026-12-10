@@ -2297,3 +2297,18 @@ msgstr "Покупки на этом устройстве отключены (в
 
 msgid "App Store'a bağlanılamadı. İnterneti kontrol edip tekrar dene."
 msgstr "Не удалось подключиться к App Store. Проверь интернет и попробуй ещё раз."
+
+msgid "Menü müziği"
+msgstr "Музыка меню"
+
+msgid "Menüde çalan müziği seçer"
+msgstr "Выбирает музыку в меню"
+
+msgid "Mahalle"
+msgstr "Двор"
+
+msgid "Yeşilçam"
+msgstr "Ретро-кино"
+
+msgid "Kovalamaca"
+msgstr "Погоня"

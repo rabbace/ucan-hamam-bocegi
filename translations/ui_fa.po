@@ -2301,3 +2301,18 @@ msgstr "خرید در این دستگاه غیرفعال است (شاید محد
 
 msgid "App Store'a bağlanılamadı. İnterneti kontrol edip tekrar dene."
 msgstr "اتصال به App Store ممکن نشد. اینترنت را بررسی کن و دوباره امتحان کن."
+
+msgid "Menü müziği"
+msgstr "موسیقی منو"
+
+msgid "Menüde çalan müziği seçer"
+msgstr "موسیقی منو را انتخاب می‌کند"
+
+msgid "Mahalle"
+msgstr "محله"
+
+msgid "Yeşilçam"
+msgstr "فیلم قدیمی"
+
+msgid "Kovalamaca"
+msgstr "تعقیب"

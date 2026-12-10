@@ -2285,3 +2285,18 @@ msgstr "Бул түзмөктө сатып алуу өчүрүлгөн (Экра
 
 msgid "App Store'a bağlanılamadı. İnterneti kontrol edip tekrar dene."
 msgstr "App Store'го туташуу мүмкүн болбоду. Интернетти текшерип, кайра аракет кыл."
+
+msgid "Menü müziği"
+msgstr "Меню музыкасы"
+
+msgid "Menüde çalan müziği seçer"
+msgstr "Менюдагы музыканы тандайт"
+
+msgid "Mahalle"
+msgstr "Маалла"
+
+msgid "Yeşilçam"
+msgstr "Ретро тасма"
+
+msgid "Kovalamaca"
+msgstr "Куугунчу"

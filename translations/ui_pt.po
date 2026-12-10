@@ -2301,3 +2301,18 @@ msgstr "As compras estão desativadas neste aparelho (talvez uma restrição de 
 
 msgid "App Store'a bağlanılamadı. İnterneti kontrol edip tekrar dene."
 msgstr "Não foi possível conectar à App Store. Verifique a internet e tente de novo."
+
+msgid "Menü müziği"
+msgstr "Música do menu"
+
+msgid "Menüde çalan müziği seçer"
+msgstr "Escolhe a música do menu"
+
+msgid "Mahalle"
+msgstr "Bairro"
+
+msgid "Yeşilçam"
+msgstr "Filme retrô"
+
+msgid "Kovalamaca"
+msgstr "Perseguição"

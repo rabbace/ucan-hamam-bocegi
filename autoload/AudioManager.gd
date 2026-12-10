@@ -33,6 +33,8 @@ var vc_bug_listen: bool = false
 ## Faz 13B: buton tık sesi + kısa titreşim, açılış animasyonu
 var ui_feedback_enabled: bool = true
 var intro_enabled: bool = true
+## GameConfig.MENU_MUSIC_TRACKS içindeki seçili menü müziği
+var menu_music_idx: int = 0
 var intro_seen: bool = false
 ## Dil: "" = hiç seçilmedi (cihaz diline göre açılır, ilk açılışta sorulur), "tr", "en"
 var language: String = ""
@@ -216,6 +218,7 @@ func load_audio_settings() -> void:
 		vc_bug_listen = bool(cfg.get_value("voice_chat", "bug_listen", false))
 		ui_feedback_enabled = bool(cfg.get_value("ui", "feedback", true))
 		intro_enabled = bool(cfg.get_value("intro", "enabled", true))
+		menu_music_idx = clampi(int(cfg.get_value("audio", "menu_music", 0)), 0, GameConfig.MENU_MUSIC_TRACKS.size() - 1)
 		intro_seen = bool(cfg.get_value("intro", "seen", false))
 		# Yazı boyutu sahneler kurulmadan önce uygulanır
 		GameConfig.apply_font_scale(int(cfg.get_value("ui", "font_scale", GameConfig.FONT_SCALE_NORMAL)))
@@ -375,6 +378,18 @@ func set_language(lang: String) -> void:
 ## İlk açılışta dil sorulmalı mı?
 func needs_language_choice() -> bool:
 	return language.is_empty()
+
+
+## Seçili menü müziğinin yolu.
+func menu_music_path() -> String:
+	return str(GameConfig.MENU_MUSIC_TRACKS[clampi(menu_music_idx, 0, GameConfig.MENU_MUSIC_TRACKS.size() - 1)]["path"])
+
+
+## Sıradaki menü müziğine geçer, kaydeder ve hemen çalar.
+func cycle_menu_music() -> void:
+	menu_music_idx = (menu_music_idx + 1) % GameConfig.MENU_MUSIC_TRACKS.size()
+	_save_setting("audio", "menu_music", menu_music_idx)
+	play_music(menu_music_path())
 
 
 func set_intro_enabled(enabled: bool) -> void:

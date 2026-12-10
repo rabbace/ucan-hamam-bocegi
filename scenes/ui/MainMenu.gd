@@ -118,6 +118,15 @@ class StreakBugIcon extends Control:
 	func _draw() -> void:
 		var s: float = minf(size.x, size.y)
 		var c: Vector2 = size * 0.5 + Vector2(0.0, s * 0.06)
+		# Görsel ikon varsa: sevimli böcek hafifçe zıplar ve sallanır
+		var tex: Texture2D = MenuIcon.icon_texture("solo")
+		if tex != null:
+			var bob: float = absf(sin(_t * 3.2)) * s * 0.08
+			var ts: float = s * 1.15
+			draw_set_transform(size * 0.5 + Vector2(0.0, -bob), sin(_t * 2.0) * 0.08, Vector2.ONE)
+			draw_texture_rect(tex, Rect2(-Vector2(ts, ts) * 0.5, Vector2(ts, ts)), false)
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+			return
 		var ink: Color = GameConfig.COLOR_INK
 		var lw: float = maxf(2.0, s * 0.05)
 		# Kanatlar: dikeyde açılıp kapanır
@@ -151,8 +160,7 @@ class Avatar extends Control:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	func set_char(char_id: String) -> void:
-		var cdata: Dictionary = CharacterData.get_character(char_id)
-		tex = AssetHelper.texture(str(cdata["sprite_path"]), str(cdata["fallback_kind"]), GameConfig.PLAYER_SPRITE_SIZE)
+		tex = CharacterData.portrait_texture(char_id)
 		queue_redraw()
 
 	func _draw() -> void:
@@ -389,7 +397,7 @@ func _ready() -> void:
 	var handoff: bool = get_tree().root.has_meta("intro_handoff")
 	if handoff:
 		get_tree().root.remove_meta("intro_handoff")
-		AudioManager.play_music_fade_in("res://assets/sounds/muzik_menu.ogg", GameConfig.MENU_MUSIC_FADE_SEC)
+		AudioManager.play_music_fade_in(AudioManager.menu_music_path(), GameConfig.MENU_MUSIC_FADE_SEC)
 		# Logo ve mutfak intro'daki yerinde kalır; diğer öğeler belirir
 		var tw: Tween = create_tween()
 		tw.set_parallel(true)
@@ -397,7 +405,7 @@ func _ready() -> void:
 			c.modulate.a = 0.0
 			tw.tween_property(c, "modulate:a", 1.0, 0.35).set_trans(Tween.TRANS_SINE)
 	else:
-		AudioManager.play_music("res://assets/sounds/muzik_menu.ogg")
+		AudioManager.play_music(AudioManager.menu_music_path())
 
 	NetworkManager.get_discovery().rooms_updated.connect(_on_rooms_updated)
 	NetworkManager.connection_succeeded.connect(_on_connection_succeeded)
@@ -2236,6 +2244,9 @@ func _open_settings_modal() -> void:
 	_add_setting_row(body, "Buton tık ve titreşimi", "Butona basınca hafif tık sesi ve kısa titreşim",
 		func() -> Array: return _on_off(AudioManager.ui_feedback_enabled),
 		func() -> void: AudioManager.set_ui_feedback_enabled(not AudioManager.ui_feedback_enabled))
+	_add_setting_row(body, "Menü müziği", "Menüde çalan müziği seçer",
+		func() -> Array: return [str(GameConfig.MENU_MUSIC_TRACKS[AudioManager.menu_music_idx]["name"]), true],
+		func() -> void: AudioManager.cycle_menu_music(), 180.0)
 	_add_setting_row(body, "Açılış animasyonunu göster", "Kapalıyken açılışta yalnızca logo görünür",
 		func() -> Array: return _on_off(AudioManager.intro_enabled),
 		func() -> void: AudioManager.set_intro_enabled(not AudioManager.intro_enabled))

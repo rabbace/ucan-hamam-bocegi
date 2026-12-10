@@ -2301,3 +2301,18 @@ msgstr "Las compras están desactivadas en este dispositivo (quizá por una rest
 
 msgid "App Store'a bağlanılamadı. İnterneti kontrol edip tekrar dene."
 msgstr "No se pudo conectar con la App Store. Revisa tu internet e inténtalo de nuevo."
+
+msgid "Menü müziği"
+msgstr "Música del menú"
+
+msgid "Menüde çalan müziği seçer"
+msgstr "Elige la música del menú"
+
+msgid "Mahalle"
+msgstr "Barrio"
+
+msgid "Yeşilçam"
+msgstr "Cine retro"
+
+msgid "Kovalamaca"
+msgstr "Persecución"

@@ -2285,3 +2285,18 @@ msgstr "Bu enjamda satyn almak öçürilen (Ekran wagty çäklendirmesi bolup bi
 
 msgid "App Store'a bağlanılamadı. İnterneti kontrol edip tekrar dene."
 msgstr "App Store-a birigip bolmady. Interneti barlap, gaýtadan synanyş."
+
+msgid "Menü müziği"
+msgstr "Menýu sazy"
+
+msgid "Menüde çalan müziği seçer"
+msgstr "Menýuda çalynýan sazy saýlaýar"
+
+msgid "Mahalle"
+msgstr "Ýaşaýyş ýeri"
+
+msgid "Yeşilçam"
+msgstr "Retro film"
+
+msgid "Kovalamaca"
+msgstr "Kowalaşmak"
