@@ -777,3 +777,11 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 - **Çeviri:** 2 yeni satın alma mesajı × 12 dil.
 - **CiCheck:** iOS kuralları güncellendi (Wi-Fi/Benim Lafım açık olmalı, ses oturumu geçişi, AdMob iOS kimliği, Android karşılığı olan iOS dalları).
 - **Test:** CiCheck hatasız; Windows'ta iOS Xcode projesi dışa aktarıldı (plist: ATT, GAD kimliği, SKAdNetwork, yerel ağ, mikrofon; çerçeveler: StoreKit, ATT, AVFoundation, AdMob). Yerel köprü henüz derlenmedi (ilk Codemagic çalışmasında); iPhone'da denenmedi.
+
+## #77 — Görsel yenileme: Gemini (Nano Banana) ile karakterler, ikon, logo, arka planlar (2026-12-10)
+- **Dal:** `gorsel-yenileme` (main'e dokunulmadı). Kod değişmedi; yalnız görsel dosyalar aynı ad ve boyutla değiştirildi.
+- **Karakterler (13 × 3):** `char_<id>.png` (128, yandan uçuş; usta → `char_isci.png`), `char_<id>_front.png` ve `char_<id>_angry.png` (256, alta hizalı, belden yukarı). Hepsi tek stil: parlak bakır kabuk, iri gözler, kalın koyu kontur, 2.5D ışık.
+- **Kesim:** beyaz zemin, kenardan dolgu + rembg (isnet) maskesi birleşimi; beyaz önlük/atlet delinmez. Portrelerde alt kenardan dolgu yapılmaz.
+- **Logo/ikon:** `title_logo.png` (960x300, "UÇAN / HAMAM BÖCEĞİ"), `app_icon.png` (1024, iOS), `icon_192.png`, uyarlanabilir `adaptive_fg_432` (böcek) + `adaptive_bg_432` (turuncu ışık geçişi). `monochrome_432` ve `splash` aynı kaldı.
+- **Arka planlar:** yeni `bg_banyo`, `bg_otobus` (eskisi düz taslaktı), `bg_pavyon`, `bg_sanayi`. `bg_mutfak` BİLEREK eski: KitchenScene perde/buzdolabı/saat/buhar bölgelerini bu görselin koordinatlarından kesiyor. `bg_kahvehane`, `bg_sokak` (tema "Gece Sokağı"), `bg_dugun` (tema "Kır Düğünü") eskisi daha uygun olduğu için korundu.
+- **Test:** GitHub Actions CiCheck: derleme 0 hata, GameWorld 8 sn duman testi hatasız; hata listesi main ile birebir aynı. APK adımı main'de de olduğu gibi "Android build template not installed" ile düşüyor (önceden var olan sorun). Telefonda denenmedi.
