@@ -2433,3 +2433,33 @@ msgstr "Witz ändern"
 
 msgid "Kaos"
 msgstr "Chaos"
+
+msgid "Uçan Hamam Böceği'nde oda kurdum, gel kapışalım! Aynı Wi-Fi'ye bağlan, oyunu aç, 'Arkadaşlarla'ya dokun, odalarda %s adını göreceksin. Oyunun yoksa buradan indir: %s"
+msgstr "Ich hab bei Fliegende Kakerlake einen Raum aufgemacht, komm, wir treten an! Geh ins selbe WLAN, öffne das Spiel, tipp auf „Mit Freunden“ – bei den Räumen siehst du den Namen %s. Noch nicht installiert? Hier laden: %s"
+
+msgid "kilitli"
+msgstr "gesperrt"
+
+msgid "deneme"
+msgstr "Probe"
+
+msgid "Böceğin: %s · bilgi için tekrar dokun"
+msgstr "Dein Käfer: %s · nochmal tippen für Infos"
+
+msgid "Böcek Sv. %d"
+msgstr "Käfer-Lv. %d"
+
+msgid "yetenek %%%d hızlı dolar"
+msgstr "Fähigkeit lädt %d%% schneller"
+
+msgid "sonraki: %d/%d"
+msgstr "nächste: %d/%d"
+
+msgid "%s güçlendi! Böcek Sv. %d"
+msgstr "%s ist stärker geworden! Käfer-Lv. %d"
+
+msgid "Sv. %d"
+msgstr "Lv. %d"
+
+msgid "Yolda çıkan kutuları topla, alttaki yuvarlak tepsiden dokunarak kullan. Dondurma, Turbo, Kalkan, Yedek Bacak, Mıknatıs seni kurtarır. Her böceğin kendine özel bir ödülü var. Gizemli kutuları topla!"
+msgstr "Sammle die Kisten unterwegs und tipp sie unten in der runden Leiste an. Eis, Turbo, Schild, Ersatzbein und Magnet retten dich. Jeder Käfer hat seine eigene Spezialbelohnung. Sammle die Wunderkisten!"

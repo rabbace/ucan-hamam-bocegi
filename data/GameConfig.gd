@@ -569,6 +569,14 @@ const POWERUP_TURBO_TARGET_X: float = 330.0
 const POWERUP_SPARE_LEG_INVULN: float = 1.0
 const POWERUP_MAGNET_DURATION: float = 8.0
 const POWERUP_MAGNET_RADIUS: float = 220.0
+## Böcek gelişimi: her böcek oynandıkça kendi XP'sini toplar. Eşikler (toplam XP) Sv. 1..6.
+const BUG_MASTERY_XP: Array[int] = [0, 60, 160, 320, 560, 900]
+## Sv. 1'in üstündeki her seviye yetenek bekleme süresini bu oranda kısaltır (Sv. 6: %20).
+const BUG_MASTERY_CD_STEP: float = 0.04
+## Çok oyunculuda birinci olunca böcek XP'sine eklenen bonus
+const BUG_MASTERY_WIN_XP: int = 15
+## Kalkan güçlendiricisi: süre boyunca çarpılan terlik/füze kırılır.
+const POWERUP_SHIELD_DURATION: float = 4.0
 
 const POWERUP_DEFS: Dictionary = {
 	"dondurma": {
@@ -607,6 +615,15 @@ const POWERUP_DEFS: Dictionary = {
 		"duration": 8.0,
 		"quote": "Kırıntılar bana gelsin!",
 	},
+	"kalkan": {
+		"id": "kalkan",
+		"name": "Kalkan",
+		"short_name": "Kalkan",
+		"color": Color("#9FC5E8"),
+		"icon_path": "res://assets/sprites/items/kalkan.png",
+		"duration": 4.0,
+		"quote": "Terlik mi? Gelsin bakalım!",
+	},
 	"ozel_yetenek": {
 		"id": "ozel_yetenek",
 		"name": "Kum Saati",
@@ -624,6 +641,7 @@ const POWERUP_WEIGHTS_EARLY: Array[Dictionary] = [
 	{"id": "ozel_yetenek", "weight": 15},
 	{"id": "turbo", "weight": 10},
 	{"id": "yedek_bacak", "weight": 5},
+	{"id": "kalkan", "weight": 8},
 ]
 
 const POWERUP_WEIGHTS_MID: Array[Dictionary] = [
@@ -632,6 +650,7 @@ const POWERUP_WEIGHTS_MID: Array[Dictionary] = [
 	{"id": "ozel_yetenek", "weight": 20},
 	{"id": "turbo", "weight": 20},
 	{"id": "yedek_bacak", "weight": 15},
+	{"id": "kalkan", "weight": 14},
 ]
 
 const POWERUP_WEIGHTS_LATE: Array[Dictionary] = [
@@ -640,6 +659,7 @@ const POWERUP_WEIGHTS_LATE: Array[Dictionary] = [
 	{"id": "dondurma", "weight": 20},
 	{"id": "ozel_yetenek", "weight": 15},
 	{"id": "miknatis", "weight": 10},
+	{"id": "kalkan", "weight": 18},
 ]
 
 ## Elenme kartı başlığı ölüm sebebine göre (tasarım denetimi, IOS_GECIS.md). Bilinmeyen sebep: "ELENDİN!".
@@ -774,6 +794,10 @@ const QUICK_CHAT_COOLDOWN: float = 3.0
 const GHOST_SLIPPER_COOLDOWN: float = 8.0
 const GHOST_SLIPPER_LEAD_SEC: float = 1.2
 const GHOST_SLIPPER_SPEED: float = 520.0
+## Hayalet Terlik görseli (uzun kenar, px), dönüş hızı (rad/sn) ve çarpışma yarıçapı
+const GHOST_SLIPPER_VISUAL_PX: float = 124.0
+const GHOST_SLIPPER_SPIN: float = 11.0
+const GHOST_SLIPPER_HIT_RADIUS: float = 30.0
 
 const QUICK_CHAT_LINES: Array[String] = [
 	"Uç bakalım uç!",

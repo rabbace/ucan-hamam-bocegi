@@ -2417,3 +2417,33 @@ msgstr "Hazilni almashtir"
 
 msgid "Kaos"
 msgstr "Tartibsiz"
+
+msgid "Uçan Hamam Böceği'nde oda kurdum, gel kapışalım! Aynı Wi-Fi'ye bağlan, oyunu aç, 'Arkadaşlarla'ya dokun, odalarda %s adını göreceksin. Oyunun yoksa buradan indir: %s"
+msgstr "Uchar suvarakda xona ochdim, kel bellashamiz! Oʻsha Wi-Fi'ga ulan, oʻyinni och, «Doʻstlar bilan»ni bos, xonalar orasida %s nomini koʻrasan. Oʻyin yoʻqmi? Bu yerdan yukla: %s"
+
+msgid "kilitli"
+msgstr "qulfda"
+
+msgid "deneme"
+msgstr "sinov"
+
+msgid "Böceğin: %s · bilgi için tekrar dokun"
+msgstr "Suvaraging: %s · maʼlumot uchun yana bos"
+
+msgid "Böcek Sv. %d"
+msgstr "Suvarak dar. %d"
+
+msgid "yetenek %%%d hızlı dolar"
+msgstr "qobiliyat %d%% tezroq toʻladi"
+
+msgid "sonraki: %d/%d"
+msgstr "keyingi: %d/%d"
+
+msgid "%s güçlendi! Böcek Sv. %d"
+msgstr "%s kuchaydi! Suvarak dar. %d"
+
+msgid "Sv. %d"
+msgstr "Dar. %d"
+
+msgid "Yolda çıkan kutuları topla, alttaki yuvarlak tepsiden dokunarak kullan. Dondurma, Turbo, Kalkan, Yedek Bacak, Mıknatıs seni kurtarır. Her böceğin kendine özel bir ödülü var. Gizemli kutuları topla!"
+msgstr "Yoʻlda chiqqan qutilarni yigʻ, pastdagi dumaloq patnisdan bosib ishlat. Muzqaymoq, Turbo, Qalqon, Zaxira Oyoq, Magnit seni qutqaradi. Har bir suvarakning oʻziga xos sovgʻasi bor. Sirli qutilarni yigʻ!"

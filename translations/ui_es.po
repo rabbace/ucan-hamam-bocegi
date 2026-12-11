@@ -2433,3 +2433,33 @@ msgstr "Cambiar el chiste"
 
 msgid "Kaos"
 msgstr "Caos"
+
+msgid "Uçan Hamam Böceği'nde oda kurdum, gel kapışalım! Aynı Wi-Fi'ye bağlan, oyunu aç, 'Arkadaşlarla'ya dokun, odalarda %s adını göreceksin. Oyunun yoksa buradan indir: %s"
+msgstr "¡Abrí una sala en Cucaracha voladora, ven a competir! Conéctate al mismo Wi-Fi, abre el juego, toca «Con amigos» y verás el nombre %s entre las salas. ¿No tienes el juego? Descárgalo aquí: %s"
+
+msgid "kilitli"
+msgstr "bloqueado"
+
+msgid "deneme"
+msgstr "prueba"
+
+msgid "Böceğin: %s · bilgi için tekrar dokun"
+msgstr "Tu bicho: %s · toca otra vez para ver info"
+
+msgid "Böcek Sv. %d"
+msgstr "Bicho Nv. %d"
+
+msgid "yetenek %%%d hızlı dolar"
+msgstr "la habilidad carga un %d%% más rápido"
+
+msgid "sonraki: %d/%d"
+msgstr "siguiente: %d/%d"
+
+msgid "%s güçlendi! Böcek Sv. %d"
+msgstr "¡%s se hizo más fuerte! Bicho Nv. %d"
+
+msgid "Sv. %d"
+msgstr "Nv. %d"
+
+msgid "Yolda çıkan kutuları topla, alttaki yuvarlak tepsiden dokunarak kullan. Dondurma, Turbo, Kalkan, Yedek Bacak, Mıknatıs seni kurtarır. Her böceğin kendine özel bir ödülü var. Gizemli kutuları topla!"
+msgstr "Recoge las cajas del camino y tócalas en la bandeja redonda de abajo para usarlas. Helado, Turbo, Escudo, Pata de repuesto e Imán te salvan. Cada bicho tiene su propio premio especial. ¡Junta las cajas misteriosas!"

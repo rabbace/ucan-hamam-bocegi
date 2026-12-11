@@ -287,7 +287,12 @@ func _refresh_page() -> void:
 		var unlocked: bool = Monetization.is_char_unlocked(cid)
 		_select_btn.disabled = not unlocked
 		_select_btn.text = "Bu böceği seç" if unlocked else "Kilitli: Pazar'dan aç"
-	_tagline_lbl.text = str(cdata.get("tagline", ""))
+	# Böcek gelişimi satırı (sahip olunan böcekte)
+	_tagline_lbl.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	var tagline: String = tr(str(cdata.get("tagline", "")))
+	if Monetization.is_char_unlocked(cid):
+		tagline += ("\n" if not tagline.is_empty() else "") + Monetization.bug_mastery_text(cid)
+	_tagline_lbl.text = tagline
 
 	var skills: Array = cdata.get("skills", []) as Array
 	for sk_v: Variant in skills:

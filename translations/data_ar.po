@@ -2281,3 +2281,9 @@ msgstr "يظهر في المرحلة {n}"
 
 msgid "Aşama 5'te ve her 3 aşamada sis duvarları gelir; oka bak, delikten geç, +40 Kırıntı kap."
 msgstr "في المرحلة 5 وكل 3 مراحل تأتي جدران الضباب؛ اتبع السهم، مُرّ من الفتحة، واحصل على +40 فتات."
+
+msgid "Kalkan"
+msgstr "درع"
+
+msgid "Terlik mi? Gelsin bakalım!"
+msgstr "شبشب؟ فليأتِ إذن!"

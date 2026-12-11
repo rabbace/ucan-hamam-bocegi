@@ -2417,3 +2417,33 @@ msgstr "Zarafatı dəyiş"
 
 msgid "Kaos"
 msgstr "Xaos"
+
+msgid "Uçan Hamam Böceği'nde oda kurdum, gel kapışalım! Aynı Wi-Fi'ye bağlan, oyunu aç, 'Arkadaşlarla'ya dokun, odalarda %s adını göreceksin. Oyunun yoksa buradan indir: %s"
+msgstr "Uçan Tarakanda otaq qurdum, gəl yarışaq! Eyni Wi-Fi-a qoşul, oyunu aç, «Dostlarla»ya toxun, otaqlarda %s adını görəcəksən. Oyun səndə yoxdursa buradan yüklə: %s"
+
+msgid "kilitli"
+msgstr "kilidli"
+
+msgid "deneme"
+msgstr "sınaq"
+
+msgid "Böceğin: %s · bilgi için tekrar dokun"
+msgstr "Böcəyin: %s · məlumat üçün yenə toxun"
+
+msgid "Böcek Sv. %d"
+msgstr "Böcək Sv. %d"
+
+msgid "yetenek %%%d hızlı dolar"
+msgstr "bacarıq %%%d tez dolur"
+
+msgid "sonraki: %d/%d"
+msgstr "növbəti: %d/%d"
+
+msgid "%s güçlendi! Böcek Sv. %d"
+msgstr "%s gücləndi! Böcək Sv. %d"
+
+msgid "Sv. %d"
+msgstr "Sv. %d"
+
+msgid "Yolda çıkan kutuları topla, alttaki yuvarlak tepsiden dokunarak kullan. Dondurma, Turbo, Kalkan, Yedek Bacak, Mıknatıs seni kurtarır. Her böceğin kendine özel bir ödülü var. Gizemli kutuları topla!"
+msgstr "Yolda çıxan qutuları yığ, aşağıdakı dəyirmi sinidən toxunaraq istifadə et. Dondurma, Turbo, Qalxan, Ehtiyat Ayaq, Maqnit səni xilas edər. Hər böcəyin özünəməxsus mükafatı var. Sirli qutuları yığ!"

@@ -2281,3 +2281,9 @@ msgstr "{n}-ci mərhələdə çıxır"
 
 msgid "Aşama 5'te ve her 3 aşamada sis duvarları gelir; oka bak, delikten geç, +40 Kırıntı kap."
 msgstr "5-ci mərhələdə və hər 3 mərhələdən bir duman divarları gəlir; oxa bax, dəlikdən keç, +40 qırıntı qap."
+
+msgid "Kalkan"
+msgstr "Qalxan"
+
+msgid "Terlik mi? Gelsin bakalım!"
+msgstr "Başmaq? Qoy gəlsin görək!"

@@ -94,6 +94,22 @@ func _run() -> void:
 		menu.call("_refresh_profile")
 		menu.call("_open_settings_modal")
 		await _shot(menu, "ayarlar")
+	if _only.is_empty() or _only == "lobby":
+		# Botlarla Oyna lobisi (maç sonu dönüş) — 3 bot
+		_nm.call("start_offline_bot_match", 3, GameConfig.BOT_DEFAULT_SKILL, false)
+		var lob: Node = await _open_scene("res://scenes/ui/Lobby.tscn")
+		await _shot(lob, "lobi")
+		_nm.call("leave_game")
+	if _only == "terlik":
+		# Hayalet Terlik görseli (ekran ortasına yerleştirilip dönerken)
+		_nm.set("selected_char_id", "klasik")
+		_nm.call("prepare_single_player_seed", 777)
+		var gw2: Node = await _open_scene("res://scenes/game/GameWorld.tscn")
+		gw2.call("_spawn_ghost_slipper_projectile", 1, 560.0)
+		var arr: Array = gw2.get("_active_ghost_slippers")
+		(arr[arr.size() - 1] as Node2D).position.x = 470.0
+		await _shot(gw2, "hayalet_terlik")
+		_nm.call("leave_game")
 	if _only.is_empty() or _only == "game":
 		_nm.set("selected_char_id", "duktur")
 		_nm.call("prepare_single_player_seed", 777)

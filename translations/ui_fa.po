@@ -2433,3 +2433,33 @@ msgstr "شوخی را عوض کن"
 
 msgid "Kaos"
 msgstr "آشوب"
+
+msgid "Uçan Hamam Böceği'nde oda kurdum, gel kapışalım! Aynı Wi-Fi'ye bağlan, oyunu aç, 'Arkadaşlarla'ya dokun, odalarda %s adını göreceksin. Oyunun yoksa buradan indir: %s"
+msgstr "در سوسک پرنده اتاق ساختم، بیا رقابت کنیم! به همان Wi-Fi وصل شو، بازی را باز کن، «با دوستان» را لمس کن؛ اسم %s را بین اتاق‌ها می‌بینی. بازی را نداری؟ از اینجا بگیر: %s"
+
+msgid "kilitli"
+msgstr "قفل"
+
+msgid "deneme"
+msgstr "آزمایشی"
+
+msgid "Böceğin: %s · bilgi için tekrar dokun"
+msgstr "سوسک تو: %s · برای اطلاعات دوباره لمس کن"
+
+msgid "Böcek Sv. %d"
+msgstr "سطح سوسک %d"
+
+msgid "yetenek %%%d hızlı dolar"
+msgstr "توانایی %d%% سریع‌تر پر می‌شود"
+
+msgid "sonraki: %d/%d"
+msgstr "بعدی: %d/%d"
+
+msgid "%s güçlendi! Böcek Sv. %d"
+msgstr "%s قوی‌تر شد! سطح سوسک %d"
+
+msgid "Sv. %d"
+msgstr "س. %d"
+
+msgid "Yolda çıkan kutuları topla, alttaki yuvarlak tepsiden dokunarak kullan. Dondurma, Turbo, Kalkan, Yedek Bacak, Mıknatıs seni kurtarır. Her böceğin kendine özel bir ödülü var. Gizemli kutuları topla!"
+msgstr "جعبه‌های سر راه را جمع کن و در سینی گرد پایین لمسشان کن تا استفاده شوند. بستنی، توربو، سپر، پای یدکی و آهنربا نجاتت می‌دهند. هر سوسک جایزه مخصوص خودش را دارد. جعبه‌های اسرارآمیز را جمع کن!"

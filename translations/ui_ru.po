@@ -2429,3 +2429,33 @@ msgstr "Сменить шутку"
 
 msgid "Kaos"
 msgstr "Хаос"
+
+msgid "Uçan Hamam Böceği'nde oda kurdum, gel kapışalım! Aynı Wi-Fi'ye bağlan, oyunu aç, 'Arkadaşlarla'ya dokun, odalarda %s adını göreceksin. Oyunun yoksa buradan indir: %s"
+msgstr "Я открыл комнату в «Летающем таракане», давай сразимся! Подключись к той же Wi-Fi, открой игру, нажми «С друзьями» — в списке комнат увидишь имя %s. Нет игры? Скачай здесь: %s"
+
+msgid "kilitli"
+msgstr "закрыт"
+
+msgid "deneme"
+msgstr "проба"
+
+msgid "Böceğin: %s · bilgi için tekrar dokun"
+msgstr "Твой таракан: %s · нажми ещё раз для инфо"
+
+msgid "Böcek Sv. %d"
+msgstr "Ур. таракана %d"
+
+msgid "yetenek %%%d hızlı dolar"
+msgstr "умение заряжается на %d%% быстрее"
+
+msgid "sonraki: %d/%d"
+msgstr "далее: %d/%d"
+
+msgid "%s güçlendi! Böcek Sv. %d"
+msgstr "%s стал сильнее! Ур. таракана %d"
+
+msgid "Sv. %d"
+msgstr "Ур. %d"
+
+msgid "Yolda çıkan kutuları topla, alttaki yuvarlak tepsiden dokunarak kullan. Dondurma, Turbo, Kalkan, Yedek Bacak, Mıknatıs seni kurtarır. Her böceğin kendine özel bir ödülü var. Gizemli kutuları topla!"
+msgstr "Собирай коробки на пути и нажимай на них в круглом лотке внизу. Мороженое, Турбо, Щит, Запасная лапка и Магнит тебя спасут. У каждого таракана своя особая награда. Собирай загадочные коробки!"

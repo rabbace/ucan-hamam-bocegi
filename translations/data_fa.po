@@ -2281,3 +2281,9 @@ msgstr "در مرحلهٔ {n} ظاهر می‌شود"
 
 msgid "Aşama 5'te ve her 3 aşamada sis duvarları gelir; oka bak, delikten geç, +40 Kırıntı kap."
 msgstr "در مرحلهٔ ۵ و هر ۳ مرحله دیوارهای مه می‌آیند؛ دنبال فلش برو، از سوراخ رد شو، +۴۰ خرده‌نان بگیر."
+
+msgid "Kalkan"
+msgstr "سپر"
+
+msgid "Terlik mi? Gelsin bakalım!"
+msgstr "دمپایی؟ بیاد ببینم!"

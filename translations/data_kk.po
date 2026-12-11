@@ -2281,3 +2281,9 @@ msgstr "{n}-кезеңде шығады"
 
 msgid "Aşama 5'te ve her 3 aşamada sis duvarları gelir; oka bak, delikten geç, +40 Kırıntı kap."
 msgstr "5-кезеңде және әр 3 кезең сайын тұман қабырғалары келеді; көрсеткіге қара, тесіктен өт, +40 үгінді ал."
+
+msgid "Kalkan"
+msgstr "Қалқан"
+
+msgid "Terlik mi? Gelsin bakalım!"
+msgstr "Кебіс пе? Келсін көрейік!"

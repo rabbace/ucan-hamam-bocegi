@@ -3036,3 +3036,9 @@ msgstr "Appears at stage {n}"
 
 msgid "Aşama 5'te ve her 3 aşamada sis duvarları gelir; oka bak, delikten geç, +40 Kırıntı kap."
 msgstr "At stage 5 and every 3 stages after, fog walls roll in; follow the arrow, fly through the hole, grab +40 Crumbs."
+
+msgid "Kalkan"
+msgstr "Shield"
+
+msgid "Terlik mi? Gelsin bakalım!"
+msgstr "A slipper? Bring it on!"

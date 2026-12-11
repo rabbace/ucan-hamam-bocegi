@@ -2418,3 +2418,33 @@ msgstr "Change the joke"
 
 msgid "Kaos"
 msgstr "Chaos"
+
+msgid "Uçan Hamam Böceği'nde oda kurdum, gel kapışalım! Aynı Wi-Fi'ye bağlan, oyunu aç, 'Arkadaşlarla'ya dokun, odalarda %s adını göreceksin. Oyunun yoksa buradan indir: %s"
+msgstr "I opened a room in Flying Cockroach, come challenge me! Join the same Wi-Fi, open the game, tap 'With Friends' and you'll see %s in the room list. Don't have the game? Get it here: %s"
+
+msgid "kilitli"
+msgstr "locked"
+
+msgid "deneme"
+msgstr "trial"
+
+msgid "Böceğin: %s · bilgi için tekrar dokun"
+msgstr "Your bug: %s · tap again for info"
+
+msgid "Böcek Sv. %d"
+msgstr "Bug Lv. %d"
+
+msgid "yetenek %%%d hızlı dolar"
+msgstr "ability charges %d%% faster"
+
+msgid "sonraki: %d/%d"
+msgstr "next: %d/%d"
+
+msgid "%s güçlendi! Böcek Sv. %d"
+msgstr "%s got stronger! Bug Lv. %d"
+
+msgid "Sv. %d"
+msgstr "Lv. %d"
+
+msgid "Yolda çıkan kutuları topla, alttaki yuvarlak tepsiden dokunarak kullan. Dondurma, Turbo, Kalkan, Yedek Bacak, Mıknatıs seni kurtarır. Her böceğin kendine özel bir ödülü var. Gizemli kutuları topla!"
+msgstr "Grab the boxes on the way and tap them in the round tray below to use them. Ice Cream, Turbo, Shield, Spare Leg and Magnet will save you. Every bug has its own special reward. Collect the mystery boxes!"

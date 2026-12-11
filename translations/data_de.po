@@ -2281,3 +2281,9 @@ msgstr "Erscheint ab Etappe {n}"
 
 msgid "Aşama 5'te ve her 3 aşamada sis duvarları gelir; oka bak, delikten geç, +40 Kırıntı kap."
 msgstr "Ab Etappe 5 und alle 3 Etappen kommen Nebelwände; folge dem Pfeil, flieg durchs Loch, schnapp dir +40 Krümel."
+
+msgid "Kalkan"
+msgstr "Schild"
+
+msgid "Terlik mi? Gelsin bakalım!"
+msgstr "Ein Latschen? Nur her damit!"

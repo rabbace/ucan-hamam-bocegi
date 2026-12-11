@@ -297,6 +297,10 @@ func _refresh_xp_line() -> void:
 		line += "  ·  " + tr("SEVİYE ATLADIN!") + " " + (tr("SEV. %d") % lv)
 	elif pr.y > 0:
 		line += "  ·  " + (tr("SEV. %d") % lv) + " (%d/%d)" % [pr.x, pr.y]
+	if not Monetization.last_bug_level_up.is_empty():
+		var bcid: String = str(Monetization.last_bug_level_up["char"])
+		var bname: String = tr(str(CharacterData.get_character(bcid)["display_name"]))
+		line += "\n" + (tr("%s güçlendi! Böcek Sv. %d") % [bname, int(Monetization.last_bug_level_up["level"])])
 	if not _bonus_text.is_empty():
 		line += "\n" + _bonus_text
 	_xp_label.text = line
@@ -2669,7 +2673,7 @@ func show_results_ranking(results: Array, local_pid: int, _is_host: bool) -> voi
 	)
 
 	var lob_btn: Button = Button.new()
-	lob_btn.text = "Menüye Dön" if NetworkManager.is_offline_bots else "Lobiye Dön"
+	lob_btn.text = "Lobiye Dön"
 	lob_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	lob_btn.custom_minimum_size = Vector2(0.0, 60.0)
 	ComicUiHelper.style_bitten_button(lob_btn, GameConfig.COLOR_PEACH, font, GameConfig.FS_BODY, 642)

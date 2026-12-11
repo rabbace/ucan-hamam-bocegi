@@ -9,6 +9,9 @@ const COMPACT_SIZE: Vector2 = Vector2(150.0, 172.0)
 const COMPACT_ICON: Vector2 = Vector2(96.0, 96.0)
 ## Dokunma ile kaydırmayı ayırmak için en fazla parmak kayması (px)
 const TAP_SLOP_PX: float = 18.0
+## Lobi satırı (brief) yüksekliği ve ikonu
+const BRIEF_HEIGHT: float = 84.0
+const BRIEF_ICON: Vector2 = Vector2(64.0, 64.0)
 
 var char_id: String = "klasik"
 var _is_selected: bool = false
@@ -89,12 +92,18 @@ func set_compact_wanted(enabled: bool) -> void:
 	_apply_style()
 
 
-## Kartı verilen karakter verisiyle doldurur.
-func setup(p_char_id: String, extra_line: String = "") -> void:
+## Kartı verilen karakter verisiyle doldurur. brief: lobi satırı (yetenek metni yok, küçük ikon).
+func setup(p_char_id: String, extra_line: String = "", brief: bool = false) -> void:
 	char_id = p_char_id
 	var data: Dictionary = CharacterData.get_character(char_id)
 	icon_rect.texture = CharacterData.portrait_texture(char_id)
 	name_label.text = str(data["display_name"])
+	if brief:
+		custom_minimum_size = Vector2(0.0, BRIEF_HEIGHT)
+		icon_rect.custom_minimum_size = BRIEF_ICON
+		desc_label.text = tr(extra_line)
+		_apply_style()
+		return
 
 	var desc: String = tr(str(data["ability_name"])) + ": " + tr(str(data["ability_text"]))
 	var passive: String = tr(str(data["passive_text"]))

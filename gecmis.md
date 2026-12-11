@@ -838,3 +838,12 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 - `gorsel-yenileme` main'e birleştirildi (fast-forward, a46e09e); test APK kullanıcı tarafından onaylandı.
 - **iOS izin metinleri:** yeni `tools/ios_infoplist_strings.py` (Codemagic, `ios_ci_build.sh` 6. adım). Godot 4.x `en.lproj`'a ön ayardaki Türkçe metni yazıyor ve Türkçe için `tr.lproj` üretmiyordu; yerel ağ ve ATT metinleri hiç çevrilmiyordu. Betik 13 dilin `InfoPlist.strings`'ini (mikrofon, yerel ağ, ATT) yazar, `tr.lproj`'u pbxproj'a ekler, `knownRegions`'ı tamamlar. Godot şablonundan üretilen sahte projede denendi (pbxproj ayrıştırılıyor, 13 dosya). Ana ekran adı her dilde "Uçan Hamam Böceği".
 - **Web:** `docs/destek.html` (App Store Destek URL'si: e-posta + SSS, İngilizce kısa bölüm), `docs/index.html`'e destek bağlantısı, `docs/gizlilik.html`'e iPhone bölümü (StoreKit, iOS'ta reklam yok, ATT).
+
+## #85 — Davet metni, lobi, Botlarla lobiye dönüş, Kalkan, böcek gelişimi, Hayalet Terlik görseli (2026-12-11)
+- **Davet Et (LAN):** oyun adı, nasıl katılınacağı, oda sahibinin adı ve mağaza bağlantısı (`Platform.share_url`); 13 dil.
+- **Botlarla Oyna lobiye döner:** maç sonu "Lobiye Dön" (eskiden "Menüye Dön" ana menüye atıyordu). Lobide böcek/bot/seviye değişir, puan tablosu sürer; Wi-Fi bilgisi ve davet gizli, alt düğme "Menüye Dön". `start_offline_bot_match(..., start_now)`.
+- **Lobi yerleşimi:** böcek şeridi başlığın hemen altında, kartlar 140x164; kilitli böcekler soluk ("kilitli", dokununca yetenekler), seçiliye tekrar dokununca yetenekler; başlıkta "Böceğin: X". Oyuncu kartları tek satır (`CharacterCard.setup(..., brief)`), kendi kartın en üstte.
+- **Kalkan güçlendiricisi:** `POWERUP_DEFS["kalkan"]`, 4 sn terlik/füze kırar, yetenek kalkanıyla çakışmaz (`Player._item_shield_remaining`). Ağırlık erken 8 / orta 14 / geç 18. İkon `items/kalkan.png` (cairo, Noto tarzı). Rehber metnine eklendi.
+- **Böcek gelişimi:** böcek başına XP (`Monetization.add_bug_xp`, kayıt `bugs/xp`): maç XP'si + birincilikte 15. Sv. 1–6 (eşik 0/60/160/320/560/900), her seviye yetenek bekleme süresi −%4 (en çok −%20, yalnız yerel oyuncu). Lobi şeridinde "Sv. N", Yetenekler ekranında satır, maç sonu "X güçlendi!".
+- **Hayalet Terlik:** kırmızı ColorRect yerine `terlik.png` (124 px, gölge, beyaz hare, iz), saniyede 11 rad döner (eski kod ColorRect'i Node2D sanıp hiç döndürmüyordu), yuvarlak çarpışma r=30.
+- **Araç:** `ios_preview.gd` `only=lobby`, `only=terlik`. CiCheck (tr yerel) hatasız.

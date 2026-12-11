@@ -2,20 +2,9 @@
 
 Yeni istekler buraya eklenir; yapılınca `gecmis.md`'ye taşınır.
 
-## Oyun / arayüz (2026-12-11, kullanıcı)
+## Oyun / arayüz
 
-1. **Lobide "Davet Et" metni zayıf.** Şu an yalnızca: "Aynı Wi-Fi'ye bağlan, 'Arkadaşlarla' ekranında odamı göreceksin."
-   (`scenes/ui/Lobby.gd` `_on_invite_pressed`). Oyunu olmayan arkadaş ne olduğunu ve nereden indireceğini bilmiyor.
-   - Oyun adı + kısa davet cümlesi + platforma göre mağaza bağlantısı (`Platform` / `STORE_SHARE_URL`), 13 dile çeviri.
-   - İstenirse elenme kartı gibi görselli paylaşım.
-2. **Kalkan.** Şu an yalnızca Diva'nın yeteneği. Herkes için toplanabilir kalkan (bir çarpmayı affeder) düşünülecek:
-   ne sıklıkla çıkacağı, çok oyunculuda adalet, görsel/ses.
-3. **Karakterler kazandıkça güçlensin.** Böcek başına ilerleme (ör. yetenek süresi/bekleme kısalır, küçük bonus);
-   yeni Seviye sistemi ve mekân-böcek uyumuyla çakışmadan, çok oyunculu dengeyi bozmadan.
-4. **Maç sonunda lobiye dönüp devam etme.** Arkadaşlarla oyunda maç bitince oda dağılmadan lobiye dönülsün, aynı
-   oyuncularla yeni maç başlatılabilsin.
-5. **Lobide böcek seçimi daha kolay.** Lobiden çıkmadan, tek dokunuşla böcek değiştirme (ör. alt şeritte kaydırılan
-   böcek listesi), seçim diğer oyunculara anında görünsün.
+- Ayarlar ekranı sadeleştirme (ses aç/kapa ana ekrana) ve yetenek düğmelerinin yeri: Gemini ile tartışılıyor, öneri onay bekliyor.
 
 ## iOS (IOS_GECIS.md'den)
 

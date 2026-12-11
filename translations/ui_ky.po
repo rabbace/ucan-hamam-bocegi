@@ -2417,3 +2417,33 @@ msgstr "Тамашаны алмаштыр"
 
 msgid "Kaos"
 msgstr "Хаос"
+
+msgid "Uçan Hamam Böceği'nde oda kurdum, gel kapışalım! Aynı Wi-Fi'ye bağlan, oyunu aç, 'Arkadaşlarla'ya dokun, odalarda %s adını göreceksin. Oyunun yoksa buradan indir: %s"
+msgstr "Учкан таракандан бөлмө ачтым, кел атаандашалы! Ошол эле Wi-Fi'га туташ, оюнду ач, «Досторум менен» дегенди бас, бөлмөлөрдүн ичинен %s атын көрөсүң. Оюн жокпу? Бул жерден жүктө: %s"
+
+msgid "kilitli"
+msgstr "кулпуланган"
+
+msgid "deneme"
+msgstr "сыноо"
+
+msgid "Böceğin: %s · bilgi için tekrar dokun"
+msgstr "Таракануң: %s · маалымат үчүн кайра бас"
+
+msgid "Böcek Sv. %d"
+msgstr "Таракан дең. %d"
+
+msgid "yetenek %%%d hızlı dolar"
+msgstr "жөндөм %d%% тез толот"
+
+msgid "sonraki: %d/%d"
+msgstr "кийинки: %d/%d"
+
+msgid "%s güçlendi! Böcek Sv. %d"
+msgstr "%s күчөдү! Таракан дең. %d"
+
+msgid "Sv. %d"
+msgstr "Дең. %d"
+
+msgid "Yolda çıkan kutuları topla, alttaki yuvarlak tepsiden dokunarak kullan. Dondurma, Turbo, Kalkan, Yedek Bacak, Mıknatıs seni kurtarır. Her böceğin kendine özel bir ödülü var. Gizemli kutuları topla!"
+msgstr "Жолдогу кутуларды чогулт, төмөнкү тегерек науадан басып колдон. Балмуздак, Турбо, Калкан, Запас бут, Магнит сени куткарат. Ар бир тараканын өзүнө таандык сыйлыгы бар. Табышмак кутуларды чогулт!"

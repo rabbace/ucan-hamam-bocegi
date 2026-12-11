@@ -2281,3 +2281,9 @@ msgstr "Aparece na etapa {n}"
 
 msgid "Aşama 5'te ve her 3 aşamada sis duvarları gelir; oka bak, delikten geç, +40 Kırıntı kap."
 msgstr "Na etapa 5 e a cada 3 etapas vêm paredes de névoa; siga a seta, passe pelo buraco e pegue +40 migalhas."
+
+msgid "Kalkan"
+msgstr "Escudo"
+
+msgid "Terlik mi? Gelsin bakalım!"
+msgstr "Chinelo? Pode vir!"

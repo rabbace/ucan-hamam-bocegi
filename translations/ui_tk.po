@@ -2417,3 +2417,33 @@ msgstr "Degişmäni çalyş"
 
 msgid "Kaos"
 msgstr "Bulaşyk"
+
+msgid "Uçan Hamam Böceği'nde oda kurdum, gel kapışalım! Aynı Wi-Fi'ye bağlan, oyunu aç, 'Arkadaşlarla'ya dokun, odalarda %s adını göreceksin. Oyunun yoksa buradan indir: %s"
+msgstr "Uçýan tarakanda otag açdym, gel bäsleşeli! Şol bir Wi-Fi-a birik, oýny aç, «Dostlar bilen» diýene bas, otaglaryň arasynda %s adyny görersiň. Oýun ýokmy? Şu ýerden ýükle: %s"
+
+msgid "kilitli"
+msgstr "gulply"
+
+msgid "deneme"
+msgstr "synag"
+
+msgid "Böceğin: %s · bilgi için tekrar dokun"
+msgstr "Tarakanyň: %s · maglumat üçin ýene bas"
+
+msgid "Böcek Sv. %d"
+msgstr "Tarakan Dr. %d"
+
+msgid "yetenek %%%d hızlı dolar"
+msgstr "ukyp %%%d çalt dolýar"
+
+msgid "sonraki: %d/%d"
+msgstr "indiki: %d/%d"
+
+msgid "%s güçlendi! Böcek Sv. %d"
+msgstr "%s güýçlendi! Tarakan Dr. %d"
+
+msgid "Sv. %d"
+msgstr "Dr. %d"
+
+msgid "Yolda çıkan kutuları topla, alttaki yuvarlak tepsiden dokunarak kullan. Dondurma, Turbo, Kalkan, Yedek Bacak, Mıknatıs seni kurtarır. Her böceğin kendine özel bir ödülü var. Gizemli kutuları topla!"
+msgstr "Ýolda çykan gutulary ýygna, aşakdaky tegelek gapdan basyp ulan. Doňdurma, Turbo, Galkan, Ätiýaç Aýak, Magnit seni halas eder. Her tarakanyň özüne mahsus sylagy bar. Syrly gutulary ýygna!"

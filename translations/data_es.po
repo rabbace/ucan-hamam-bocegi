@@ -2281,3 +2281,9 @@ msgstr "Aparece en la etapa {n}"
 
 msgid "Aşama 5'te ve her 3 aşamada sis duvarları gelir; oka bak, delikten geç, +40 Kırıntı kap."
 msgstr "En la etapa 5 y cada 3 etapas llegan muros de niebla; sigue la flecha, pasa por el hueco y llévate +40 migajas."
+
+msgid "Kalkan"
+msgstr "Escudo"
+
+msgid "Terlik mi? Gelsin bakalım!"
+msgstr "¿Una chancla? ¡Que venga!"

@@ -2281,3 +2281,9 @@ msgstr "Появляется на {n}-м этапе"
 
 msgid "Aşama 5'te ve her 3 aşamada sis duvarları gelir; oka bak, delikten geç, +40 Kırıntı kap."
 msgstr "На 5-м этапе и затем каждые 3 этапа приходят стены тумана; следуй за стрелкой, пролети в дыру, хватай +40 крошек."
+
+msgid "Kalkan"
+msgstr "Щит"
+
+msgid "Terlik mi? Gelsin bakalım!"
+msgstr "Тапок? Ну давай, иди сюда!"

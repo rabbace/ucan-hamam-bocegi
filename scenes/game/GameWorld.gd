@@ -971,6 +971,8 @@ func _on_powerup_slot_pressed(slot_idx: int) -> void:
 				return
 		"miknatis":
 			local_player.activate_magnet()
+		"kalkan":
+			local_player.activate_item_shield()
 		"ozel_yetenek":
 			local_player.refresh_ability_cooldown()
 		"davul":
@@ -1162,7 +1164,11 @@ func _update_ghost_slippers(delta: float) -> void:
 		gs.position.x -= GameConfig.GHOST_SLIPPER_SPEED * delta
 		var sp: Node2D = gs.get_node_or_null("Visual") as Node2D
 		if sp != null:
-			sp.rotation -= 8.0 * delta
+			sp.rotation -= GameConfig.GHOST_SLIPPER_SPIN * delta
+			for i: int in range(2):
+				var tr_spr: Node2D = gs.get_node_or_null("Trail%d" % i) as Node2D
+				if tr_spr != null:
+					tr_spr.rotation = sp.rotation + 0.5 * float(i + 1)
 		if gs.position.x < -160.0:
 			gs.queue_free()
 		else:
@@ -1181,24 +1187,49 @@ func _spawn_ghost_slipper_projectile(thrower_id: int, y: float) -> void:
 	area.set_meta("death_cause", "hayalet_terlik")
 	area.set_meta("ghost_thrower_id", thrower_id)
 
+	# Döndüğü için yuvarlak çarpışma alanı (görselden biraz küçük, adil)
 	var shape: CollisionShape2D = CollisionShape2D.new()
-	var rect: RectangleShape2D = RectangleShape2D.new()
-	rect.size = Vector2(64.0, 44.0)
-	shape.shape = rect
+	var circ: CircleShape2D = CircleShape2D.new()
+	circ.radius = GameConfig.GHOST_SLIPPER_HIT_RADIUS
+	shape.shape = circ
 	area.add_child(shape)
 
-	var vis: ColorRect = ColorRect.new()
+	# Gerçek terlik: gölge + beyaz hare + dönen görsel (Visual, _process'te döndürülür)
+	var tex: Texture2D = load("res://assets/sprites/terlik.png") as Texture2D
+	var tex_scale: float = GameConfig.GHOST_SLIPPER_VISUAL_PX / float(maxi(tex.get_height(), 1))
+	var halo: Sprite2D = Sprite2D.new()
+	halo.texture = IconFactory.plate_texture(128, Color(1.0, 0.97, 0.9))
+	halo.scale = Vector2.ONE * (GameConfig.GHOST_SLIPPER_VISUAL_PX * 1.15 / 128.0)
+	halo.modulate = Color(1.0, 1.0, 1.0, 0.55)
+	area.add_child(halo)
+	var vis: Node2D = Node2D.new()
 	vis.name = "Visual"
-	vis.color = GameConfig.COLOR_WARN_RED
-	vis.size = Vector2(68.0, 34.0)
-	vis.position = Vector2(-34.0, -17.0)
-	vis.pivot_offset = Vector2(34.0, 17.0)
 	area.add_child(vis)
+	var shadow: Sprite2D = Sprite2D.new()
+	shadow.texture = tex
+	shadow.scale = Vector2.ONE * tex_scale
+	shadow.position = Vector2(5.0, 7.0)
+	shadow.modulate = Color(0.1, 0.06, 0.03, 0.35)
+	vis.add_child(shadow)
+	var spr: Sprite2D = Sprite2D.new()
+	spr.texture = tex
+	spr.scale = Vector2.ONE * tex_scale
+	vis.add_child(spr)
+	# Hız izi: arkada sönen iki soluk kopya
+	for i: int in range(2):
+		var ghost: Sprite2D = Sprite2D.new()
+		ghost.name = "Trail%d" % i
+		ghost.texture = tex
+		ghost.scale = Vector2.ONE * tex_scale * (0.9 - 0.12 * float(i))
+		ghost.position = Vector2(34.0 + 30.0 * float(i), 0.0)
+		ghost.modulate = Color(1.0, 0.85, 0.75, 0.28 - 0.1 * float(i))
+		area.add_child(ghost)
+		area.move_child(ghost, 0)
 
 	var lbl: Label = Label.new()
 	var t_name: String = GameConfig.shown_name(str(NetworkManager.players.get(thrower_id, {}).get("name", "Böcek")))
 	lbl.text = tr("%s'ten sevgilerle") % t_name
-	lbl.position = Vector2(-80.0, -44.0)
+	lbl.position = Vector2(-80.0, -GameConfig.GHOST_SLIPPER_VISUAL_PX * 0.62 - 22.0)
 	lbl.add_theme_font_override("font", AssetHelper.get_ui_font())
 	lbl.add_theme_font_size_override("font_size", 16)
 	lbl.add_theme_color_override("font_color", Color.WHITE)

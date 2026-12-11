@@ -2433,3 +2433,33 @@ msgstr "Trocar a piada"
 
 msgid "Kaos"
 msgstr "Caos"
+
+msgid "Uçan Hamam Böceği'nde oda kurdum, gel kapışalım! Aynı Wi-Fi'ye bağlan, oyunu aç, 'Arkadaşlarla'ya dokun, odalarda %s adını göreceksin. Oyunun yoksa buradan indir: %s"
+msgstr "Abri uma sala no Barata voadora, vem disputar! Entre no mesmo Wi-Fi, abra o jogo, toque em «Com amigos» e você verá o nome %s nas salas. Não tem o jogo? Baixe aqui: %s"
+
+msgid "kilitli"
+msgstr "bloqueado"
+
+msgid "deneme"
+msgstr "teste"
+
+msgid "Böceğin: %s · bilgi için tekrar dokun"
+msgstr "Sua barata: %s · toque de novo para ver"
+
+msgid "Böcek Sv. %d"
+msgstr "Barata Nv. %d"
+
+msgid "yetenek %%%d hızlı dolar"
+msgstr "habilidade carrega %d%% mais rápido"
+
+msgid "sonraki: %d/%d"
+msgstr "próximo: %d/%d"
+
+msgid "%s güçlendi! Böcek Sv. %d"
+msgstr "%s ficou mais forte! Barata Nv. %d"
+
+msgid "Sv. %d"
+msgstr "Nv. %d"
+
+msgid "Yolda çıkan kutuları topla, alttaki yuvarlak tepsiden dokunarak kullan. Dondurma, Turbo, Kalkan, Yedek Bacak, Mıknatıs seni kurtarır. Her böceğin kendine özel bir ödülü var. Gizemli kutuları topla!"
+msgstr "Pegue as caixas pelo caminho e toque nelas na bandeja redonda de baixo para usar. Sorvete, Turbo, Escudo, Perna reserva e Ímã salvam você. Cada barata tem seu prêmio especial. Junte as caixas misteriosas!"

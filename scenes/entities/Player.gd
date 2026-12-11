@@ -48,6 +48,9 @@ var _ability2_remaining: float = 0.0
 var _post_invuln_remaining: float = 0.0
 var _spray_slow_remaining: float = 0.0
 var _shield_active: bool = false
+## Kalkan güçlendiricisi (yetenekten bağımsız süre)
+var _item_shield_remaining: float = 0.0
+const SHIELD_ABILITY_CHARS: Array[String] = ["diva", "yurt", "taraftar", "usta", "plaza", "emlakci", "saftirik", "deli"]
 var _ghost_active: bool = false
 var _shrink_active: bool = false
 var _gravity_ability_mult: float = 1.0
@@ -396,6 +399,7 @@ func reset_for_countdown() -> void:
 	_post_invuln_remaining = 0.0
 	_spray_slow_remaining = 0.0
 	_shield_active = false
+	_item_shield_remaining = 0.0
 	_ghost_active = false
 	_shrink_active = false
 	_gravity_ability_mult = 1.0
@@ -640,6 +644,16 @@ func _update_ability_timers(delta: float) -> void:
 		if _aunt_taunt_remaining <= 0.0:
 			last_taunt_sender_name = ""
 
+	if _item_shield_remaining > 0.0:
+		_item_shield_remaining = maxf(_item_shield_remaining - delta, 0.0)
+		if _ability_remaining <= 0.0:
+			_pulse_time += delta
+		shield_ring.queue_redraw()
+		if _item_shield_remaining <= 0.0:
+			_shield_active = _ability_remaining > 0.0 and SHIELD_ABILITY_CHARS.has(char_id)
+			if not _shield_active:
+				AudioManager.play_sfx("res://assets/sounds/terlik_kirildi.ogg", 1.25, 1.35)
+
 	if _ability_remaining > 0.0:
 		_ability_remaining = maxf(_ability_remaining - delta, 0.0)
 		_pulse_time += delta
@@ -853,7 +867,7 @@ func _end_ability(slot: int = 1) -> void:
 		"klasik":
 			_gravity_ability_mult = 1.0
 		"diva", "yurt", "taraftar", "usta", "plaza", "emlakci", "saftirik", "deli":
-			_shield_active = false
+			_shield_active = _item_shield_remaining > 0.0
 			shield_ring.queue_redraw()
 		"duktur", "siber", "dayi":
 			_gravity_ability_mult = 1.0
@@ -918,6 +932,7 @@ func play_remote_death() -> void:
 func _apply_death_visuals(death_sound_path: String = "") -> void:
 	state = State.DEAD
 	_shield_active = false
+	_item_shield_remaining = 0.0
 	_ghost_active = false
 	_ability_remaining = 0.0
 	_gravity_ability_mult = 1.0
@@ -1126,6 +1141,7 @@ func _spawn_death_crumbs() -> void:
 func start_halay_dance(slot_index: int, total_winners: int, win_text: String = "") -> void:
 	state = State.HALAY
 	_shield_active = false
+	_item_shield_remaining = 0.0
 	_ghost_active = false
 	_ability_remaining = 0.0
 	_halay_time = 0.0
@@ -1146,7 +1162,11 @@ func start_halay_dance(slot_index: int, total_winners: int, win_text: String = "
 
 ## Siber pasifi: aktif yetenek bekleme süresi %15 kısa.
 func _cooldown_mult() -> float:
-	return 0.85 if char_id == "siber" else 1.0
+	var m: float = 0.85 if char_id == "siber" else 1.0
+	# Böcek gelişimi yalnızca kendi böceğinde (botlar/uzak oyuncular kendi cihazında hesaplar)
+	if is_local_player:
+		m *= Monetization.bug_cooldown_mult(char_id)
+	return m
 
 
 ## Dokunulmazlık/hayalet biterken hâlâ bir engelin içindeysen area_entered tekrar gelmez;
@@ -1247,6 +1267,15 @@ func activate_turbo() -> void:
 		AudioManager.play_sfx("res://assets/sounds/turbo_kokle.ogg")
 	else:
 		AudioManager.play_sfx("res://assets/sounds/turbo.ogg")
+
+
+## Kalkan güçlendiricisi: süre boyunca terlik ve füzeleri kırar (yetenek kalkanıyla birleşir, süre yenilenir).
+func activate_item_shield() -> void:
+	_item_shield_remaining = GameConfig.POWERUP_SHIELD_DURATION
+	_shield_active = true
+	shield_ring.queue_redraw()
+	AudioManager.play_sfx("res://assets/sounds/kalkan.ogg")
+	speech_bubble.show_text(str(GameConfig.POWERUP_DEFS["kalkan"]["quote"]), 1.5)
 
 
 ## Yedek Bacak sigortasını etkinleştirir (maçta en fazla 1 kez).

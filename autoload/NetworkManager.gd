@@ -1333,10 +1333,7 @@ func return_to_lobby() -> void:
 	if is_dedicated_server():
 		_free_server_mirror()
 		return
-	if is_offline_bots:
-		leave_game()
-		get_tree().change_scene_to_file("res://scenes/ui/MainMenu.tscn")
-		return
+	# Botlarla Oyna da lobiye döner: böcek/bot değiştirip aynı puan tablosuyla devam edilir
 	get_tree().change_scene_to_file("res://scenes/ui/Lobby.tscn")
 
 
@@ -1649,7 +1646,7 @@ func _has_authority() -> bool:
 
 
 ## İnternetsiz "Botlarla Oyna": yerel otorite (OfflineMultiplayerPeer) + 1–4 bot, doğrudan maç.
-func start_offline_bot_match(bot_count: int, skill: String) -> bool:
+func start_offline_bot_match(bot_count: int, skill: String, start_now: bool = true) -> bool:
 	leave_game()
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
 	is_multiplayer_match = true
@@ -1671,7 +1668,8 @@ func start_offline_bot_match(bot_count: int, skill: String) -> bool:
 	for _i: int in range(clampi(bot_count, 1, GameConfig.BOT_MAX)):
 		add_bot(room_bot_skill)
 	players_updated.emit()
-	host_start_match()
+	if start_now:
+		host_start_match()
 	return true
 
 

@@ -501,6 +501,7 @@ func quest_match_begin() -> void:
 	_in_match = true
 	_quest_match_counts.clear()
 	last_match_xp = 0
+	last_bug_level_up = {}
 	_match_tag = next_match_tag
 	next_match_tag = ""
 
@@ -527,7 +528,11 @@ func quest_match_end(info: Dictionary) -> void:
 	record_streak_play()
 	# Hesap seviyesi: her maç 10 XP + 2 sn hayatta kalma başına 1 XP (maç başı en çok 60)
 	var surv: int = maxi(int(info.get("survive", 0)), 0)
-	add_xp(mini(GameConfig.XP_MATCH_BASE + surv / GameConfig.XP_SURVIVE_SEC_PER_POINT, GameConfig.XP_MATCH_CAP))
+	var match_xp: int = mini(GameConfig.XP_MATCH_BASE + surv / GameConfig.XP_SURVIVE_SEC_PER_POINT, GameConfig.XP_MATCH_CAP)
+	add_xp(match_xp)
+	# Böcek gelişimi: aynı XP + birincilik bonusu o maçın böceğine
+	if not cid.is_empty():
+		add_bug_xp(cid, match_xp + (GameConfig.BUG_MASTERY_WIN_XP if bool(info.get("won", false)) else 0))
 
 
 ## Maç yarıda bırakıldı (menüye dönüş): ilerleme kaydedilir, maç sayılmaz.
@@ -946,6 +951,81 @@ func _album_check_rewards() -> Array[String]:
 func album_title_id() -> String:
 	_ensure_album()
 	return GameConfig.ALBUM_GOLD_TITLE_ID if album_rewards.has("altin") else ""
+
+
+# --- Böcek gelişimi (böcek başına XP ve seviye) ---
+
+## Son maçta seviye atlayan böcek: {char, level} (yoksa boş). Ölüm panelinde gösterilir.
+var last_bug_level_up: Dictionary = {}
+var _bug_xp: Dictionary = {}
+var _bug_xp_loaded: bool = false
+
+
+func _ensure_bug_xp() -> void:
+	if _bug_xp_loaded:
+		return
+	_bug_xp_loaded = true
+	var cfg: ConfigFile = _load_cfg()
+	var d: Variant = cfg.get_value("bugs", "xp", {})
+	_bug_xp = (d as Dictionary).duplicate() if d is Dictionary else {}
+
+
+func bug_xp(cid: String) -> int:
+	_ensure_bug_xp()
+	return maxi(int(_bug_xp.get(cid, 0)), 0)
+
+
+static func bug_level_for_xp(xp: int) -> int:
+	var lv: int = 1
+	while lv < GameConfig.BUG_MASTERY_XP.size() and xp >= GameConfig.BUG_MASTERY_XP[lv]:
+		lv += 1
+	return lv
+
+
+func bug_level(cid: String) -> int:
+	return bug_level_for_xp(bug_xp(cid))
+
+
+## Yerel oyuncunun yetenek bekleme süresi çarpanı (Sv. 1 = 1.0, Sv. 6 = 0.8).
+func bug_cooldown_mult(cid: String) -> float:
+	return 1.0 - GameConfig.BUG_MASTERY_CD_STEP * float(bug_level(cid) - 1)
+
+
+## Bu seviyede biriken ve sonrakine gereken XP (en üstte 0/0).
+func bug_progress(cid: String) -> Vector2i:
+	var lv: int = bug_level(cid)
+	if lv >= GameConfig.BUG_MASTERY_XP.size():
+		return Vector2i(0, 0)
+	var base: int = GameConfig.BUG_MASTERY_XP[lv - 1]
+	return Vector2i(bug_xp(cid) - base, GameConfig.BUG_MASTERY_XP[lv] - base)
+
+
+func add_bug_xp(cid: String, amount: int) -> void:
+	last_bug_level_up = {}
+	if amount <= 0 or not CharacterData.CHARACTERS.has(cid):
+		return
+	_ensure_bug_xp()
+	var before: int = bug_level(cid)
+	_bug_xp[cid] = bug_xp(cid) + amount
+	var cfg: ConfigFile = _load_cfg()
+	cfg.set_value("bugs", "xp", _bug_xp)
+	_save_cfg(cfg)
+	var after: int = bug_level(cid)
+	if after > before:
+		last_bug_level_up = {"char": cid, "level": after}
+
+
+## Yetenekler ekranı / lobi için kısa açıklama.
+func bug_mastery_text(cid: String) -> String:
+	var lv: int = bug_level(cid)
+	var pct: int = roundi((1.0 - bug_cooldown_mult(cid)) * 100.0)
+	var txt: String = tr("Böcek Sv. %d") % lv
+	if pct > 0:
+		txt += " · " + (tr("yetenek %%%d hızlı dolar") % pct)
+	var pr: Vector2i = bug_progress(cid)
+	if pr.y > 0:
+		txt += " · " + (tr("sonraki: %d/%d") % [pr.x, pr.y])
+	return txt
 
 
 # --- Hesap seviyesi (XP) ---

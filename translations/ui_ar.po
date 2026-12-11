@@ -2481,3 +2481,33 @@ msgstr "غيّر النكتة"
 
 msgid "Kaos"
 msgstr "فوضى"
+
+msgid "Uçan Hamam Böceği'nde oda kurdum, gel kapışalım! Aynı Wi-Fi'ye bağlan, oyunu aç, 'Arkadaşlarla'ya dokun, odalarda %s adını göreceksin. Oyunun yoksa buradan indir: %s"
+msgstr "فتحت غرفة في الصرصور الطائر، تعال نتنافس! اتصل بنفس شبكة Wi-Fi، افتح اللعبة واضغط «مع الأصدقاء»، وسترى اسم %s بين الغرف. إن لم تكن اللعبة لديك فحمّلها من هنا: %s"
+
+msgid "kilitli"
+msgstr "مقفل"
+
+msgid "deneme"
+msgstr "تجربة"
+
+msgid "Böceğin: %s · bilgi için tekrar dokun"
+msgstr "صرصورك: %s · المس مجددًا للتفاصيل"
+
+msgid "Böcek Sv. %d"
+msgstr "مستوى الصرصور %d"
+
+msgid "yetenek %%%d hızlı dolar"
+msgstr "القدرة تُشحن أسرع بـ%d%%"
+
+msgid "sonraki: %d/%d"
+msgstr "التالي: %d/%d"
+
+msgid "%s güçlendi! Böcek Sv. %d"
+msgstr "%s أصبح أقوى! مستوى الصرصور %d"
+
+msgid "Sv. %d"
+msgstr "م. %d"
+
+msgid "Yolda çıkan kutuları topla, alttaki yuvarlak tepsiden dokunarak kullan. Dondurma, Turbo, Kalkan, Yedek Bacak, Mıknatıs seni kurtarır. Her böceğin kendine özel bir ödülü var. Gizemli kutuları topla!"
+msgstr "التقط الصناديق في الطريق والمسها في الصينية الدائرية بالأسفل لاستخدامها. الآيس كريم والتوربو والدرع والساق الاحتياطية والمغناطيس ينقذونك. لكل صرصور جائزته الخاصة. اجمع الصناديق الغامضة!"

@@ -5,8 +5,9 @@ extends Control
 
 const CARD_SCENE: PackedScene = preload("res://scenes/ui/CharacterCard.tscn")
 
-const CHIP_SIZE: Vector2 = Vector2(128.0, 144.0)
-const CHIP_ICON: float = 76.0
+const CHIP_SIZE: Vector2 = Vector2(140.0, 164.0)
+const CHIP_ICON: float = 92.0
+const CHIP_LOCKED_ALPHA: float = 0.5
 const CHIP_STRIP_PAD: float = 8.0
 const CONTENT_MAX_WIDTH: float = 720.0
 const START_BTN_HEIGHT: float = 80.0
@@ -69,6 +70,8 @@ func _ready() -> void:
 	# Deneme hakkı bitmiş karakterle lobiye dönüldüyse varsayılana geç.
 	Monetization.end_match_character()
 	ComicUiHelper.enable_touch_scroll(char_scroll)
+	# Böcek seçici en üstte (başlığın hemen altında): oyuncu listesi uzasa da hep görünür
+	char_panel.get_parent().move_child(char_panel, header_panel.get_index() + 1)
 	# Sağdan sola dilde karakter şeridi ve düğme satırı sağdan başlar (kap tabanlı, kayma yok)
 	L10n.follow_locale_direction(char_scroll)
 	L10n.follow_locale_direction(secondary_row)
@@ -90,9 +93,23 @@ func _ready() -> void:
 	_build_bot_row()
 	_build_voice_row()
 	_build_privacy_row()
-	_build_voice_chat_box()
+	if not NetworkManager.is_offline_bots:
+		_build_voice_chat_box()
 	_build_char_buttons()
+	_apply_offline_mode()
 	_refresh_players()
+
+
+## Botlarla Oyna lobisi (maç sonu dönüş): Wi-Fi bilgisi ve davet yok, "Lobiden Çık" ana menüye döner.
+func _apply_offline_mode() -> void:
+	if not NetworkManager.is_offline_bots:
+		return
+	title_label.text = "Botlarla Oyna"
+	ip_label.visible = false
+	leave_button.text = "Menüye Dön"
+	var inv: Node = secondary_row.get_node_or_null("InviteButton")
+	if inv != null:
+		(inv as Control).visible = false
 
 
 ## Çentik / jest çubuğu boşluklarını kenar boşluğuna ekler.
@@ -109,13 +126,28 @@ func _apply_safe_area() -> void:
 	safe_margin.add_theme_constant_override("margin_right", int(float(ins["right"]) + g + extra))
 
 
-## Seçilebilir böcekler: satın alınmış ya da deneme hakkı olanlar.
-func _selectable_chars() -> Array[String]:
+## Şeritteki böcekler: önce seçilebilenler (satın alınmış / deneme), sonra kilitliler (soluk, bilgi için).
+func _strip_chars() -> Array[String]:
 	var res: Array[String] = []
+	var locked: Array[String] = []
 	for cid: String in CharacterData.ALL_ORDER:
 		if Monetization.is_char_unlocked(cid):
 			res.append(cid)
+		else:
+			locked.append(cid)
+	res.append_array(locked)
 	return res
+
+
+func _open_skills(cid: String, allow_select: bool) -> void:
+	var sm: SkillsModal = SkillsModal.new()
+	add_child(sm)
+	sm.open_for(cid, allow_select)
+	if allow_select:
+		sm.character_chosen.connect(func(new_cid: String) -> void:
+			NetworkManager.request_char_change(new_cid)
+			_build_char_buttons()
+		)
 
 
 func _short_name(cid: String) -> String:
@@ -131,7 +163,8 @@ func _build_char_buttons() -> void:
 		child.queue_free()
 	_char_buttons.clear()
 
-	for cid: String in _selectable_chars():
+	for cid: String in _strip_chars():
+		var unlocked: bool = Monetization.is_char_unlocked(cid)
 		var cdata: Dictionary = CharacterData.get_character(cid)
 		var btn: Button = Button.new()
 		btn.custom_minimum_size = CHIP_SIZE
@@ -168,14 +201,30 @@ func _build_char_buttons() -> void:
 
 		var trial_lbl: Label = Label.new()
 		trial_lbl.name = "Trial"
-		trial_lbl.text = "deneme"
+		var on_trial: bool = not Monetization.unlocked_chars.has(cid) and Monetization.trial_char == cid
+		var blv: int = Monetization.bug_level(cid)
+		trial_lbl.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		if not unlocked:
+			trial_lbl.text = tr("kilitli")
+		elif on_trial:
+			trial_lbl.text = tr("deneme")
+		else:
+			trial_lbl.text = tr("Sv. %d") % blv
 		trial_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		trial_lbl.visible = not Monetization.unlocked_chars.has(cid) and Monetization.trial_char == cid
+		trial_lbl.visible = not unlocked or on_trial or blv > 1
 		trial_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		v.add_child(trial_lbl)
 
+		if not unlocked:
+			icon.modulate.a = CHIP_LOCKED_ALPHA
+			lbl.modulate.a = 0.75
 		btn.pressed.connect(func() -> void:
+			# Kilitli: yeteneklerini göster (seçilemez). Seçiliye tekrar dokunmak: yetenekler.
+			if not unlocked:
+				_open_skills(cid, false)
+				return
 			if NetworkManager.selected_char_id == cid:
+				_open_skills(cid, true)
 				return
 			AudioManager.play_character_voice(cid, "dokun_1")
 			NetworkManager.request_char_change(cid)
@@ -191,6 +240,7 @@ func _build_char_buttons() -> void:
 
 func _refresh_char_buttons() -> void:
 	var font: Font = AssetHelper.get_ui_font()
+	char_title.text = tr("Böceğin: %s · bilgi için tekrar dokun") % _short_name(NetworkManager.selected_char_id)
 	for cid: String in _char_buttons.keys():
 		var btn: Button = _char_buttons[cid] as Button
 		var on: bool = cid == NetworkManager.selected_char_id
@@ -223,6 +273,8 @@ func _refresh_players() -> void:
 
 	var ids: Array = NetworkManager.players.keys()
 	ids.sort_custom(func(a: Variant, b: Variant) -> bool:
+		if int(a) == multiplayer.get_unique_id() or int(b) == multiplayer.get_unique_id():
+			return int(a) == multiplayer.get_unique_id()
 		var pa: int = int((NetworkManager.players[int(a)] as Dictionary).get("total_points", 0))
 		var pb: int = int((NetworkManager.players[int(b)] as Dictionary).get("total_points", 0))
 		if pa != pb:
@@ -239,11 +291,11 @@ func _refresh_players() -> void:
 		if NetworkManager.is_bot_id(pid):
 			# Botlar oturum tablosunda gri ve "BOT" etiketli görünür
 			var skill_name: String = tr(str(GameConfig.BOT_SKILL_NAMES.get(str(pdata.get("bot_skill", "")), "")))
-			card.setup(str(pdata["char_id"]), tr("BOT · %s · %s · Puan: %d") % [str(pdata["name"]), skill_name, int(pdata.get("total_points", 0))])
+			card.setup(str(pdata["char_id"]), tr("BOT · %s · %s · Puan: %d") % [str(pdata["name"]), skill_name, int(pdata.get("total_points", 0))], true)
 			card.set_selected(false)
 			card.modulate = Color(0.72, 0.72, 0.72, 0.9)
 			continue
-		var prefix: String = tr("[Oda sahibi] ") if pid == NetworkManager._owner_peer_id() else ""
+		var prefix: String = tr("[Oda sahibi] ") if pid == NetworkManager._owner_peer_id() and not NetworkManager.is_offline_bots else ""
 		var pts: int = int(pdata.get("total_points", 0))
 		var wins: int = int(pdata.get("wins", 0))
 		var extra: String = tr("%s%s · Puan: %d · Birincilik: %d") % [prefix, str(pdata["name"]), pts, wins]
@@ -252,7 +304,7 @@ func _refresh_players() -> void:
 		if not p_uid.is_empty():
 			extra += " · %s" % GameConfig.format_account_id(p_uid)
 		var c_id: String = str(pdata["char_id"])
-		card.setup(c_id, extra)
+		card.setup(c_id, extra, true)
 		card.set_selected(pid == local_uid)
 		_cards_by_pid[pid] = card
 		_apply_card_glow(pid)
@@ -267,14 +319,7 @@ func _refresh_players() -> void:
 			if cap_pid != local_uid and not p_uid.is_empty():
 				FriendsUi.open_profile(self, p_uid, cap_name, cap_cid)
 				return
-			var sm: SkillsModal = SkillsModal.new()
-			add_child(sm)
-			sm.open_for(cap_cid, cap_pid == local_uid)
-			if cap_pid == local_uid:
-				sm.character_chosen.connect(func(new_cid: String) -> void:
-					NetworkManager.request_char_change(new_cid)
-					_build_char_buttons()
-				)
+			_open_skills(cap_cid, cap_pid == local_uid)
 		)
 
 	_refresh_char_buttons()
@@ -479,7 +524,9 @@ func _apply_styles() -> void:
 func _on_invite_pressed() -> void:
 	# Faz 11.4: "Bir arkadaşını davet et" görevi
 	Monetization.quest_event("invite")
-	var msg: String = "Aynı Wi-Fi'ye bağlan, 'Arkadaşlarla' ekranında odamı göreceksin."
+	# Oyunu olmayan arkadaş da ne olduğunu ve nereden indireceğini görsün
+	var host_name: String = GameConfig.shown_name(str(NetworkManager.players.get(NetworkManager._owner_peer_id(), {}).get("name", "")))
+	var msg: String = tr("Uçan Hamam Böceği'nde oda kurdum, gel kapışalım! Aynı Wi-Fi'ye bağlan, oyunu aç, 'Arkadaşlarla'ya dokun, odalarda %s adını göreceksin. Oyunun yoksa buradan indir: %s") % [host_name, Platform.share_url()]
 	if NetworkManager.is_dedicated_mode and not NetworkManager.room_code.is_empty():
 		var link: String = "%s/oda.html?k=%s" % [GameConfig.SHARE_SITE_URL, NetworkManager.room_code]
 		msg = tr("Mutfakta yer açtım! Uçan Hamam Böceği odama gel. Oda kodu: %s  %s") % [NetworkManager.room_code, link]
