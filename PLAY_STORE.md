@@ -158,8 +158,10 @@ en-US
 - Küfür / kaba dil: **Evet, güçlü** (ağır küfür ve cinsel argo içeren sesli replikler). Argo modu varsayılan kapalı ve bip'liyor, ama derecelendirme uygulamada *bulunan* içeriğe göre verilir; ayar beyanı düşürmez.
 - Cinsellik, uyuşturucu, kumar: Hayır. (Repliklerde "sigara, içki, kumar" lafı ses dosyaları gelince eklenecek; o zaman anketi güncelle.)
 - Kullanıcılar etkileşim kurabilir mi: **Evet** (aynı Wi-Fi'de sesli sohbet ve hazır laflar).
-- Konum paylaşımı: Hayır. Dijital satın alma: Hayır (bu sürümde mağaza kapalı).
-- Beklenen sonuç: PEGI 12 / USK 12 civarı.
+- Konum paylaşımı: Hayır. Dijital satın alma: **Evet** (Kırıntı keseleri, Reklamsız — Google Play Billing açık).
+- Kaba mizah: **Evet** (tuvalet/argo esprileri). Kumar: Hayır (Gizemli Kutu oyunda toplanır, parayla satılmaz).
+- Beklenen sonuç: PEGI 16 / USK 16 / ESRB Teen–Mature civarı.
+- **2026-12-11:** Üretim incelemesi reddedildi — IARC derecelendirmeyi değiştirdi (kanıt: Ayarlar'daki "Argo modu"). Eski anket dil ve dijital satın almayı eksik beyan ediyordu; anket yukarıdaki cevaplarla yeniden doldurulacak.
 
 **Veri güvenliği (Data safety) — temkinli öneri:**
 Oyun bize hiçbir veri göndermez. Ama aynı Wi-Fi'de ses ve oyuncu adı başka cihazlara gittiği için şu şekilde beyan etmek en güvenlisi:
