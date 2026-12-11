@@ -55,4 +55,6 @@ ls build/ios
 test -d build/ios/UcanHamamBocegi.xcodeproj
 # HamamIOS projeye girmiş olmalı (yoksa satın alma/paylaş iOS'ta çalışmaz)
 grep -q "libhamamios" build/ios/UcanHamamBocegi.xcodeproj/project.pbxproj || { echo "HamamIOS Xcode projesinde yok" >&2; exit 1; }
+# 6) İzin metinleri 13 dilde + Türkçe dil dosyası (Godot en.lproj'a Türkçe yazar, tr.lproj üretmez)
+python3 tools/ios_infoplist_strings.py build/ios
 echo "Xcode projesi hazır."

@@ -833,3 +833,8 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 - Ölüm Karesi'nde "Espriyi değiştir": karakterin başka repliğiyle kart yeniden çizilir.
 - Mekân-böcek uyumu: 13 böceğin kendi mekânı, +%25 Kırıntı + "Burası benim mekânım!"; mekân kartında rozet.
 - Açılış (splash + intro) yeni ana sayfa sahnesiyle; oyunda böcek %19 küçük; sütun/kaideler 3B gölgeli.
+
+## #84 — main birleştirme, iOS dil dosyaları, destek sayfası (2026-12-11)
+- `gorsel-yenileme` main'e birleştirildi (fast-forward, a46e09e); test APK kullanıcı tarafından onaylandı.
+- **iOS izin metinleri:** yeni `tools/ios_infoplist_strings.py` (Codemagic, `ios_ci_build.sh` 6. adım). Godot 4.x `en.lproj`'a ön ayardaki Türkçe metni yazıyor ve Türkçe için `tr.lproj` üretmiyordu; yerel ağ ve ATT metinleri hiç çevrilmiyordu. Betik 13 dilin `InfoPlist.strings`'ini (mikrofon, yerel ağ, ATT) yazar, `tr.lproj`'u pbxproj'a ekler, `knownRegions`'ı tamamlar. Godot şablonundan üretilen sahte projede denendi (pbxproj ayrıştırılıyor, 13 dosya). Ana ekran adı her dilde "Uçan Hamam Böceği".
+- **Web:** `docs/destek.html` (App Store Destek URL'si: e-posta + SSS, İngilizce kısa bölüm), `docs/index.html`'e destek bağlantısı, `docs/gizlilik.html`'e iPhone bölümü (StoreKit, iOS'ta reklam yok, ATT).

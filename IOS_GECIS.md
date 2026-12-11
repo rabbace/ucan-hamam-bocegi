@@ -134,7 +134,9 @@ Kural: ChatGPT'ye yalnız oyun görselleri/ekran görüntüleri gider; kişisel 
   (`IOS_ADS_ENABLED`), TestFlight test derlemesinde Google test reklamları; `codemagic.yaml`
 - [ ] App Store Connect: Ücretli Uygulamalar Sözleşmesi (banka/vergi), uygulama içi ürünler
   (kirinti_kesesi_kucuk/orta/buyuk = Tüketilebilir, reklamsiz = Tüketilemez), iPhone'da sandbox satın alma denemesi
-- [ ] Faz 3 kalan: izin metinleri ve ana ekran adının 13 dile çevirisi (InfoPlist.strings şu an hepsi Türkçe), Destek URL'si
+- [x] Faz 3 kalan (2026-12-11): izin metinleri (mikrofon, yerel ağ, ATT) 13 dilde — `tools/ios_infoplist_strings.py`, Codemagic'te
+  dışa aktarmadan sonra çalışır, `tr.lproj`'u ekleyip Xcode projesine bağlar (Godot `en.lproj`'a Türkçe yazıyor, `tr.lproj` üretmiyordu).
+  Ana ekran adı Android'deki gibi her dilde "Uçan Hamam Böceği". Destek URL'si: `docs/destek.html`; gizlilik sayfasına iPhone bölümü.
 
 ## ChatGPT arayüz denetimi (2026-12-07) — süzülmüş öneriler
 Kaynak: ana menü, oyun, pazar, elenme kartı ekran görüntüleri. Uygulanmadı; onay bekliyor.
