@@ -5,8 +5,8 @@ extends RefCounted
 
 const INK_COLOR: Color = Color("#24160E")
 
-static var _tex_normal: ImageTexture = null
-static var _tex_pressed: ImageTexture = null
+static var _tex_normal: Texture2D = null
+static var _tex_pressed: Texture2D = null
 static var _tex_panel: ImageTexture = null
 
 
@@ -73,6 +73,13 @@ static func make_bitten_stylebox(
 	sb.texture_margin_right = margin_x
 	sb.texture_margin_top = margin_y
 	sb.texture_margin_bottom = margin_y
+	if _gloss:
+		# Taslak A düğmesi (parlak, altın çerçeveli); renk modülasyonla, pastel renkler biraz canlanır
+		sb.modulate_color = vivid(bg)
+		sb.texture_margin_left = 30
+		sb.texture_margin_right = 30
+		sb.texture_margin_top = 30
+		sb.texture_margin_bottom = 32
 	sb.content_margin_left = 18
 	sb.content_margin_right = 18
 	sb.content_margin_top = 12 if not is_pressed else 15
@@ -93,7 +100,23 @@ static func make_panel_stylebox(bg: Color) -> StyleBoxTexture:
 	return sb
 
 
+const GLOSS_PATH: String = "res://assets/sprites/ui/btn_gloss.png"
+const GLOSS_PRESSED_PATH: String = "res://assets/sprites/ui/btn_gloss_pressed.png"
+static var _gloss: bool = false
+
+
+## Pastel düğme rengini taslak A'daki canlılığa yaklaştırır (gri/krem tonlara dokunmaz).
+static func vivid(c: Color) -> Color:
+	if c.s < 0.12:
+		return c
+	return Color.from_hsv(c.h, minf(1.0, c.s * 1.55 + 0.05), minf(1.0, c.v * 1.03), c.a)
+
+
 static func _ensure_master_textures() -> void:
+	if _tex_normal == null and ResourceLoader.exists(GLOSS_PATH) and ResourceLoader.exists(GLOSS_PRESSED_PATH):
+		_tex_normal = load(GLOSS_PATH) as Texture2D
+		_tex_pressed = load(GLOSS_PRESSED_PATH) as Texture2D
+		_gloss = _tex_normal != null and _tex_pressed != null
 	if _tex_normal == null:
 		_tex_normal = _build_master_texture(false)
 	if _tex_pressed == null:

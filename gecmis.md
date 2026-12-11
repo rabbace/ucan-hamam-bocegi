@@ -816,3 +816,10 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 - OYNA ve mod çipi taslaktaki düğme görselleri (yazısı silinmiş 9-patch); profil/kırıntı/karo kartları buzlu cam (bulanıklaştırma shader'ı).
 - Profil rozeti, yeşil +, kırıntı simgesi, kanatlı yıldız amblemi taslaktan kesildi. Ölçü ve konumlar taslak pikselinden hesaplanır.
 - Seviye göstergesi yok (oyunda seviye yok): yerinde ad + seri çubuğu. CiCheck: 0 hata, duman testi OK.
+
+## #82 — Tema bütünlüğü, sesler, CI APK onarımı
+- Tüm düğmeler (Pazar, Görevler, modlar, ayarlar, oyun sonu) taslak A'nın parlak düğme dokusuyla (btn_gloss.png, renk modülasyonla; pastel renkler canlandırıldı).
+- Türkçe dışı dillerde ana sayfa logosu: aynı kanatlar + turuncu/beyaz yazı. Uzun kelimeler (Almanca) karo içinde bölünmüyor.
+- "Menü müziği: Klasik" çevirisi eklendi (12 dil). Ana sayfa kartları ve mod çipi en az parmak boyunda.
+- Eksik 22 efekt sesi (ucus, terlik_at, terlik_kirildi, ciglik, fuze, siren, odul, seviye, kapi_zili, olum_muzigi...) sentezle üretildi (ses kopyası/telif yok); eskiden yerine basit bip çalıyordu.
+- CI: Android derleme şablonu export öncesi kuruluyor; APK derlemesi yeniden çalışıyor (main'de 6 Aralık'tan beri kırıktı).

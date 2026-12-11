@@ -2307,3 +2307,6 @@ msgstr "Daily Reward"
 
 msgid "Kırıntı"
 msgstr "Crumbs"
+
+msgid "Klasik"
+msgstr "Classic"

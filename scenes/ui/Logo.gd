@@ -30,6 +30,11 @@ const BOBS: Array[float] = [0.0, -0.05, 0.03, -0.02, 0.04, -0.04, 0.02, 0.0, -0.
 var _tex: Texture2D = null
 ## Ana sayfa (yön A): kanatlı logo görseli; verilirse Türkçede onu çizer, "Ç" böceği çizilmez
 var texture_override: Texture2D = null
+## Diğer dillerde ana sayfa logosu: aynı kanatlar + turuncu/beyaz yazı (taslak A renkleri)
+var _home_style: bool = false
+var _wing_l: Texture2D = null
+var _wing_r: Texture2D = null
+var _fill_override: Array[Color] = []
 var _t: float = 0.0
 var _float_y: float = 0.0
 
@@ -69,6 +74,8 @@ func content_rect() -> Rect2:
 	var aspect: float = 0.3
 	if _tex != null and _tex.get_width() > 0:
 		aspect = float(_tex.get_height()) / float(_tex.get_width())
+	elif texture_override != null and texture_override.get_width() > 0:
+		aspect = float(texture_override.get_height()) / float(texture_override.get_width())
 	var w: float = size.x
 	var h: float = w * aspect
 	if h > size.y:
@@ -83,12 +90,32 @@ func _draw() -> void:
 		return
 	if _tex != null:
 		draw_texture_rect(_tex, r, false)
+	elif texture_override != null:
+		_draw_home_logo(r)
 	else:
 		_draw_code_logo(r)
 	if texture_override != null and _tex == texture_override:
 		return
+	if _home_style:
+		return
 	var anchor: Vector2 = r.position + r.size * GameConfig.LOGO_C_ANCHOR
 	_draw_bug(anchor, r.size.x * GameConfig.LOGO_BUG_SIZE_RATIO)
+
+
+## Türkçe dışı ana sayfa logosu: üstte iki kanat, altında turuncu + beyaz iki satır.
+func _draw_home_logo(r: Rect2) -> void:
+	_home_style = true
+	if _wing_l == null:
+		_wing_l = load("res://assets/sprites/home/kanat_sol.png") as Texture2D
+		_wing_r = load("res://assets/sprites/home/kanat_sag.png") as Texture2D
+	var ww: float = r.size.x * 0.27
+	if _wing_l != null:
+		var wh: float = ww * float(_wing_l.get_height()) / float(_wing_l.get_width())
+		draw_texture_rect(_wing_l, Rect2(r.position + Vector2(0.0, r.size.y * 0.02), Vector2(ww, wh)), false)
+		draw_texture_rect(_wing_r, Rect2(r.position + Vector2(r.size.x - ww, r.size.y * 0.02), Vector2(ww, wh)), false)
+	_fill_override = [Color("#FFB52E"), Color("#F3F6FA")]
+	_draw_code_logo(Rect2(r.position + Vector2(r.size.x * 0.04, r.size.y * 0.12), r.size * Vector2(0.92, 0.88)))
+	_fill_override = []
 
 
 ## Görsel yoksa: iki satır, harf harf eğik, kahve dış çizgi + gölge.
@@ -109,26 +136,33 @@ func _draw_code_logo(r: Rect2) -> void:
 		var x: float = r.position.x + (r.size.x - total_w) * 0.5
 		var base_y: float = r.position.y + r.size.y * (SINGLE_BASE_Y if single else ROW_BASE_Y[mini(li, 1)])
 		if joined:
-			_draw_logo_piece(font, text, Vector2(x + total_w * 0.5, base_y), deg_to_rad(TILTS[li] * 0.5), total_w, fs)
+			_draw_logo_piece(font, text, Vector2(x + total_w * 0.5, base_y), deg_to_rad(TILTS[li] * 0.5), total_w, fs, li)
 			continue
 		for ch: String in text:
 			var cw: float = font.get_string_size(ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 			if ch != " ":
 				var tilt: float = deg_to_rad(TILTS[idx % TILTS.size()])
 				var bob: float = BOBS[idx % BOBS.size()] * float(fs)
-				_draw_logo_piece(font, ch, Vector2(x + cw * 0.5, base_y + bob), tilt, cw, fs)
+				_draw_logo_piece(font, ch, Vector2(x + cw * 0.5, base_y + bob), tilt, cw, fs, li)
 				idx += 1
 			x += cw
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
 ## Bir harf (ya da bitişik yazıda tüm satır): pivot çevresinde eğik, gölge + kahve dış çizgi + krem dolgu.
-func _draw_logo_piece(font: Font, text: String, pivot: Vector2, tilt: float, w: float, fs: int) -> void:
+func _draw_logo_piece(font: Font, text: String, pivot: Vector2, tilt: float, w: float, fs: int, line: int = 0) -> void:
 	draw_set_transform(pivot, tilt, Vector2.ONE)
 	var o: Vector2 = Vector2(-w * 0.5, 0.0)
+	var fill: Color = FILL
+	var outline: Color = OUTLINE
+	var ow: int = maxi(6, fs / 7)
+	if not _fill_override.is_empty():
+		fill = _fill_override[mini(line, _fill_override.size() - 1)]
+		outline = Color("#7A3A12")
+		ow = maxi(8, fs / 5)
 	draw_string(font, o + Vector2(0.0, float(fs) * 0.07), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, SHADOW)
-	draw_string_outline(font, o, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, maxi(6, fs / 7), OUTLINE)
-	draw_string(font, o, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, FILL)
+	draw_string_outline(font, o, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, ow, outline)
+	draw_string(font, o, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, fill)
 
 
 ## Oyun adını büyük harfe çevirip (Türkçe/Azerice i → İ) en dengeli boşluktan iki satıra böler.

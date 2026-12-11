@@ -2322,3 +2322,6 @@ msgstr "جایزه روزانه"
 
 msgid "Kırıntı"
 msgstr "خرده‌نان"
+
+msgid "Klasik"
+msgstr "کلاسیک"

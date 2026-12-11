@@ -2306,3 +2306,6 @@ msgstr "Күнделікті сыйлық"
 
 msgid "Kırıntı"
 msgstr "Үгінді"
+
+msgid "Klasik"
+msgstr "Классика"

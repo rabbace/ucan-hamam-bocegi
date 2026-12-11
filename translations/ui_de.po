@@ -2322,3 +2322,6 @@ msgstr "Tagesbelohnung"
 
 msgid "Kırıntı"
 msgstr "Krümel"
+
+msgid "Klasik"
+msgstr "Klassisch"

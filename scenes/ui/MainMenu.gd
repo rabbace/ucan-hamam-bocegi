@@ -1175,10 +1175,12 @@ func _relayout() -> void:
 	var mc: float = 765.0   # taslağın yatay merkezi
 	_logo.size = MOCK_LOGO.size * k
 	_logo.position = Vector2(cx - _logo.size.x * 0.5, MOCK_LOGO.position.y * ky + dy) - o
-	var prof: Rect2 = Rect2(Vector2(MOCK_PROFILE.position.x * k, _logo.position.y + o.y + _logo.size.y + 60.0 * k) - o, MOCK_PROFILE.size * k)
-	var cr_w: float = MOCK_CRUMB.size.x * k
-	var crumb: Rect2 = Rect2(Vector2(vis.x - (1530.0 - MOCK_CRUMB.end.x) * k - cr_w, prof.position.y + o.y) - o, MOCK_CRUMB.size * k)
-	_layout_home_pills(prof, crumb, k)
+	# Kartlar en az parmak boyunda (TOUCH_MIN_SIZE) olsun
+	var kp: float = maxf(k, (GameConfig.TOUCH_MIN_SIZE + 6.0) / MOCK_PROFILE.size.y)
+	var prof: Rect2 = Rect2(Vector2(MOCK_PROFILE.position.x * k, _logo.position.y + o.y + _logo.size.y + 60.0 * k) - o, MOCK_PROFILE.size * kp)
+	var cr_w: float = MOCK_CRUMB.size.x * kp
+	var crumb: Rect2 = Rect2(Vector2(vis.x - (1530.0 - MOCK_CRUMB.end.x) * k - cr_w, prof.position.y + o.y) - o, MOCK_CRUMB.size * kp)
+	_layout_home_pills(prof, crumb, kp)
 	# Yan karolar
 	var tile: Vector2 = MOCK_TILE * k
 	var slots: Array[Vector2] = []
@@ -1192,11 +1194,19 @@ func _relayout() -> void:
 		var ic: Control = _side_tiles[i].get_node("Box/Icon") as Control
 		ic.custom_minimum_size = Vector2(150.0 * k, 150.0 * k)
 		var tl: Label = _side_tiles[i].get_node("Box/Label") as Label
-		tl.add_theme_font_size_override("font_size", int(36.0 * k))
+		# En uzun kelime karoya sığsın (Almanca vb. kelime ortadan bölünmesin)
+		var fs_t: int = int(36.0 * k)
+		var tf: Font = tl.get_theme_font("font")
+		for word: String in tr(tl.text).to_upper().split(" ", false):
+			var ww: float = tf.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, fs_t).x + 16.0
+			if ww > tile.x - 14.0:
+				fs_t = maxi(12, int(float(fs_t) * (tile.x - 14.0) / ww))
+		tl.add_theme_font_size_override("font_size", fs_t)
 	# OYNA satırı: taslaktaki yer; alt çubuğa binerse yukarı kayar
 	var row_cy: float = (MOCK_PLAY.position.y + MOCK_PLAY.size.y * 0.5) * ky
 	var play: Rect2 = Rect2(cx + (MOCK_PLAY.position.x - mc) * k, row_cy - MOCK_PLAY.size.y * k * 0.5, MOCK_PLAY.size.x * k, MOCK_PLAY.size.y * k)
-	var chip: Rect2 = Rect2(cx + (MOCK_CHIP.position.x - mc) * k, row_cy - MOCK_CHIP.size.y * k * 0.5, MOCK_CHIP.size.x * k, MOCK_CHIP.size.y * k)
+	var chip_h: float = maxf(MOCK_CHIP.size.y * k, GameConfig.TOUCH_MIN_SIZE + 6.0)
+	var chip: Rect2 = Rect2(cx + (MOCK_CHIP.position.x - mc) * k, row_cy - chip_h * 0.5, MOCK_CHIP.size.x * k, chip_h)
 	var lift: float = maxf(0.0, play.end.y - (nav_top - 14.0))
 	play.position.y -= lift
 	chip.position.y -= lift
@@ -2671,7 +2681,7 @@ func _open_settings_modal() -> void:
 		func() -> Array: return _on_off(AudioManager.ui_feedback_enabled),
 		func() -> void: AudioManager.set_ui_feedback_enabled(not AudioManager.ui_feedback_enabled))
 	_add_setting_row(body, "Menü müziği", "Menüde çalan müziği seçer",
-		func() -> Array: return [str(GameConfig.MENU_MUSIC_TRACKS[AudioManager.menu_music_idx]["name"]), true],
+		func() -> Array: return [tr(str(GameConfig.MENU_MUSIC_TRACKS[AudioManager.menu_music_idx]["name"])), true],
 		func() -> void: AudioManager.cycle_menu_music(), 180.0)
 	_add_setting_row(body, "Açılış animasyonunu göster", "Kapalıyken açılışta yalnızca logo görünür",
 		func() -> Array: return _on_off(AudioManager.intro_enabled),

@@ -2322,3 +2322,6 @@ msgstr "Prêmio diário"
 
 msgid "Kırıntı"
 msgstr "Migalhas"
+
+msgid "Klasik"
+msgstr "Clássica"

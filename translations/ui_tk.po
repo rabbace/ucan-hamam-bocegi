@@ -2306,3 +2306,6 @@ msgstr "Gündelik sylag"
 
 msgid "Kırıntı"
 msgstr "Owuntyk"
+
+msgid "Klasik"
+msgstr "Klassik"

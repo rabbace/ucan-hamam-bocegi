@@ -2306,3 +2306,6 @@ msgstr "Günlük mükafat"
 
 msgid "Kırıntı"
 msgstr "Qırıntı"
+
+msgid "Klasik"
+msgstr "Klassik"

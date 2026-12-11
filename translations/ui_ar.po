@@ -2370,3 +2370,6 @@ msgstr "مكافأة اليوم"
 
 msgid "Kırıntı"
 msgstr "الفتات"
+
+msgid "Klasik"
+msgstr "كلاسيكي"

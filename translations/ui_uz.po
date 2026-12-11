@@ -2306,3 +2306,6 @@ msgstr "Kunlik mukofot"
 
 msgid "Kırıntı"
 msgstr "Ushoq"
+
+msgid "Klasik"
+msgstr "Klassik"
