@@ -16,4 +16,4 @@ Yeni istekler buraya eklenir; yapılınca `gecmis.md`'ye taşınır.
 
 ## Android
 - Play üretim onayı (başvuru 2026-12-07).
-- APK 231 MB: sesleri ve görselleri sıkıştırarak boyutu küçült (AAB indirme boyutu 200 MB sınırına dikkat).
+- Boyut (2026-12-11 ölçüm): oyun verisi (.pck) ~60 MB, Play AAB indirmesi tahmini ~90 MB (sınır 200 MB, sorun yok). 231 MB yalnız debug + iki mimarili test APK'sıydı; test APK artık yalnız arm64. İstenirse büyük arka planlar kayıplı WebP'ye çevrilerek ~20 MB daha kazanılabilir (görsel kontrol gerekir).

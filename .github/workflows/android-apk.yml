@@ -145,6 +145,14 @@ jobs:
         run: |
           mkdir -p build
           SHORT_SHA=$(echo "$GITHUB_SHA" | cut -c1-7)
+          # Test APK yalnızca 64 bit (arm64): boyut yarıya yakın düşer; Play AAB ön ayarı (preset.2) değişmez
+          python3 - <<'EOP'
+          p = "export_presets.cfg"
+          s = open(p, encoding="utf-8").read()
+          a = s.index("[preset.0.options]"); b = s.index("[preset.1]")
+          s = s[:a] + s[a:b].replace("architectures/armeabi-v7a=true", "architectures/armeabi-v7a=false") + s[b:]
+          open(p, "w", encoding="utf-8").write(s)
+          EOP
           timeout 900 ~/godot/godot --headless --export-debug "Android" build/ucan_hamam_bocegi.apk 2>&1 | tee export.log
           test -s build/ucan_hamam_bocegi.apk
           cp build/ucan_hamam_bocegi.apk "build/ucan_hamam_bocegi_${SHORT_SHA}.apk"
