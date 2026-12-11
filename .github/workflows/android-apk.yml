@@ -127,6 +127,20 @@ jobs:
           fi
           grep -q "Portre ekranları denendi" ci.log
 
+      # Eklentiler (AdMob, Play Faturalama) Gradle derlemesi istiyor; android/ klasörü depoda yok
+      # (.gitignore), bu yüzden derleme şablonu her çalışmada export şablonlarından kurulur.
+      - name: Android derleme şablonunu kur
+        run: |
+          timeout 300 ~/godot/godot --headless --install-android-build-template 2>&1 | tail -5 || true
+          if [ ! -f android/build/build.gradle ]; then
+            echo "Godot şablonu kurmadı, elle açılıyor."
+            mkdir -p android/build
+            unzip -q -o ~/.local/share/godot/export_templates/${GODOT_TEMPLATES_DIR}/android_source.zip -d android/build
+            echo "${GODOT_TEMPLATES_DIR}" > android/.build_version
+            touch android/build/.gdignore
+          fi
+          ls android android/build | head -30
+
       - name: APK dışa aktar
         run: |
           mkdir -p build
