@@ -852,3 +852,7 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 - **Ayarlar:** üç sekme (Ses ve Oyun / Kontroller / Hesap ve Destek), sekmeler kaydırma dışında sabit, son sekme hatırlanır. Sesli Sohbet ve Benim Lafım ayrı alt pencere (`_open_voice_settings_modal`). Mekan ızgarası Ayarlar'dan çıktı (menüde ayrı "Mekan" penceresi var).
 - **Ses düğmesi:** ana ekranda Ayarlar'ın altında, cam karo (0.8x), `icon_sound_on/off.png` (cairo); Duraklat menüsünde "Ses: Açık/Kapalı".
 - **Yetenek düğmeleri:** çapraz dizilim — YETENEK köşede 132 px (~72 pt), KÜÇÜL iç-üst çaprazında 104 px (~56 pt), arada 18 px; solakta aynalı; yuvarlak dokunma alanı +10 px (`AbilityButton._has_point`). Basış yalnız yeteneği tetikler (zıplatmaz).
+
+## #87 — NET_VERSION 10 (2026-12-12)
+- Kalkan güçlendiricisi `POWERUP_WEIGHTS_*`'ı değiştirdi; kutu içerikleri ortak tohumdan `ObstacleTimeline._pick_weighted_powerup` ile seçildiği için 1.4.2 (NET_VERSION 9) ile yeni sürüm aynı odada farklı kutu görürdü. NET_VERSION 9 → 10: eski sürüm odaya alınmaz ("Sürüm uyuşmazlığı"), LAN listesinde "farklı sürüm".
+- Kural: zaman çizelgesini, kutu/engel üretimini veya RPC imzalarını değiştiren her işte NET_VERSION artırılır.
