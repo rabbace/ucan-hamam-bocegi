@@ -2269,3 +2269,15 @@ msgstr "همه بیایید وسط رقص!"
 
 msgid "Yediniz mi lan terliği? Yediniz!"
 msgstr "دمپایی خوردید؟ خوردید!"
+
+msgid "Aşama {n}'e ulaş"
+msgstr "به مرحلهٔ {n} برس"
+
+msgid "Aşama {p}/{n}"
+msgstr "مرحله {p}/{n}"
+
+msgid "Aşama {n}{ek} ortaya çıkar"
+msgstr "در مرحلهٔ {n} ظاهر می‌شود"
+
+msgid "Aşama 5'te ve her 3 aşamada sis duvarları gelir; oka bak, delikten geç, +40 Kırıntı kap."
+msgstr "در مرحلهٔ ۵ و هر ۳ مرحله دیوارهای مه می‌آیند؛ دنبال فلش برو، از سوراخ رد شو، +۴۰ خرده‌نان بگیر."

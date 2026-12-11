@@ -2269,3 +2269,15 @@ msgstr "Tansa geliň-dä!"
 
 msgid "Yediniz mi lan terliği? Yediniz!"
 msgstr "Şypbygy iýdiňizmi? Iýdiňiz!"
+
+msgid "Aşama {n}'e ulaş"
+msgstr "{n}-nji tapgyra ýet"
+
+msgid "Aşama {p}/{n}"
+msgstr "Tapgyr {p}/{n}"
+
+msgid "Aşama {n}{ek} ortaya çıkar"
+msgstr "{n}-nji tapgyrda peýda bolýar"
+
+msgid "Aşama 5'te ve her 3 aşamada sis duvarları gelir; oka bak, delikten geç, +40 Kırıntı kap."
+msgstr "5-nji tapgyrda we her 3 tapgyrda duman diwarlary gelýär; oka seret, deşikden geç, +40 owuntyk al."

@@ -500,6 +500,7 @@ func quest_match_begin() -> void:
 	_ensure_daily_quests()
 	_in_match = true
 	_quest_match_counts.clear()
+	last_match_xp = 0
 	_match_tag = next_match_tag
 	next_match_tag = ""
 
@@ -524,6 +525,9 @@ func quest_match_end(info: Dictionary) -> void:
 	_save_quests()
 	album_flush()
 	record_streak_play()
+	# Hesap seviyesi: her maç 10 XP + 2 sn hayatta kalma başına 1 XP (maç başı en çok 60)
+	var surv: int = maxi(int(info.get("survive", 0)), 0)
+	add_xp(mini(GameConfig.XP_MATCH_BASE + surv / GameConfig.XP_SURVIVE_SEC_PER_POINT, GameConfig.XP_MATCH_CAP))
 
 
 ## Maç yarıda bırakıldı (menüye dönüş): ilerleme kaydedilir, maç sayılmaz.
@@ -545,6 +549,7 @@ func claim_quest_reward(q_id: String) -> int:
 			_save_quests()
 			var rew: int = int(t["reward"])
 			add_kirinti(rew)
+			add_xp(GameConfig.XP_QUEST)
 			return rew
 	return 0
 
@@ -713,6 +718,8 @@ func record_streak_play() -> void:
 	streak_best = maxi(streak_best, streak_count)
 	_save_streak()
 	streak_changed.emit(streak_count)
+	# Günün ilk maçı (seri günü) +20 XP
+	add_xp(GameConfig.XP_STREAK_DAY)
 
 
 ## Ekranda gösterilecek seri (tehlikedeyse hâlâ sayı; daha çok gün kaçtıysa 0).
@@ -939,3 +946,128 @@ func _album_check_rewards() -> Array[String]:
 func album_title_id() -> String:
 	_ensure_album()
 	return GameConfig.ALBUM_GOLD_TITLE_ID if album_rewards.has("altin") else ""
+
+
+# --- Hesap seviyesi (XP) ---
+# Maç içindeki zorluk adımları "Aşama"dır; burası oyuncunun kalıcı "Seviye"si.
+
+signal xp_changed(level: int, xp_in_level: int, xp_step: int)
+signal level_up(new_level: int, rewards: Array)
+
+var xp_total: int = 0
+## Menüde gösterilecek, henüz kutlanmamış seviye atlamaları: {level, rewards}
+var pending_level_ups: Array[Dictionary] = []
+## Son maçta kazanılan XP (ölüm panelinde gösterilir)
+var last_match_xp: int = 0
+var _xp_loaded: bool = false
+
+
+func _ensure_xp() -> void:
+	if _xp_loaded:
+		return
+	_xp_loaded = true
+	var cfg: ConfigFile = _load_cfg()
+	xp_total = maxi(int(cfg.get_value("level", "xp", 0)), 0)
+
+
+func _save_xp() -> void:
+	var cfg: ConfigFile = _load_cfg()
+	cfg.set_value("level", "xp", xp_total)
+	_save_cfg(cfg)
+
+
+## n. seviyeye ulaşmak için gereken toplam XP (Seviye 1 = 0).
+static func xp_for_level(n: int) -> int:
+	if n <= 1:
+		return 0
+	var k: int = n - 1
+	return k * GameConfig.XP_STEP_BASE + GameConfig.XP_STEP_GROW * k * (k - 1) / 2
+
+
+static func level_for_xp(xp: int) -> int:
+	var lv: int = 1
+	while lv < GameConfig.LEVEL_MAX and xp >= xp_for_level(lv + 1):
+		lv += 1
+	return lv
+
+
+func account_level() -> int:
+	_ensure_xp()
+	return level_for_xp(xp_total)
+
+
+## Bu seviyede biriken XP ve bir sonrakine gereken adım (en üst seviyede adım 0).
+func level_progress() -> Vector2i:
+	var lv: int = account_level()
+	if lv >= GameConfig.LEVEL_MAX:
+		return Vector2i(0, 0)
+	var base: int = xp_for_level(lv)
+	return Vector2i(xp_total - base, xp_for_level(lv + 1) - base)
+
+
+func add_xp(amount: int) -> void:
+	if amount <= 0:
+		return
+	_ensure_xp()
+	var before: int = level_for_xp(xp_total)
+	xp_total += amount
+	last_match_xp += amount
+	var after: int = level_for_xp(xp_total)
+	_save_xp()
+	for lv: int in range(before + 1, after + 1):
+		var rewards: Array = _grant_level_rewards(lv)
+		pending_level_ups.append({"level": lv, "rewards": rewards})
+		level_up.emit(lv, rewards)
+	var pr: Vector2i = level_progress()
+	xp_changed.emit(after, pr.x, pr.y)
+
+
+## Seviye ödülü: Kırıntı + (bazı seviyelerde) çerçeve, kostüm ya da böcek. Ekranda gösterilecek satırları döner.
+func _grant_level_rewards(lv: int) -> Array:
+	var lines: Array = []
+	var k: int = level_kirinti_reward(lv)
+	add_kirinti(k)
+	lines.append(GameConfig.crumbs_text("+%d Kırıntı", k))
+	if GameConfig.LEVEL_FRAMES.has(lv):
+		lines.append(tr("Profil çerçevesi: %s") % tr(str(GameConfig.LEVEL_FRAMES[lv])))
+	if GameConfig.LEVEL_COSTUMES.has(lv):
+		var key: String = _next_locked_skin()
+		if not key.is_empty():
+			unlocked_skins.append(key)
+			save_data()
+			lines.append(tr("Yeni kostüm dolapta!"))
+	if GameConfig.LEVEL_CHAR_UNLOCKS.has(lv):
+		var cid: String = str(GameConfig.LEVEL_CHAR_UNLOCKS[lv])
+		if not unlocked_chars.has(cid):
+			unlocked_chars.append(cid)
+			save_data()
+			lines.append(tr("%s artık senin!") % tr(str(CharacterData.get_character(cid).get("display_name", cid))))
+	return lines
+
+
+static func level_kirinti_reward(lv: int) -> int:
+	return mini(GameConfig.LEVEL_KIRINTI_BASE + GameConfig.LEVEL_KIRINTI_GROW * (lv - 2), GameConfig.LEVEL_KIRINTI_MAX)
+
+
+## Hesap seviyesine göre profil çerçevesi ("" = yok, "bronz", "gumus", "altin").
+func profile_frame() -> String:
+	var lv: int = account_level()
+	var best: String = ""
+	for f_lv: int in GameConfig.LEVEL_FRAMES.keys():
+		if lv >= f_lv:
+			best = str(GameConfig.LEVEL_FRAME_IDS[f_lv])
+	return best
+
+
+## Seviyeyle açılan böceğin açılacağı seviye (yoksa 0).
+static func char_unlock_level(char_id: String) -> int:
+	for lv: int in GameConfig.LEVEL_CHAR_UNLOCKS.keys():
+		if str(GameConfig.LEVEL_CHAR_UNLOCKS[lv]) == char_id:
+			return lv
+	return 0
+
+
+func pop_pending_level_ups() -> Array[Dictionary]:
+	var out: Array[Dictionary] = pending_level_ups.duplicate()
+	pending_level_ups.clear()
+	return out

@@ -823,3 +823,13 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 - "Menü müziği: Klasik" çevirisi eklendi (12 dil). Ana sayfa kartları ve mod çipi en az parmak boyunda.
 - Eksik 22 efekt sesi (ucus, terlik_at, terlik_kirildi, ciglik, fuze, siren, odul, seviye, kapi_zili, olum_muzigi...) sentezle üretildi (ses kopyası/telif yok); eskiden yerine basit bip çalıyordu.
 - CI: Android derleme şablonu export öncesi kuruluyor; APK derlemesi yeniden çalışıyor (main'de 6 Aralık'tan beri kırıktı).
+
+## #83 — Seviye sistemi ve 5 bağlılık özelliği, yeni açılış
+- Hesap seviyesi (XP): maç 10 + 2 sn başına 1 (en çok 60), görev +30, seri günü +20; adım 100 + 25×(n−1). Ödüller: Kırıntı (40→150), Sv 5/15/25 çerçeve (bronz/gümüş/altın), Sv 10/20/30 kostüm, Sv 8/12/18 Saftirik/Emlakçı/Siber kendiliğinden açılır. Ana sayfada "SEV. N" + XP çubuğu, ölüm panelinde +XP satırı, menüde seviye kutlaması.
+- Maç içi zorluk adımları artık "Aşama" (rozet, şerit, görev, rehber; 12 dil).
+- Temiz seri çarpanı: aşamayı darbesiz geçince Kırıntı ×1,1 → ×1,5; kalkan/bacak/dirilme sıfırlar. Skorun altında rozet.
+- Günün Mutfağı'nda kendi en iyi koşunun altın hayaleti ("Rekorun").
+- Hafta sonu Kaos Mutfağı: Ay Mutfağı (düşük yerçekimi) / Turbo Mutfak (+%20 hız) / Elektrik Kesik (hep karanlık), haftaya göre döner, Kırıntı ×1,5.
+- Ölüm Karesi'nde "Espriyi değiştir": karakterin başka repliğiyle kart yeniden çizilir.
+- Mekân-böcek uyumu: 13 böceğin kendi mekânı, +%25 Kırıntı + "Burası benim mekânım!"; mekân kartında rozet.
+- Açılış (splash + intro) yeni ana sayfa sahnesiyle; oyunda böcek %19 küçük; sütun/kaideler 3B gölgeli.

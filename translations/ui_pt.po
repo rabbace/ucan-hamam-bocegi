@@ -2325,3 +2325,111 @@ msgstr "Migalhas"
 
 msgid "Klasik"
 msgstr "Clássica"
+
+msgid "Aşama %d"
+msgstr "Etapa %d"
+
+msgid "AŞAMA %d: %s!"
+msgstr "ETAPA %d: %s!"
+
+msgid "Aşamalar"
+msgstr "Etapas"
+
+msgid "Acemi: çoğu ilk iki aşamada pes eder."
+msgstr "Novato: a maioria desiste nas duas primeiras etapas."
+
+msgid "Mahalleli: 2. ile 4. aşama arası, tam kıvamında."
+msgstr "Vizinho: aguenta da etapa 2 à 4, no ponto certo."
+
+msgid "Usta: 4. aşamadan önce kolay kolay düşmez."
+msgstr "Pro: quase nunca cai antes da etapa 4."
+
+msgid "Temiz seri ×%s"
+msgstr "Sequência limpa ×%s"
+
+msgid "Temiz seri bozuldu!"
+msgstr "Sequência limpa quebrada!"
+
+msgid "Mekân uyumu +%25"
+msgstr "Em casa +25%"
+
+msgid "Mekân uyumu: +%25 Kırıntı"
+msgstr "Em casa: +25% de migalhas"
+
+msgid "+%d XP"
+msgstr "+%d XP"
+
+msgid "SEVİYE ATLADIN!"
+msgstr "SUBIU DE NÍVEL!"
+
+msgid "SEV. %d"
+msgstr "NV. %d"
+
+msgid "Profil çerçevesi: %s"
+msgstr "Moldura de perfil: %s"
+
+msgid "%s artık senin!"
+msgstr "%s agora é seu!"
+
+msgid "Rekorun"
+msgstr "Seu recorde"
+
+msgid "KAOS MUTFAĞI: %s"
+msgstr "COZINHA DO CAOS: %s"
+
+msgid "Burası benim mekânım!"
+msgstr "Aqui é o meu pedaço!"
+
+msgid "Ay Mutfağı"
+msgstr "Cozinha lunar"
+
+msgid "Yerçekimi azaldı, böcek süzülüyor."
+msgstr "Pouca gravidade, o inseto flutua."
+
+msgid "Turbo Mutfak"
+msgstr "Cozinha turbo"
+
+msgid "Her şey %20 hızlı."
+msgstr "Tudo 20% mais rápido."
+
+msgid "Elektrik Kesik"
+msgstr "Apagão"
+
+msgid "Maç boyunca karanlık, fenerle uç."
+msgstr "Escuro a partida toda, voe de lanterna."
+
+msgid "Kaos Mutfağı"
+msgstr "Cozinha do caos"
+
+msgid "Bu hafta sonu: %s"
+msgstr "Neste fim de semana: %s"
+
+msgid "Kırıntı ×1,5"
+msgstr "Migalhas ×1,5"
+
+msgid "Cumartesi ve pazar açılır. Bu hafta: %s"
+msgstr "Abre sábado e domingo. Esta semana: %s"
+
+msgid "Kaos Mutfağı cumartesi ve pazar açılır."
+msgstr "A Cozinha do caos abre sábado e domingo."
+
+msgid "SEVİYE %d!"
+msgstr "NÍVEL %d!"
+
+msgid "Harika!"
+msgstr "Demais!"
+
+msgid "%d / %d XP"
+msgstr "%d / %d XP"
+
+msgid "+%25"
+msgstr "+25%"
+
+msgid "Seviye %d'de kendiliğinden açılır."
+msgstr "Desbloqueia sozinho no nível %d."
+
+msgid "Espriyi değiştir"
+msgstr "Trocar a piada"
+
+msgid "Kaos"
+msgstr "Caos"

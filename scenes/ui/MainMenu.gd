@@ -49,7 +49,7 @@ const SIDE_TILE: Vector2 = Vector2(104.0, 114.0)
 const SIDE_ICON: float = 60.0
 const HERO_MAX_PX: float = 380.0
 const TAB_NAMES: Dictionary = {"shop": "Pazar", "bugs": "Böcekler", "home": "Ana Sayfa", "quests": "Görevler", "friends": "Arkadaşlar"}
-const MODE_NAMES: Dictionary = {"solo": "Tek Başına", "daily": "Günün Mutfağı", "bots": "Botlarla Oyna", "lan": "Arkadaşlarla (Aynı Wi-Fi)", "online": "Çevrimiçi"}
+const MODE_NAMES: Dictionary = {"solo": "Tek Başına", "daily": "Günün Mutfağı", "bots": "Botlarla Oyna", "lan": "Arkadaşlarla (Aynı Wi-Fi)", "online": "Çevrimiçi", "kaos": "Kaos Mutfağı"}
 const MENU_CFG_SECTION: String = "menu"
 
 # Menüye özel ölçüler
@@ -236,6 +236,8 @@ class Avatar extends Control:
 	## Taslak A görünümü: mavi zemin, gümüş halka; klasik böcekte taslağın kendi rozeti
 	var mock: bool = false
 	var _mock_tex: Texture2D = null
+	## Hesap seviyesi çerçevesi (bronz/gümüş/altın halka); boşsa gümüşi beyaz
+	var frame_color: Color = Color("#E8EDF2")
 
 	func set_char(char_id: String) -> void:
 		tex = CharacterData.portrait_texture(char_id)
@@ -251,6 +253,8 @@ class Avatar extends Control:
 			draw_circle(c + Vector2(0.0, 4.0), r, Color(0.0, 0.0, 0.0, 0.25))
 			if _mock_tex != null:
 				draw_texture_rect(_mock_tex, Rect2(Vector2.ZERO, size), false)
+				if frame_color != Color("#E8EDF2"):
+					draw_arc(c, r * 0.93, 0.0, TAU, 48, frame_color, r * 0.11, true)
 				return
 			draw_circle(c, r, Color("#B9C3CF"))
 			draw_circle(c, r * 0.86, Color("#3E8FC9"))
@@ -258,7 +262,7 @@ class Avatar extends Control:
 			if tex != null:
 				var s2: float = r * 1.6
 				draw_texture_rect(tex, Rect2(c - Vector2(s2, s2) * 0.5 + Vector2(0.0, r * 0.12), Vector2(s2, s2)), false)
-			draw_arc(c, r * 0.93, 0.0, TAU, 48, Color("#E8EDF2"), r * 0.14, true)
+			draw_arc(c, r * 0.93, 0.0, TAU, 48, frame_color, r * 0.14, true)
 			draw_arc(c, r - 1.5, 0.0, TAU, 48, Color("#5E6B7A"), 3.0, true)
 			return
 		draw_circle(c + Vector2(0.0, 3.0), r, Color(0.141, 0.086, 0.055, 0.12))
@@ -511,6 +515,9 @@ func _ready() -> void:
 	NetworkManager.connection_succeeded.connect(_on_connection_succeeded)
 	NetworkManager.connection_failed.connect(_on_connection_failed)
 	Monetization.kirinti_changed.connect(_on_kirinti_changed)
+	Monetization.xp_changed.connect(func(_l: int, _a: int, _b: int) -> void: _refresh_level_pill())
+	# Kaos kuralı yalnızca o maç(lar) için; menüye dönünce kapanır
+	NetworkManager.kaos_rule = ""
 	Mahalle.status_changed.connect(_refresh_identity)
 	Mahalle.identity_changed.connect(_refresh_identity)
 	Mahalle.friends_changed.connect(_refresh_identity)
@@ -837,7 +844,6 @@ func _build_home_pills(page: Control) -> void:
 	bar.name = "StreakBar"
 	_home_profile.add_child(bar)
 	_home_bar = bar
-	_home_profile.tooltip_text = tr("Seri: her gün 1 maç oyna")
 
 	_home_crumb = Button.new()
 	_home_crumb.name = "HomeCrumb"
@@ -876,11 +882,11 @@ func _layout_home_pills(prof: Rect2, crumb: Rect2, k: float) -> void:
 	_home_avatar.custom_minimum_size = Vector2(av_s, av_s)
 	_home_avatar.size = Vector2(av_s, av_s)
 	_home_avatar.position = Vector2(-5.0 * k, (prof.size.y - av_s) * 0.5)
-	_home_name.position = Vector2(170.0 * k, 22.0 * k)
-	_home_name.size = Vector2(prof.size.x - 200.0 * k, 54.0 * k)
+	_home_name.position = Vector2(av_s - 5.0 * k + 10.0, 22.0 * k)
+	_home_name.size = Vector2(prof.size.x - av_s - 20.0, 54.0 * k)
 	_home_name.add_theme_font_size_override("font_size", int(50.0 * k))
-	_home_bar.position = Vector2(173.0 * k, 80.0 * k)
-	_home_bar.size = Vector2(prof.size.x - 215.0 * k, 40.0 * k)
+	_home_bar.position = Vector2(av_s - 5.0 * k + 10.0, 80.0 * k)
+	_home_bar.size = Vector2(prof.size.x - av_s - 30.0, 40.0 * k)
 	_home_crumb.position = crumb.position
 	_home_crumb.size = crumb.size
 	var ci: Control = _home_crumb.get_node("Icon") as Control
@@ -1580,7 +1586,7 @@ func _refresh_profile() -> void:
 	_profile_name.text = GameConfig.shown_name(nm if not nm.is_empty() else GameConfig.DEFAULT_PLAYER_NAME)
 	(_avatar as Avatar).set_char(NetworkManager.selected_char_id)
 	if _home_name != null:
-		_home_name.text = _profile_name.text
+		_refresh_level_pill()
 		(_home_avatar as Avatar).set_char(NetworkManager.selected_char_id)
 	if _kitchen != null:
 		_kitchen.set_actor(NetworkManager.selected_char_id)
@@ -2056,6 +2062,16 @@ func _open_mode_sheet() -> void:
 	(solo_card.get_node("V") as VBoxContainer).add_child(_difficulty_row())
 	(solo_card.get_node("V") as VBoxContainer).add_child(daily)
 	body.add_child(solo_card)
+	var rule: Dictionary = GameConfig.kaos_rule_this_week()
+	var kaos_on: bool = GameConfig.is_weekend()
+	var kaos_desc: String = (tr("Bu hafta sonu: %s") % tr(str(rule["name"]))) + " · " + tr(str(rule["desc"])) + " " + tr("Kırıntı ×1,5")
+	if not kaos_on:
+		kaos_desc = (tr("Cumartesi ve pazar açılır. Bu hafta: %s") % tr(str(rule["name"])))
+	var kaos_card: PanelContainer = _mode_card(root, "kaos", "Kaos Mutfağı", kaos_desc, last == "kaos" and kaos_on,
+		_on_kaos_pressed if kaos_on else func() -> void: _show_notice(tr("Kaos Mutfağı cumartesi ve pazar açılır.")))
+	if not kaos_on:
+		kaos_card.modulate.a = 0.72
+	body.add_child(kaos_card)
 	body.add_child(_mode_card(root, "bots", "Botlarla Oyna", "İnternet yoksa mahallenin botlarıyla yarış.", last == "bots", _open_bots_modal))
 	if Platform.lan_available():
 		body.add_child(_mode_card(root, "lan", "Arkadaşlarla (Aynı Wi-Fi)", "Aynı modemdeyseniz biri oda kursun.", last == "lan", _open_lan_sheet))
@@ -2196,6 +2212,8 @@ func _start_last_mode() -> void:
 	match last_mode():
 		"daily":
 			_on_daily_pressed()
+		"kaos":
+			_on_kaos_pressed()
 		"bots":
 			_commit_name()
 			var cnt: int = clampi(int(_menu_cfg_get("bots_count", 3)), 1, GameConfig.BOT_MAX)
@@ -2250,6 +2268,7 @@ func _open_lan_sheet() -> void:
 
 func _on_daily_pressed() -> void:
 	_commit_name()
+	NetworkManager.kaos_rule = ""
 	_remember_mode("daily")
 	NetworkManager.is_multiplayer_match = false
 	var d: Dictionary = Time.get_date_dict_from_system()
@@ -2260,8 +2279,21 @@ func _on_daily_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/game/GameWorld.tscn")
 
 
+## Hafta sonu Kaos Mutfağı: bu haftanın kuralıyla tek başına maç.
+func _on_kaos_pressed() -> void:
+	if not GameConfig.is_weekend():
+		_on_solo_pressed()
+		return
+	_commit_name()
+	_remember_mode("kaos")
+	NetworkManager.prepare_single_player_seed()
+	NetworkManager.kaos_rule = str(GameConfig.kaos_rule_this_week()["id"])
+	get_tree().change_scene_to_file("res://scenes/game/GameWorld.tscn")
+
+
 func _on_solo_pressed() -> void:
 	_commit_name()
+	NetworkManager.kaos_rule = ""
 	_remember_mode("solo")
 	NetworkManager.prepare_single_player_seed()
 	get_tree().change_scene_to_file("res://scenes/game/GameWorld.tscn")
@@ -2360,9 +2392,9 @@ func _open_bots_modal() -> void:
 			ComicUiHelper.style_tab(skill_btns[i], GameConfig.BOT_SKILLS[i] == str(state["skill"]), GameConfig.FS_SMALL)
 			ComicUiHelper.fit_text(skill_btns[i], GameConfig.FS_SMALL, 2)
 		var tips: Dictionary = {
-			"acemi": "Acemi: çoğu ilk iki seviyede pes eder.",
-			"mahalleli": "Mahalleli: 2. ile 4. seviye arası, tam kıvamında.",
-			"usta": "Usta: 4. seviyeden önce kolay kolay düşmez.",
+			"acemi": "Acemi: çoğu ilk iki aşamada pes eder.",
+			"mahalleli": "Mahalleli: 2. ile 4. aşama arası, tam kıvamında.",
+			"usta": "Usta: 4. aşamadan önce kolay kolay düşmez.",
 		}
 		hint.text = str(tips.get(str(state["skill"]), ""))
 	for i: int in range(count_btns.size()):
@@ -2900,6 +2932,24 @@ func _make_theme_item(theme: Dictionary, thumb_h: float, title_lbl: Label = null
 	v.add_child(lbl)
 	# Tek uzun sözcük (Autowerkstatt, Автосервис) bölünmesin: önce küçülür, sonra iki satır
 	ComicUiHelper.fit_text(lbl, GameConfig.FS_TINY, 2, GameConfig.FS_BASE_TINY)
+	# Mekân-böcek uyumu: seçili böceğin kendi mekânıysa altın rozet
+	if GameConfig.is_home_turf(NetworkManager.selected_char_id, tid):
+		var turf: Label = Label.new()
+		turf.name = "TurfBadge"
+		turf.text = tr("+%25")
+		turf.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var tsb: StyleBoxFlat = StyleBoxFlat.new()
+		tsb.bg_color = GameConfig.COLOR_GOLD
+		tsb.border_color = GameConfig.COLOR_INK
+		tsb.set_border_width_all(2)
+		tsb.set_corner_radius_all(10)
+		tsb.content_margin_left = 6
+		tsb.content_margin_right = 6
+		turf.add_theme_stylebox_override("normal", tsb)
+		ComicUiHelper.style_label(turf, GameConfig.FS_TINY, GameConfig.COLOR_INK, true)
+		turf.position = Vector2(4.0, 4.0)
+		turf.tooltip_text = tr("Mekân uyumu: +%25 Kırıntı")
+		item.add_child(turf)
 
 	item.pressed.connect(func() -> void:
 		NetworkManager.save_selected_bg(tid)
@@ -3284,19 +3334,61 @@ func _build_surprise_box() -> PanelContainer:
 # Seri: ana menü hapı ve 7 / 30 / 100 kutlaması
 # ---------------------------------------------------------------------------
 
+## Ana sayfa profil kartı: "SEV. 12" + XP çubuğu + seviye çerçevesi.
+func _refresh_level_pill() -> void:
+	if _home_name == null:
+		return
+	_home_name.text = tr("SEV. %d") % Monetization.account_level()
+	var pr: Vector2i = Monetization.level_progress()
+	(_home_bar as StreakBar).ratio = 1.0 if pr.y <= 0 else float(pr.x) / float(pr.y)
+	_home_bar.queue_redraw()
+	_home_profile.tooltip_text = tr("%d / %d XP") % [pr.x, pr.y]
+	var fr: String = Monetization.profile_frame()
+	(_home_avatar as Avatar).frame_color = GameConfig.LEVEL_FRAME_COLORS.get(fr, Color("#E8EDF2")) as Color
+	_home_avatar.queue_redraw()
+
+
 func _refresh_streak_pill() -> void:
 	if _streak_label == null:
 		return
 	_streak_label.text = str(Monetization.get_streak())
-	if _home_bar != null:
-		var sd: int = Monetization.get_streak()
-		(_home_bar as StreakBar).ratio = 0.0 if sd <= 0 else float(((sd - 1) % 7) + 1) / 7.0
-		_home_bar.queue_redraw()
+	_refresh_level_pill()
 	_fit_pill.call_deferred(_streak_btn)
 
 
 ## Kutlanmamış seri eşiği varsa kutlama ekranı açar.
+## Bekleyen seviye atlamalarını tek pencerede kutlar (birden fazlaysa en yükseği başlıkta).
+func _check_level_celebration() -> bool:
+	var ups: Array[Dictionary] = Monetization.pop_pending_level_ups()
+	if ups.is_empty():
+		return false
+	var top: int = int(ups[ups.size() - 1]["level"])
+	var m: Dictionary = ComicUiHelper.build_modal(self, tr("SEVİYE %d!") % top, Color("#FBEFC4"), 0.0, true)
+	(m["root"] as Control).name = "ModalLevelUp"
+	var body: VBoxContainer = m["body"] as VBoxContainer
+	var center: CenterContainer = CenterContainer.new()
+	body.add_child(center)
+	var badge: MenuIcon = MenuIcon.new("emblem", 150.0, 3.0)
+	center.add_child(badge)
+	var lines: PackedStringArray = []
+	for u: Dictionary in ups:
+		for r: Variant in (u["rewards"] as Array):
+			lines.append("• " + str(r))
+	var lbl: Label = Label.new()
+	lbl.text = "\n".join(lines)
+	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	ComicUiHelper.style_label(lbl, GameConfig.FS_BODY, GameConfig.COLOR_INK, true)
+	body.add_child(lbl)
+	_add_close_button(m, "Harika!")
+	AudioManager.play_sfx("res://assets/sounds/seviye.ogg")
+	_refresh_level_pill()
+	return true
+
+
 func _check_streak_celebration() -> void:
+	if _check_level_celebration():
+		return
 	var m_val: int = Monetization.pending_streak_milestone()
 	if m_val <= 0:
 		return

@@ -2269,3 +2269,15 @@ msgstr "Бәрің биге келіңдер!"
 
 msgid "Yediniz mi lan terliği? Yediniz!"
 msgstr "Тәпішке тиді ме? Тиді!"
+
+msgid "Aşama {n}'e ulaş"
+msgstr "{n}-кезеңге жет"
+
+msgid "Aşama {p}/{n}"
+msgstr "Кезең {p}/{n}"
+
+msgid "Aşama {n}{ek} ortaya çıkar"
+msgstr "{n}-кезеңде шығады"
+
+msgid "Aşama 5'te ve her 3 aşamada sis duvarları gelir; oka bak, delikten geç, +40 Kırıntı kap."
+msgstr "5-кезеңде және әр 3 кезең сайын тұман қабырғалары келеді; көрсеткіге қара, тесіктен өт, +40 үгінді ал."

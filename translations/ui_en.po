@@ -2310,3 +2310,111 @@ msgstr "Crumbs"
 
 msgid "Klasik"
 msgstr "Classic"
+
+msgid "Aşama %d"
+msgstr "Stage %d"
+
+msgid "AŞAMA %d: %s!"
+msgstr "STAGE %d: %s!"
+
+msgid "Aşamalar"
+msgstr "Stages"
+
+msgid "Acemi: çoğu ilk iki aşamada pes eder."
+msgstr "Rookie: most give up in the first two stages."
+
+msgid "Mahalleli: 2. ile 4. aşama arası, tam kıvamında."
+msgstr "Local: lasts from stage 2 to 4, just right."
+
+msgid "Usta: 4. aşamadan önce kolay kolay düşmez."
+msgstr "Pro: hardly ever falls before stage 4."
+
+msgid "Temiz seri ×%s"
+msgstr "Clean streak ×%s"
+
+msgid "Temiz seri bozuldu!"
+msgstr "Clean streak broken!"
+
+msgid "Mekân uyumu +%25"
+msgstr "Home turf +25%"
+
+msgid "Mekân uyumu: +%25 Kırıntı"
+msgstr "Home turf: +25% Crumbs"
+
+msgid "+%d XP"
+msgstr "+%d XP"
+
+msgid "SEVİYE ATLADIN!"
+msgstr "LEVEL UP!"
+
+msgid "SEV. %d"
+msgstr "LV. %d"
+
+msgid "Profil çerçevesi: %s"
+msgstr "Profile frame: %s"
+
+msgid "%s artık senin!"
+msgstr "%s is yours now!"
+
+msgid "Rekorun"
+msgstr "Your best"
+
+msgid "KAOS MUTFAĞI: %s"
+msgstr "CHAOS KITCHEN: %s"
+
+msgid "Burası benim mekânım!"
+msgstr "This is my turf!"
+
+msgid "Ay Mutfağı"
+msgstr "Moon Kitchen"
+
+msgid "Yerçekimi azaldı, böcek süzülüyor."
+msgstr "Low gravity, the bug floats."
+
+msgid "Turbo Mutfak"
+msgstr "Turbo Kitchen"
+
+msgid "Her şey %20 hızlı."
+msgstr "Everything is 20% faster."
+
+msgid "Elektrik Kesik"
+msgstr "Power Cut"
+
+msgid "Maç boyunca karanlık, fenerle uç."
+msgstr "Dark all match, fly by torchlight."
+
+msgid "Kaos Mutfağı"
+msgstr "Chaos Kitchen"
+
+msgid "Bu hafta sonu: %s"
+msgstr "This weekend: %s"
+
+msgid "Kırıntı ×1,5"
+msgstr "Crumbs ×1.5"
+
+msgid "Cumartesi ve pazar açılır. Bu hafta: %s"
+msgstr "Opens Saturday and Sunday. This week: %s"
+
+msgid "Kaos Mutfağı cumartesi ve pazar açılır."
+msgstr "Chaos Kitchen opens on Saturday and Sunday."
+
+msgid "SEVİYE %d!"
+msgstr "LEVEL %d!"
+
+msgid "Harika!"
+msgstr "Awesome!"
+
+msgid "%d / %d XP"
+msgstr "%d / %d XP"
+
+msgid "+%25"
+msgstr "+25%"
+
+msgid "Seviye %d'de kendiliğinden açılır."
+msgstr "Unlocks by itself at level %d."
+
+msgid "Espriyi değiştir"
+msgstr "Change the joke"
+
+msgid "Kaos"
+msgstr "Chaos"

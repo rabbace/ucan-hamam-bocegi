@@ -2269,3 +2269,15 @@ msgstr "Raqsga tushinglar-da!"
 
 msgid "Yediniz mi lan terliği? Yediniz!"
 msgstr "Shippakni yedinglarmi? Yedinglar!"
+
+msgid "Aşama {n}'e ulaş"
+msgstr "{n}-bosqichga yet"
+
+msgid "Aşama {p}/{n}"
+msgstr "Bosqich {p}/{n}"
+
+msgid "Aşama {n}{ek} ortaya çıkar"
+msgstr "{n}-bosqichda paydo bo'ladi"
+
+msgid "Aşama 5'te ve her 3 aşamada sis duvarları gelir; oka bak, delikten geç, +40 Kırıntı kap."
+msgstr "5-bosqichda va har 3 bosqichda tuman devorlari keladi; o'qqa qara, teshikdan o't, +40 ushoq ol."

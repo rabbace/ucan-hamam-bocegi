@@ -256,7 +256,10 @@ func _draw_top_art() -> void:
 		var w: float = float(tex.get_width()) * top_sprite.scale.x
 		var img_top: float = top_sprite.position.y - float(tex.get_height()) * top_sprite.scale.y * 0.5
 		var fill: float = GameConfig.SLIPPER_EXTEND_PX + _top_blank_bottom + 40.0
-		_top_art.draw_texture_rect_region(tex, Rect2(top_sprite.position.x - w * 0.5, img_top - fill, w, fill + 1.0), Rect2(0.0, 0.0, float(tex.get_width()), 1.0))
+		var col_r: Rect2 = Rect2(top_sprite.position.x - w * 0.5, img_top - fill, w, fill + 1.0)
+		_top_art.draw_texture_rect_region(tex, col_r, Rect2(0.0, 0.0, float(tex.get_width()), 1.0))
+		# 3B görünüm: uzatılan kol/sütun silindir gibi gölgelenir
+		_shade_cylinder(_top_art, _opaque_span(tex, col_r))
 	var xf: Transform2D = _art_transform(top_sprite)
 	_top_art.draw_set_transform_matrix(xf)
 	PeopleArt.draw_top(_top_art, top_type, is_guest, GameConfig.SLIPPER_EXTEND_PX + 40.0, _top_custom)
@@ -297,12 +300,69 @@ func _draw_pedestal() -> void:
 	var w: float = float(GameConfig.SLIPPER_SIZE.x) * GameConfig.SLIPPER_HITBOX_WIDTH_RATIO * 0.86
 	var r: Rect2 = Rect2(-w * 0.5, top_y, w, bottom_y - top_y)
 	_pedestal.draw_rect(r, GameConfig.PEDESTAL_COLOR, true)
-	# Tahta çizgileri
+	# Tahta çizgileri (altında ince ışık: oyuk görünümü)
 	var plank_y: float = top_y + 34.0
 	while plank_y < bottom_y:
-		_pedestal.draw_line(Vector2(r.position.x + 6.0, plank_y), Vector2(r.end.x - 6.0, plank_y), GameConfig.PEDESTAL_LINE_COLOR, 3.0)
+		_pedestal.draw_line(Vector2(r.position.x + 4.0, plank_y), Vector2(r.end.x - 4.0, plank_y), GameConfig.PEDESTAL_LINE_COLOR, 3.0)
+		_pedestal.draw_line(Vector2(r.position.x + 4.0, plank_y + 3.0), Vector2(r.end.x - 4.0, plank_y + 3.0), Color(1.0, 0.9, 0.75, 0.22), 2.0)
 		plank_y += 46.0
+	# 3B: yuvarlak sütun gölgesi + üstte açık renkli başlık
+	_shade_cylinder(_pedestal, r)
+	var cap: Rect2 = Rect2(r.position.x - 6.0, top_y - 4.0, r.size.x + 12.0, 16.0)
+	_pedestal.draw_rect(cap, GameConfig.PEDESTAL_COLOR.lightened(0.18), true)
+	_shade_cylinder(_pedestal, cap)
+	_pedestal.draw_rect(Rect2(cap.position.x, cap.end.y, cap.size.x, 5.0), Color(0.0, 0.0, 0.0, 0.25), true)
+	_pedestal.draw_rect(cap, GameConfig.COLOR_INK, false, 3.0)
 	_pedestal.draw_rect(r, GameConfig.COLOR_INK, false, 4.0)
+
+
+## Dikey bir dikdörtgeni silindir gibi gölgeler: kenarlar koyu, sol-orta parlak şerit.
+static func _shade_cylinder(ci: CanvasItem, r: Rect2) -> void:
+	if r.size.x < 4.0 or r.size.y < 1.0:
+		return
+	# (konum oranı, renk): siyah = gölge, beyaz = parlama
+	var stops: Array = [
+		[0.0, Color(0.0, 0.0, 0.0, 0.42)], [0.16, Color(0.0, 0.0, 0.0, 0.12)],
+		[0.30, Color(1.0, 1.0, 1.0, 0.20)], [0.40, Color(1.0, 1.0, 1.0, 0.06)],
+		[0.70, Color(0.0, 0.0, 0.0, 0.10)], [1.0, Color(0.0, 0.0, 0.0, 0.48)],
+	]
+	for i: int in range(stops.size() - 1):
+		var x0: float = r.position.x + r.size.x * float(stops[i][0])
+		var x1: float = r.position.x + r.size.x * float(stops[i + 1][0])
+		var c0: Color = stops[i][1]
+		var c1: Color = stops[i + 1][1]
+		ci.draw_polygon(
+			PackedVector2Array([Vector2(x0, r.position.y), Vector2(x1, r.position.y), Vector2(x1, r.end.y), Vector2(x0, r.end.y)]),
+			PackedColorArray([c0, c1, c1, c0]))
+
+
+## Uzatılan kol şeridinin görünür (opak) yatay aralığı: gölge boşluğa taşmasın.
+static var _span_cache: Dictionary = {}
+
+
+static func _opaque_span(tex: Texture2D, r: Rect2) -> Rect2:
+	var key: int = tex.get_rid().get_id()
+	var w: int = tex.get_width()
+	var x0: int = -1
+	var x1: int = -1
+	if _span_cache.has(key):
+		var v: Vector2i = _span_cache[key] as Vector2i
+		x0 = v.x
+		x1 = v.y
+	else:
+		var img: Image = tex.get_image()
+		if img == null:
+			return r
+		for x: int in range(w):
+			if img.get_pixel(x, 0).a > 0.5:
+				if x0 < 0:
+					x0 = x
+				x1 = x
+		_span_cache[key] = Vector2i(x0, x1)
+	if x0 < 0:
+		return Rect2()
+	var k: float = r.size.x / float(w)
+	return Rect2(r.position.x + float(x0) * k, r.position.y, float(x1 - x0 + 1) * k, r.size.y)
 
 
 ## Dondurma güçlendirmesi için engelleri buz mavisine çevirip aralığı genişletir.

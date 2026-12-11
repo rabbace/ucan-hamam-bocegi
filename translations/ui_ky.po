@@ -2309,3 +2309,111 @@ msgstr "Күкүм"
 
 msgid "Klasik"
 msgstr "Классика"
+
+msgid "Aşama %d"
+msgstr "Этап %d"
+
+msgid "AŞAMA %d: %s!"
+msgstr "ЭТАП %d: %s!"
+
+msgid "Aşamalar"
+msgstr "Этаптар"
+
+msgid "Acemi: çoğu ilk iki aşamada pes eder."
+msgstr "Жаңы баштаган: көбү алгачкы эки этапта багынат."
+
+msgid "Mahalleli: 2. ile 4. aşama arası, tam kıvamında."
+msgstr "Коңшу: 2-этаптан 4-этапка чейин, так ылайык."
+
+msgid "Usta: 4. aşamadan önce kolay kolay düşmez."
+msgstr "Уста: 4-этапка чейин оңой менен кулабайт."
+
+msgid "Temiz seri ×%s"
+msgstr "Таза серия ×%s"
+
+msgid "Temiz seri bozuldu!"
+msgstr "Таза серия үзүлдү!"
+
+msgid "Mekân uyumu +%25"
+msgstr "Өз жайы +25%"
+
+msgid "Mekân uyumu: +%25 Kırıntı"
+msgstr "Өз жайы: +25% күкүм"
+
+msgid "+%d XP"
+msgstr "+%d XP"
+
+msgid "SEVİYE ATLADIN!"
+msgstr "ДЕҢГЭЭЛ ӨСТҮ!"
+
+msgid "SEV. %d"
+msgstr "ДЕҢ. %d"
+
+msgid "Profil çerçevesi: %s"
+msgstr "Профиль алкагы: %s"
+
+msgid "%s artık senin!"
+msgstr "%s эми сеники!"
+
+msgid "Rekorun"
+msgstr "Рекордуң"
+
+msgid "KAOS MUTFAĞI: %s"
+msgstr "ХАОС АШКАНАСЫ: %s"
+
+msgid "Burası benim mekânım!"
+msgstr "Бул менин жайым!"
+
+msgid "Ay Mutfağı"
+msgstr "Ай ашканасы"
+
+msgid "Yerçekimi azaldı, böcek süzülüyor."
+msgstr "Тартылуу азайды, коңуз калкыйт."
+
+msgid "Turbo Mutfak"
+msgstr "Турбо ашкана"
+
+msgid "Her şey %20 hızlı."
+msgstr "Баары 20% тез."
+
+msgid "Elektrik Kesik"
+msgstr "Жарык өчүк"
+
+msgid "Maç boyunca karanlık, fenerle uç."
+msgstr "Матч бою караңгы, фонарь менен уч."
+
+msgid "Kaos Mutfağı"
+msgstr "Хаос ашканасы"
+
+msgid "Bu hafta sonu: %s"
+msgstr "Бул дем алышта: %s"
+
+msgid "Kırıntı ×1,5"
+msgstr "Күкүм ×1,5"
+
+msgid "Cumartesi ve pazar açılır. Bu hafta: %s"
+msgstr "Ишемби жана жекшембиде ачылат. Бул жумада: %s"
+
+msgid "Kaos Mutfağı cumartesi ve pazar açılır."
+msgstr "Хаос ашканасы ишемби жана жекшембиде ачылат."
+
+msgid "SEVİYE %d!"
+msgstr "%d-ДЕҢГЭЭЛ!"
+
+msgid "Harika!"
+msgstr "Сонун!"
+
+msgid "%d / %d XP"
+msgstr "%d / %d XP"
+
+msgid "+%25"
+msgstr "+25%"
+
+msgid "Seviye %d'de kendiliğinden açılır."
+msgstr "%d-деңгээлде өзү ачылат."
+
+msgid "Espriyi değiştir"
+msgstr "Тамашаны алмаштыр"
+
+msgid "Kaos"
+msgstr "Хаос"

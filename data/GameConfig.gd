@@ -109,7 +109,7 @@ const SETTINGS_PATH: String = "user://settings.cfg"
 const PLAYER_X: float = 200.0
 const PLAYER_START_Y: float = 580.0
 const PLAYER_SPRITE_SIZE: Vector2i = Vector2i(128, 128)
-const PLAYER_VISUAL_SCALE: float = 1.60
+const PLAYER_VISUAL_SCALE: float = 1.30
 const PLAYER_HITBOX_RADIUS: float = 30.0
 const GRAVITY: float = 1900.0
 const FLAP_VELOCITY: float = -640.0
@@ -451,6 +451,10 @@ const DIFFICULTIES: Dictionary = {
 	"kolay": {"name": "Kolay", "speed": 0.88, "gap": 1.15, "bob": 0.6, "surprise": 0.6, "missiles": 0.6, "reward": 1.0},
 	"normal": {"name": "Normal", "speed": 1.0, "gap": 1.0, "bob": 1.0, "surprise": 1.0, "missiles": 1.0, "reward": 1.0},
 	"zor": {"name": "Zor", "speed": 1.12, "gap": 0.9, "bob": 1.3, "surprise": 1.4, "missiles": 1.35, "reward": 1.25},
+	# Hafta sonu Kaos Mutfağı (menüdeki zorluk seçicide görünmez; DIFFICULTY_ORDER'da yok)
+	"kaos_ay": {"name": "Kaos", "speed": 1.0, "gap": 1.0, "bob": 1.0, "surprise": 1.0, "missiles": 1.0, "reward": 1.5},
+	"kaos_hizli": {"name": "Kaos", "speed": 1.2, "gap": 1.04, "bob": 1.0, "surprise": 1.0, "missiles": 1.0, "reward": 1.5},
+	"kaos_karanlik": {"name": "Kaos", "speed": 1.0, "gap": 1.0, "bob": 1.0, "surprise": 1.0, "missiles": 1.0, "reward": 1.5},
 }
 ## Zorda aralık bundan dar olmaz (oyuncu hitbox'ı + pay)
 const DIFFICULTY_GAP_FLOOR: float = 225.0
@@ -1136,6 +1140,8 @@ const REMATCH_STATE_STARTING: int = 2
 const REMATCH_STATE_CLOSED: int = 3
 ## Tek oyunculu hayalet (önceki deneme)
 const GHOST_RUN_PATH: String = "user://son_deneme.dat"
+## Günün Mutfağı'nda bugünkü en iyi koşu (hayalet "Rekorun")
+const GHOST_DAILY_PATH: String = "user://gunun_rekoru.dat"
 const GHOST_RUN_STEP_SEC: float = 0.1
 const GHOST_RUN_ALPHA: float = 0.55
 const GHOST_RUN_MAX_SAMPLES: int = 9000
@@ -1262,7 +1268,7 @@ const DAILY_TASKS: Array[Dictionary] = [
 	{"id": "gizemli_kutu", "text": "{n} gizemli kutu topla", "hud": "{p}/{n} gizemli kutu", "event": "mystery", "mode": "sum", "n": [1, 2, 3], "rewards": [40, 55, 70]},
 	{"id": "kutu_topla", "text": "{n} kutu topla", "hud": "{p}/{n} kutu toplandı", "event": "box", "mode": "sum", "n": [5, 10, 15], "rewards": [30, 40, 55]},
 	{"id": "fuze_sag", "text": "Füze yağmurundan {n} kez sağ çık", "hud": "{p}/{n} füze yağmuru atlatıldı", "event": "missile_survive", "mode": "sum", "n": [1, 2, 3], "rewards": [45, 60, 80]},
-	{"id": "seviye", "text": "Seviye {n}'e ulaş", "hud": "Seviye {p}/{n}", "event": "level", "mode": "max", "n": [3, 4, 5], "rewards": [35, 55, 80]},
+	{"id": "seviye", "text": "Aşama {n}'e ulaş", "hud": "Aşama {p}/{n}", "event": "level", "mode": "max", "n": [3, 4, 5], "rewards": [35, 55, 80]},
 	{"id": "satasma_mac", "text": "Bir maçta {n} kez sataşma gönder", "hud": "{p}/{n} sataşma", "event": "taunt", "mode": "match", "group": "mp", "n": [1, 2, 3], "rewards": [40, 55, 75]},
 	{"id": "davet", "text": "Bir arkadaşını davet et", "hud": "Davet gönderildi", "event": "invite", "mode": "sum", "group": "social", "n": [1], "rewards": [40]},
 	{"id": "kare_paylas", "text": "Ölüm Kareni paylaş", "hud": "Ölüm Karesi paylaşıldı", "event": "share_card", "mode": "sum", "group": "social", "n": [1], "rewards": [35]},
@@ -1492,7 +1498,7 @@ static func album_tier_for(count: int) -> int:
 static func level_hint_text(level_num: int) -> String:
 	# Türkçe ek ('de/'te/'da) yalnız Türkçede; çeviri {ek}'i bıraksa da başka dilde boş
 	var ek: String = str(LEVEL_SUFFIX_DE.get(level_num, "'de")) if L10n.current() == L10n.LANG_TR else ""
-	return translated("Seviye {n}{ek} ortaya çıkar").replace("{n}", str(level_num)).replace("{ek}", ek)
+	return translated("Aşama {n}{ek} ortaya çıkar").replace("{n}", str(level_num)).replace("{ek}", ek)
 
 
 static func title_text(title_id: String) -> String:
@@ -1525,7 +1531,7 @@ const EVENTS: Dictionary = {
 		"guide": "Anahtar sesi gelince küçül; ışık yandığında büyüksen 1 sn donarsın."},
 	"belediye": {"id": "belediye", "name": "Belediye İlaçlıyor!", "min_level": 5, "duration": 0.0, "weight": 0, "boss": true,
 		"intro": "Sis duvarlarındaki delikten geç! Ok, deliğin yerini gösterir.",
-		"guide": "Seviye 5'te ve her 3 seviyede sis duvarları gelir; oka bak, delikten geç, +40 Kırıntı kap."},
+		"guide": "Aşama 5'te ve her 3 aşamada sis duvarları gelir; oka bak, delikten geç, +40 Kırıntı kap."},
 	"elektrik": {"id": "elektrik", "name": "Elektrik Kesildi!", "min_level": 4, "duration": 6.0, "weight": 3, "boss": false,
 		"intro": "Her yer karanlık! Engel konturlarına bak; aralıklar biraz geniş.",
 		"guide": "6 sn zifiri karanlık olur; yalnızca gözler ve engel konturları görünür, aralıklar genişler."},
@@ -2083,3 +2089,90 @@ static func tour_reset_keys() -> Array[String]:
 	for eid: String in EVENT_ORDER:
 		keys.append("event_" + eid)
 	return keys
+
+
+# ---------------------------------------------------------------------------
+# Hesap seviyesi (XP). Maç içi zorluk adımları "Aşama"dır.
+# Günde ~8 maç oynayan oyuncu ilk hafta ~Seviye 12, 16 günde 20, bir ayda ~30.
+# ---------------------------------------------------------------------------
+const XP_MATCH_BASE: int = 10
+const XP_SURVIVE_SEC_PER_POINT: int = 2
+const XP_MATCH_CAP: int = 60
+const XP_QUEST: int = 30
+const XP_STREAK_DAY: int = 20
+## n → n+1 için gereken XP: XP_STEP_BASE + XP_STEP_GROW × (n − 1)
+const XP_STEP_BASE: int = 100
+const XP_STEP_GROW: int = 25
+const LEVEL_MAX: int = 99
+const LEVEL_KIRINTI_BASE: int = 40
+const LEVEL_KIRINTI_GROW: int = 6
+const LEVEL_KIRINTI_MAX: int = 150
+## Profil çerçeveleri (avatar halkası)
+const LEVEL_FRAMES: Dictionary = {5: "Bronz", 15: "Gümüş", 25: "Altın"}
+const LEVEL_FRAME_IDS: Dictionary = {5: "bronz", 15: "gumus", 25: "altin"}
+const LEVEL_FRAME_COLORS: Dictionary = {"bronz": Color("#C8833F"), "gumus": Color("#C9D3DE"), "altin": Color("#FFC93A")}
+## Bu seviyelerde sıradaki kilitli kostüm hediye
+const LEVEL_COSTUMES: Array[int] = [10, 20, 30]
+## Pahalı böcekler: Kırıntıyla alınabilir ya da bu seviyede kendiliğinden açılır
+const LEVEL_CHAR_UNLOCKS: Dictionary = {8: "saftirik", 12: "emlakci", 18: "siber"}
+
+
+# ---------------------------------------------------------------------------
+# Temiz seri çarpanı: aşamayı hiç darbe almadan (kalkan/bacak/dirilme yok) geçtikçe
+# maç sonu Kırıntısı artar; darbe alınca sıfırlanır.
+# ---------------------------------------------------------------------------
+const CLEAN_MULTS: Array[float] = [1.0, 1.1, 1.2, 1.35, 1.5]
+
+
+# ---------------------------------------------------------------------------
+# Mekân-böcek uyumu: böcek kendi mekânında uçarsa +%25 Kırıntı ve özel replik
+# ---------------------------------------------------------------------------
+const HOME_TURF: Dictionary = {
+	"klasik": "mutfak", "emlakci": "mutfak",
+	"diva": "pavyon",
+	"yurt": "banyo", "duktur": "banyo",
+	"deli": "sokak", "siber": "sokak", "taraftar": "sokak",
+	"dayi": "kahvehane",
+	"saftirik": "otobus", "plaza": "otobus",
+	"usta": "sanayi",
+	"halaybasi": "dugun",
+}
+const HOME_TURF_MULT: float = 1.25
+const HOME_TURF_LINE: String = "Burası benim mekânım!"
+
+
+static func is_home_turf(char_id: String, bg_id: String) -> bool:
+	return str(HOME_TURF.get(char_id, "")) == bg_id
+
+
+# ---------------------------------------------------------------------------
+# Hafta sonu Kaos Mutfağı: cumartesi-pazar tek kural, haftaya göre döner
+# ---------------------------------------------------------------------------
+const KAOS_RULES: Array[Dictionary] = [
+	{"id": "ay", "name": "Ay Mutfağı", "desc": "Yerçekimi azaldı, böcek süzülüyor."},
+	{"id": "hizli", "name": "Turbo Mutfak", "desc": "Her şey %20 hızlı."},
+	{"id": "karanlik", "name": "Elektrik Kesik", "desc": "Maç boyunca karanlık, fenerle uç."},
+]
+const KAOS_REWARD_MULT: float = 1.5
+const KAOS_GRAVITY_MULT: float = 0.62
+const KAOS_FLAP_MULT: float = 0.82
+const KAOS_SPEED_MULT: float = 1.2
+
+
+static func is_weekend() -> bool:
+	var wd: int = int(Time.get_date_dict_from_system()["weekday"])
+	return wd == 6 or wd == 0
+
+
+## Bu haftanın kuralı (yılın gün sayısından hafta numarası).
+static func kaos_rule_this_week() -> Dictionary:
+	var day: int = date_to_day_number(Time.get_date_string_from_system())
+	var week: int = int(floor(float(day + 3) / 7.0))
+	return KAOS_RULES[posmod(week, KAOS_RULES.size())]
+
+
+static func get_kaos_rule(rule_id: String) -> Dictionary:
+	for r: Dictionary in KAOS_RULES:
+		if str(r["id"]) == rule_id:
+			return r
+	return {}

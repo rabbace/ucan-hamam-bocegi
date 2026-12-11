@@ -376,6 +376,9 @@ func _build_char_rows() -> void:
 		var sub: String = str(cdata.get("tagline", ""))
 		if on_trial:
 			sub = tr("1 maçlık deneme hakkın var. ") + sub
+		var unlock_lv: int = Monetization.char_unlock_level(cid)
+		if not owned and unlock_lv > 0:
+			sub = (tr("Seviye %d'de kendiliğinden açılır.") % unlock_lv) + " " + tr(sub)
 		var bg: Color = COLOR_ROW_SELECTED if selected else (COLOR_ROW if usable else COLOR_ROW_LOCKED)
 		var parts: Dictionary = _make_row(bg, tex, str(cdata["display_name"]), sub, not usable)
 		var box: HBoxContainer = parts["buttons"] as HBoxContainer

@@ -2309,3 +2309,111 @@ msgstr "Үгінді"
 
 msgid "Klasik"
 msgstr "Классика"
+
+msgid "Aşama %d"
+msgstr "Кезең %d"
+
+msgid "AŞAMA %d: %s!"
+msgstr "КЕЗЕҢ %d: %s!"
+
+msgid "Aşamalar"
+msgstr "Кезеңдер"
+
+msgid "Acemi: çoğu ilk iki aşamada pes eder."
+msgstr "Жаңадан бастаған: көбі алғашқы екі кезеңде беріледі."
+
+msgid "Mahalleli: 2. ile 4. aşama arası, tam kıvamında."
+msgstr "Көршілес: 2-ден 4-кезеңге дейін, дәл өзі."
+
+msgid "Usta: 4. aşamadan önce kolay kolay düşmez."
+msgstr "Шебер: 4-кезеңге дейін оңай құламайды."
+
+msgid "Temiz seri ×%s"
+msgstr "Таза серия ×%s"
+
+msgid "Temiz seri bozuldu!"
+msgstr "Таза серия үзілді!"
+
+msgid "Mekân uyumu +%25"
+msgstr "Өз мекені +25%"
+
+msgid "Mekân uyumu: +%25 Kırıntı"
+msgstr "Өз мекені: +25% үгінді"
+
+msgid "+%d XP"
+msgstr "+%d XP"
+
+msgid "SEVİYE ATLADIN!"
+msgstr "ДЕҢГЕЙ ӨСТІ!"
+
+msgid "SEV. %d"
+msgstr "ДЕҢ. %d"
+
+msgid "Profil çerçevesi: %s"
+msgstr "Профиль жиегі: %s"
+
+msgid "%s artık senin!"
+msgstr "%s енді сенікі!"
+
+msgid "Rekorun"
+msgstr "Рекордың"
+
+msgid "KAOS MUTFAĞI: %s"
+msgstr "ХАОС АС ҮЙІ: %s"
+
+msgid "Burası benim mekânım!"
+msgstr "Бұл менің мекенім!"
+
+msgid "Ay Mutfağı"
+msgstr "Ай ас үйі"
+
+msgid "Yerçekimi azaldı, böcek süzülüyor."
+msgstr "Тартылыс азайды, қоңыз қалықтайды."
+
+msgid "Turbo Mutfak"
+msgstr "Турбо ас үй"
+
+msgid "Her şey %20 hızlı."
+msgstr "Бәрі 20% жылдам."
+
+msgid "Elektrik Kesik"
+msgstr "Жарық жоқ"
+
+msgid "Maç boyunca karanlık, fenerle uç."
+msgstr "Матч бойы қараңғы, шаммен ұш."
+
+msgid "Kaos Mutfağı"
+msgstr "Хаос ас үйі"
+
+msgid "Bu hafta sonu: %s"
+msgstr "Осы демалыста: %s"
+
+msgid "Kırıntı ×1,5"
+msgstr "Үгінді ×1,5"
+
+msgid "Cumartesi ve pazar açılır. Bu hafta: %s"
+msgstr "Сенбі мен жексенбіде ашылады. Осы аптада: %s"
+
+msgid "Kaos Mutfağı cumartesi ve pazar açılır."
+msgstr "Хаос ас үйі сенбі мен жексенбіде ашылады."
+
+msgid "SEVİYE %d!"
+msgstr "%d-ДЕҢГЕЙ!"
+
+msgid "Harika!"
+msgstr "Керемет!"
+
+msgid "%d / %d XP"
+msgstr "%d / %d XP"
+
+msgid "+%25"
+msgstr "+25%"
+
+msgid "Seviye %d'de kendiliğinden açılır."
+msgstr "%d-деңгейде өзі ашылады."
+
+msgid "Espriyi değiştir"
+msgstr "Әзілді ауыстыр"
+
+msgid "Kaos"
+msgstr "Хаос"

@@ -554,7 +554,7 @@ func _faz11c_checks(world: Node) -> void:
 	if GameConfig.album_tier_for(0) != 0 or GameConfig.album_tier_for(1) != 1 or GameConfig.album_tier_for(9) != 1 \
 			or GameConfig.album_tier_for(10) != 2 or GameConfig.album_tier_for(49) != 2 or GameConfig.album_tier_for(50) != 3:
 		push_error("Albüm kart eşikleri hatalı")
-	if GameConfig.level_hint_text(4) != "Seviye 4'te ortaya çıkar" or GameConfig.level_hint_text(6) != "Seviye 6'da ortaya çıkar":
+	if GameConfig.level_hint_text(4) != "Aşama 4'te ortaya çıkar" or GameConfig.level_hint_text(6) != "Aşama 6'da ortaya çıkar":
 		push_error("Seviye ipucu eki hatalı")
 	if GameConfig.PEOPLE.size() != 12:
 		push_error("Albüm 12 kart olmalı")
@@ -1422,7 +1422,7 @@ func _data_translation_checks() -> void:
 		GameConfig.translated(str(GameConfig.get_event_def("annem")["name"])): "Mom's Home!",
 		GameConfig.translated(str(GameConfig.POWERUP_DEFS["turbo"]["name"])): "Turbo Wings",
 		str(GameConfig.get_level_config(8)["name"]): "Legendary Bug +2",
-		GameConfig.level_hint_text(4): "Appears at level 4",
+		GameConfig.level_hint_text(4): "Appears at stage 4",
 		GameConfig.daily_task_text("karakter_mac", 2, "duktur"): "Play 2 runs as Doctor Bug",
 		GameConfig.last_seen_text(1000, 1000 + 7200): "Last seen: 2 h ago",
 	}

@@ -2309,3 +2309,111 @@ msgstr "Ushoq"
 
 msgid "Klasik"
 msgstr "Klassik"
+
+msgid "Aşama %d"
+msgstr "Bosqich %d"
+
+msgid "AŞAMA %d: %s!"
+msgstr "BOSQICH %d: %s!"
+
+msgid "Aşamalar"
+msgstr "Bosqichlar"
+
+msgid "Acemi: çoğu ilk iki aşamada pes eder."
+msgstr "Yangi: ko'pchiligi dastlabki ikki bosqichda taslim bo'ladi."
+
+msgid "Mahalleli: 2. ile 4. aşama arası, tam kıvamında."
+msgstr "Mahalladosh: 2-bosqichdan 4-bosqichgacha, ayni muddao."
+
+msgid "Usta: 4. aşamadan önce kolay kolay düşmez."
+msgstr "Usta: 4-bosqichdan oldin oson yiqilmaydi."
+
+msgid "Temiz seri ×%s"
+msgstr "Toza seriya ×%s"
+
+msgid "Temiz seri bozuldu!"
+msgstr "Toza seriya uzildi!"
+
+msgid "Mekân uyumu +%25"
+msgstr "O'z makoni +25%"
+
+msgid "Mekân uyumu: +%25 Kırıntı"
+msgstr "O'z makoni: +25% ushoq"
+
+msgid "+%d XP"
+msgstr "+%d XP"
+
+msgid "SEVİYE ATLADIN!"
+msgstr "DARAJA OSHDI!"
+
+msgid "SEV. %d"
+msgstr "DAR. %d"
+
+msgid "Profil çerçevesi: %s"
+msgstr "Profil ramkasi: %s"
+
+msgid "%s artık senin!"
+msgstr "%s endi seniki!"
+
+msgid "Rekorun"
+msgstr "Rekording"
+
+msgid "KAOS MUTFAĞI: %s"
+msgstr "TARTIBSIZ OSHXONA: %s"
+
+msgid "Burası benim mekânım!"
+msgstr "Bu mening makonim!"
+
+msgid "Ay Mutfağı"
+msgstr "Oy oshxonasi"
+
+msgid "Yerçekimi azaldı, böcek süzülüyor."
+msgstr "Tortishish kamaydi, hasharot suzadi."
+
+msgid "Turbo Mutfak"
+msgstr "Turbo oshxona"
+
+msgid "Her şey %20 hızlı."
+msgstr "Hammasi 20% tez."
+
+msgid "Elektrik Kesik"
+msgstr "Chiroq o'chgan"
+
+msgid "Maç boyunca karanlık, fenerle uç."
+msgstr "O'yin davomida qorong'i, chiroq bilan uch."
+
+msgid "Kaos Mutfağı"
+msgstr "Tartibsiz oshxona"
+
+msgid "Bu hafta sonu: %s"
+msgstr "Shu dam olish kunlari: %s"
+
+msgid "Kırıntı ×1,5"
+msgstr "Ushoq ×1,5"
+
+msgid "Cumartesi ve pazar açılır. Bu hafta: %s"
+msgstr "Shanba va yakshanba ochiladi. Bu hafta: %s"
+
+msgid "Kaos Mutfağı cumartesi ve pazar açılır."
+msgstr "Tartibsiz oshxona shanba va yakshanba ochiladi."
+
+msgid "SEVİYE %d!"
+msgstr "%d-DARAJA!"
+
+msgid "Harika!"
+msgstr "Zo'r!"
+
+msgid "%d / %d XP"
+msgstr "%d / %d XP"
+
+msgid "+%25"
+msgstr "+25%"
+
+msgid "Seviye %d'de kendiliğinden açılır."
+msgstr "%d-darajada o'zi ochiladi."
+
+msgid "Espriyi değiştir"
+msgstr "Hazilni almashtir"
+
+msgid "Kaos"
+msgstr "Tartibsiz"

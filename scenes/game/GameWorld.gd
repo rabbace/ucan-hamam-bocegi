@@ -63,6 +63,11 @@ var _crown_holder_id: int = 0
 var _crown_streak: int = 0
 var _muhtar_toppled_shown: bool = false
 var _ghost_samples: PackedFloat32Array = PackedFloat32Array()
+## Temiz seri: kaç aşama üst üste darbesiz geçildi (çarpan GameConfig.CLEAN_MULTS'tan)
+var _clean_levels: int = 0
+var _hit_this_level: bool = false
+## Böcek kendi mekânında mı (+%25 Kırıntı)
+var _home_turf: bool = false
 var _ghost_sample_timer: float = 0.0
 var _prev_run_ys: PackedFloat32Array = PackedFloat32Array()
 var _prev_run_node: Node2D = null
@@ -203,6 +208,8 @@ func _start_new_run() -> void:
 	match_difficulty = GameConfig.DIFFICULTY_NORMAL
 	if not NetworkManager.is_multiplayer_match and not NetworkManager.is_daily_match:
 		match_difficulty = AudioManager.difficulty
+		if not NetworkManager.kaos_rule.is_empty():
+			match_difficulty = "kaos_" + NetworkManager.kaos_rule
 	timeline.difficulty = match_difficulty
 	hud.set("match_difficulty", match_difficulty)
 	# Faz 14: yeni oyuncunun ilk tek başına maçlarında ısınma daha uzun (Günün Mutfağı herkese aynı kalır)
@@ -232,6 +239,10 @@ func _start_new_run() -> void:
 	current_level = 1
 	passed_pairs = 0
 	combo_count = 0
+	_clean_levels = 0
+	_hit_this_level = false
+	_home_turf = GameConfig.is_home_turf(NetworkManager.selected_char_id, NetworkManager.selected_bg_id) and (not NetworkManager.is_multiplayer_match or NetworkManager.is_offline_bots)
+	hud.set_clean_mult(1.0, false)
 	freeze_remaining = 0.0
 	sig_drum_remaining = 0.0
 	sig_key_remaining = 0.0
@@ -262,6 +273,7 @@ func _start_new_run() -> void:
 		NetworkManager.save_selected_char(valid_char)
 	_spawn_players()
 	_load_previous_run(world_seed)
+	_apply_match_modifiers()
 
 	var cdata: Dictionary = CharacterData.get_character(NetworkManager.selected_char_id)
 	hud.set_score(0)
@@ -332,7 +344,9 @@ func _spawn_players() -> void:
 		local_player.ability2_cooldown_changed.connect(hud.set_ability2_cooldown)
 		local_player.spare_leg_triggered.connect(func() -> void:
 			combo_count = 0
+			_break_clean_streak()
 		)
+		local_player.hit_absorbed.connect(_break_clean_streak)
 		local_player.ability_active_changed.connect(hud.update_ability_active)
 		local_player.ability2_active_changed.connect(hud.set_ability2_active)
 		# Faz 11.4: görev olayları (botlar bu sinyalleri yaymaz; yalnızca yerel oyuncu)
@@ -549,6 +563,7 @@ func _update_active_slippers(current_dist: float) -> void:
 				current_level = new_lv
 				var lv_cfg: Dictionary = GameConfig.get_level_config(current_level)
 				hud.show_level_up_banner(current_level, str(lv_cfg["name"]))
+				_advance_clean_streak()
 				if local_player != null and local_player.state == local_player.State.ACTIVE:
 					Monetization.quest_event("level", current_level)
 				var tint: Color = GameConfig.LEVEL_BG_TINTS[(current_level - 1) % GameConfig.LEVEL_BG_TINTS.size()]
@@ -635,9 +650,10 @@ func _update_dark_phase() -> void:
 		_is_dark_phase = false
 		if local_player != null and local_player.state == local_player.State.ACTIVE:
 			Monetization.quest_event("missile_survive")
-		_tween_dark_modulate(Color.WHITE)
-		if local_player != null:
-			local_player.set_dark_light(false)
+		if match_difficulty != "kaos_karanlik":
+			_tween_dark_modulate(Color.WHITE)
+			if local_player != null:
+				local_player.set_dark_light(false)
 		next_phase_idx += 1
 
 
@@ -803,6 +819,7 @@ func _ask_and_revive() -> bool:
 ## Oyuncuyu öldüğü mesafede, önündeki terlik aralığının ortasında geri getirir; 3-2-1 sonra sürer.
 func _revive_local_player() -> void:
 	revives_used += 1
+	_break_clean_streak()
 	AudioManager.stop_death_music()
 	hud.cancel_bw_death_effect()
 	var current_dist: float = timeline.distance_at(match_time)
@@ -825,6 +842,7 @@ func _finish_single_death(cause: String) -> void:
 	if NetworkManager.selected_char_id == "emlakci":
 		earned = int(ceilf(float(earned) * 1.2))
 	earned = int(ceilf(float(earned) * float(GameConfig.get_difficulty(match_difficulty)["reward"])))
+	earned = int(ceilf(float(earned) * _bonus_mult()))
 	Monetization.add_kirinti(earned)
 	LocalStats.note_solo_match(score)
 	Monetization.quest_match_end({
@@ -1258,6 +1276,7 @@ func _on_results_ready(results: Array) -> void:
 			var tot_k: int = rank_k + score
 			if NetworkManager.selected_char_id == "emlakci":
 				tot_k = int(ceilf(float(tot_k) * 1.2))
+			tot_k = int(ceilf(float(tot_k) * _bonus_mult()))
 			Monetization.add_kirinti(tot_k)
 			LocalStats.bump("mp")
 			break
@@ -1457,6 +1476,60 @@ func _announce_muhtar_toppled(winner_id: int) -> void:
 
 
 # ---------------------------------------------------------------------------
+# Temiz seri çarpanı ve mekân uyumu
+# ---------------------------------------------------------------------------
+
+## Yeni aşamaya geçildi: önceki aşama darbesiz geçildiyse seri bir artar.
+func _advance_clean_streak() -> void:
+	if local_player == null or local_player.state != local_player.State.ACTIVE:
+		return
+	if _hit_this_level:
+		_hit_this_level = false
+		return
+	_clean_levels = mini(_clean_levels + 1, GameConfig.CLEAN_MULTS.size() - 1)
+	hud.set_clean_mult(_clean_mult(), true)
+
+
+## Kalkan kırıldı, yedek bacak koptu ya da dirilindi: seri sıfırlanır.
+func _break_clean_streak() -> void:
+	_hit_this_level = true
+	if _clean_levels > 0:
+		_clean_levels = 0
+		hud.set_clean_mult(1.0, true)
+
+
+func _clean_mult() -> float:
+	return GameConfig.CLEAN_MULTS[clampi(_clean_levels, 0, GameConfig.CLEAN_MULTS.size() - 1)]
+
+
+## Maç sonu Kırıntı çarpanı: temiz seri × mekân uyumu.
+func _bonus_mult() -> float:
+	var m: float = _clean_mult()
+	if _home_turf:
+		m *= GameConfig.HOME_TURF_MULT
+	hud.set_bonus_note(_clean_mult(), _home_turf)
+	return m
+
+
+## Kaos kuralı ve mekân uyumu maç başında uygulanır.
+func _apply_match_modifiers() -> void:
+	if local_player == null:
+		return
+	if match_difficulty == "kaos_ay":
+		local_player.world_gravity_mult = GameConfig.KAOS_GRAVITY_MULT
+		local_player.world_flap_mult = GameConfig.KAOS_FLAP_MULT
+	if match_difficulty == "kaos_karanlik":
+		_tween_dark_modulate(GameConfig.DARK_MODULATE_COLOR)
+		local_player.set_dark_light(true)
+	if match_difficulty.begins_with("kaos_"):
+		var rule: Dictionary = GameConfig.get_kaos_rule(match_difficulty.trim_prefix("kaos_"))
+		hud.show_phase_banner(tr("KAOS MUTFAĞI: %s") % tr(str(rule.get("name", ""))).to_upper())
+	if _home_turf:
+		local_player.speech_bubble.show_text(tr(GameConfig.HOME_TURF_LINE), 2.2)
+		hud.push_event_feed(tr("Mekân uyumu: +%25 Kırıntı"))
+
+
+# ---------------------------------------------------------------------------
 # Faz 11.2: Tek oyunculu "Aynı Parkur" ve önceki denemenin hayaleti
 # ---------------------------------------------------------------------------
 
@@ -1482,6 +1555,20 @@ func _sample_current_run(delta: float) -> void:
 func _save_current_run() -> void:
 	if _ghost_samples.size() < 2:
 		return
+	# Günün Mutfağı: bugünkü EN İYİ koşu ayrı saklanır (hayalet olarak onunla yarışılır)
+	if NetworkManager.is_daily_match:
+		var best: Dictionary = _read_run(GameConfig.GHOST_DAILY_PATH)
+		if int(best.get("seed", 0)) != timeline.seed_value or score > int(best.get("score", -1)):
+			var fd: FileAccess = FileAccess.open(GameConfig.GHOST_DAILY_PATH, FileAccess.WRITE)
+			if fd != null:
+				fd.store_var({
+					"seed": timeline.seed_value,
+					"char_id": NetworkManager.selected_char_id,
+					"step": GameConfig.GHOST_RUN_STEP_SEC,
+					"score": score,
+					"ys": _ghost_samples,
+				})
+				fd.close()
 	var f: FileAccess = FileAccess.open(GameConfig.GHOST_RUN_PATH, FileAccess.WRITE)
 	if f == null:
 		return
@@ -1500,16 +1587,17 @@ func _load_previous_run(world_seed: int) -> void:
 		_prev_run_node.queue_free()
 	_prev_run_node = null
 	_prev_run_ys = PackedFloat32Array()
-	if NetworkManager.is_multiplayer_match or not FileAccess.file_exists(GameConfig.GHOST_RUN_PATH):
+	if NetworkManager.is_multiplayer_match:
 		return
-	var f: FileAccess = FileAccess.open(GameConfig.GHOST_RUN_PATH, FileAccess.READ)
-	if f == null:
+	var is_best: bool = false
+	var d: Dictionary = {}
+	if NetworkManager.is_daily_match:
+		d = _read_run(GameConfig.GHOST_DAILY_PATH)
+		is_best = int(d.get("seed", 0)) == world_seed
+	if not is_best:
+		d = _read_run(GameConfig.GHOST_RUN_PATH)
+	if d.is_empty():
 		return
-	var data: Variant = f.get_var(false)
-	f.close()
-	if not (data is Dictionary):
-		return
-	var d: Dictionary = data as Dictionary
 	if int(d.get("seed", 0)) != world_seed or not (d.get("ys") is PackedFloat32Array):
 		return
 	_prev_run_ys = d["ys"] as PackedFloat32Array
@@ -1529,7 +1617,9 @@ func _load_previous_run(world_seed: int) -> void:
 	sp.modulate = Color(0.78, 0.78, 0.78, GameConfig.GHOST_RUN_ALPHA)
 	ghost.add_child(sp)
 	var lbl: Label = Label.new()
-	lbl.text = "Önceki sen"
+	lbl.text = tr("Rekorun") if is_best else tr("Önceki sen")
+	if is_best:
+		sp.modulate = Color(1.0, 0.86, 0.45, GameConfig.GHOST_RUN_ALPHA)
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl.size = Vector2(180.0, 28.0)
 	lbl.position = Vector2(-90.0, -92.0)
@@ -1541,6 +1631,17 @@ func _load_previous_run(world_seed: int) -> void:
 	ghost.add_child(lbl)
 	players_layer.add_child(ghost)
 	_prev_run_node = ghost
+
+
+func _read_run(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		return {}
+	var f: FileAccess = FileAccess.open(path, FileAccess.READ)
+	if f == null:
+		return {}
+	var data: Variant = f.get_var(false)
+	f.close()
+	return data as Dictionary if data is Dictionary else {}
 
 
 func _update_previous_run(delta: float) -> void:

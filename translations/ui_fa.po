@@ -2325,3 +2325,111 @@ msgstr "خرده‌نان"
 
 msgid "Klasik"
 msgstr "کلاسیک"
+
+msgid "Aşama %d"
+msgstr "مرحله %d"
+
+msgid "AŞAMA %d: %s!"
+msgstr "مرحله %d: %s!"
+
+msgid "Aşamalar"
+msgstr "مراحل"
+
+msgid "Acemi: çoğu ilk iki aşamada pes eder."
+msgstr "تازه‌کار: بیشترشان در دو مرحلهٔ اول کم می‌آورند."
+
+msgid "Mahalleli: 2. ile 4. aşama arası, tam kıvamında."
+msgstr "اهل محل: از مرحلهٔ ۲ تا ۴ دوام می‌آورد، درست اندازه."
+
+msgid "Usta: 4. aşamadan önce kolay kolay düşmez."
+msgstr "حرفه‌ای: قبل از مرحلهٔ ۴ به‌ندرت می‌افتد."
+
+msgid "Temiz seri ×%s"
+msgstr "سری تمیز ×%s"
+
+msgid "Temiz seri bozuldu!"
+msgstr "سری تمیز شکست!"
+
+msgid "Mekân uyumu +%25"
+msgstr "محلهٔ خودت +۲۵٪"
+
+msgid "Mekân uyumu: +%25 Kırıntı"
+msgstr "محلهٔ خودت: +۲۵٪ خرده‌نان"
+
+msgid "+%d XP"
+msgstr "+%d XP"
+
+msgid "SEVİYE ATLADIN!"
+msgstr "سطحت بالا رفت!"
+
+msgid "SEV. %d"
+msgstr "سطح %d"
+
+msgid "Profil çerçevesi: %s"
+msgstr "قاب پروفایل: %s"
+
+msgid "%s artık senin!"
+msgstr "%s حالا مال توست!"
+
+msgid "Rekorun"
+msgstr "رکورد تو"
+
+msgid "KAOS MUTFAĞI: %s"
+msgstr "آشپزخانهٔ آشوب: %s"
+
+msgid "Burası benim mekânım!"
+msgstr "این‌جا محلهٔ منه!"
+
+msgid "Ay Mutfağı"
+msgstr "آشپزخانهٔ ماه"
+
+msgid "Yerçekimi azaldı, böcek süzülüyor."
+msgstr "جاذبه کم شد، سوسک شناور است."
+
+msgid "Turbo Mutfak"
+msgstr "آشپزخانهٔ توربو"
+
+msgid "Her şey %20 hızlı."
+msgstr "همه‌چیز ۲۰٪ سریع‌تر."
+
+msgid "Elektrik Kesik"
+msgstr "برق رفته"
+
+msgid "Maç boyunca karanlık, fenerle uç."
+msgstr "تمام بازی تاریک است، با چراغ‌قوه پرواز کن."
+
+msgid "Kaos Mutfağı"
+msgstr "آشپزخانهٔ آشوب"
+
+msgid "Bu hafta sonu: %s"
+msgstr "این آخر هفته: %s"
+
+msgid "Kırıntı ×1,5"
+msgstr "خرده‌نان ×۱٫۵"
+
+msgid "Cumartesi ve pazar açılır. Bu hafta: %s"
+msgstr "شنبه و یکشنبه باز است. این هفته: %s"
+
+msgid "Kaos Mutfağı cumartesi ve pazar açılır."
+msgstr "آشپزخانهٔ آشوب شنبه و یکشنبه باز است."
+
+msgid "SEVİYE %d!"
+msgstr "سطح %d!"
+
+msgid "Harika!"
+msgstr "عالیه!"
+
+msgid "%d / %d XP"
+msgstr "%d / %d XP"
+
+msgid "+%25"
+msgstr "+۲۵٪"
+
+msgid "Seviye %d'de kendiliğinden açılır."
+msgstr "در سطح %d خودش باز می‌شود."
+
+msgid "Espriyi değiştir"
+msgstr "شوخی را عوض کن"
+
+msgid "Kaos"
+msgstr "آشوب"

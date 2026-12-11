@@ -2269,3 +2269,15 @@ msgstr "Yallıya gəlin, ay!"
 
 msgid "Yediniz mi lan terliği? Yediniz!"
 msgstr "Başmağı yediniz? Yediniz!"
+
+msgid "Aşama {n}'e ulaş"
+msgstr "{n}-ci mərhələyə çat"
+
+msgid "Aşama {p}/{n}"
+msgstr "Mərhələ {p}/{n}"
+
+msgid "Aşama {n}{ek} ortaya çıkar"
+msgstr "{n}-ci mərhələdə çıxır"
+
+msgid "Aşama 5'te ve her 3 aşamada sis duvarları gelir; oka bak, delikten geç, +40 Kırıntı kap."
+msgstr "5-ci mərhələdə və hər 3 mərhələdən bir duman divarları gəlir; oxa bax, dəlikdən keç, +40 qırıntı qap."

@@ -2309,3 +2309,111 @@ msgstr "Owuntyk"
 
 msgid "Klasik"
 msgstr "Klassik"
+
+msgid "Aşama %d"
+msgstr "Tapgyr %d"
+
+msgid "AŞAMA %d: %s!"
+msgstr "TAPGYR %d: %s!"
+
+msgid "Aşamalar"
+msgstr "Tapgyrlar"
+
+msgid "Acemi: çoğu ilk iki aşamada pes eder."
+msgstr "Täze: köpüsi ilkinji iki tapgyrda ýeňilýär."
+
+msgid "Mahalleli: 2. ile 4. aşama arası, tam kıvamında."
+msgstr "Goňşy: 2-nji we 4-nji tapgyryň arasy, edil ýerinde."
+
+msgid "Usta: 4. aşamadan önce kolay kolay düşmez."
+msgstr "Ussat: 4-nji tapgyrdan öň aňsat ýykylmaýar."
+
+msgid "Temiz seri ×%s"
+msgstr "Arassa tapgyr ×%s"
+
+msgid "Temiz seri bozuldu!"
+msgstr "Arassa tapgyr bozuldy!"
+
+msgid "Mekân uyumu +%25"
+msgstr "Öz meýdany +25%"
+
+msgid "Mekân uyumu: +%25 Kırıntı"
+msgstr "Öz meýdany: +25% owuntyk"
+
+msgid "+%d XP"
+msgstr "+%d XP"
+
+msgid "SEVİYE ATLADIN!"
+msgstr "DEREJÄŇ ÝOKARLADY!"
+
+msgid "SEV. %d"
+msgstr "DER. %d"
+
+msgid "Profil çerçevesi: %s"
+msgstr "Profil çarçuwasy: %s"
+
+msgid "%s artık senin!"
+msgstr "%s indi seniňki!"
+
+msgid "Rekorun"
+msgstr "Rekordyň"
+
+msgid "KAOS MUTFAĞI: %s"
+msgstr "BULAŞYK AŞHANA: %s"
+
+msgid "Burası benim mekânım!"
+msgstr "Bu meniň meýdanym!"
+
+msgid "Ay Mutfağı"
+msgstr "Aý aşhanasy"
+
+msgid "Yerçekimi azaldı, böcek süzülüyor."
+msgstr "Agyrlyk azaldy, mör-möjek ýüzýär."
+
+msgid "Turbo Mutfak"
+msgstr "Turbo aşhana"
+
+msgid "Her şey %20 hızlı."
+msgstr "Hemme zat 20% çalt."
+
+msgid "Elektrik Kesik"
+msgstr "Tok ýok"
+
+msgid "Maç boyunca karanlık, fenerle uç."
+msgstr "Oýun boýy garaňky, fonar bilen uç."
+
+msgid "Kaos Mutfağı"
+msgstr "Bulaşyk aşhana"
+
+msgid "Bu hafta sonu: %s"
+msgstr "Bu dynç günlerinde: %s"
+
+msgid "Kırıntı ×1,5"
+msgstr "Owuntyk ×1,5"
+
+msgid "Cumartesi ve pazar açılır. Bu hafta: %s"
+msgstr "Şenbe we ýekşenbe açylýar. Bu hepde: %s"
+
+msgid "Kaos Mutfağı cumartesi ve pazar açılır."
+msgstr "Bulaşyk aşhana şenbe we ýekşenbe açylýar."
+
+msgid "SEVİYE %d!"
+msgstr "%d-NJI DEREJE!"
+
+msgid "Harika!"
+msgstr "Ajaýyp!"
+
+msgid "%d / %d XP"
+msgstr "%d / %d XP"
+
+msgid "+%25"
+msgstr "+25%"
+
+msgid "Seviye %d'de kendiliğinden açılır."
+msgstr "%d-nji derejede özi açylýar."
+
+msgid "Espriyi değiştir"
+msgstr "Degişmäni çalyş"
+
+msgid "Kaos"
+msgstr "Bulaşyk"

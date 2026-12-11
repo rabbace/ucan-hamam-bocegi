@@ -2269,3 +2269,15 @@ msgstr "Todo mundo pra dança!"
 
 msgid "Yediniz mi lan terliği? Yediniz!"
 msgstr "Comeram o chinelo? Comeram, sim!"
+
+msgid "Aşama {n}'e ulaş"
+msgstr "Chegue à etapa {n}"
+
+msgid "Aşama {p}/{n}"
+msgstr "Etapa {p}/{n}"
+
+msgid "Aşama {n}{ek} ortaya çıkar"
+msgstr "Aparece na etapa {n}"
+
+msgid "Aşama 5'te ve her 3 aşamada sis duvarları gelir; oka bak, delikten geç, +40 Kırıntı kap."
+msgstr "Na etapa 5 e a cada 3 etapas vêm paredes de névoa; siga a seta, passe pelo buraco e pegue +40 migalhas."

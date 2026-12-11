@@ -10,6 +10,8 @@ signal ability2_active_changed(active: bool)
 signal confetti_requested
 signal spray_hit
 signal spare_leg_triggered
+## Kalkan / turbo / biber bir darbeyi emdi (temiz seri bozulur)
+signal hit_absorbed
 signal powerup_quick_use_requested
 signal swipe_visual_requested(from_pos: Vector2, to_pos: Vector2)
 
@@ -50,6 +52,9 @@ var _ghost_active: bool = false
 var _shrink_active: bool = false
 var _gravity_ability_mult: float = 1.0
 var _shrink_gravity_mult: float = 1.0
+## Kaos Mutfağı (Ay): dünya yerçekimi ve kanat gücü çarpanı
+var world_gravity_mult: float = 1.0
+var world_flap_mult: float = 1.0
 var _max_fall_mult: float = 1.0
 var _pulse_time: float = 0.0
 var _base_sprite_pos: Vector2 = Vector2.ZERO
@@ -517,7 +522,7 @@ func _physics_process(delta: float) -> void:
 			_float_time += delta
 			position.y = GameConfig.PLAYER_START_Y + sin(_float_time * GameConfig.COUNTDOWN_FLOAT_SPEED) * GameConfig.COUNTDOWN_FLOAT_AMP
 		State.ACTIVE:
-			var g_mult: float = float(char_data.get("gravity_mult", 1.0)) * _gravity_ability_mult * _shrink_gravity_mult
+			var g_mult: float = float(char_data.get("gravity_mult", 1.0)) * _gravity_ability_mult * _shrink_gravity_mult * world_gravity_mult
 			if sig_balloon_remaining > 0.0:
 				g_mult *= GameConfig.SIG_BALLOON_GRAVITY_MULT
 			velocity_y = minf(velocity_y + GameConfig.GRAVITY * g_mult * delta, GameConfig.MAX_FALL_SPEED * _max_fall_mult)
@@ -691,7 +696,7 @@ func flap() -> void:
 		if sig_pepper_remaining > 0.0:
 			var jitter: float = GameConfig.SIG_PEPPER_FLAP_JITTER
 			f_mult *= GameConfig.SIG_PEPPER_FLAP_MULT * (1.0 + _fx_rng.randf_range(-jitter, jitter))
-		velocity_y = GameConfig.FLAP_VELOCITY * f_mult
+		velocity_y = GameConfig.FLAP_VELOCITY * f_mult * world_flap_mult
 	if _squash_tween != null and _squash_tween.is_valid():
 		_squash_tween.kill()
 	var base_scale: Vector2 = _base_sprite_scale
@@ -1185,6 +1190,7 @@ func _on_area_entered(area: Area2D) -> void:
 			elif pepper_pierce:
 				_pepper_pierce_ready = false
 		AudioManager.play_sfx("res://assets/sounds/terlik_kirildi.ogg", 0.95, 1.08)
+		hit_absorbed.emit()
 		var obstacle: Node = area.get_parent()
 		if obstacle != null and obstacle.has_method("shatter_part"):
 			obstacle.call("shatter_part", area)

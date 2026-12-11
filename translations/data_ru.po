@@ -2269,3 +2269,15 @@ msgstr "Все в пляс, живо!"
 
 msgid "Yediniz mi lan terliği? Yediniz!"
 msgstr "Ну что, получили тапком? Получили!"
+
+msgid "Aşama {n}'e ulaş"
+msgstr "Дойди до {n}-го этапа"
+
+msgid "Aşama {p}/{n}"
+msgstr "Этап {p}/{n}"
+
+msgid "Aşama {n}{ek} ortaya çıkar"
+msgstr "Появляется на {n}-м этапе"
+
+msgid "Aşama 5'te ve her 3 aşamada sis duvarları gelir; oka bak, delikten geç, +40 Kırıntı kap."
+msgstr "На 5-м этапе и затем каждые 3 этапа приходят стены тумана; следуй за стрелкой, пролети в дыру, хватай +40 крошек."

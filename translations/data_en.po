@@ -3024,3 +3024,15 @@ msgstr "Everybody, join the dance!"
 #: data/VoiceLines.gd:244
 msgid "Yediniz mi lan terliği? Yediniz!"
 msgstr "Did you eat that slipper? You sure did!"
+
+msgid "Aşama {n}'e ulaş"
+msgstr "Reach stage {n}"
+
+msgid "Aşama {p}/{n}"
+msgstr "Stage {p}/{n}"
+
+msgid "Aşama {n}{ek} ortaya çıkar"
+msgstr "Appears at stage {n}"
+
+msgid "Aşama 5'te ve her 3 aşamada sis duvarları gelir; oka bak, delikten geç, +40 Kırıntı kap."
+msgstr "At stage 5 and every 3 stages after, fog walls roll in; follow the arrow, fly through the hole, grab +40 Crumbs."

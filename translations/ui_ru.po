@@ -2321,3 +2321,111 @@ msgstr "Крошки"
 
 msgid "Klasik"
 msgstr "Классика"
+
+msgid "Aşama %d"
+msgstr "Этап %d"
+
+msgid "AŞAMA %d: %s!"
+msgstr "ЭТАП %d: %s!"
+
+msgid "Aşamalar"
+msgstr "Этапы"
+
+msgid "Acemi: çoğu ilk iki aşamada pes eder."
+msgstr "Новичок: большинство сдаётся на первых двух этапах."
+
+msgid "Mahalleli: 2. ile 4. aşama arası, tam kıvamında."
+msgstr "Местный: от 2-го до 4-го этапа, в самый раз."
+
+msgid "Usta: 4. aşamadan önce kolay kolay düşmez."
+msgstr "Профи: до 4-го этапа почти не падает."
+
+msgid "Temiz seri ×%s"
+msgstr "Чистая серия ×%s"
+
+msgid "Temiz seri bozuldu!"
+msgstr "Чистая серия прервана!"
+
+msgid "Mekân uyumu +%25"
+msgstr "Свой район +25%"
+
+msgid "Mekân uyumu: +%25 Kırıntı"
+msgstr "Свой район: +25% крошек"
+
+msgid "+%d XP"
+msgstr "+%d XP"
+
+msgid "SEVİYE ATLADIN!"
+msgstr "НОВЫЙ УРОВЕНЬ!"
+
+msgid "SEV. %d"
+msgstr "УР. %d"
+
+msgid "Profil çerçevesi: %s"
+msgstr "Рамка профиля: %s"
+
+msgid "%s artık senin!"
+msgstr "%s теперь твой!"
+
+msgid "Rekorun"
+msgstr "Твой рекорд"
+
+msgid "KAOS MUTFAĞI: %s"
+msgstr "КУХНЯ ХАОСА: %s"
+
+msgid "Burası benim mekânım!"
+msgstr "Это мой район!"
+
+msgid "Ay Mutfağı"
+msgstr "Лунная кухня"
+
+msgid "Yerçekimi azaldı, böcek süzülüyor."
+msgstr "Гравитация ослабла, жук парит."
+
+msgid "Turbo Mutfak"
+msgstr "Турбокухня"
+
+msgid "Her şey %20 hızlı."
+msgstr "Всё на 20% быстрее."
+
+msgid "Elektrik Kesik"
+msgstr "Свет отключили"
+
+msgid "Maç boyunca karanlık, fenerle uç."
+msgstr "Весь матч темно, лети с фонариком."
+
+msgid "Kaos Mutfağı"
+msgstr "Кухня хаоса"
+
+msgid "Bu hafta sonu: %s"
+msgstr "В эти выходные: %s"
+
+msgid "Kırıntı ×1,5"
+msgstr "Крошки ×1,5"
+
+msgid "Cumartesi ve pazar açılır. Bu hafta: %s"
+msgstr "Открыта в субботу и воскресенье. На этой неделе: %s"
+
+msgid "Kaos Mutfağı cumartesi ve pazar açılır."
+msgstr "Кухня хаоса открыта в субботу и воскресенье."
+
+msgid "SEVİYE %d!"
+msgstr "УРОВЕНЬ %d!"
+
+msgid "Harika!"
+msgstr "Отлично!"
+
+msgid "%d / %d XP"
+msgstr "%d / %d XP"
+
+msgid "+%25"
+msgstr "+25%"
+
+msgid "Seviye %d'de kendiliğinden açılır."
+msgstr "Откроется сам на %d уровне."
+
+msgid "Espriyi değiştir"
+msgstr "Сменить шутку"
+
+msgid "Kaos"
+msgstr "Хаос"

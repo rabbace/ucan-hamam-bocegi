@@ -180,6 +180,10 @@ var _quest_bar: ProgressBar = null
 
 @onready var score_label: Label = $ScoreLabel
 var _big_score_label: Label = null
+## Temiz seri çarpanı rozeti (skorun altında) ve ölüm panelindeki XP / bonus satırı
+var _clean_chip: Label = null
+var _xp_label: Label = null
+var _bonus_text: String = ""
 @onready var countdown_label: Label = $CountdownLabel
 @onready var seed_label: Label = $SeedLabel
 @onready var char_badge_label: Label = $CharBadgeLabel
@@ -239,6 +243,66 @@ func _ready() -> void:
 # ---------------------------------------------------------------------------
 
 ## Skoru günceller ve artışta kısa pop animasyonu uygular.
+## Temiz seri çarpanı: 1.0'da gizli; artınca altın rozet zıplar, sıfırlanınca kısa titrer.
+func set_clean_mult(mult: float, animate: bool) -> void:
+	if _clean_chip == null or not is_instance_valid(_clean_chip):
+		_clean_chip = Label.new()
+		_clean_chip.name = "CleanChip"
+		_clean_chip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_clean_chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ComicUiHelper.style_label(_clean_chip, GameConfig.FS_SMALL, Color("#FFF6D8"), true)
+		_clean_chip.add_theme_color_override("font_outline_color", Color("#6B3410"))
+		_clean_chip.add_theme_constant_override("outline_size", 8)
+		score_label.add_child(_clean_chip)
+	var was_visible: bool = _clean_chip.visible
+	_clean_chip.visible = mult > 1.001
+	_clean_chip.text = tr("Temiz seri ×%s") % _fmt_mult(mult)
+	_clean_chip.size = Vector2(score_label.size.x, 34.0)
+	_clean_chip.position = Vector2(0.0, score_label.size.y - 6.0)
+	_clean_chip.pivot_offset = _clean_chip.size * 0.5
+	if not animate:
+		return
+	if _clean_chip.visible:
+		_clean_chip.scale = Vector2(1.35, 1.35)
+		create_tween().tween_property(_clean_chip, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		AudioManager.play_sfx("res://assets/sounds/kutu_al.ogg", 1.05, 1.1)
+	elif was_visible:
+		push_event_feed(tr("Temiz seri bozuldu!"))
+
+
+static func _fmt_mult(m: float) -> String:
+	var t: String = "%.2f" % m
+	t = t.rstrip("0").rstrip(".")
+	return t
+
+
+## Maç sonu Kırıntısını büyüten bonuslar (ölüm panelinde gösterilir).
+func set_bonus_note(clean_mult: float, home_turf: bool) -> void:
+	var parts: PackedStringArray = []
+	if clean_mult > 1.001:
+		parts.append(tr("Temiz seri ×%s") % _fmt_mult(clean_mult))
+	if home_turf:
+		parts.append(tr("Mekân uyumu +%25"))
+	_bonus_text = " · ".join(parts)
+
+
+## Ölüm panelindeki XP satırı: kazanılan XP, hesap seviyesi ve seviye atlama.
+func _refresh_xp_line() -> void:
+	if _xp_label == null:
+		return
+	var lv: int = Monetization.account_level()
+	var pr: Vector2i = Monetization.level_progress()
+	var line: String = tr("+%d XP") % Monetization.last_match_xp
+	if Monetization.pending_level_ups.size() > 0:
+		line += "  ·  " + tr("SEVİYE ATLADIN!") + " " + (tr("SEV. %d") % lv)
+	elif pr.y > 0:
+		line += "  ·  " + (tr("SEV. %d") % lv) + " (%d/%d)" % [pr.x, pr.y]
+	if not _bonus_text.is_empty():
+		line += "\n" + _bonus_text
+	_xp_label.text = line
+	_xp_label.visible = Monetization.last_match_xp > 0 or not _bonus_text.is_empty()
+
+
 func set_score(value: int) -> void:
 	score_label.text = str(value)
 	if value > 0:
@@ -414,6 +478,8 @@ func show_death_panel(final_score: int, char_id: String = "klasik", death_cause:
 	var q_ratio: float = _quest_progress_ratio()
 	_quest_bar.visible = _quest_label.visible and q_ratio >= 0.0
 	_quest_bar.value = clampf(q_ratio, 0.0, 1.0) * 100.0
+
+	_refresh_xp_line()
 
 	_death_dim.visible = true
 	_death_dim.modulate.a = 0.0
@@ -751,7 +817,7 @@ func _build_top_bar() -> void:
 	lv.add_child(row)
 
 	_level_badge = Label.new()
-	_level_badge.text = "Sv 1"
+	_level_badge.text = tr("Aşama %d") % 1
 	_level_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_level_badge.add_theme_font_override("font", AssetHelper.get_title_font())
 	_level_badge.add_theme_font_size_override("font_size", mini(GameConfig.FS_SMALL, GameConfig.FS_BASE_BODY))
@@ -1322,6 +1388,14 @@ func _build_death_extras() -> void:
 	vbox.add_child(_quest_bar)
 	vbox.move_child(_quest_bar, insert_at + 2)
 
+	_xp_label = Label.new()
+	_xp_label.name = "XpLabel"
+	_xp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_xp_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	ComicUiHelper.style_label(_xp_label, GameConfig.FS_SMALL, GameConfig.COLOR_INK, true)
+	vbox.add_child(_xp_label)
+	vbox.move_child(_xp_label, insert_at + 1)
+
 
 # ---------------------------------------------------------------------------
 # Yerleşim (görünür alan + güvenli alan)
@@ -1730,7 +1804,7 @@ func _refresh_tray_cooldown_visuals() -> void:
 
 ## Sol üst seviye rozetini ve ilerleme çubuğunu günceller.
 func set_level_progress(level_num: int, passed_pairs: int) -> void:
-	_level_badge.text = tr("Sv %d") % level_num
+	_level_badge.text = tr("Aşama %d") % level_num
 	var cur_cfg: Dictionary = GameConfig.get_level_config(level_num)
 	var next_cfg: Dictionary = GameConfig.get_level_config(level_num + 1)
 	var start_p: int = int(cur_cfg["start_pairs"])
@@ -1742,7 +1816,7 @@ func set_level_progress(level_num: int, passed_pairs: int) -> void:
 
 ## Seviye atlama şeridini bildirim yığınında gösterir ve kenar parlaması oynatır.
 func show_level_up_banner(level_num: int, level_name: String) -> void:
-	_level_banner_title.text = tr("SEVİYE %d: %s!") % [level_num, tr(level_name).to_upper()]
+	_level_banner_title.text = tr("AŞAMA %d: %s!") % [level_num, tr(level_name).to_upper()]
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.randomize()
 	var sub_idx: int = rng.randi_range(0, GameConfig.LEVEL_SUBTITLES.size() - 1)
@@ -3090,22 +3164,36 @@ func open_death_card_preview() -> void:
 	share_b.pressed.connect(func() -> void:
 		_share_death_card(share_b)
 	)
+	# Espri balonu: tek dokunuşla karakterin başka bir repliğine geçip kart yeniden çizilir
+	var joke_b: Button = Button.new()
+	joke_b.name = "JokeButton"
+	joke_b.text = "Espriyi değiştir"
+	joke_b.disabled = true
+	joke_b.custom_minimum_size = Vector2(0.0, 64.0)
+	ComicUiHelper.style_bitten_button(joke_b, GameConfig.COLOR_GOLD, font, GameConfig.FS_BUTTON, 651)
+	footer.add_child(joke_b)
+	footer.move_child(joke_b, 0)
+	joke_b.pressed.connect(func() -> void:
+		if _death_card_busy:
+			return
+		joke_b.disabled = true
+		share_b.disabled = true
+		_death_line = _next_death_joke(str(_death_card_data.get("char_id", "klasik")))
+		_death_card_img = null
+		await _render_death_card()
+		if is_instance_valid(preview) and _death_card_img != null:
+			preview.texture = ImageTexture.create_from_image(_death_card_img)
+		if is_instance_valid(joke_b):
+			joke_b.disabled = false
+		if is_instance_valid(share_b):
+			share_b.disabled = _death_card_img == null
+	)
 
 	if _death_card_img == null:
-		_death_card_busy = true
-		var data: Dictionary = _death_card_data.duplicate()
-		var line: String = _death_line
-		if line.is_empty() or NetworkManager.is_multiplayer_match:
-			line = str(CharacterData.get_random_death_entry(str(data.get("char_id", "klasik")))["text"])
-		data["line"] = GameConfig.censor(tr(line))
-		var maker: DeathComicCard = DeathComicCard.new()
-		add_child(maker)
-		_death_card_img = await maker.render(data)
-		if is_instance_valid(maker):
-			maker.queue_free()
-		_death_card_busy = false
+		await _render_death_card()
 	if not is_instance_valid(root):
 		return
+	(root.find_child("JokeButton", true, false) as Button).disabled = false
 	if _death_card_img == null:
 		status.text = "Bu cihazda kart çizilemedi."
 		return
@@ -3113,6 +3201,32 @@ func open_death_card_preview() -> void:
 	preview.texture = ImageTexture.create_from_image(_death_card_img)
 	preview.visible = true
 	share_b.disabled = false
+
+
+## Ölüm karesini _death_line ile çizer (_death_card_img'e yazar).
+func _render_death_card() -> void:
+	_death_card_busy = true
+	var data: Dictionary = _death_card_data.duplicate()
+	var line: String = _death_line
+	if line.is_empty() or NetworkManager.is_multiplayer_match:
+		line = str(CharacterData.get_random_death_entry(str(data.get("char_id", "klasik")))["text"])
+		_death_line = line
+	data["line"] = GameConfig.censor(tr(line))
+	var maker: DeathComicCard = DeathComicCard.new()
+	add_child(maker)
+	_death_card_img = await maker.render(data)
+	if is_instance_valid(maker):
+		maker.queue_free()
+	_death_card_busy = false
+
+
+## Karakterin ölüm repliklerinden şimdikinden farklı birini seçer.
+func _next_death_joke(char_id: String) -> String:
+	for _i: int in range(12):
+		var t: String = str(CharacterData.get_random_death_entry(char_id)["text"])
+		if t != _death_line:
+			return t
+	return _death_line
 
 
 ## Kartı görsel + metin olarak paylaşır (eklenti yoksa metni panoya kopyalar). Görev olayı sayılır.

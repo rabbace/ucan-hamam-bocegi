@@ -2373,3 +2373,111 @@ msgstr "الفتات"
 
 msgid "Klasik"
 msgstr "كلاسيكي"
+
+msgid "Aşama %d"
+msgstr "المرحلة %d"
+
+msgid "AŞAMA %d: %s!"
+msgstr "المرحلة %d: %s!"
+
+msgid "Aşamalar"
+msgstr "المراحل"
+
+msgid "Acemi: çoğu ilk iki aşamada pes eder."
+msgstr "مبتدئ: معظمهم يستسلمون في أول مرحلتين."
+
+msgid "Mahalleli: 2. ile 4. aşama arası, tam kıvamında."
+msgstr "ابن الحي: يصمد من المرحلة 2 إلى 4، مضبوط تمامًا."
+
+msgid "Usta: 4. aşamadan önce kolay kolay düşmez."
+msgstr "محترف: نادرًا ما يسقط قبل المرحلة 4."
+
+msgid "Temiz seri ×%s"
+msgstr "سلسلة نظيفة ×%s"
+
+msgid "Temiz seri bozuldu!"
+msgstr "انقطعت السلسلة النظيفة!"
+
+msgid "Mekân uyumu +%25"
+msgstr "ملعبك +25%"
+
+msgid "Mekân uyumu: +%25 Kırıntı"
+msgstr "ملعبك: +25% فتات"
+
+msgid "+%d XP"
+msgstr "+%d XP"
+
+msgid "SEVİYE ATLADIN!"
+msgstr "ارتقيت مستوى!"
+
+msgid "SEV. %d"
+msgstr "مستوى %d"
+
+msgid "Profil çerçevesi: %s"
+msgstr "إطار الملف: %s"
+
+msgid "%s artık senin!"
+msgstr "%s أصبح لك!"
+
+msgid "Rekorun"
+msgstr "رقمك"
+
+msgid "KAOS MUTFAĞI: %s"
+msgstr "مطبخ الفوضى: %s"
+
+msgid "Burası benim mekânım!"
+msgstr "هذا ملعبي!"
+
+msgid "Ay Mutfağı"
+msgstr "مطبخ القمر"
+
+msgid "Yerçekimi azaldı, böcek süzülüyor."
+msgstr "جاذبية أقل، الصرصور يطفو."
+
+msgid "Turbo Mutfak"
+msgstr "مطبخ توربو"
+
+msgid "Her şey %20 hızlı."
+msgstr "كل شيء أسرع بنسبة 20%."
+
+msgid "Elektrik Kesik"
+msgstr "انقطاع الكهرباء"
+
+msgid "Maç boyunca karanlık, fenerle uç."
+msgstr "ظلام طوال المباراة، طر بالمصباح."
+
+msgid "Kaos Mutfağı"
+msgstr "مطبخ الفوضى"
+
+msgid "Bu hafta sonu: %s"
+msgstr "نهاية هذا الأسبوع: %s"
+
+msgid "Kırıntı ×1,5"
+msgstr "الفتات ×1.5"
+
+msgid "Cumartesi ve pazar açılır. Bu hafta: %s"
+msgstr "يُفتح السبت والأحد. هذا الأسبوع: %s"
+
+msgid "Kaos Mutfağı cumartesi ve pazar açılır."
+msgstr "مطبخ الفوضى يُفتح السبت والأحد."
+
+msgid "SEVİYE %d!"
+msgstr "المستوى %d!"
+
+msgid "Harika!"
+msgstr "رائع!"
+
+msgid "%d / %d XP"
+msgstr "%d / %d XP"
+
+msgid "+%25"
+msgstr "+25%"
+
+msgid "Seviye %d'de kendiliğinden açılır."
+msgstr "يُفتح تلقائيًا عند المستوى %d."
+
+msgid "Espriyi değiştir"
+msgstr "غيّر النكتة"
+
+msgid "Kaos"
+msgstr "فوضى"

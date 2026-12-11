@@ -43,6 +43,8 @@ var selected_bg_id: String = "mutfak"
 var current_seed: int = 0
 ## Günün Mutfağı maçı mı (zorluk her zaman Normal); tek oyunculu yeni tohumda sıfırlanır
 var is_daily_match: bool = false
+## Hafta sonu Kaos Mutfağı kuralı ("" = yok). Menüye dönünce sıfırlanır, Tekrar Dene'de korunur.
+var kaos_rule: String = ""
 
 var is_multiplayer_match: bool = false
 var is_dedicated_mode: bool = false
