@@ -711,7 +711,7 @@ func _build_top_bar(font: Font) -> void:
 	sbox.add_child(_streak_label)
 	sbox.minimum_size_changed.connect(_fit_pill.bind(_streak_btn))
 	ComicUiHelper.style_bitten_button(_streak_btn, GameConfig.COLOR_CREAM, font, GameConfig.FS_BODY, 122)
-	_streak_btn.pressed.connect(_open_quests_modal)
+	_streak_btn.pressed.connect(_open_daily_modal)
 	_top_bar.add_child(_streak_btn)
 
 	# Yön A: koyu yarı saydam haplar, krem yazı; kırıntıya yeşil "+" (Pazar'ı açar)
@@ -938,7 +938,7 @@ func _build_home_page(page: Control) -> void:
 	# Yön A: yan kolonlar (sol: Görevler, Albüm; sağ: Pazar, Ayarlar). Dişli düğmesi sağ alttaki karodur.
 	_side_tiles.clear()
 	_side_tiles.append(_make_side_tile("SideQuests", "scroll", "Görevler", func() -> void: _switch_tab("quests")))
-	_side_tiles.append(_make_side_tile("SideDaily", "gift", "Günlük Ödül", func() -> void: _switch_tab("quests")))
+	_side_tiles.append(_make_side_tile("SideDaily", "gift", "Günlük Ödül", _open_daily_modal))
 	_side_tiles.append(_make_side_tile("SideShop", "market", "Pazar", func() -> void: _switch_tab("shop")))
 	_gear_btn = _make_side_tile("GearButton", "gear2", "Ayarlar", _open_more_sheet)
 	_gear_btn.tooltip_text = tr("Ayarlar ve daha fazlası")
@@ -1494,7 +1494,11 @@ func _build_online_soon_page(page: Control) -> void:
 
 func _build_quests_page(page: Control) -> void:
 	var body: VBoxContainer = _page_shell(page, "GÖREVLER")
-	body.add_child(_build_streak_card())
+	# Seri takvimi artık Günlük Ödül penceresinde; burada kısa bağlantı
+	var dl: Button = _modal_button(tr("Günlük Ödül ve Seri: %d gün") % Monetization.get_streak() + ("  •" if Monetization.can_claim_streak_reward() else ""), GameConfig.COLOR_GOLD if Monetization.can_claim_streak_reward() else GameConfig.COLOR_DUST_BLUE, 56.0, GameConfig.FS_SMALL)
+	dl.name = "DailyRewardLink"
+	dl.pressed.connect(_open_daily_modal)
+	body.add_child(dl)
 	_section_label(body, "Bugünün görevleri")
 	var left: int = Monetization.seconds_to_new_quests()
 	_hint_label(body, tr("Herkes bugün aynı 3 görevi alır. Yeni görevler %d sa %d dk sonra.") % [left / 3600, (left % 3600) / 60])
@@ -1654,6 +1658,7 @@ func _refresh_quest_badge() -> void:
 	var n: int = Monetization.pending_reward_count()
 	ComicUiHelper.set_badge_dot(_quest_icon, n > 0 or Monetization.has_unfinished_quests(), n)
 	_refresh_streak_pill()
+	_refresh_daily_badge()
 
 
 func _show_notice(text: String) -> void:
@@ -1735,6 +1740,48 @@ func _open_friends_screen() -> void:
 
 
 ## Eski "Görevler" penceresi artık sekme; ödül alınca sekme yeniden kurulur.
+## Günlük Ödül penceresi: seri takvimi, bugünün ödülü, açılış bonusu (Görevler'den ayrı).
+func _open_daily_modal() -> void:
+	var old: Node = find_child("ModalDaily", true, false)
+	if old != null:
+		ComicUiHelper.close_modal(old as Control)
+	var m: Dictionary = ComicUiHelper.build_modal(self, "GÜNLÜK ÖDÜL", GameConfig.COLOR_CREAM, 0.0, true)
+	(m["root"] as Control).name = "ModalDaily"
+	var body: VBoxContainer = m["body"] as VBoxContainer
+	body.add_child(_build_streak_card())
+	var info: Label = Label.new()
+	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	info.text = tr("Ayrıca her gün oyunu ilk açışında %s otomatik cebine girer.") % GameConfig.crumbs_text("+%d Kırıntı", GameConfig.KIRINTI_DAILY_BONUS)
+	ComicUiHelper.style_label(info, GameConfig.FS_SMALL, GameConfig.COLOR_BROWN, false)
+	body.add_child(info)
+	var to_q: Button = _modal_button("Bugünün görevlerine git", GameConfig.COLOR_DUST_BLUE, 56.0, GameConfig.FS_SMALL)
+	to_q.pressed.connect(func() -> void:
+		ComicUiHelper.close_modal(m["root"] as Control)
+		_switch_tab("quests")
+	)
+	body.add_child(to_q)
+	_add_close_button(m, "Tamam")
+
+
+## Seri/ödül alındıktan sonra açık olan görünümü yeniler (Günlük Ödül penceresi ya da Görevler sekmesi).
+func _refresh_streak_views() -> void:
+	_refresh_daily_badge()
+	if find_child("ModalDaily", true, false) != null:
+		_open_daily_modal()
+	if _tab == "quests":
+		_build_page("quests")
+
+
+func _refresh_daily_badge() -> void:
+	var tile: Node = find_child("SideDaily", true, false)
+	if tile == null:
+		return
+	var ic: Control = tile.get_node_or_null("Box/Icon") as Control
+	if ic != null:
+		ComicUiHelper.set_badge_dot(ic, Monetization.can_claim_streak_reward(), 1 if Monetization.can_claim_streak_reward() else 0)
+
+
 func _open_quests_modal() -> void:
 	if _tab == "quests":
 		_build_page("quests")
@@ -3174,7 +3221,7 @@ func _build_streak_card() -> PanelContainer:
 				_show_notice(str(got.get("text", "")))
 			_update_crumbs(true)
 			_refresh_quest_badge()
-			_open_quests_modal()
+			_refresh_streak_views()
 		)
 		v.add_child(claim)
 	elif not played:
@@ -3202,7 +3249,7 @@ func _build_streak_card() -> PanelContainer:
 						_show_notice("Seri kurtarıldı! Bugün uçmayı unutma.")
 					if is_instance_valid(self):
 						_refresh_streak_pill()
-						_open_quests_modal()
+						_refresh_streak_views()
 				)
 			)
 			v.add_child(save_b)

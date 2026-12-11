@@ -169,6 +169,7 @@ func set_actor(char_id: String) -> void:
 	if tex == null:
 		tex = AssetHelper.texture(str(cdata["sprite_path"]), str(cdata["fallback_kind"]), GameConfig.PLAYER_SPRITE_SIZE)
 	actor.texture = tex
+	CharacterData.apply_skin(actor, Monetization.equipped_skin(char_id))
 	var md: float = maxf(actor.texture.get_size().x, actor.texture.get_size().y)
 	var target: float = hero_px if hero_mode else GameConfig.KITCHEN_ACTOR_PX
 	var sc: float = target / md if md > 0.0 else 1.0

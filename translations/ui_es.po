@@ -2487,3 +2487,60 @@ msgstr "Silenciar"
 
 msgid "Ses: %s"
 msgstr "Sonido: %s"
+
+msgid "Günlük Ödül ve Seri: %d gün"
+msgstr "Premio diario y racha: %d días"
+
+msgid "GÜNLÜK ÖDÜL"
+msgstr "PREMIO DIARIO"
+
+msgid "Ayrıca her gün oyunu ilk açışında %s otomatik cebine girer."
+msgstr "Además, cada día al abrir el juego por primera vez recibes %s automáticamente."
+
+msgid "Bugünün görevlerine git"
+msgstr "Ir a las misiones de hoy"
+
+msgid "(arkadaş maçlarında herkes eşit)"
+msgstr "(en partidas con amigos todos son iguales)"
+
+msgid "TAÇ x%d"
+msgstr "CORONA x%d"
+
+msgid "Kostüm: böceğin rengi değişir, herkes görür"
+msgstr "Disfraz: tu bicho cambia de color, todos lo ven"
+
+msgid "Önce bu böceği aç"
+msgstr "Primero desbloquea este bicho"
+
+msgid "Çıkar"
+msgstr "Quitar"
+
+msgid "Giy"
+msgstr "Ponerse"
+
+msgid "Kostüm çıkarıldı."
+msgstr "Disfraz quitado."
+
+msgid "Giydin, yakıştı valla!"
+msgstr "¡Puesto, te queda genial!"
+
+msgid "Yeni kostüm dolapta, üstüne de giydin!"
+msgstr "¡Nuevo disfraz en el armario, y ya lo llevas puesto!"
+
+msgid "Seri: serbest maç"
+msgstr "Serie: partida libre"
+
+msgid "Seri: %d maç · %d/%d oynandı"
+msgstr "Serie: %d partidas · %d/%d jugadas"
+
+msgid "değiştir"
+msgstr "cambiar"
+
+msgid "SERİ ŞAMPİYONU"
+msgstr "CAMPEÓN DE LA SERIE"
+
+msgid "Kıl Payı İkinci"
+msgstr "Segundo por un pelo"
+
+msgid "Taç Avcısı"
+msgstr "Cazacoronas"

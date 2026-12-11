@@ -2471,3 +2471,60 @@ msgstr "Səsi bağla"
 
 msgid "Ses: %s"
 msgstr "Səs: %s"
+
+msgid "Günlük Ödül ve Seri: %d gün"
+msgstr "Gündəlik mükafat və seriya: %d gün"
+
+msgid "GÜNLÜK ÖDÜL"
+msgstr "GÜNDƏLİK MÜKAFAT"
+
+msgid "Ayrıca her gün oyunu ilk açışında %s otomatik cebine girer."
+msgstr "Həmçinin hər gün oyunu ilk açanda %s avtomatik cibinə düşür."
+
+msgid "Bugünün görevlerine git"
+msgstr "Bugünkü tapşırıqlara keç"
+
+msgid "(arkadaş maçlarında herkes eşit)"
+msgstr "(dost oyunlarında hamı bərabər)"
+
+msgid "TAÇ x%d"
+msgstr "TAC x%d"
+
+msgid "Kostüm: böceğin rengi değişir, herkes görür"
+msgstr "Kostyum: böcəyin rəngi dəyişir, hamı görür"
+
+msgid "Önce bu böceği aç"
+msgstr "Əvvəlcə bu böcəyi aç"
+
+msgid "Çıkar"
+msgstr "Çıxart"
+
+msgid "Giy"
+msgstr "Gey"
+
+msgid "Kostüm çıkarıldı."
+msgstr "Kostyum çıxarıldı."
+
+msgid "Giydin, yakıştı valla!"
+msgstr "Geydin, yaraşdı vallah!"
+
+msgid "Yeni kostüm dolapta, üstüne de giydin!"
+msgstr "Yeni kostyum dolabda, üstünə də geydin!"
+
+msgid "Seri: serbest maç"
+msgstr "Seriya: sərbəst oyun"
+
+msgid "Seri: %d maç · %d/%d oynandı"
+msgstr "Seriya: %d oyun · %d/%d oynanıb"
+
+msgid "değiştir"
+msgstr "dəyiş"
+
+msgid "SERİ ŞAMPİYONU"
+msgstr "SERİYA ÇEMPİONU"
+
+msgid "Kıl Payı İkinci"
+msgstr "Tük qədər fərqlə ikinci"
+
+msgid "Taç Avcısı"
+msgstr "Tac ovçusu"

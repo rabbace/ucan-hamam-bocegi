@@ -2471,3 +2471,60 @@ msgstr "Ovozni oʻchir"
 
 msgid "Ses: %s"
 msgstr "Ovoz: %s"
+
+msgid "Günlük Ödül ve Seri: %d gün"
+msgstr "Kunlik mukofot va seriya: %d kun"
+
+msgid "GÜNLÜK ÖDÜL"
+msgstr "KUNLIK MUKOFOT"
+
+msgid "Ayrıca her gün oyunu ilk açışında %s otomatik cebine girer."
+msgstr "Bundan tashqari, har kuni oʻyinni birinchi ochganingda %s avtomatik choʻntagingga tushadi."
+
+msgid "Bugünün görevlerine git"
+msgstr "Bugungi vazifalarga oʻtish"
+
+msgid "(arkadaş maçlarında herkes eşit)"
+msgstr "(doʻstlar bilan oʻyinda hamma teng)"
+
+msgid "TAÇ x%d"
+msgstr "TOJ x%d"
+
+msgid "Kostüm: böceğin rengi değişir, herkes görür"
+msgstr "Kostyum: suvarak rangi oʻzgaradi, hamma koʻradi"
+
+msgid "Önce bu böceği aç"
+msgstr "Avval bu suvarakni och"
+
+msgid "Çıkar"
+msgstr "Yechish"
+
+msgid "Giy"
+msgstr "Kiyish"
+
+msgid "Kostüm çıkarıldı."
+msgstr "Kostyum yechildi."
+
+msgid "Giydin, yakıştı valla!"
+msgstr "Kiyding, yarashdi-ku!"
+
+msgid "Yeni kostüm dolapta, üstüne de giydin!"
+msgstr "Yangi kostyum shkafda, kiyib ham olding!"
+
+msgid "Seri: serbest maç"
+msgstr "Seriya: erkin oʻyin"
+
+msgid "Seri: %d maç · %d/%d oynandı"
+msgstr "Seriya: %d oʻyin · %d/%d oʻynaldi"
+
+msgid "değiştir"
+msgstr "oʻzgartirish"
+
+msgid "SERİ ŞAMPİYONU"
+msgstr "SERIYA CHEMPIONI"
+
+msgid "Kıl Payı İkinci"
+msgstr "Bir tuk farq bilan ikkinchi"
+
+msgid "Taç Avcısı"
+msgstr "Toj ovchisi"

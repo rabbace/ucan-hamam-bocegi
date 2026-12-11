@@ -92,6 +92,11 @@ func set_compact_wanted(enabled: bool) -> void:
 	_apply_style()
 
 
+## Kostüm rengini portreye uygular ("" = varsayılan).
+func set_skin(skin_key: String) -> void:
+	CharacterData.apply_skin(icon_rect, skin_key)
+
+
 ## Kartı verilen karakter verisiyle doldurur. brief: lobi satırı (yetenek metni yok, küçük ikon).
 func setup(p_char_id: String, extra_line: String = "", brief: bool = false) -> void:
 	char_id = p_char_id

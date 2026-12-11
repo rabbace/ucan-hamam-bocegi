@@ -2471,3 +2471,60 @@ msgstr "Sesi ýap"
 
 msgid "Ses: %s"
 msgstr "Ses: %s"
+
+msgid "Günlük Ödül ve Seri: %d gün"
+msgstr "Gündelik sylag we yzygiderlik: %d gün"
+
+msgid "GÜNLÜK ÖDÜL"
+msgstr "GÜNDELIK SYLAG"
+
+msgid "Ayrıca her gün oyunu ilk açışında %s otomatik cebine girer."
+msgstr "Mundan başga her gün oýny ilkinji açanyňda %s awtomatik jübiňe düşýär."
+
+msgid "Bugünün görevlerine git"
+msgstr "Şu günki ýumuşlara geç"
+
+msgid "(arkadaş maçlarında herkes eşit)"
+msgstr "(dostlar bilen oýunda hemme deň)"
+
+msgid "TAÇ x%d"
+msgstr "TÄJ x%d"
+
+msgid "Kostüm: böceğin rengi değişir, herkes görür"
+msgstr "Kostýum: tarakanyň reňki üýtgeýär, hemme görýär"
+
+msgid "Önce bu böceği aç"
+msgstr "Ilki bu tarakany aç"
+
+msgid "Çıkar"
+msgstr "Çykar"
+
+msgid "Giy"
+msgstr "Geý"
+
+msgid "Kostüm çıkarıldı."
+msgstr "Kostýum çykaryldy."
+
+msgid "Giydin, yakıştı valla!"
+msgstr "Geýdiň, gelişdi!"
+
+msgid "Yeni kostüm dolapta, üstüne de giydin!"
+msgstr "Täze kostýum şkafda, geýdiň hem!"
+
+msgid "Seri: serbest maç"
+msgstr "Seriýa: erkin oýun"
+
+msgid "Seri: %d maç · %d/%d oynandı"
+msgstr "Seriýa: %d oýun · %d/%d oýnaldy"
+
+msgid "değiştir"
+msgstr "üýtget"
+
+msgid "SERİ ŞAMPİYONU"
+msgstr "SERIÝA ÇEMPIONY"
+
+msgid "Kıl Payı İkinci"
+msgstr "Gyl ýaly tapawutly ikinji"
+
+msgid "Taç Avcısı"
+msgstr "Täj awçysy"

@@ -2287,3 +2287,75 @@ msgstr "Escudo"
 
 msgid "Terlik mi? Gelsin bakalım!"
 msgstr "Chinelo? Pode vir!"
+
+msgid "Zümrüt"
+msgstr "Esmeralda"
+
+msgid "Gece Mavisi"
+msgstr "Azul-noite"
+
+msgid "Lavanta"
+msgstr "Lavanda"
+
+msgid "Mercan"
+msgstr "Coral"
+
+msgid "Nane"
+msgstr "Menta"
+
+msgid "Kömür"
+msgstr "Carvão"
+
+msgid "Gül Kurusu"
+msgstr "Rosa antigo"
+
+msgid "Fıstık"
+msgstr "Pistache"
+
+msgid "Okyanus"
+msgstr "Oceano"
+
+msgid "Bal"
+msgstr "Mel"
+
+msgid "Erik"
+msgstr "Ameixa"
+
+msgid "Zeytin"
+msgstr "Oliva"
+
+msgid "Brrr! Kim attı bunu?!"
+msgstr "Brrr! Quem jogou isso?!"
+
+msgid "Dondum be!"
+msgstr "Congelei!"
+
+msgid "Kanatlarım buz kesti!"
+msgstr "Minhas asas congelaram!"
+
+msgid "Kalbim pır pır!"
+msgstr "Meu coração disparou!"
+
+msgid "Bu kahve kaç şekerli?!"
+msgstr "Quantos açúcares tem esse café?!"
+
+msgid "Gözüm seğiriyor!"
+msgstr "Meu olho está tremendo!"
+
+msgid "Öğğ! Bu koku ne?!"
+msgstr "Eca! Que cheiro é esse?!"
+
+msgid "Gözlerim yandı!"
+msgstr "Meus olhos estão ardendo!"
+
+msgid "Kimin çorabı bu?!"
+msgstr "De quem é essa meia?!"
+
+msgid "Teyze yine mi sen?!"
+msgstr "Tia, você de novo?!"
+
+msgid "Hayır teyze, evlenmeyeceğim!"
+msgstr "Não, tia, não vou casar!"
+
+msgid "Kaçış yok teyzeden!"
+msgstr "Não tem como fugir da tia!"

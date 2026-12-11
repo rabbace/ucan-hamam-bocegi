@@ -2287,3 +2287,75 @@ msgstr "Schild"
 
 msgid "Terlik mi? Gelsin bakalım!"
 msgstr "Ein Latschen? Nur her damit!"
+
+msgid "Zümrüt"
+msgstr "Smaragd"
+
+msgid "Gece Mavisi"
+msgstr "Nachtblau"
+
+msgid "Lavanta"
+msgstr "Lavendel"
+
+msgid "Mercan"
+msgstr "Koralle"
+
+msgid "Nane"
+msgstr "Minze"
+
+msgid "Kömür"
+msgstr "Kohle"
+
+msgid "Gül Kurusu"
+msgstr "Altrosa"
+
+msgid "Fıstık"
+msgstr "Pistazie"
+
+msgid "Okyanus"
+msgstr "Ozean"
+
+msgid "Bal"
+msgstr "Honig"
+
+msgid "Erik"
+msgstr "Pflaume"
+
+msgid "Zeytin"
+msgstr "Oliv"
+
+msgid "Brrr! Kim attı bunu?!"
+msgstr "Brrr! Wer hat das geworfen?!"
+
+msgid "Dondum be!"
+msgstr "Ich bin eingefroren!"
+
+msgid "Kanatlarım buz kesti!"
+msgstr "Meine Flügel sind eiskalt!"
+
+msgid "Kalbim pır pır!"
+msgstr "Mein Herz rast!"
+
+msgid "Bu kahve kaç şekerli?!"
+msgstr "Wie viel Zucker ist da drin?!"
+
+msgid "Gözüm seğiriyor!"
+msgstr "Mein Auge zuckt!"
+
+msgid "Öğğ! Bu koku ne?!"
+msgstr "Bäh! Was stinkt hier so?!"
+
+msgid "Gözlerim yandı!"
+msgstr "Meine Augen brennen!"
+
+msgid "Kimin çorabı bu?!"
+msgstr "Wessen Socke ist das?!"
+
+msgid "Teyze yine mi sen?!"
+msgstr "Tante, schon wieder du?!"
+
+msgid "Hayır teyze, evlenmeyeceğim!"
+msgstr "Nein Tante, ich heirate nicht!"
+
+msgid "Kaçış yok teyzeden!"
+msgstr "Vor Tante gibt's kein Entkommen!"

@@ -286,6 +286,43 @@ const CHARACTERS: Dictionary = {
 
 ## Verilen kimliğe ait karakter sözlüğünü döner (yoksa klasik).
 ## Kart/profil için önden portre (char_<id>_front.png); yoksa yandan uçuş görseli.
+const SKIN_SHADER: Shader = preload("res://assets/shaders/skin_recolor.gdshader")
+static var _skin_mats: Dictionary = {}
+
+
+## Kostüm bilgisi: {name, hue, sat, val} ya da boş (anahtar "<böcek>_kostum_<1|2>").
+static func skin_info(skin_key: String) -> Dictionary:
+	var parts: PackedStringArray = skin_key.rsplit("_kostum_", true, 1)
+	if parts.size() != 2 or not GameConfig.CHAR_SKINS.has(parts[0]):
+		return {}
+	var idx: int = int(parts[1]) - 1
+	var pals: Array = GameConfig.CHAR_SKINS[parts[0]] as Array
+	if idx < 0 or idx >= pals.size() or not GameConfig.SKIN_PALETTES.has(str(pals[idx])):
+		return {}
+	var pal: Array = GameConfig.SKIN_PALETTES[str(pals[idx])] as Array
+	return {"name": str(pal[0]), "hue": float(pal[1]) / 360.0, "sat": float(pal[2]), "val": float(pal[3])}
+
+
+## Kostümü bir görsel düğüme uygular (boş/geçersiz anahtar: varsayılan renk).
+static func apply_skin(node: CanvasItem, skin_key: String) -> void:
+	if node == null:
+		return
+	var info: Dictionary = skin_info(skin_key)
+	if info.is_empty():
+		if node.material != null and node.material.get_meta("skin", false):
+			node.material = null
+		return
+	if not _skin_mats.has(skin_key):
+		var mat: ShaderMaterial = ShaderMaterial.new()
+		mat.shader = SKIN_SHADER
+		mat.set_shader_parameter("hue_shift", float(info["hue"]))
+		mat.set_shader_parameter("sat_mul", float(info["sat"]))
+		mat.set_shader_parameter("val_mul", float(info["val"]))
+		mat.set_meta("skin", true)
+		_skin_mats[skin_key] = mat
+	node.material = _skin_mats[skin_key] as ShaderMaterial
+
+
 static func portrait_texture(char_id: String) -> Texture2D:
 	var p: String = "res://assets/sprites/char_%s_front.png" % char_id
 	if ResourceLoader.exists(p):

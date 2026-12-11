@@ -2287,3 +2287,75 @@ msgstr "Qalxan"
 
 msgid "Terlik mi? Gelsin bakalım!"
 msgstr "Başmaq? Qoy gəlsin görək!"
+
+msgid "Zümrüt"
+msgstr "Zümrüd"
+
+msgid "Gece Mavisi"
+msgstr "Gecə mavisi"
+
+msgid "Lavanta"
+msgstr "Lavanda"
+
+msgid "Mercan"
+msgstr "Mərcan"
+
+msgid "Nane"
+msgstr "Nanə"
+
+msgid "Kömür"
+msgstr "Kömür"
+
+msgid "Gül Kurusu"
+msgstr "Qızılgül qurusu"
+
+msgid "Fıstık"
+msgstr "Püstə"
+
+msgid "Okyanus"
+msgstr "Okean"
+
+msgid "Bal"
+msgstr "Bal"
+
+msgid "Erik"
+msgstr "Gavalı"
+
+msgid "Zeytin"
+msgstr "Zeytun"
+
+msgid "Brrr! Kim attı bunu?!"
+msgstr "Brrr! Bunu kim atdı?!"
+
+msgid "Dondum be!"
+msgstr "Dondum ey!"
+
+msgid "Kanatlarım buz kesti!"
+msgstr "Qanadlarım buz kəsdi!"
+
+msgid "Kalbim pır pır!"
+msgstr "Ürəyim döyünür!"
+
+msgid "Bu kahve kaç şekerli?!"
+msgstr "Bu qəhvə neçə şəkərli?!"
+
+msgid "Gözüm seğiriyor!"
+msgstr "Gözüm səyriyir!"
+
+msgid "Öğğ! Bu koku ne?!"
+msgstr "Öğğ! Bu nə iydir?!"
+
+msgid "Gözlerim yandı!"
+msgstr "Gözlərim yandı!"
+
+msgid "Kimin çorabı bu?!"
+msgstr "Bu kimin corabıdır?!"
+
+msgid "Teyze yine mi sen?!"
+msgstr "Xala, yenə sən?!"
+
+msgid "Hayır teyze, evlenmeyeceğim!"
+msgstr "Yox xala, evlənməyəcəyəm!"
+
+msgid "Kaçış yok teyzeden!"
+msgstr "Xaladan qaçış yoxdur!"

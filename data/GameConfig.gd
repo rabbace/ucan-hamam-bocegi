@@ -342,6 +342,21 @@ const REVIVE_INVULN_SEC: float = 3.0
 const REVIVE_BEHIND_PX: float = 60.0
 const KIRINTI_RANK_BONUS: Array[int] = [30, 20, 12, 6, 3]
 const SKIN_COST: int = 600
+## Kostüm paletleri: [ad, ton kayması (derece), doyma çarpanı, parlaklık çarpanı]. skin_recolor.gdshader gövde rengini değiştirir.
+const SKIN_PALETTES: Dictionary = {
+	"altin": ["Altın", 28.0, 1.05, 1.18], "zumrut": ["Zümrüt", 110.0, 0.6, 1.0], "gece": ["Gece Mavisi", 205.0, 0.55, 0.85],
+	"lavanta": ["Lavanta", 262.0, 0.45, 1.08], "mercan": ["Mercan", 345.0, 0.85, 1.12], "nane": ["Nane", 150.0, 0.45, 1.12],
+	"komur": ["Kömür", 0.0, 0.15, 0.62], "gul": ["Gül Kurusu", 318.0, 0.5, 1.05], "fistik": ["Fıstık", 62.0, 0.55, 1.05],
+	"okyanus": ["Okyanus", 182.0, 0.6, 0.95], "bal": ["Bal", 18.0, 1.2, 1.25], "erik": ["Erik", 290.0, 0.6, 0.8],
+	"zeytin": ["Zeytin", 50.0, 0.5, 0.75],
+}
+## Her böceğin iki kostümü (anahtar: "<böcek>_kostum_1" / "_2"): palet kimlikleri
+const CHAR_SKINS: Dictionary = {
+	"klasik": ["altin", "komur"], "diva": ["zumrut", "erik"], "duktur": ["gece", "lavanta"], "halaybasi": ["lavanta", "fistik"],
+	"plaza": ["mercan", "altin"], "usta": ["nane", "okyanus"], "emlakci": ["komur", "bal"], "siber": ["gul", "gece"],
+	"yurt": ["fistik", "gul"], "dayi": ["okyanus", "zeytin"], "taraftar": ["bal", "mercan"], "saftirik": ["erik", "okyanus"],
+	"deli": ["zeytin", "zumrut"],
+}
 ## Google Play ürün kimlikleri (Play Console > Para kazanma > Uygulama içi ürünler'de AYNI kimliklerle açılmalı).
 ## Gerçek parayla yalnızca Kırıntı kesesi ve Reklamsız satılır; böcek ve kostüm her zaman Kırıntıyla alınır.
 const PRODUCT_IDS: Array[String] = ["kirinti_kesesi_kucuk", "kirinti_kesesi_orta", "kirinti_kesesi_buyuk", "reklamsiz"]
@@ -414,6 +429,15 @@ const AD_RETRY_SEC: float = 30.0
 
 const BANNED_NAME_WORDS: Array[String] = ["admin", "server", "mod", "amk", "sik", "göt", "piç"]
 const NET_MAX_CLIENTS: int = 4
+## Sataşma yiyen böceğin tepki lafları (eşya kimliğine göre)
+const TAUNT_REACTIONS: Dictionary = {
+	"buz_kalibi": ["Brrr! Kim attı bunu?!", "Dondum be!", "Kanatlarım buz kesti!"],
+	"turk_kahvesi": ["Kalbim pır pır!", "Bu kahve kaç şekerli?!", "Gözüm seğiriyor!"],
+	"kirli_corap": ["Öğğ! Bu koku ne?!", "Gözlerim yandı!", "Kimin çorabı bu?!"],
+	"komsu_teyze": ["Teyze yine mi sen?!", "Hayır teyze, evlenmeyeceğim!", "Kaçış yok teyzeden!"],
+}
+## Seri şampiyonası seçenekleri (0 = serbest)
+const SERIES_LENGTHS: Array[int] = [0, 3, 5, 7]
 const NET_VERSION: int = 10
 const NET_CONNECT_TIMEOUT_SEC: float = 6.0
 const NET_STATE_SYNC_HZ: float = 20.0

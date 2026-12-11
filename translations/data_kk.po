@@ -2287,3 +2287,75 @@ msgstr "Қалқан"
 
 msgid "Terlik mi? Gelsin bakalım!"
 msgstr "Кебіс пе? Келсін көрейік!"
+
+msgid "Zümrüt"
+msgstr "Зүмірет"
+
+msgid "Gece Mavisi"
+msgstr "Түнгі көк"
+
+msgid "Lavanta"
+msgstr "Лаванда"
+
+msgid "Mercan"
+msgstr "Маржан"
+
+msgid "Nane"
+msgstr "Жалбыз"
+
+msgid "Kömür"
+msgstr "Көмір"
+
+msgid "Gül Kurusu"
+msgstr "Солғын раушан"
+
+msgid "Fıstık"
+msgstr "Пісте"
+
+msgid "Okyanus"
+msgstr "Мұхит"
+
+msgid "Bal"
+msgstr "Бал"
+
+msgid "Erik"
+msgstr "Алхоры"
+
+msgid "Zeytin"
+msgstr "Зәйтүн"
+
+msgid "Brrr! Kim attı bunu?!"
+msgstr "Бррр! Мұны кім лақтырды?!"
+
+msgid "Dondum be!"
+msgstr "Қатып қалдым!"
+
+msgid "Kanatlarım buz kesti!"
+msgstr "Қанаттарым мұз болды!"
+
+msgid "Kalbim pır pır!"
+msgstr "Жүрегім дүрсілдеп тұр!"
+
+msgid "Bu kahve kaç şekerli?!"
+msgstr "Бұл кофеде қанша қант бар?!"
+
+msgid "Gözüm seğiriyor!"
+msgstr "Көзім тартылып тұр!"
+
+msgid "Öğğ! Bu koku ne?!"
+msgstr "Ойбай! Бұл не иіс?!"
+
+msgid "Gözlerim yandı!"
+msgstr "Көзім ашып кетті!"
+
+msgid "Kimin çorabı bu?!"
+msgstr "Бұл кімнің шұлығы?!"
+
+msgid "Teyze yine mi sen?!"
+msgstr "Апай, тағы сенсің бе?!"
+
+msgid "Hayır teyze, evlenmeyeceğim!"
+msgstr "Жоқ апай, үйленбеймін!"
+
+msgid "Kaçış yok teyzeden!"
+msgstr "Апайдан қашып құтыла алмайсың!"

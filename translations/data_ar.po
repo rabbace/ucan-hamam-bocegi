@@ -2287,3 +2287,75 @@ msgstr "درع"
 
 msgid "Terlik mi? Gelsin bakalım!"
 msgstr "شبشب؟ فليأتِ إذن!"
+
+msgid "Zümrüt"
+msgstr "زمردي"
+
+msgid "Gece Mavisi"
+msgstr "أزرق ليلي"
+
+msgid "Lavanta"
+msgstr "لافندر"
+
+msgid "Mercan"
+msgstr "مرجاني"
+
+msgid "Nane"
+msgstr "نعناعي"
+
+msgid "Kömür"
+msgstr "فحمي"
+
+msgid "Gül Kurusu"
+msgstr "وردي باهت"
+
+msgid "Fıstık"
+msgstr "فستقي"
+
+msgid "Okyanus"
+msgstr "محيطي"
+
+msgid "Bal"
+msgstr "عسلي"
+
+msgid "Erik"
+msgstr "برقوقي"
+
+msgid "Zeytin"
+msgstr "زيتوني"
+
+msgid "Brrr! Kim attı bunu?!"
+msgstr "بررر! من رمى هذا؟!"
+
+msgid "Dondum be!"
+msgstr "تجمدت يا رجل!"
+
+msgid "Kanatlarım buz kesti!"
+msgstr "جناحاي تجمدا!"
+
+msgid "Kalbim pır pır!"
+msgstr "قلبي يخفق بسرعة!"
+
+msgid "Bu kahve kaç şekerli?!"
+msgstr "كم ملعقة سكر في هذه القهوة؟!"
+
+msgid "Gözüm seğiriyor!"
+msgstr "عيني ترمش!"
+
+msgid "Öğğ! Bu koku ne?!"
+msgstr "إيييع! ما هذه الرائحة؟!"
+
+msgid "Gözlerim yandı!"
+msgstr "عيناي تحترقان!"
+
+msgid "Kimin çorabı bu?!"
+msgstr "جورب من هذا؟!"
+
+msgid "Teyze yine mi sen?!"
+msgstr "خالتي، أنتِ مجددًا؟!"
+
+msgid "Hayır teyze, evlenmeyeceğim!"
+msgstr "لا يا خالتي، لن أتزوج!"
+
+msgid "Kaçış yok teyzeden!"
+msgstr "لا مفر من الخالة!"

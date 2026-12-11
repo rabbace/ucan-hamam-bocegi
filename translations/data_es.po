@@ -2287,3 +2287,75 @@ msgstr "Escudo"
 
 msgid "Terlik mi? Gelsin bakalım!"
 msgstr "¿Una chancla? ¡Que venga!"
+
+msgid "Zümrüt"
+msgstr "Esmeralda"
+
+msgid "Gece Mavisi"
+msgstr "Azul noche"
+
+msgid "Lavanta"
+msgstr "Lavanda"
+
+msgid "Mercan"
+msgstr "Coral"
+
+msgid "Nane"
+msgstr "Menta"
+
+msgid "Kömür"
+msgstr "Carbón"
+
+msgid "Gül Kurusu"
+msgstr "Rosa palo"
+
+msgid "Fıstık"
+msgstr "Pistacho"
+
+msgid "Okyanus"
+msgstr "Océano"
+
+msgid "Bal"
+msgstr "Miel"
+
+msgid "Erik"
+msgstr "Ciruela"
+
+msgid "Zeytin"
+msgstr "Oliva"
+
+msgid "Brrr! Kim attı bunu?!"
+msgstr "¡Brrr! ¡¿Quién tiró eso?!"
+
+msgid "Dondum be!"
+msgstr "¡Me congelé!"
+
+msgid "Kanatlarım buz kesti!"
+msgstr "¡Mis alas se congelaron!"
+
+msgid "Kalbim pır pır!"
+msgstr "¡El corazón me va a mil!"
+
+msgid "Bu kahve kaç şekerli?!"
+msgstr "¡¿Cuánta azúcar lleva este café?!"
+
+msgid "Gözüm seğiriyor!"
+msgstr "¡Me tiembla el ojo!"
+
+msgid "Öğğ! Bu koku ne?!"
+msgstr "¡Puaj! ¡¿Qué es ese olor?!"
+
+msgid "Gözlerim yandı!"
+msgstr "¡Me arden los ojos!"
+
+msgid "Kimin çorabı bu?!"
+msgstr "¡¿De quién es este calcetín?!"
+
+msgid "Teyze yine mi sen?!"
+msgstr "¡¿Tía, otra vez tú?!"
+
+msgid "Hayır teyze, evlenmeyeceğim!"
+msgstr "¡No, tía, no me voy a casar!"
+
+msgid "Kaçış yok teyzeden!"
+msgstr "¡No hay escapatoria de la tía!"

@@ -856,3 +856,9 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 ## #87 — NET_VERSION 10 (2026-12-12)
 - Kalkan güçlendiricisi `POWERUP_WEIGHTS_*`'ı değiştirdi; kutu içerikleri ortak tohumdan `ObstacleTimeline._pick_weighted_powerup` ile seçildiği için 1.4.2 (NET_VERSION 9) ile yeni sürüm aynı odada farklı kutu görürdü. NET_VERSION 9 → 10: eski sürüm odaya alınmaz ("Sürüm uyuşmazlığı"), LAN listesinde "farklı sürüm".
 - Kural: zaman çizelgesini, kutu/engel üretimini veya RPC imzalarını değiştiren her işte NET_VERSION artırılır.
+
+## #88 — Günlük Ödül ayrı pencere, gerçek kostümler, rekabet ilk 5 (2026-12-12)
+- **Görevler / Günlük Ödül:** ana sayfadaki GÜNLÜK ÖDÜL kutucuğu ve seri rozeti artık `_open_daily_modal` ("ModalDaily": 7 günlük seri kartı + otomatik bonus bilgisi + "Bugünün görevlerine git"). Görevler sekmesinde seri kartı yerine küçük `DailyRewardLink` düğmesi.
+- **Kostümler:** eski "Kostüm #1/#2" hiçbir şey değiştirmiyordu. Yeni: `assets/shaders/skin_recolor.gdshader` (kahverengi gövde tonlarında HSV kaydırma), `GameConfig.SKIN_PALETTES` (13 renk) + `CHAR_SKINS` (her böceğe 2). Mağazada renkli önizleme, Giy/Çıkar; satın alınca otomatik giyilir. Maçta, lobide, HUD'da, mutfakta görünür; `request_skin` RPC ile herkes görür.
+- **Rekabet:** böcek gelişimi arkadaş/çok oyunculu maçlarda kapalı (`Monetization.bug_mastery_active`); lobide "TAÇ xN"; yeni unvanlar "Kıl Payı İkinci", "Taç Avcısı"; seri şampiyonası (oda sahibi 3/5/7 maç seçer, sonunda "SERİ ŞAMPİYONU"); sataşma tepkileri (konuşma balonu + ezilme + kısa sarsıntı).
+- `tools/ios_preview.gd`: kostumler, ana_kostum, gunluk_odul çekimleri.

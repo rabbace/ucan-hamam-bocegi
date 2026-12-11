@@ -2287,3 +2287,75 @@ msgstr "Galkan"
 
 msgid "Terlik mi? Gelsin bakalım!"
 msgstr "Şypbyk mi? Gelsin göreli!"
+
+msgid "Zümrüt"
+msgstr "Zümrüt"
+
+msgid "Gece Mavisi"
+msgstr "Gije gögi"
+
+msgid "Lavanta"
+msgstr "Lawanda"
+
+msgid "Mercan"
+msgstr "Merjen"
+
+msgid "Nane"
+msgstr "Ýalpyz"
+
+msgid "Kömür"
+msgstr "Kömür"
+
+msgid "Gül Kurusu"
+msgstr "Solgun gül"
+
+msgid "Fıstık"
+msgstr "Pisse"
+
+msgid "Okyanus"
+msgstr "Ummen"
+
+msgid "Bal"
+msgstr "Bal"
+
+msgid "Erik"
+msgstr "Garry"
+
+msgid "Zeytin"
+msgstr "Zeýtun"
+
+msgid "Brrr! Kim attı bunu?!"
+msgstr "Brrr! Muny kim zyňdy?!"
+
+msgid "Dondum be!"
+msgstr "Doňdum-ow!"
+
+msgid "Kanatlarım buz kesti!"
+msgstr "Ganatlarym buz boldy!"
+
+msgid "Kalbim pır pır!"
+msgstr "Ýüregim tarsyldaýar!"
+
+msgid "Bu kahve kaç şekerli?!"
+msgstr "Bu kofede näçe şeker bar?!"
+
+msgid "Gözüm seğiriyor!"
+msgstr "Gözüm sekirýär!"
+
+msgid "Öğğ! Bu koku ne?!"
+msgstr "Öwk! Bu näme ys?!"
+
+msgid "Gözlerim yandı!"
+msgstr "Gözlerim ýandy!"
+
+msgid "Kimin çorabı bu?!"
+msgstr "Bu kimiň jorabymy?!"
+
+msgid "Teyze yine mi sen?!"
+msgstr "Daýza, ýene senmi?!"
+
+msgid "Hayır teyze, evlenmeyeceğim!"
+msgstr "Ýok daýza, öýlenmerin!"
+
+msgid "Kaçış yok teyzeden!"
+msgstr "Daýzadan gaçyp bolmaz!"

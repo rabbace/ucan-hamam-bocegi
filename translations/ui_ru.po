@@ -2483,3 +2483,60 @@ msgstr "Выключить звук"
 
 msgid "Ses: %s"
 msgstr "Звук: %s"
+
+msgid "Günlük Ödül ve Seri: %d gün"
+msgstr "Ежедневная награда и серия: %d дн."
+
+msgid "GÜNLÜK ÖDÜL"
+msgstr "ЕЖЕДНЕВНАЯ НАГРАДА"
+
+msgid "Ayrıca her gün oyunu ilk açışında %s otomatik cebine girer."
+msgstr "А ещё каждый день при первом запуске игры ты автоматически получаешь %s."
+
+msgid "Bugünün görevlerine git"
+msgstr "К сегодняшним заданиям"
+
+msgid "(arkadaş maçlarında herkes eşit)"
+msgstr "(в играх с друзьями все равны)"
+
+msgid "TAÇ x%d"
+msgstr "КОРОНА x%d"
+
+msgid "Kostüm: böceğin rengi değişir, herkes görür"
+msgstr "Костюм: таракан меняет цвет, все видят"
+
+msgid "Önce bu böceği aç"
+msgstr "Сначала открой этого таракана"
+
+msgid "Çıkar"
+msgstr "Снять"
+
+msgid "Giy"
+msgstr "Надеть"
+
+msgid "Kostüm çıkarıldı."
+msgstr "Костюм снят."
+
+msgid "Giydin, yakıştı valla!"
+msgstr "Надел, тебе идёт!"
+
+msgid "Yeni kostüm dolapta, üstüne de giydin!"
+msgstr "Новый костюм в шкафу — и уже на тебе!"
+
+msgid "Seri: serbest maç"
+msgstr "Серия: свободная игра"
+
+msgid "Seri: %d maç · %d/%d oynandı"
+msgstr "Серия: %d игр · сыграно %d/%d"
+
+msgid "değiştir"
+msgstr "изменить"
+
+msgid "SERİ ŞAMPİYONU"
+msgstr "ЧЕМПИОН СЕРИИ"
+
+msgid "Kıl Payı İkinci"
+msgstr "Второй на волосок"
+
+msgid "Taç Avcısı"
+msgstr "Охотник за короной"

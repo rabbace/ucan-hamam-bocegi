@@ -2471,3 +2471,60 @@ msgstr "Үндү өчүр"
 
 msgid "Ses: %s"
 msgstr "Үн: %s"
+
+msgid "Günlük Ödül ve Seri: %d gün"
+msgstr "Күндүк сыйлык жана серия: %d күн"
+
+msgid "GÜNLÜK ÖDÜL"
+msgstr "КҮНДҮК СЫЙЛЫК"
+
+msgid "Ayrıca her gün oyunu ilk açışında %s otomatik cebine girer."
+msgstr "Ошондой эле күн сайын оюнду биринчи ачканда %s автоматтык түрдө чөнтөгүңө түшөт."
+
+msgid "Bugünün görevlerine git"
+msgstr "Бүгүнкү тапшырмаларга өтүү"
+
+msgid "(arkadaş maçlarında herkes eşit)"
+msgstr "(достор менен оюнда баары тең)"
+
+msgid "TAÇ x%d"
+msgstr "ТАЖ x%d"
+
+msgid "Kostüm: böceğin rengi değişir, herkes görür"
+msgstr "Костюм: таракандын түсү өзгөрөт, баары көрөт"
+
+msgid "Önce bu böceği aç"
+msgstr "Адегенде бул таракандын кулпусун ач"
+
+msgid "Çıkar"
+msgstr "Чечүү"
+
+msgid "Giy"
+msgstr "Кийүү"
+
+msgid "Kostüm çıkarıldı."
+msgstr "Костюм чечилди."
+
+msgid "Giydin, yakıştı valla!"
+msgstr "Кийдиң, жарашып турат!"
+
+msgid "Yeni kostüm dolapta, üstüne de giydin!"
+msgstr "Жаңы костюм шкафта, кийип да алдың!"
+
+msgid "Seri: serbest maç"
+msgstr "Серия: эркин оюн"
+
+msgid "Seri: %d maç · %d/%d oynandı"
+msgstr "Серия: %d оюн · %d/%d ойнолду"
+
+msgid "değiştir"
+msgstr "өзгөртүү"
+
+msgid "SERİ ŞAMPİYONU"
+msgstr "СЕРИЯ ЧЕМПИОНУ"
+
+msgid "Kıl Payı İkinci"
+msgstr "Кыл менен экинчи"
+
+msgid "Taç Avcısı"
+msgstr "Таж мергени"

@@ -1256,7 +1256,7 @@ func _faz13b_checks() -> void:
 	for t: String in ["shop", "bugs", "home", "quests", "friends"]:
 		if menu.find_child("Nav_" + t, true, false) == null:
 			push_error("Alt menü sekmesi yok: " + t)
-	var expect_tab: Dictionary = {"shop": "ShopPage", "bugs": "SkillsButton", "quests": "StreakCard", "friends": "FriendsPage"}
+	var expect_tab: Dictionary = {"shop": "ShopPage", "bugs": "SkillsButton", "quests": "DailyRewardLink", "friends": "FriendsPage"}
 	for t: String in expect_tab.keys():
 		menu.call("_switch_tab", t)
 		for i: int in range(8):
@@ -1266,6 +1266,14 @@ func _faz13b_checks() -> void:
 	var owned_n: int = (menu.call("_owned_char_ids") as Array).size()
 	if menu.find_child("MoreBugsCard", true, false) == null and owned_n < CharacterData.ALL_ORDER.size():
 		push_error("Böcekler sekmesinde Pazar kartı yok")
+	# Günlük Ödül ayrı pencere (Görevler'den farklı)
+	menu.call("_open_daily_modal")
+	await get_tree().process_frame
+	var daily_m: Node = menu.find_child("ModalDaily", true, false)
+	if daily_m == null or daily_m.find_child("StreakCard", true, false) == null:
+		push_error("Günlük Ödül penceresi ya da seri kartı yok")
+	elif daily_m is Control:
+		ComicUiHelper.close_modal(daily_m as Control)
 	menu.call("_switch_tab", "home")
 	for i: int in range(8):
 		await get_tree().process_frame

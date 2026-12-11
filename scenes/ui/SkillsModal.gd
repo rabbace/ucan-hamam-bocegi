@@ -281,6 +281,7 @@ func _refresh_page() -> void:
 	var font: Font = AssetHelper.get_ui_font()
 	var tex: Texture2D = AssetHelper.texture(str(cdata["sprite_path"]), str(cdata["fallback_kind"]), GameConfig.PLAYER_SPRITE_SIZE)
 	_portrait.texture = tex
+	CharacterData.apply_skin(_portrait, Monetization.equipped_skin(cid))
 	_title_lbl.text = str(cdata["display_name"])
 	# Artık tüm karakterler gezilebildiği için kilitli olanı seçtirme
 	if _select_btn != null:

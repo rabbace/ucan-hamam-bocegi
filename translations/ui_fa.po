@@ -2487,3 +2487,60 @@ msgstr "خاموش کردن صدا"
 
 msgid "Ses: %s"
 msgstr "صدا: %s"
+
+msgid "Günlük Ödül ve Seri: %d gün"
+msgstr "جایزه روزانه و پیاپی: %d روز"
+
+msgid "GÜNLÜK ÖDÜL"
+msgstr "جایزه روزانه"
+
+msgid "Ayrıca her gün oyunu ilk açışında %s otomatik cebine girer."
+msgstr "همچنین هر روز با اولین باز کردن بازی، %s خودکار به جیبت می‌آید."
+
+msgid "Bugünün görevlerine git"
+msgstr "برو به مأموریت‌های امروز"
+
+msgid "(arkadaş maçlarında herkes eşit)"
+msgstr "(در بازی با دوستان همه برابرند)"
+
+msgid "TAÇ x%d"
+msgstr "تاج x%d"
+
+msgid "Kostüm: böceğin rengi değişir, herkes görür"
+msgstr "لباس: رنگ سوسکت عوض می‌شود، همه می‌بینند"
+
+msgid "Önce bu böceği aç"
+msgstr "اول این سوسک را باز کن"
+
+msgid "Çıkar"
+msgstr "درآوردن"
+
+msgid "Giy"
+msgstr "پوشیدن"
+
+msgid "Kostüm çıkarıldı."
+msgstr "لباس درآورده شد."
+
+msgid "Giydin, yakıştı valla!"
+msgstr "پوشیدی، والا بهت میاد!"
+
+msgid "Yeni kostüm dolapta, üstüne de giydin!"
+msgstr "لباس تازه در کمد، تنت هم کردی!"
+
+msgid "Seri: serbest maç"
+msgstr "سری: بازی آزاد"
+
+msgid "Seri: %d maç · %d/%d oynandı"
+msgstr "سری: %d بازی · %d/%d انجام شد"
+
+msgid "değiştir"
+msgstr "تغییر"
+
+msgid "SERİ ŞAMPİYONU"
+msgstr "قهرمان سری"
+
+msgid "Kıl Payı İkinci"
+msgstr "دوم با یک مو فاصله"
+
+msgid "Taç Avcısı"
+msgstr "شکارچی تاج"

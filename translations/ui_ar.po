@@ -2535,3 +2535,60 @@ msgstr "أوقف الصوت"
 
 msgid "Ses: %s"
 msgstr "الصوت: %s"
+
+msgid "Günlük Ödül ve Seri: %d gün"
+msgstr "المكافأة اليومية والسلسلة: %d يوم"
+
+msgid "GÜNLÜK ÖDÜL"
+msgstr "المكافأة اليومية"
+
+msgid "Ayrıca her gün oyunu ilk açışında %s otomatik cebine girer."
+msgstr "وأيضًا كل يوم عند أول فتح للعبة تحصل تلقائيًا على %s."
+
+msgid "Bugünün görevlerine git"
+msgstr "اذهب إلى مهام اليوم"
+
+msgid "(arkadaş maçlarında herkes eşit)"
+msgstr "(في مباريات الأصدقاء الجميع متساوون)"
+
+msgid "TAÇ x%d"
+msgstr "تاج x%d"
+
+msgid "Kostüm: böceğin rengi değişir, herkes görür"
+msgstr "زي: يتغير لون صرصورك ويراه الجميع"
+
+msgid "Önce bu böceği aç"
+msgstr "افتح هذا الصرصور أولًا"
+
+msgid "Çıkar"
+msgstr "اخلع"
+
+msgid "Giy"
+msgstr "ارتدِ"
+
+msgid "Kostüm çıkarıldı."
+msgstr "تم خلع الزي."
+
+msgid "Giydin, yakıştı valla!"
+msgstr "لبسته، يليق بك والله!"
+
+msgid "Yeni kostüm dolapta, üstüne de giydin!"
+msgstr "زي جديد في الخزانة، وقد ارتديته أيضًا!"
+
+msgid "Seri: serbest maç"
+msgstr "السلسلة: مباريات حرة"
+
+msgid "Seri: %d maç · %d/%d oynandı"
+msgstr "السلسلة: %d مباريات · لُعب %d/%d"
+
+msgid "değiştir"
+msgstr "تغيير"
+
+msgid "SERİ ŞAMPİYONU"
+msgstr "بطل السلسلة"
+
+msgid "Kıl Payı İkinci"
+msgstr "الثاني بفارق شعرة"
+
+msgid "Taç Avcısı"
+msgstr "صياد التاج"

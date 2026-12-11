@@ -2287,3 +2287,75 @@ msgstr "سپر"
 
 msgid "Terlik mi? Gelsin bakalım!"
 msgstr "دمپایی؟ بیاد ببینم!"
+
+msgid "Zümrüt"
+msgstr "زمردی"
+
+msgid "Gece Mavisi"
+msgstr "آبی شب"
+
+msgid "Lavanta"
+msgstr "اسطوخودوسی"
+
+msgid "Mercan"
+msgstr "مرجانی"
+
+msgid "Nane"
+msgstr "نعنایی"
+
+msgid "Kömür"
+msgstr "زغالی"
+
+msgid "Gül Kurusu"
+msgstr "گلبهی"
+
+msgid "Fıstık"
+msgstr "پسته‌ای"
+
+msgid "Okyanus"
+msgstr "اقیانوسی"
+
+msgid "Bal"
+msgstr "عسلی"
+
+msgid "Erik"
+msgstr "آلویی"
+
+msgid "Zeytin"
+msgstr "زیتونی"
+
+msgid "Brrr! Kim attı bunu?!"
+msgstr "بررر! کی اینو انداخت؟!"
+
+msgid "Dondum be!"
+msgstr "یخ زدم بابا!"
+
+msgid "Kanatlarım buz kesti!"
+msgstr "بال‌هام یخ زد!"
+
+msgid "Kalbim pır pır!"
+msgstr "قلبم تاپ تاپ می‌کنه!"
+
+msgid "Bu kahve kaç şekerli?!"
+msgstr "این قهوه چند قنده؟!"
+
+msgid "Gözüm seğiriyor!"
+msgstr "چشمم می‌پره!"
+
+msgid "Öğğ! Bu koku ne?!"
+msgstr "اَه! این بو چیه؟!"
+
+msgid "Gözlerim yandı!"
+msgstr "چشم‌هام سوخت!"
+
+msgid "Kimin çorabı bu?!"
+msgstr "این جوراب کیه؟!"
+
+msgid "Teyze yine mi sen?!"
+msgstr "خاله، باز تویی؟!"
+
+msgid "Hayır teyze, evlenmeyeceğim!"
+msgstr "نه خاله، ازدواج نمی‌کنم!"
+
+msgid "Kaçış yok teyzeden!"
+msgstr "از دست خاله راه فراری نیست!"

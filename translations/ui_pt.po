@@ -2487,3 +2487,60 @@ msgstr "Desligar som"
 
 msgid "Ses: %s"
 msgstr "Som: %s"
+
+msgid "Günlük Ödül ve Seri: %d gün"
+msgstr "Prêmio diário e sequência: %d dias"
+
+msgid "GÜNLÜK ÖDÜL"
+msgstr "PRÊMIO DIÁRIO"
+
+msgid "Ayrıca her gün oyunu ilk açışında %s otomatik cebine girer."
+msgstr "Além disso, todo dia na primeira vez que abrir o jogo, %s cai no seu bolso automaticamente."
+
+msgid "Bugünün görevlerine git"
+msgstr "Ir para as missões de hoje"
+
+msgid "(arkadaş maçlarında herkes eşit)"
+msgstr "(nas partidas com amigos todos são iguais)"
+
+msgid "TAÇ x%d"
+msgstr "COROA x%d"
+
+msgid "Kostüm: böceğin rengi değişir, herkes görür"
+msgstr "Fantasia: sua barata muda de cor, todos veem"
+
+msgid "Önce bu böceği aç"
+msgstr "Desbloqueie esta barata primeiro"
+
+msgid "Çıkar"
+msgstr "Tirar"
+
+msgid "Giy"
+msgstr "Vestir"
+
+msgid "Kostüm çıkarıldı."
+msgstr "Fantasia removida."
+
+msgid "Giydin, yakıştı valla!"
+msgstr "Vestiu, ficou ótimo!"
+
+msgid "Yeni kostüm dolapta, üstüne de giydin!"
+msgstr "Fantasia nova no armário, e já está vestindo!"
+
+msgid "Seri: serbest maç"
+msgstr "Série: partida livre"
+
+msgid "Seri: %d maç · %d/%d oynandı"
+msgstr "Série: %d partidas · %d/%d jogadas"
+
+msgid "değiştir"
+msgstr "mudar"
+
+msgid "SERİ ŞAMPİYONU"
+msgstr "CAMPEÃO DA SÉRIE"
+
+msgid "Kıl Payı İkinci"
+msgstr "Segundo por um triz"
+
+msgid "Taç Avcısı"
+msgstr "Caçador de coroa"

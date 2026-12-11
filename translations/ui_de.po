@@ -2487,3 +2487,60 @@ msgstr "Ton aus"
 
 msgid "Ses: %s"
 msgstr "Ton: %s"
+
+msgid "Günlük Ödül ve Seri: %d gün"
+msgstr "Tagesbonus & Serie: %d Tage"
+
+msgid "GÜNLÜK ÖDÜL"
+msgstr "TAGESBONUS"
+
+msgid "Ayrıca her gün oyunu ilk açışında %s otomatik cebine girer."
+msgstr "Außerdem bekommst du jeden Tag beim ersten Start automatisch %s."
+
+msgid "Bugünün görevlerine git"
+msgstr "Zu den heutigen Aufgaben"
+
+msgid "(arkadaş maçlarında herkes eşit)"
+msgstr "(in Freundesspielen sind alle gleich)"
+
+msgid "TAÇ x%d"
+msgstr "KRONE x%d"
+
+msgid "Kostüm: böceğin rengi değişir, herkes görür"
+msgstr "Kostüm: Dein Käfer ändert die Farbe, alle sehen es"
+
+msgid "Önce bu böceği aç"
+msgstr "Schalte zuerst diesen Käfer frei"
+
+msgid "Çıkar"
+msgstr "Ausziehen"
+
+msgid "Giy"
+msgstr "Anziehen"
+
+msgid "Kostüm çıkarıldı."
+msgstr "Kostüm ausgezogen."
+
+msgid "Giydin, yakıştı valla!"
+msgstr "Angezogen, steht dir echt!"
+
+msgid "Yeni kostüm dolapta, üstüne de giydin!"
+msgstr "Neues Kostüm im Schrank – und schon angezogen!"
+
+msgid "Seri: serbest maç"
+msgstr "Serie: freies Spiel"
+
+msgid "Seri: %d maç · %d/%d oynandı"
+msgstr "Serie: %d Spiele · %d/%d gespielt"
+
+msgid "değiştir"
+msgstr "ändern"
+
+msgid "SERİ ŞAMPİYONU"
+msgstr "SERIENMEISTER"
+
+msgid "Kıl Payı İkinci"
+msgstr "Haarscharf Zweiter"
+
+msgid "Taç Avcısı"
+msgstr "Kronenjäger"

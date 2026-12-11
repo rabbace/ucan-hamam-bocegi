@@ -308,6 +308,7 @@ func _spawn_players() -> void:
 		p.name = "1"
 		players_layer.add_child(p)
 		p.load_character(NetworkManager.selected_char_id)
+		p.apply_skin(Monetization.equipped_skin(NetworkManager.selected_char_id))
 		p.reset_for_countdown()
 		players_by_id[1] = p
 		local_player = p
@@ -327,6 +328,7 @@ func _spawn_players() -> void:
 				_bot_event_idx[pid] = 0
 			else:
 				p.configure_network(pid, str(pdata["name"]), str(pdata["char_id"]))
+				p.apply_skin(str(pdata.get("skin", "")))
 			if not NetworkManager.is_bot_id(pid):
 				p.set_album_title(GameConfig.title_text(str(pdata.get("title", ""))))
 			var crown: int = int(pdata.get("crown", 0))
@@ -1093,6 +1095,12 @@ func _on_taunt_applied(sender_id: int, target_id: int, item_id: String) -> void:
 		var tp: Area2D = players_by_id[target_id] as Area2D
 		if is_instance_valid(tp) and item_id != "ayna":
 			tp.apply_taunt_effect(item_id, sender_name)
+	# Sataşma tepkisi: hedef (yerel değilse) herkesin ekranında hemen sarsılır ve laf eder
+	var my_uid: int = multiplayer.get_unique_id() if multiplayer.multiplayer_peer != null else 1
+	if target_id != my_uid and players_by_id.has(target_id) and item_id != "ayna":
+		var rp: Area2D = players_by_id[target_id] as Area2D
+		if is_instance_valid(rp):
+			rp.play_taunt_reaction(item_id)
 	var item_name: String = str(GameConfig.get_item_def(item_id).get("name", item_id))
 	if item_id == "ayna":
 		hud.push_event_feed(tr("%s: Ayna kalkanı!") % sender_name)
@@ -1111,6 +1119,8 @@ func _on_taunt_applied(sender_id: int, target_id: int, item_id: String) -> void:
 		return
 	hud.activate_taunt_immunity()
 	local_player.apply_taunt_effect(item_id, sender_name)
+	local_player.play_taunt_reaction(item_id)
+	_shake_remaining = maxf(_shake_remaining, GameConfig.DEATH_SHAKE_DURATION * 0.35)
 	if item_id == "kirli_corap":
 		hud.show_dirty_sock_cloud(_shake_rng.randi() % 2 == 0)
 	elif item_id == "komsu_teyze":

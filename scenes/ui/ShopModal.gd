@@ -288,6 +288,7 @@ func _make_row(bg: Color, icon_tex: Texture2D, title: String, sub: String, dim_i
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		icon.texture = icon_tex
+		icon.name = "RowIcon"
 		if dim_icon:
 			icon.modulate = Color(0.45, 0.42, 0.40, 0.9)
 		top_h.add_child(icon)
@@ -434,24 +435,42 @@ func _build_char_rows() -> void:
 func _build_skin_rows() -> void:
 	for cid: String in CharacterData.ALL_ORDER:
 		var cdata: Dictionary = CharacterData.get_character(cid)
-		var tex: Texture2D = AssetHelper.texture(str(cdata["sprite_path"]), str(cdata["fallback_kind"]), GameConfig.PLAYER_SPRITE_SIZE)
+		var tex: Texture2D = CharacterData.portrait_texture(cid)
+		var char_owned: bool = Monetization.is_char_unlocked(cid)
 		for sk_idx: int in range(1, 3):
 			var sk_key: String = "%s_kostum_%d" % [cid, sk_idx]
+			var info: Dictionary = CharacterData.skin_info(sk_key)
 			var owned: bool = Monetization.unlocked_skins.has(sk_key)
+			var worn: bool = Monetization.equipped_skin(cid) == sk_key
 			var parts: Dictionary = _make_row(COLOR_ROW if owned else COLOR_ROW_LOCKED, tex,
-				"%s" % str(cdata["display_name"]), tr("Kostüm #%d") % sk_idx)
+				"%s · %s" % [tr(str(cdata["display_name"])), tr(str(info.get("name", "")))],
+				tr("Kostüm: böceğin rengi değişir, herkes görür") if char_owned else tr("Önce bu böceği aç"))
+			_apply_row_skin(parts, sk_key)
 			var box: HBoxContainer = parts["buttons"] as HBoxContainer
 			if owned:
-				var ob: Button = _add_row_button(box, "Dolapta", GameConfig.COLOR_SAGE)
-				ob.disabled = true
+				var wb: Button = _add_row_button(box, "Çıkar" if worn else "Giy", GameConfig.COLOR_DUST_BLUE if worn else GameConfig.COLOR_SAGE)
+				wb.pressed.connect(func() -> void:
+					Monetization.set_equipped_skin(cid, "" if worn else sk_key)
+					NetworkManager.send_my_skin()
+					_show_status("Kostüm çıkarıldı." if worn else "Giydin, yakıştı valla!")
+					_refresh_list()
+				)
 			else:
 				_add_buy_button(box, GameConfig.SKIN_COST, func() -> void:
 					if Monetization.unlock_skin_with_kirinti(sk_key):
-						_show_status("Yeni kostüm dolapta, yakıştı valla!")
+						Monetization.set_equipped_skin(cid, sk_key)
+						_show_status("Yeni kostüm dolapta, üstüne de giydin!")
 						_refresh_list()
 					else:
 						_show_status("Kırıntın yetmedi, biraz daha uç bakalım.", true)
 				)
+
+
+## Satırdaki böcek görseline kostüm rengini uygular.
+func _apply_row_skin(parts: Dictionary, sk_key: String) -> void:
+	var ic: Node = (parts["row"] as Node).find_child("RowIcon", true, false)
+	if ic is CanvasItem:
+		CharacterData.apply_skin(ic as CanvasItem, sk_key)
 
 
 func _build_pack_rows() -> void:

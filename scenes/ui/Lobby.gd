@@ -91,12 +91,14 @@ func _ready() -> void:
 	_apply_safe_area()
 	_apply_styles()
 	_build_bot_row()
+	_build_series_row()
 	_build_voice_row()
 	_build_privacy_row()
 	if not NetworkManager.is_offline_bots:
 		_build_voice_chat_box()
 	_build_char_buttons()
 	_apply_offline_mode()
+	NetworkManager.send_my_skin()
 	_refresh_players()
 
 
@@ -187,6 +189,7 @@ func _build_char_buttons() -> void:
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		icon.texture = AssetHelper.texture(str(cdata["sprite_path"]), str(cdata["fallback_kind"]), GameConfig.PLAYER_SPRITE_SIZE)
+		CharacterData.apply_skin(icon, Monetization.equipped_skin(cid))
 		v.add_child(icon)
 
 		var lbl: Label = Label.new()
@@ -299,12 +302,17 @@ func _refresh_players() -> void:
 		var pts: int = int(pdata.get("total_points", 0))
 		var wins: int = int(pdata.get("wins", 0))
 		var extra: String = tr("%s%s · Puan: %d · Birincilik: %d") % [prefix, str(pdata["name"]), pts, wins]
+		# Şampiyonun Tacı: önceki maçın kazananı lobide de görünsün
+		var crown_n: int = int(pdata.get("crown", 0))
+		if crown_n > 0:
+			extra = (tr("TAÇ x%d") % crown_n) + " · " + extra
 		# Faz 12.1: gerçek oyuncunun Böcek Kimliği (botlarda yok)
 		var p_uid: String = str(pdata.get("uid", ""))
 		if not p_uid.is_empty():
 			extra += " · %s" % GameConfig.format_account_id(p_uid)
 		var c_id: String = str(pdata["char_id"])
 		card.setup(c_id, extra, true)
+		card.set_skin(str(pdata.get("skin", "")))
 		card.set_selected(pid == local_uid)
 		_cards_by_pid[pid] = card
 		_apply_card_glow(pid)
@@ -441,6 +449,47 @@ func _refresh_bot_row(is_host: bool) -> void:
 	_bot_add_btn.disabled = n_bots >= GameConfig.BOT_MAX or NetworkManager.players.size() >= GameConfig.NET_MAX_CLIENTS + 1
 	_bot_remove_btn.disabled = n_bots == 0
 	_bot_skill_btn.text = tr("Seviye: %s") % tr(str(GameConfig.BOT_SKILL_NAMES.get(NetworkManager.room_bot_skill, "")))
+
+
+## Seri şampiyonası: oda sahibi 3/5/7 maç seçer; herkes ilerlemeyi görür.
+var _series_btn: Button = null
+
+
+func _build_series_row() -> void:
+	var font: Font = AssetHelper.get_ui_font()
+	var action_box: Node = start_button.get_parent()
+	_series_btn = Button.new()
+	_series_btn.name = "SeriesButton"
+	_series_btn.custom_minimum_size = Vector2(0.0, SECONDARY_BTN_HEIGHT)
+	_series_btn.clip_text = true
+	action_box.add_child(_series_btn)
+	action_box.move_child(_series_btn, start_button.get_index())
+	ComicUiHelper.style_bitten_button(_series_btn, GameConfig.COLOR_CREAM, font, GameConfig.FS_SMALL, 336)
+	_series_btn.pressed.connect(func() -> void:
+		if not NetworkManager.is_room_owner():
+			return
+		var opts: Array[int] = GameConfig.SERIES_LENGTHS
+		var i: int = opts.find(NetworkManager.series_len)
+		NetworkManager.request_series_change(opts[(i + 1) % opts.size()])
+	)
+	NetworkManager.series_updated.connect(_refresh_series)
+	_refresh_series()
+
+
+func _refresh_series() -> void:
+	if _series_btn == null or not is_instance_valid(_series_btn):
+		return
+	var owner: bool = NetworkManager.is_room_owner()
+	var t: String
+	if NetworkManager.series_len <= 0:
+		t = tr("Seri: serbest maç")
+	else:
+		t = tr("Seri: %d maç · %d/%d oynandı") % [NetworkManager.series_len, mini(NetworkManager.series_played, NetworkManager.series_len), NetworkManager.series_len]
+	if owner:
+		t += "  ·  " + tr("değiştir")
+	_series_btn.text = t
+	_series_btn.disabled = not owner
+	ComicUiHelper.fit_text(_series_btn, GameConfig.FS_SMALL, 2)
 
 
 func _build_bot_row() -> void:

@@ -2472,3 +2472,60 @@ msgstr "Sound off"
 
 msgid "Ses: %s"
 msgstr "Sound: %s"
+
+msgid "Günlük Ödül ve Seri: %d gün"
+msgstr "Daily Reward & Streak: %d days"
+
+msgid "GÜNLÜK ÖDÜL"
+msgstr "DAILY REWARD"
+
+msgid "Ayrıca her gün oyunu ilk açışında %s otomatik cebine girer."
+msgstr "Plus, every day the first time you open the game, %s lands in your pocket automatically."
+
+msgid "Bugünün görevlerine git"
+msgstr "Go to today's quests"
+
+msgid "(arkadaş maçlarında herkes eşit)"
+msgstr "(everyone is equal in friend matches)"
+
+msgid "TAÇ x%d"
+msgstr "CROWN x%d"
+
+msgid "Kostüm: böceğin rengi değişir, herkes görür"
+msgstr "Costume: your bug changes color, everyone sees it"
+
+msgid "Önce bu böceği aç"
+msgstr "Unlock this bug first"
+
+msgid "Çıkar"
+msgstr "Take off"
+
+msgid "Giy"
+msgstr "Wear"
+
+msgid "Kostüm çıkarıldı."
+msgstr "Costume removed."
+
+msgid "Giydin, yakıştı valla!"
+msgstr "Put it on, looks great on you!"
+
+msgid "Yeni kostüm dolapta, üstüne de giydin!"
+msgstr "New costume in the wardrobe, and you're wearing it!"
+
+msgid "Seri: serbest maç"
+msgstr "Series: free play"
+
+msgid "Seri: %d maç · %d/%d oynandı"
+msgstr "Series: %d matches · %d/%d played"
+
+msgid "değiştir"
+msgstr "change"
+
+msgid "SERİ ŞAMPİYONU"
+msgstr "SERIES CHAMPION"
+
+msgid "Kıl Payı İkinci"
+msgstr "Runner-up by a Whisker"
+
+msgid "Taç Avcısı"
+msgstr "Crown Hunter"

@@ -354,6 +354,15 @@ func set_dark_light(active: bool) -> void:
 	player_light.enabled = active and is_local_player
 
 
+## Giyilen kostüm (renk); çok oyunculuda oyuncunun kendi seçimi herkese eşitlenir.
+var skin_key: String = ""
+
+
+func apply_skin(p_skin_key: String) -> void:
+	skin_key = p_skin_key
+	CharacterData.apply_skin(sprite, skin_key)
+
+
 ## Seçilen karakterin görselini ve pasif istatistiklerini uygular.
 func load_character(p_char_id: String) -> void:
 	char_id = p_char_id
@@ -370,6 +379,7 @@ func load_character(p_char_id: String) -> void:
 	sprite.scale = _base_sprite_scale
 	shadow_sprite.texture = sprite.texture
 	shadow_sprite.scale = sprite.scale
+	CharacterData.apply_skin(sprite, skin_key)
 
 	var circle: CircleShape2D = hitbox.shape as CircleShape2D
 	if circle != null:
@@ -825,7 +835,7 @@ func _execute_ability(slot: int = 1) -> void:
 		"diva", "yurt":
 			_shield_active = true
 			shield_ring.queue_redraw()
-			AudioManager.play_sfx("res://assets/sounds/kalkan.ogg")
+			AudioManager.play_sfx("res://assets/sounds/kalkan.wav")
 		"duktur", "siber":
 			_gravity_ability_mult = 0.55
 			_max_fall_mult = 0.6
@@ -1163,8 +1173,8 @@ func start_halay_dance(slot_index: int, total_winners: int, win_text: String = "
 ## Siber pasifi: aktif yetenek bekleme süresi %15 kısa.
 func _cooldown_mult() -> float:
 	var m: float = 0.85 if char_id == "siber" else 1.0
-	# Böcek gelişimi yalnızca kendi böceğinde (botlar/uzak oyuncular kendi cihazında hesaplar)
-	if is_local_player:
+	# Böcek gelişimi yalnızca kendi böceğinde ve yalnız tek oyunculu / botlarla: arkadaş maçında herkes eşit
+	if is_local_player and Monetization.bug_mastery_active():
 		m *= Monetization.bug_cooldown_mult(char_id)
 	return m
 
@@ -1258,6 +1268,20 @@ func apply_taunt_effect(item_id: String, sender_name: String) -> void:
 			last_taunt_sender_name = ""
 
 
+## Sataşma tepkisi (herkes görür): böcek sarsılır, komik bir laf eder, kısa "şak" sesi.
+func play_taunt_reaction(item_id: String) -> void:
+	if state != State.ACTIVE or not GameConfig.TAUNT_REACTIONS.has(item_id):
+		return
+	var lines: Array = GameConfig.TAUNT_REACTIONS[item_id] as Array
+	speech_bubble.show_text(str(lines[randi() % lines.size()]), 1.6)
+	var tw: Tween = create_tween()
+	tw.tween_property(sprite, "scale", _base_sprite_scale * Vector2(1.3, 0.72), 0.06)
+	tw.tween_property(sprite, "scale", _base_sprite_scale * Vector2(0.85, 1.18), 0.08)
+	tw.tween_property(sprite, "scale", _base_sprite_scale, 0.22).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(sprite, "rotation", 0.0, 0.3).from(-0.35)
+	AudioManager.play_sfx("res://assets/sounds/sopa.wav", 0.95, 1.2)
+
+
 ## Turbo Kanat güçlendirmesini etkinleştirir.
 func activate_turbo() -> void:
 	turbo_remaining = GameConfig.POWERUP_TURBO_DURATION
@@ -1274,7 +1298,7 @@ func activate_item_shield() -> void:
 	_item_shield_remaining = GameConfig.POWERUP_SHIELD_DURATION
 	_shield_active = true
 	shield_ring.queue_redraw()
-	AudioManager.play_sfx("res://assets/sounds/kalkan.ogg")
+	AudioManager.play_sfx("res://assets/sounds/kalkan.wav")
 	speech_bubble.show_text(str(GameConfig.POWERUP_DEFS["kalkan"]["quote"]), 1.5)
 
 

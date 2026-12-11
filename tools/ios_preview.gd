@@ -78,6 +78,24 @@ func _run() -> void:
 		await _wait(0.5)
 		menu.call("_switch_tab", "shop")
 		await _shot(menu, "pazar")
+		# Kostümler: klasik böceğe bir kostüm alınmış ve giyilmiş gibi
+		var mon: Node = get_node("/root/Monetization")
+		var cid0: String = str(_nm.get("selected_char_id"))
+		var sk0: String = "%s_kostum_1" % cid0
+		if not (mon.get("unlocked_skins") as Array).has(sk0):
+			(mon.get("unlocked_skins") as Array).append(sk0)
+		mon.call("set_equipped_skin", cid0, sk0)
+		var shp: Node = menu.find_child("ShopPage", true, false)
+		if shp != null:
+			shp.call("_open_tab", "kostumler")
+			await _shot(menu, "kostumler")
+		menu.call("_switch_tab", "home")
+		await _shot(menu, "ana_kostum")
+		mon.call("set_equipped_skin", cid0, "")
+		menu.call("_open_daily_modal")
+		await _shot(menu, "gunluk_odul")
+		ComicUiHelper.close_modal(menu.get_node_or_null("ModalDaily") as Control)
+		await _wait(0.5)
 		menu.call("_switch_tab", "friends")
 		await _shot(menu, "arkadaslar")
 		menu.call("_switch_tab", "bugs")

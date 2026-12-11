@@ -3042,3 +3042,75 @@ msgstr "Shield"
 
 msgid "Terlik mi? Gelsin bakalım!"
 msgstr "A slipper? Bring it on!"
+
+msgid "Zümrüt"
+msgstr "Emerald"
+
+msgid "Gece Mavisi"
+msgstr "Midnight Blue"
+
+msgid "Lavanta"
+msgstr "Lavender"
+
+msgid "Mercan"
+msgstr "Coral"
+
+msgid "Nane"
+msgstr "Mint"
+
+msgid "Kömür"
+msgstr "Charcoal"
+
+msgid "Gül Kurusu"
+msgstr "Dusty Rose"
+
+msgid "Fıstık"
+msgstr "Pistachio"
+
+msgid "Okyanus"
+msgstr "Ocean"
+
+msgid "Bal"
+msgstr "Honey"
+
+msgid "Erik"
+msgstr "Plum"
+
+msgid "Zeytin"
+msgstr "Olive"
+
+msgid "Brrr! Kim attı bunu?!"
+msgstr "Brrr! Who threw that?!"
+
+msgid "Dondum be!"
+msgstr "I'm frozen!"
+
+msgid "Kanatlarım buz kesti!"
+msgstr "My wings turned to ice!"
+
+msgid "Kalbim pır pır!"
+msgstr "My heart's racing!"
+
+msgid "Bu kahve kaç şekerli?!"
+msgstr "How many sugars are in this coffee?!"
+
+msgid "Gözüm seğiriyor!"
+msgstr "My eye is twitching!"
+
+msgid "Öğğ! Bu koku ne?!"
+msgstr "Ugh! What is that smell?!"
+
+msgid "Gözlerim yandı!"
+msgstr "My eyes are burning!"
+
+msgid "Kimin çorabı bu?!"
+msgstr "Whose sock is this?!"
+
+msgid "Teyze yine mi sen?!"
+msgstr "Auntie, you again?!"
+
+msgid "Hayır teyze, evlenmeyeceğim!"
+msgstr "No auntie, I'm not getting married!"
+
+msgid "Kaçış yok teyzeden!"
+msgstr "There's no escaping auntie!"

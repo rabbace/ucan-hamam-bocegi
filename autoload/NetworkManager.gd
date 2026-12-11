@@ -65,6 +65,11 @@ var countdown_start_ms: int = 0
 var current_match_time: float = 0.0
 ## Faz 11.1: internetsiz "Botlarla Oyna" (OfflineMultiplayerPeer ile yerel otorite)
 var is_offline_bots: bool = false
+## Seri şampiyonası: kaç maçlık seri (0 = serbest), oynanan maç, seri bitti mi (lobiye dönünce puanlar sıfırlanır)
+var series_len: int = 0
+var series_played: int = 0
+var series_done: bool = false
+signal series_updated
 ## Oda sahibinin bot ekle/çıkar seviyesi
 var room_bot_skill: String = GameConfig.BOT_DEFAULT_SKILL
 ## İstemci tarafı rövanş durumu (arayüz için)
@@ -447,6 +452,26 @@ func request_char_change(char_id: String) -> void:
 	save_selected_char(char_id)
 	if multiplayer.multiplayer_peer != null and is_multiplayer_match:
 		request_char.rpc_id(1, char_id)
+		request_skin.rpc_id(1, Monetization.equipped_skin(char_id))
+
+
+## Kostüm (yalnız renk, oynanışa etkisi yok): oyuncu kendi seçimini bildirir, herkese eşitlenir.
+func send_my_skin() -> void:
+	if multiplayer.multiplayer_peer != null and is_multiplayer_match:
+		request_skin.rpc_id(1, Monetization.equipped_skin(selected_char_id))
+
+
+@rpc("any_peer", "call_local", "reliable")
+func request_skin(skin_key: String) -> void:
+	var sender_id: int = _sender_id()
+	if not _rpc_guard(sender_id, true) or in_match:
+		return
+	if not skin_key.is_empty() and CharacterData.skin_info(skin_key).is_empty():
+		return
+	if str(players[sender_id].get("skin", "")) == skin_key:
+		return
+	players[sender_id]["skin"] = skin_key
+	sync_players.rpc(players)
 
 
 ## Host maçı başlatır ve tüm eşlere seed gönderir.
@@ -502,7 +527,48 @@ func host_return_to_lobby() -> void:
 		sync_players.rpc(players)
 	if not is_dedicated_mode and not is_offline_bots:
 		_discovery.update_broadcast_info(players.size(), false)
+	# Biten seri: lobide yeni seri için puanlar ve birincilikler sıfırlanır
+	if series_done:
+		for pid: int in players.keys():
+			players[pid]["total_points"] = 0
+			players[pid]["wins"] = 0
+		series_played = 0
+		series_done = false
+		sync_players.rpc(players)
+	sync_series.rpc(series_len, series_played, series_done)
 	return_to_lobby.rpc()
+
+
+## Oda sahibi seri uzunluğunu değiştirir (0 / 3 / 5 / 7); seri baştan başlar.
+func request_series_change(n: int) -> void:
+	if multiplayer.multiplayer_peer == null:
+		return
+	request_series.rpc_id(1, n)
+
+
+@rpc("any_peer", "call_local", "reliable")
+func request_series(n: int) -> void:
+	var sender_id: int = _sender_id()
+	if not _rpc_guard(sender_id, true) or in_match:
+		return
+	if sender_id != _owner_peer_id() or not GameConfig.SERIES_LENGTHS.has(n):
+		return
+	series_len = n
+	series_played = 0
+	series_done = false
+	for pid: int in players.keys():
+		players[pid]["total_points"] = 0
+		players[pid]["wins"] = 0
+	sync_players.rpc(players)
+	sync_series.rpc(series_len, series_played, series_done)
+
+
+@rpc("authority", "call_local", "reliable")
+func sync_series(p_len: int, p_played: int, p_done: bool) -> void:
+	series_len = p_len
+	series_played = p_played
+	series_done = p_done
+	series_updated.emit()
 
 
 ## Yerel oyuncu öldüğünde sunucuya bildirir (maç başına bir kez).
@@ -1051,6 +1117,24 @@ func _finalize_match_results() -> void:
 			players[pid]["total_points"] = int(players[pid].get("total_points", 0)) + pts
 		results.append(row)
 
+	# Seri şampiyonası: son maçta en çok toplam puan (eşitlikte birincilik) kupayı alır
+	if series_len > 0 and not series_done:
+		series_played += 1
+		if series_played >= series_len:
+			series_done = true
+			var champ: int = 0
+			for pid: int in players.keys():
+				if champ == 0:
+					champ = pid
+					continue
+				var a: Dictionary = players[pid] as Dictionary
+				var c: Dictionary = players[champ] as Dictionary
+				if int(a.get("total_points", 0)) > int(c.get("total_points", 0)) or (int(a.get("total_points", 0)) == int(c.get("total_points", 0)) and int(a.get("wins", 0)) > int(c.get("wins", 0))):
+					champ = pid
+			if champ != 0:
+				awards.push_front({"title": "SERİ ŞAMPİYONU", "name": "%s (%d)" % [str(players[champ]["name"]), int(players[champ].get("total_points", 0))]})
+	sync_series.rpc(series_len, series_played, series_done)
+
 	_update_crown(_victory_winner_id)
 	sync_players.rpc(players)
 	sync_awards.rpc(awards)
@@ -1134,6 +1218,18 @@ func _build_and_apply_awards(winner_id: int) -> Array:
 	if top_ghost_id != 0 and players.has(top_ghost_id):
 		players[top_ghost_id]["awards"] = int(players[top_ghost_id].get("awards", 0)) + 1
 		awards.append({"title": "İntikam Meleği", "name": str(players[top_ghost_id]["name"])})
+
+	# Kıl Payı İkinci: kazanandan önce en son düşen
+	for i: int in range(_death_order.size() - 1, -1, -1):
+		var ru: int = _death_order[i]
+		if ru != winner_id and players.has(ru) and _death_order.size() >= 2:
+			awards.append({"title": "Kıl Payı İkinci", "name": str(players[ru]["name"])})
+			break
+
+	# Taç Avcısı: tahttaki şampiyonu deviren kazanan (taç henüz güncellenmedi)
+	var prev_holder: int = get_crown().x
+	if winner_id != 0 and prev_holder != 0 and prev_holder != winner_id and players.has(winner_id):
+		awards.append({"title": "Taç Avcısı", "name": str(players[winner_id]["name"])})
 	return awards
 
 

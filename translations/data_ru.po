@@ -2287,3 +2287,75 @@ msgstr "Щит"
 
 msgid "Terlik mi? Gelsin bakalım!"
 msgstr "Тапок? Ну давай, иди сюда!"
+
+msgid "Zümrüt"
+msgstr "Изумруд"
+
+msgid "Gece Mavisi"
+msgstr "Ночной синий"
+
+msgid "Lavanta"
+msgstr "Лаванда"
+
+msgid "Mercan"
+msgstr "Коралл"
+
+msgid "Nane"
+msgstr "Мята"
+
+msgid "Kömür"
+msgstr "Уголь"
+
+msgid "Gül Kurusu"
+msgstr "Пыльная роза"
+
+msgid "Fıstık"
+msgstr "Фисташка"
+
+msgid "Okyanus"
+msgstr "Океан"
+
+msgid "Bal"
+msgstr "Мёд"
+
+msgid "Erik"
+msgstr "Слива"
+
+msgid "Zeytin"
+msgstr "Олива"
+
+msgid "Brrr! Kim attı bunu?!"
+msgstr "Бррр! Кто это кинул?!"
+
+msgid "Dondum be!"
+msgstr "Я замёрз!"
+
+msgid "Kanatlarım buz kesti!"
+msgstr "Крылья заледенели!"
+
+msgid "Kalbim pır pır!"
+msgstr "Сердце колотится!"
+
+msgid "Bu kahve kaç şekerli?!"
+msgstr "Сколько сахара в этом кофе?!"
+
+msgid "Gözüm seğiriyor!"
+msgstr "Глаз дёргается!"
+
+msgid "Öğğ! Bu koku ne?!"
+msgstr "Фу! Что за запах?!"
+
+msgid "Gözlerim yandı!"
+msgstr "Глаза щиплет!"
+
+msgid "Kimin çorabı bu?!"
+msgstr "Чей это носок?!"
+
+msgid "Teyze yine mi sen?!"
+msgstr "Тётя, опять ты?!"
+
+msgid "Hayır teyze, evlenmeyeceğim!"
+msgstr "Нет, тётя, я не женюсь!"
+
+msgid "Kaçış yok teyzeden!"
+msgstr "От тёти не убежишь!"

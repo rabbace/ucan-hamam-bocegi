@@ -211,6 +211,20 @@ func consume_trial() -> void:
 	end_match_character()
 
 
+## Böceğin giydiği kostüm ("" = varsayılan). Yalnız açılmış kostüm döner.
+func equipped_skin(cid: String) -> String:
+	var k: String = str(selected_skins.get(cid, ""))
+	return k if unlocked_skins.has(k) else ""
+
+
+func set_equipped_skin(cid: String, skin_key: String) -> void:
+	if skin_key.is_empty():
+		selected_skins.erase(cid)
+	elif unlocked_skins.has(skin_key):
+		selected_skins[cid] = skin_key
+	save_data()
+
+
 func unlock_skin_with_kirinti(skin_key: String) -> bool:
 	if unlocked_skins.has(skin_key):
 		return true
@@ -986,6 +1000,11 @@ func bug_level(cid: String) -> int:
 	return bug_level_for_xp(bug_xp(cid))
 
 
+## Böcek gelişimi avantajı bu maçta geçerli mi: tek oyunculu ve botlarla evet, arkadaşlarla (LAN/çevrimiçi) hayır.
+func bug_mastery_active() -> bool:
+	return not NetworkManager.is_multiplayer_match or NetworkManager.is_offline_bots
+
+
 ## Yerel oyuncunun yetenek bekleme süresi çarpanı (Sv. 1 = 1.0, Sv. 6 = 0.8).
 func bug_cooldown_mult(cid: String) -> float:
 	return 1.0 - GameConfig.BUG_MASTERY_CD_STEP * float(bug_level(cid) - 1)
@@ -1021,7 +1040,7 @@ func bug_mastery_text(cid: String) -> String:
 	var pct: int = roundi((1.0 - bug_cooldown_mult(cid)) * 100.0)
 	var txt: String = tr("Böcek Sv. %d") % lv
 	if pct > 0:
-		txt += " · " + (tr("yetenek %%%d hızlı dolar") % pct)
+		txt += " · " + (tr("yetenek %%%d hızlı dolar") % pct) + " " + tr("(arkadaş maçlarında herkes eşit)")
 	var pr: Vector2i = bug_progress(cid)
 	if pr.y > 0:
 		txt += " · " + (tr("sonraki: %d/%d") % [pr.x, pr.y])

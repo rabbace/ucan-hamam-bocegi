@@ -442,6 +442,7 @@ func show_death_panel(final_score: int, char_id: String = "klasik", death_cause:
 			_pulse_button(retry_button)
 		)
 	_death_portrait.setup(char_id, CharacterPortrait.EXPR_ANGRY)
+	CharacterData.apply_skin(_death_portrait, Monetization.equipped_skin(char_id))
 	_death_char_id = char_id
 	_death_score = final_score
 
@@ -2626,6 +2627,7 @@ func show_results_ranking(results: Array, local_pid: int, _is_host: bool) -> voi
 		my_expr = CharacterPortrait.EXPR_SULK
 		my_line = "Az kalmıştı…"
 	rank_portrait.setup(my_cid, my_expr)
+	CharacterData.apply_skin(rank_portrait, Monetization.equipped_skin(my_cid))
 	rank_portrait.pop_in()
 	rank_portrait.say(my_line, 2.4)
 	_rematch_portrait = rank_portrait
