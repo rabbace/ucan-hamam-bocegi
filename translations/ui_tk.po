@@ -2447,3 +2447,27 @@ msgstr "Dr. %d"
 
 msgid "Yolda çıkan kutuları topla, alttaki yuvarlak tepsiden dokunarak kullan. Dondurma, Turbo, Kalkan, Yedek Bacak, Mıknatıs seni kurtarır. Her böceğin kendine özel bir ödülü var. Gizemli kutuları topla!"
 msgstr "Ýolda çykan gutulary ýygna, aşakdaky tegelek gapdan basyp ulan. Doňdurma, Turbo, Galkan, Ätiýaç Aýak, Magnit seni halas eder. Her tarakanyň özüne mahsus sylagy bar. Syrly gutulary ýygna!"
+
+msgid "Ses ve Oyun"
+msgstr "Ses we oýun"
+
+msgid "Hesap ve Destek"
+msgstr "Hasap we goldaw"
+
+msgid "Sesli Sohbet ve Benim Lafım"
+msgstr "Sesli söhbet we Meniň sözüm"
+
+msgid "Kendi sesini kaydet, arkadaş sesleri, sesli sohbet"
+msgstr "Öz sesiňi ýazga al, dost sesleri, sesli söhbet"
+
+msgid "Sessiz"
+msgstr "Sessiz"
+
+msgid "Sesi aç"
+msgstr "Sesi aç"
+
+msgid "Sesi kapat"
+msgstr "Sesi ýap"
+
+msgid "Ses: %s"
+msgstr "Ses: %s"

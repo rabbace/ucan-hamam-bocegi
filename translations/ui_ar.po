@@ -2511,3 +2511,27 @@ msgstr "م. %d"
 
 msgid "Yolda çıkan kutuları topla, alttaki yuvarlak tepsiden dokunarak kullan. Dondurma, Turbo, Kalkan, Yedek Bacak, Mıknatıs seni kurtarır. Her böceğin kendine özel bir ödülü var. Gizemli kutuları topla!"
 msgstr "التقط الصناديق في الطريق والمسها في الصينية الدائرية بالأسفل لاستخدامها. الآيس كريم والتوربو والدرع والساق الاحتياطية والمغناطيس ينقذونك. لكل صرصور جائزته الخاصة. اجمع الصناديق الغامضة!"
+
+msgid "Ses ve Oyun"
+msgstr "الصوت واللعب"
+
+msgid "Hesap ve Destek"
+msgstr "الحساب والدعم"
+
+msgid "Sesli Sohbet ve Benim Lafım"
+msgstr "الدردشة الصوتية وعبارتي"
+
+msgid "Kendi sesini kaydet, arkadaş sesleri, sesli sohbet"
+msgstr "سجّل صوتك، أصوات الأصدقاء، الدردشة الصوتية"
+
+msgid "Sessiz"
+msgstr "صامت"
+
+msgid "Sesi aç"
+msgstr "شغّل الصوت"
+
+msgid "Sesi kapat"
+msgstr "أوقف الصوت"
+
+msgid "Ses: %s"
+msgstr "الصوت: %s"

@@ -98,6 +98,11 @@ func _refresh_label() -> void:
 	title_label.offset_right = 6.0
 
 
+## Dokunma alanı yuvarlak ve görünenden biraz geniş (parmak tam ortalamasa da tutar).
+func _has_point(point: Vector2) -> bool:
+	return point.distance_to(size * 0.5) <= minf(size.x, size.y) * 0.5 + GameConfig.ABILITY_HIT_SLOP
+
+
 func _on_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		var mb: InputEventMouseButton = event as InputEventMouseButton

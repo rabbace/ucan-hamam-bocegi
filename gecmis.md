@@ -847,3 +847,8 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 - **Böcek gelişimi:** böcek başına XP (`Monetization.add_bug_xp`, kayıt `bugs/xp`): maç XP'si + birincilikte 15. Sv. 1–6 (eşik 0/60/160/320/560/900), her seviye yetenek bekleme süresi −%4 (en çok −%20, yalnız yerel oyuncu). Lobi şeridinde "Sv. N", Yetenekler ekranında satır, maç sonu "X güçlendi!".
 - **Hayalet Terlik:** kırmızı ColorRect yerine `terlik.png` (124 px, gölge, beyaz hare, iz), saniyede 11 rad döner (eski kod ColorRect'i Node2D sanıp hiç döndürmüyordu), yuvarlak çarpışma r=30.
 - **Araç:** `ios_preview.gd` `only=lobby`, `only=terlik`. CiCheck (tr yerel) hatasız.
+
+## #86 — Ayarlar sekmeleri, ana ekranda ses, çapraz yetenek düğmeleri (2026-12-11, Gemini ile tartışıldı)
+- **Ayarlar:** üç sekme (Ses ve Oyun / Kontroller / Hesap ve Destek), sekmeler kaydırma dışında sabit, son sekme hatırlanır. Sesli Sohbet ve Benim Lafım ayrı alt pencere (`_open_voice_settings_modal`). Mekan ızgarası Ayarlar'dan çıktı (menüde ayrı "Mekan" penceresi var).
+- **Ses düğmesi:** ana ekranda Ayarlar'ın altında, cam karo (0.8x), `icon_sound_on/off.png` (cairo); Duraklat menüsünde "Ses: Açık/Kapalı".
+- **Yetenek düğmeleri:** çapraz dizilim — YETENEK köşede 132 px (~72 pt), KÜÇÜL iç-üst çaprazında 104 px (~56 pt), arada 18 px; solakta aynalı; yuvarlak dokunma alanı +10 px (`AbilityButton._has_point`). Basış yalnız yeteneği tetikler (zıplatmaz).

@@ -2447,3 +2447,27 @@ msgstr "Dar. %d"
 
 msgid "Yolda çıkan kutuları topla, alttaki yuvarlak tepsiden dokunarak kullan. Dondurma, Turbo, Kalkan, Yedek Bacak, Mıknatıs seni kurtarır. Her böceğin kendine özel bir ödülü var. Gizemli kutuları topla!"
 msgstr "Yoʻlda chiqqan qutilarni yigʻ, pastdagi dumaloq patnisdan bosib ishlat. Muzqaymoq, Turbo, Qalqon, Zaxira Oyoq, Magnit seni qutqaradi. Har bir suvarakning oʻziga xos sovgʻasi bor. Sirli qutilarni yigʻ!"
+
+msgid "Ses ve Oyun"
+msgstr "Ovoz va oʻyin"
+
+msgid "Hesap ve Destek"
+msgstr "Hisob va yordam"
+
+msgid "Sesli Sohbet ve Benim Lafım"
+msgstr "Ovozli chat va Mening gapim"
+
+msgid "Kendi sesini kaydet, arkadaş sesleri, sesli sohbet"
+msgstr "Oʻz ovozingni yoz, doʻst ovozlari, ovozli chat"
+
+msgid "Sessiz"
+msgstr "Ovozsiz"
+
+msgid "Sesi aç"
+msgstr "Ovozni yoq"
+
+msgid "Sesi kapat"
+msgstr "Ovozni oʻchir"
+
+msgid "Ses: %s"
+msgstr "Ovoz: %s"

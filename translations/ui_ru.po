@@ -2459,3 +2459,27 @@ msgstr "Ур. %d"
 
 msgid "Yolda çıkan kutuları topla, alttaki yuvarlak tepsiden dokunarak kullan. Dondurma, Turbo, Kalkan, Yedek Bacak, Mıknatıs seni kurtarır. Her böceğin kendine özel bir ödülü var. Gizemli kutuları topla!"
 msgstr "Собирай коробки на пути и нажимай на них в круглом лотке внизу. Мороженое, Турбо, Щит, Запасная лапка и Магнит тебя спасут. У каждого таракана своя особая награда. Собирай загадочные коробки!"
+
+msgid "Ses ve Oyun"
+msgstr "Звук и игра"
+
+msgid "Hesap ve Destek"
+msgstr "Аккаунт и помощь"
+
+msgid "Sesli Sohbet ve Benim Lafım"
+msgstr "Голосовой чат и Моя фраза"
+
+msgid "Kendi sesini kaydet, arkadaş sesleri, sesli sohbet"
+msgstr "Запиши свой голос, голоса друзей, голосовой чат"
+
+msgid "Sessiz"
+msgstr "Без звука"
+
+msgid "Sesi aç"
+msgstr "Включить звук"
+
+msgid "Sesi kapat"
+msgstr "Выключить звук"
+
+msgid "Ses: %s"
+msgstr "Звук: %s"

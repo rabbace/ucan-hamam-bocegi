@@ -263,6 +263,12 @@ const HALAY_CONFETTI_STRIP_WIDTH: float = 110.0
 const SHATTER_DURATION: float = 0.3
 const SPEECH_ABILITY_DURATION: float = 1.5
 const ABILITY_BTN_SIZE: float = 94.0
+## Oyun içi yetenek düğmeleri (çapraz dizilim): YETENEK köşede büyük (~72 pt), KÜÇÜL sol üst çaprazında (~56 pt).
+const ABILITY_MAIN_SIZE: float = 132.0
+const ABILITY_SECOND_SIZE: float = 104.0
+## İki düğmenin kenarları arası boşluk ve düğmenin görünenden geniş dokunma payı (px)
+const ABILITY_DIAG_GAP: float = 18.0
+const ABILITY_HIT_SLOP: float = 10.0
 const ABILITY_BTN_MARGIN: float = 32.0
 
 # Faz 3: Karanlık evre ve füze yağmuru sabitleri

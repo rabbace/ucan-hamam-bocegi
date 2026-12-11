@@ -2463,3 +2463,27 @@ msgstr "س. %d"
 
 msgid "Yolda çıkan kutuları topla, alttaki yuvarlak tepsiden dokunarak kullan. Dondurma, Turbo, Kalkan, Yedek Bacak, Mıknatıs seni kurtarır. Her böceğin kendine özel bir ödülü var. Gizemli kutuları topla!"
 msgstr "جعبه‌های سر راه را جمع کن و در سینی گرد پایین لمسشان کن تا استفاده شوند. بستنی، توربو، سپر، پای یدکی و آهنربا نجاتت می‌دهند. هر سوسک جایزه مخصوص خودش را دارد. جعبه‌های اسرارآمیز را جمع کن!"
+
+msgid "Ses ve Oyun"
+msgstr "صدا و بازی"
+
+msgid "Hesap ve Destek"
+msgstr "حساب و پشتیبانی"
+
+msgid "Sesli Sohbet ve Benim Lafım"
+msgstr "گفت‌وگوی صوتی و تیکه من"
+
+msgid "Kendi sesini kaydet, arkadaş sesleri, sesli sohbet"
+msgstr "ضبط صدای خودت، صدای دوستان، گفت‌وگوی صوتی"
+
+msgid "Sessiz"
+msgstr "بی‌صدا"
+
+msgid "Sesi aç"
+msgstr "روشن کردن صدا"
+
+msgid "Sesi kapat"
+msgstr "خاموش کردن صدا"
+
+msgid "Ses: %s"
+msgstr "صدا: %s"

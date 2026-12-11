@@ -1463,10 +1463,14 @@ func _relayout_hud() -> void:
 	_counter_strip.size = Vector2(vs.x, strip_h)
 	_counter_strip.position = Vector2(0.0, vs.y - strip_h - bottom_pad)
 
-	var ab: float = GameConfig.ABILITY_BTN_SIZE * clampf(AudioManager.button_scale, 0.8, 1.3)
+	# Çapraz dizilim: YETENEK köşede büyük, KÜÇÜL onun iç-üst çaprazında küçük (solakta aynalı)
+	var bsc: float = clampf(AudioManager.button_scale, 0.8, 1.3)
+	var ab: float = GameConfig.ABILITY_MAIN_SIZE * bsc
+	var ab2: float = GameConfig.ABILITY_SECOND_SIZE * bsc
 	ability_button.call("set_button_size", ab)
-	_ability2_btn.call("set_button_size", ab)
-	var abil_w: float = ab * 2.0 + ABILITY_GAP
+	_ability2_btn.call("set_button_size", ab2)
+	var diag: float = (ab * 0.5 + ab2 * 0.5 + GameConfig.ABILITY_DIAG_GAP) * 0.7071
+	var abil_w: float = ab * 0.5 + diag + ab2 * 0.5
 	var tray_nat: Vector2 = _tray_natural_size()
 	var free_w: float = (right_x - left_x) - abil_w - STRIP_MID_GAP
 	var tsc: float = clampf(free_w / tray_nat.x, TRAY_MIN_SCALE, 1.0)
@@ -1475,16 +1479,19 @@ func _relayout_hud() -> void:
 	var tray_w: float = tray_nat.x * tsc
 	var tray_y: float = strip_h - tray_nat.y * tsc - 2.0
 	var ab_y: float = strip_h - ab - 2.0
+	var c1_y: float = ab_y + ab * 0.5
+	var c2_y: float = c1_y - diag
 	if AudioManager.left_handed:
 		ability_button.position = Vector2(left_x, ab_y)
-		_ability2_btn.position = Vector2(left_x + ab + ABILITY_GAP, ab_y)
+		_ability2_btn.position = Vector2(left_x + ab * 0.5 + diag - ab2 * 0.5, c2_y - ab2 * 0.5)
 		_powerup_tray.position = Vector2(right_x - tray_w, tray_y)
 	else:
 		_powerup_tray.position = Vector2(left_x, tray_y)
 		ability_button.position = Vector2(right_x - ab, ab_y)
-		_ability2_btn.position = Vector2(right_x - ab * 2.0 - ABILITY_GAP, ab_y)
+		_ability2_btn.position = Vector2(right_x - ab * 0.5 - diag - ab2 * 0.5, c2_y - ab2 * 0.5)
 
-	var strip_top: float = _counter_strip.position.y + minf(0.0, ab_y)
+	var top_btn_y: float = minf(ab_y, c2_y - ab2 * 0.5)
+	var strip_top: float = _counter_strip.position.y + minf(0.0, top_btn_y)
 	_vc_anchor["strip_top"] = strip_top
 	_layout_voice_ui()
 	_immune_badge.reset_size()
@@ -2220,6 +2227,20 @@ func _open_pause_menu() -> void:
 		sm.open_for(NetworkManager.selected_char_id, false)
 	)
 	footer.add_child(sk_btn)
+
+	# Hızlı ses aç/kapa (Ayarlar'a gitmeden)
+	var snd_btn: Button = Button.new()
+	snd_btn.name = "PauseSoundButton"
+	snd_btn.custom_minimum_size = Vector2(0.0, 60.0)
+	var snd_refresh: Callable = func() -> void:
+		snd_btn.text = tr("Ses: %s") % (tr("Kapalı") if AudioManager.is_muted else tr("Açık"))
+		ComicUiHelper.style_bitten_button(snd_btn, Color("#E6DACB") if AudioManager.is_muted else GameConfig.COLOR_SAGE, font, GameConfig.FS_BUTTON, 614)
+	snd_refresh.call()
+	snd_btn.pressed.connect(func() -> void:
+		AudioManager.set_muted(not AudioManager.is_muted)
+		snd_refresh.call()
+	)
+	footer.add_child(snd_btn)
 
 	var m_btn: Button = Button.new()
 	m_btn.text = "Ana Menü"

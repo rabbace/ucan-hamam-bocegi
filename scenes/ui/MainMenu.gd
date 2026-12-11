@@ -104,6 +104,8 @@ var _quest_icon: Control = null
 var _friends_nav: Button = null
 var _gear_btn: Button = null
 var _side_tiles: Array[Button] = []
+## Ana ekranda Ayarlar'ın altındaki hızlı ses aç/kapa
+var _sound_btn: Button = null
 var _mode_chip: Button = null
 var _mode_chip_label: Label = null
 var _logo: GameLogo = null
@@ -502,7 +504,7 @@ func _ready() -> void:
 		# Logo ve mutfak intro'daki yerinde kalır; diğer öğeler belirir
 		var tw: Tween = create_tween()
 		tw.set_parallel(true)
-		var fade_in: Array[Control] = [_top_bar, _nav_panel, _play_btn, _gear_btn, _mode_chip, _home_profile, _home_crumb, _logo]
+		var fade_in: Array[Control] = [_top_bar, _nav_panel, _play_btn, _gear_btn, _mode_chip, _home_profile, _home_crumb, _logo, _sound_btn]
 		for st: Button in _side_tiles:
 			fade_in.append(st)
 		for c: Control in fade_in:
@@ -943,6 +945,12 @@ func _build_home_page(page: Control) -> void:
 	_side_tiles.append(_gear_btn)
 	for st: Button in _side_tiles:
 		page.add_child(st)
+	_sound_btn = _make_side_tile("SoundButton", "sound_on", "Ses", func() -> void:
+		AudioManager.set_muted(not AudioManager.is_muted)
+		_refresh_sound_button()
+	)
+	page.add_child(_sound_btn)
+	_refresh_sound_button()
 
 	notice_label = Label.new()
 	notice_label.name = "NoticeLabel"
@@ -1221,6 +1229,16 @@ func _relayout() -> void:
 	(_play_btn.get_node("Box/PlayLabel") as Label).add_theme_font_size_override("font_size", int(118.0 * k))
 	_mode_chip.position = chip.position - o
 	_mode_chip.size = chip.size
+	# Ses düğmesi: Ayarlar'ın altında, biraz küçük; OYNA satırına binmez
+	if _sound_btn != null and slots.size() >= 4:
+		var sb_size: Vector2 = tile * 0.8
+		var sb_x: float = slots[3].x + (tile.x - sb_size.x) * 0.5
+		var sb_y: float = slots[3].y + tile.y + 12.0 * k
+		sb_y = minf(sb_y, minf(play.position.y, chip.position.y) - o.y - sb_size.y - 8.0)
+		_sound_btn.size = sb_size
+		_sound_btn.position = Vector2(sb_x, maxf(sb_y, slots[3].y + tile.y + 2.0))
+		(_sound_btn.get_node("Box/Icon") as Control).custom_minimum_size = Vector2(120.0 * k, 120.0 * k)
+		(_sound_btn.get_node("Box/Label") as Label).add_theme_font_size_override("font_size", maxi(12, int(30.0 * k)))
 	_mode_chip_label.add_theme_font_size_override("font_size", int(44.0 * k))
 	(_mode_chip.get_node("Box/Arrow") as Label).add_theme_font_size_override("font_size", int(40.0 * k))
 	notice_label.size = Vector2(vis.x - 2.0 * (tile.x + 80.0 * k), 0.0)
@@ -2679,27 +2697,97 @@ func _add_setting_row(parent: Control, title: String, sub: String, state_fn: Cal
 	)
 
 
+## Ana ekrandaki ses düğmesinin ikonu ve yazısı (Ayarlar'dan değişince de çağrılır).
+func _refresh_sound_button() -> void:
+	if _sound_btn == null or not is_instance_valid(_sound_btn):
+		return
+	var ic: MenuIcon = _sound_btn.get_node("Box/Icon") as MenuIcon
+	ic.kind = "sound_off" if AudioManager.is_muted else "sound_on"
+	ic.queue_redraw()
+	(_sound_btn.get_node("Box/Label") as Label).text = "Sessiz" if AudioManager.is_muted else "Ses"
+	_sound_btn.tooltip_text = tr("Sesi aç") if AudioManager.is_muted else tr("Sesi kapat")
+
+
 func _on_off(v: bool) -> Array:
 	return ["Açık" if v else "Kapalı", v]
 
 
+## Ayarlar sekmeleri: [kimlik, başlık]. Son açılan sekme hatırlanır (oturum içinde).
+const SETTINGS_TABS: Array[Array] = [["play", "Ses ve Oyun"], ["controls", "Kontroller"], ["account", "Hesap ve Destek"]]
+var _settings_tab: String = "play"
+
+
 func _open_settings_modal() -> void:
 	var m: Dictionary = ComicUiHelper.build_modal(self, "AYARLAR", GameConfig.COLOR_CREAM, 0.0, true)
-	(m["root"] as Control).name = "ModalSettings"
+	var settings_root: Control = m["root"] as Control
+	settings_root.name = "ModalSettings"
 	var body: VBoxContainer = m["body"] as VBoxContainer
 
+	# Üstte üç sekme; her sekmenin içeriği ayrı kutuda, yalnızca seçili olan görünür
+	var tab_row: HBoxContainer = HBoxContainer.new()
+	tab_row.name = "SettingsTabs"
+	tab_row.add_theme_constant_override("separation", GameConfig.SP_XS)
+	L10n.follow_locale_direction(tab_row)
+	# Sekmeler kaydırılan içeriğin dışında, başlığın altında sabit
+	var scroll: ScrollContainer = body.get_parent() as ScrollContainer
+	scroll.get_parent().add_child(tab_row)
+	scroll.get_parent().move_child(tab_row, scroll.get_index())
+	var pages: Dictionary = {}
+	var tab_btns: Dictionary = {}
+	for t: Array in SETTINGS_TABS:
+		var tid: String = str(t[0])
+		var page: VBoxContainer = VBoxContainer.new()
+		page.name = "SettingsPage_" + tid
+		page.add_theme_constant_override("separation", GameConfig.SP_S)
+		body.add_child(page)
+		pages[tid] = page
+		var tb: Button = Button.new()
+		tb.name = "SettingsTab_" + tid
+		tb.text = str(t[1])
+		tb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tb.custom_minimum_size = Vector2(0.0, 56.0)
+		tb.clip_text = true
+		tab_row.add_child(tb)
+		tab_btns[tid] = tb
+	var show_tab: Callable = func(tid: String) -> void:
+		_settings_tab = tid
+		scroll.scroll_vertical = 0
+		for k: Variant in pages.keys():
+			(pages[k] as Control).visible = str(k) == tid
+			var on: bool = str(k) == tid
+			ComicUiHelper.style_bitten_button(tab_btns[k] as Button, GameConfig.COLOR_GOLD if on else Color("#E6DACB"), AssetHelper.get_ui_font(), GameConfig.FS_SMALL, 160 + (tab_btns[k] as Button).get_index())
+			ComicUiHelper.fit_text(tab_btns[k] as Button, GameConfig.FS_SMALL, 2)
+	for k: Variant in tab_btns.keys():
+		var cap: String = str(k)
+		(tab_btns[k] as Button).pressed.connect(func() -> void: show_tab.call(cap))
+
+	_build_settings_play(pages["play"] as VBoxContainer)
+	_build_controls_section(pages["controls"] as VBoxContainer)
+	_build_settings_account(pages["account"] as VBoxContainer, settings_root)
+	show_tab.call(_settings_tab if pages.has(_settings_tab) else "play")
+	_add_close_button(m, "Tamam")
+
+
+## Ses ve Oyun: dil, ses/titreşim, oyun görünümü, yazı boyutu; Sesli Sohbet ve Benim Lafım alt penceresi.
+func _build_settings_play(body: VBoxContainer) -> void:
 	# Dil: satır adı iki dilde de aynı; değişince menü yeniden kurulur (tr() ile kurulan yazılar yenilensin)
 	_add_setting_row(body, "Dil / Language", "",
 		func() -> Array: return [L10n.display_name(L10n.current()), true],
 		func() -> void: _open_language_picker(), 200.0)
-
-	_section_label(body, "Ses ve his")
 	_add_setting_row(body, "Ses", "Müzik, çığlık, terlik şaklaması",
 		func() -> Array: return _on_off(not AudioManager.is_muted),
-		func() -> void: AudioManager.set_muted(not AudioManager.is_muted))
+		func() -> void:
+			AudioManager.set_muted(not AudioManager.is_muted)
+			_refresh_sound_button())
 	_add_setting_row(body, "Titreşim", "Terlik yiyince telefon da sarsılsın",
 		func() -> Array: return _on_off(AudioManager.is_vibration_enabled),
 		func() -> void: AudioManager.set_vibration_enabled(not AudioManager.is_vibration_enabled))
+	_add_setting_row(body, "Menü müziği", "Menüde çalan müziği seçer",
+		func() -> Array: return [tr(str(GameConfig.MENU_MUSIC_TRACKS[AudioManager.menu_music_idx]["name"])), true],
+		func() -> void: AudioManager.cycle_menu_music(), 180.0)
+	_add_setting_row(body, "Buton tık ve titreşimi", "Butona basınca hafif tık sesi ve kısa titreşim",
+		func() -> Array: return _on_off(AudioManager.ui_feedback_enabled),
+		func() -> void: AudioManager.set_ui_feedback_enabled(not AudioManager.ui_feedback_enabled))
 	_add_setting_row(body, "Argo modu", GameConfig.ARGO_MODE_SETTING_SUB,
 		func() -> Array: return _on_off(AudioManager.argo_mode),
 		func() -> void:
@@ -2708,23 +2796,50 @@ func _open_settings_modal() -> void:
 	_add_setting_row(body, "Ölüm Karesi", "Ölünce 3 kareli çizgi roman. Telefon zorlanırsa kapat.",
 		func() -> Array: return _on_off(AudioManager.death_card_enabled),
 		func() -> void: AudioManager.set_death_card_enabled(not AudioManager.death_card_enabled))
-	# Faz 13B: buton hissi ve açılış animasyonu
-	_add_setting_row(body, "Buton tık ve titreşimi", "Butona basınca hafif tık sesi ve kısa titreşim",
-		func() -> Array: return _on_off(AudioManager.ui_feedback_enabled),
-		func() -> void: AudioManager.set_ui_feedback_enabled(not AudioManager.ui_feedback_enabled))
-	_add_setting_row(body, "Menü müziği", "Menüde çalan müziği seçer",
-		func() -> Array: return [tr(str(GameConfig.MENU_MUSIC_TRACKS[AudioManager.menu_music_idx]["name"])), true],
-		func() -> void: AudioManager.cycle_menu_music(), 180.0)
 	_add_setting_row(body, "Açılış animasyonunu göster", "Kapalıyken açılışta yalnızca logo görünür",
 		func() -> Array: return _on_off(AudioManager.intro_enabled),
 		func() -> void: AudioManager.set_intro_enabled(not AudioManager.intro_enabled))
-
-	# Faz 11.7: kendi lafını kaydet
-	_section_label(body, "Okunabilirlik")
 	_add_setting_row(body, "Yazı boyutu", "Menü ve oyun yazılarını büyütür",
 		func() -> Array: return [GameConfig.FONT_SCALE_NAMES[GameConfig.font_scale_level], GameConfig.font_scale_level > GameConfig.FONT_SCALE_NORMAL],
 		func() -> void: _cycle_font_scale(), 180.0)
+	if Platform.custom_voice_available() or VoiceChat.ui_available():
+		_add_setting_row(body, "Sesli Sohbet ve Benim Lafım", "Kendi sesini kaydet, arkadaş sesleri, sesli sohbet",
+			func() -> Array: return ["Aç", true],
+			func() -> void: _open_voice_settings_modal())
 
+
+## Hesap ve Destek: kimlik, reklam gizliliği, tanıtım turu, geri bildirim, değerlendirme.
+func _build_settings_account(body: VBoxContainer, settings_root: Control) -> void:
+	# Faz 12.1: kimlik, kurtarma kodu, geri yükleme
+	if GameConfig.ONLINE_ENABLED:
+		_add_setting_row(body, tr("Böcek Kimliği"), Mahalle.formatted_id() + tr(" · Kurtarma Kodu, Kimliğimi Geri Yükle") if Mahalle.has_account() else tr("Kurtarma Kodu, Kimliğimi Geri Yükle"),
+			func() -> Array: return ["Aç", true],
+			func() -> void: FriendsUi.open_account(self))
+	# AB/İngiltere: reklam onayı sonradan değiştirilebilmeli (UMP)
+	if Monetization.privacy_options_required():
+		_add_setting_row(body, "Reklam gizlilik seçenekleri", "Kişiselleştirilmiş reklam onayını değiştir",
+			func() -> Array: return ["Aç", true],
+			func() -> void: Monetization.show_privacy_options())
+	_add_setting_row(body, "Tanıtım turunu tekrar oynat", "Menü turu ve ilk oyun ipuçları baştan gösterilir",
+		func() -> Array: return ["Oynat", true],
+		func() -> void:
+			ComicUiHelper.close_modal(settings_root)
+			replay_tour())
+	_add_setting_row(body, "Geri bildirim gönder", "Hata, öneri, dert: e-posta taslağı açılır",
+		func() -> Array: return ["Yaz", true],
+		func() -> void: _send_feedback())
+	if SupportHelper.can_rate():
+		_add_setting_row(body, "Bizi değerlendir", Platform.pick("Google Play'de puan ver, mahalle büyüsün", "App Store'da puan ver, mahalle büyüsün"),
+			func() -> Array: return ["Puanla", true],
+			func() -> void: SupportHelper.open_store_page())
+
+
+## Sesli Sohbet ve Benim Lafım alt penceresi (Ayarlar'ın üstünde açılır).
+func _open_voice_settings_modal() -> void:
+	var m: Dictionary = ComicUiHelper.build_modal(self, "SESLİ SOHBET", GameConfig.COLOR_CREAM, 0.0, true)
+	(m["root"] as Control).name = "ModalVoiceSettings"
+	var body: VBoxContainer = m["body"] as VBoxContainer
+	# Faz 11.7: kendi lafını kaydet
 	if Platform.custom_voice_available():
 		_section_label(body, "Benim Lafım")
 		var filled: int = 0
@@ -2737,48 +2852,9 @@ func _open_settings_modal() -> void:
 		_add_setting_row(body, "Arkadaşların özel seslerini çal", "Yalnızca Özel Oda ve LAN'da. Hızlı Oyun'da hiç çalmaz." if GameConfig.ONLINE_ENABLED else "Aynı Wi-Fi'deki odalarda arkadaşlarının kaydettiği sesler çalar.",
 			func() -> Array: return _on_off(AudioManager.friend_voices_enabled),
 			func() -> void: AudioManager.set_friend_voices_enabled(not AudioManager.friend_voices_enabled))
-
 	# Faz 13A: sesli sohbet (TwoVoip eklentisi yoksa bölüm gizli)
 	if VoiceChat.ui_available():
 		VoiceChatUi.build_settings_section(body, self)
-
-	# Faz 12.1: kimlik, kurtarma kodu, geri yükleme
-	if GameConfig.ONLINE_ENABLED:
-		_section_label(body, "Hesabım")
-		_add_setting_row(body, tr("Böcek Kimliği"), Mahalle.formatted_id() + tr(" · Kurtarma Kodu, Kimliğimi Geri Yükle") if Mahalle.has_account() else tr("Kurtarma Kodu, Kimliğimi Geri Yükle"),
-			func() -> Array: return ["Aç", true],
-			func() -> void: FriendsUi.open_account(self))
-
-	# AB/İngiltere: reklam onayı sonradan değiştirilebilmeli (UMP)
-	if Monetization.privacy_options_required():
-		_section_label(body, "Gizlilik")
-		_add_setting_row(body, "Reklam gizlilik seçenekleri", "Kişiselleştirilmiş reklam onayını değiştir",
-			func() -> Array: return ["Aç", true],
-			func() -> void: Monetization.show_privacy_options())
-
-	_section_label(body, "Mekan")
-	_build_theme_grid(body)
-
-	_section_label(body, "Kontroller")
-	_build_controls_section(body)
-
-	_section_label(body, "Yardım")
-	var settings_root: Control = m["root"] as Control
-	_add_setting_row(body, "Tanıtım turunu tekrar oynat", "Menü turu ve ilk oyun ipuçları baştan gösterilir",
-		func() -> Array: return ["Oynat", true],
-		func() -> void:
-			ComicUiHelper.close_modal(settings_root)
-			replay_tour())
-
-	_section_label(body, "Destek")
-	_add_setting_row(body, "Geri bildirim gönder", "Hata, öneri, dert: e-posta taslağı açılır",
-		func() -> Array: return ["Yaz", true],
-		func() -> void: _send_feedback())
-	if SupportHelper.can_rate():
-		_add_setting_row(body, "Bizi değerlendir", Platform.pick("Google Play'de puan ver, mahalle büyüsün", "App Store'da puan ver, mahalle büyüsün"),
-			func() -> Array: return ["Puanla", true],
-			func() -> void: SupportHelper.open_store_page())
-
 	_add_close_button(m, "Tamam")
 
 

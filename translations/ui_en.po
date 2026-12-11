@@ -2448,3 +2448,27 @@ msgstr "Lv. %d"
 
 msgid "Yolda çıkan kutuları topla, alttaki yuvarlak tepsiden dokunarak kullan. Dondurma, Turbo, Kalkan, Yedek Bacak, Mıknatıs seni kurtarır. Her böceğin kendine özel bir ödülü var. Gizemli kutuları topla!"
 msgstr "Grab the boxes on the way and tap them in the round tray below to use them. Ice Cream, Turbo, Shield, Spare Leg and Magnet will save you. Every bug has its own special reward. Collect the mystery boxes!"
+
+msgid "Ses ve Oyun"
+msgstr "Sound & Game"
+
+msgid "Hesap ve Destek"
+msgstr "Account & Support"
+
+msgid "Sesli Sohbet ve Benim Lafım"
+msgstr "Voice Chat & My Line"
+
+msgid "Kendi sesini kaydet, arkadaş sesleri, sesli sohbet"
+msgstr "Record your voice, friends' voices, voice chat"
+
+msgid "Sessiz"
+msgstr "Muted"
+
+msgid "Sesi aç"
+msgstr "Sound on"
+
+msgid "Sesi kapat"
+msgstr "Sound off"
+
+msgid "Ses: %s"
+msgstr "Sound: %s"

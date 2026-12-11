@@ -2447,3 +2447,27 @@ msgstr "Sv. %d"
 
 msgid "Yolda çıkan kutuları topla, alttaki yuvarlak tepsiden dokunarak kullan. Dondurma, Turbo, Kalkan, Yedek Bacak, Mıknatıs seni kurtarır. Her böceğin kendine özel bir ödülü var. Gizemli kutuları topla!"
 msgstr "Yolda çıxan qutuları yığ, aşağıdakı dəyirmi sinidən toxunaraq istifadə et. Dondurma, Turbo, Qalxan, Ehtiyat Ayaq, Maqnit səni xilas edər. Hər böcəyin özünəməxsus mükafatı var. Sirli qutuları yığ!"
+
+msgid "Ses ve Oyun"
+msgstr "Səs və Oyun"
+
+msgid "Hesap ve Destek"
+msgstr "Hesab və Dəstək"
+
+msgid "Sesli Sohbet ve Benim Lafım"
+msgstr "Səsli söhbət və Mənim Sözüm"
+
+msgid "Kendi sesini kaydet, arkadaş sesleri, sesli sohbet"
+msgstr "Öz səsini yaz, dost səsləri, səsli söhbət"
+
+msgid "Sessiz"
+msgstr "Səssiz"
+
+msgid "Sesi aç"
+msgstr "Səsi aç"
+
+msgid "Sesi kapat"
+msgstr "Səsi bağla"
+
+msgid "Ses: %s"
+msgstr "Səs: %s"

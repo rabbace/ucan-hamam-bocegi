@@ -4,7 +4,6 @@ Yeni istekler buraya eklenir; yapılınca `gecmis.md`'ye taşınır.
 
 ## Oyun / arayüz
 
-- Ayarlar ekranı sadeleştirme (ses aç/kapa ana ekrana) ve yetenek düğmelerinin yeri: Gemini ile tartışılıyor, öneri onay bekliyor.
 
 ## iOS (IOS_GECIS.md'den)
 

@@ -2463,3 +2463,27 @@ msgstr "Lv. %d"
 
 msgid "Yolda çıkan kutuları topla, alttaki yuvarlak tepsiden dokunarak kullan. Dondurma, Turbo, Kalkan, Yedek Bacak, Mıknatıs seni kurtarır. Her böceğin kendine özel bir ödülü var. Gizemli kutuları topla!"
 msgstr "Sammle die Kisten unterwegs und tipp sie unten in der runden Leiste an. Eis, Turbo, Schild, Ersatzbein und Magnet retten dich. Jeder Käfer hat seine eigene Spezialbelohnung. Sammle die Wunderkisten!"
+
+msgid "Ses ve Oyun"
+msgstr "Ton & Spiel"
+
+msgid "Hesap ve Destek"
+msgstr "Konto & Hilfe"
+
+msgid "Sesli Sohbet ve Benim Lafım"
+msgstr "Sprachchat & Mein Spruch"
+
+msgid "Kendi sesini kaydet, arkadaş sesleri, sesli sohbet"
+msgstr "Eigene Stimme aufnehmen, Freundesstimmen, Sprachchat"
+
+msgid "Sessiz"
+msgstr "Stumm"
+
+msgid "Sesi aç"
+msgstr "Ton an"
+
+msgid "Sesi kapat"
+msgstr "Ton aus"
+
+msgid "Ses: %s"
+msgstr "Ton: %s"

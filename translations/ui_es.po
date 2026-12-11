@@ -2463,3 +2463,27 @@ msgstr "Nv. %d"
 
 msgid "Yolda çıkan kutuları topla, alttaki yuvarlak tepsiden dokunarak kullan. Dondurma, Turbo, Kalkan, Yedek Bacak, Mıknatıs seni kurtarır. Her böceğin kendine özel bir ödülü var. Gizemli kutuları topla!"
 msgstr "Recoge las cajas del camino y tócalas en la bandeja redonda de abajo para usarlas. Helado, Turbo, Escudo, Pata de repuesto e Imán te salvan. Cada bicho tiene su propio premio especial. ¡Junta las cajas misteriosas!"
+
+msgid "Ses ve Oyun"
+msgstr "Sonido y juego"
+
+msgid "Hesap ve Destek"
+msgstr "Cuenta y ayuda"
+
+msgid "Sesli Sohbet ve Benim Lafım"
+msgstr "Chat de voz y Mi frase"
+
+msgid "Kendi sesini kaydet, arkadaş sesleri, sesli sohbet"
+msgstr "Graba tu voz, voces de amigos, chat de voz"
+
+msgid "Sessiz"
+msgstr "Silencio"
+
+msgid "Sesi aç"
+msgstr "Activar sonido"
+
+msgid "Sesi kapat"
+msgstr "Silenciar"
+
+msgid "Ses: %s"
+msgstr "Sonido: %s"

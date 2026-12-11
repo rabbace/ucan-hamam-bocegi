@@ -2447,3 +2447,27 @@ msgstr "Дең. %d"
 
 msgid "Yolda çıkan kutuları topla, alttaki yuvarlak tepsiden dokunarak kullan. Dondurma, Turbo, Kalkan, Yedek Bacak, Mıknatıs seni kurtarır. Her böceğin kendine özel bir ödülü var. Gizemli kutuları topla!"
 msgstr "Жолдогу кутуларды чогулт, төмөнкү тегерек науадан басып колдон. Балмуздак, Турбо, Калкан, Запас бут, Магнит сени куткарат. Ар бир тараканын өзүнө таандык сыйлыгы бар. Табышмак кутуларды чогулт!"
+
+msgid "Ses ve Oyun"
+msgstr "Үн жана оюн"
+
+msgid "Hesap ve Destek"
+msgstr "Каттоо жана колдоо"
+
+msgid "Sesli Sohbet ve Benim Lafım"
+msgstr "Үн чаты жана Менин сөзүм"
+
+msgid "Kendi sesini kaydet, arkadaş sesleri, sesli sohbet"
+msgstr "Өз үнүңдү жаз, дос үндөрү, үн чаты"
+
+msgid "Sessiz"
+msgstr "Үнсүз"
+
+msgid "Sesi aç"
+msgstr "Үндү күйгүз"
+
+msgid "Sesi kapat"
+msgstr "Үндү өчүр"
+
+msgid "Ses: %s"
+msgstr "Үн: %s"
