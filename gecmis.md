@@ -809,3 +809,10 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 - Yan karolar: Görevler, Günlük Ödül, Pazar, Ayarlar (taslak ikonları). Açık cam mod çipi + altın OYNA.
 - Alt çubuk arduvaz renk, Ana Sayfa'da kanatlı yıldız amblemi. Diğer sekmelerin üst çubuğu da açık cam.
 - Yeni metinler: "Günlük Ödül", "Kırıntı" (12 dil). CiCheck: 0 hata, duman testi OK.
+
+## #81 — Ana sayfa taslak A ile birebir
+- Arka plan: taslağın arayüzsüz hali (Gemini ile UI ve böcek silindi) — aynı mutfak, masa ve ışıklı kaide (home_bg_A.jpg).
+- Klasik böcek taslaktaki böceğin kendisi; diğer 12 böcek aynı poz/stilde Gemini ile yeniden çizildi (hero/stand_*.png). Ana sayfada seçili böcek görünür.
+- OYNA ve mod çipi taslaktaki düğme görselleri (yazısı silinmiş 9-patch); profil/kırıntı/karo kartları buzlu cam (bulanıklaştırma shader'ı).
+- Profil rozeti, yeşil +, kırıntı simgesi, kanatlı yıldız amblemi taslaktan kesildi. Ölçü ve konumlar taslak pikselinden hesaplanır.
+- Seviye göstergesi yok (oyunda seviye yok): yerinde ad + seri çubuğu. CiCheck: 0 hata, duman testi OK.

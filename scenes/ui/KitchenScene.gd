@@ -35,9 +35,12 @@ var _sparks: Array[Vector3] = []   # x (platforma göre), yükselme, yaş
 var _spark_timer: float = 0.0
 var _actor_char_id: String = ""
 ## Yön A (ana sayfa): yumuşak odaklı mutfak + ahşap masa + kaide; böcek kaidenin üstünde durur.
-const HOME_BG_PATH: String = "res://assets/sprites/home/home_bg.jpg"
-const TABLE_PATH: String = "res://assets/sprites/home/table.jpg"
-const PODIUM_PATH: String = "res://assets/sprites/home/podium.png"
+## Taslak A'nın arayüzsüz hali (Gemini): mutfak + masa + ışıklı kaide tek görselde
+const HOME_BG_PATH: String = "res://assets/sprites/home/home_bg_A.jpg"
+const HOME_BG_SIZE: Vector2 = Vector2(1530.0, 2720.0)
+## Görseldeki kaidenin üst yüz merkezi ve yatay yarıçapı (görsel pikseli)
+const HOME_PODIUM_IMG: Vector2 = Vector2(765.0, 1835.0)
+const HOME_PODIUM_RX: float = 450.0
 ## podium.png: üst yüz elipsinin merkezi görselin (0.5, 0.33) noktası, yarıçapı genişliğin 0.467'si
 const PODIUM_TOP: Vector2 = Vector2(0.5, 0.33)
 const PODIUM_RX: float = 0.467
@@ -45,8 +48,6 @@ var podium_center: Vector2 = Vector2(360.0, 1100.0)
 var podium_w: float = 500.0
 var _standing: bool = false
 var _home_bg: Texture2D = null
-var _table_tex: Texture2D = null
-var _podium_tex: Texture2D = null
 
 var _tex: Texture2D = null
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -177,7 +178,7 @@ func set_actor(char_id: String) -> void:
 		sc = hero_px / maxf(1.0, actor.texture.get_size().y)
 		actor.offset = Vector2(0.0, -actor.texture.get_size().y * 0.5)
 	elif hero_mode:
-		sc = hero_px * 0.85 / md if md > 0.0 else 1.0
+		sc = hero_px * 0.62 / md if md > 0.0 else 1.0
 	_actor_base_scale = Vector2(sc, sc)
 	actor.scale = _actor_base_scale
 
@@ -187,7 +188,7 @@ func actor_home() -> Vector2:
 	if hero_mode:
 		if _standing:
 			return podium_center + Vector2(0.0, podium_w * 0.02)
-		return podium_center - Vector2(0.0, hero_px * 0.55)
+		return podium_center - Vector2(0.0, hero_px * 0.42)
 	return Vector2(size.x * 0.5, counter_y - GameConfig.KITCHEN_ACTOR_PX * 0.36)
 
 
@@ -288,20 +289,13 @@ func _draw_stage(c: Control) -> void:
 	for i: int in range(12):
 		var k: float = float(i) / 12.0
 		c.draw_circle(halo_c, halo_r * (1.0 - k * 0.8), Color(1.0, 0.86, 0.55, 0.035 + 0.008 * pulse))
-	# Kaide
-	if _podium_tex == null and ResourceLoader.exists(PODIUM_PATH):
-		_podium_tex = load(PODIUM_PATH) as Texture2D
-	if _podium_tex != null:
-		var tw: float = podium_w
-		var th: float = tw * float(_podium_tex.get_height()) / float(_podium_tex.get_width())
-		c.draw_texture_rect(_podium_tex, Rect2(pc.x - tw * PODIUM_TOP.x, pc.y - th * PODIUM_TOP.y, tw, th), false)
-		# Halkada nefes alan altın ışık
-		for i: int in range(4):
-			var k2: float = float(i) / 4.0
-			_ellipse(c, pc, rx * (0.92 - k2 * 0.35), ry * (0.92 - k2 * 0.35), Color(1.0, 0.85, 0.45, 0.035 + 0.035 * pulse))
+	# Kaide arka plan görselinde; halkada nefes alan altın ışık
+	for i: int in range(4):
+		var k2: float = float(i) / 4.0
+		_ellipse(c, pc, rx * (0.95 - k2 * 0.3), ry * (0.95 - k2 * 0.3), Color(1.0, 0.85, 0.45, 0.02 + 0.03 * pulse))
 	# Gölge (uçan karakterde yükseldikçe küçülür)
 	if _standing:
-		_ellipse(c, pc + Vector2(0.0, ry * 0.15), hero_px * 0.30, hero_px * 0.05, Color(0.25, 0.13, 0.05, 0.28))
+		_ellipse(c, pc + Vector2(0.0, ry * 0.25), hero_px * 0.20, hero_px * 0.035, Color(0.25, 0.13, 0.05, 0.16))
 	else:
 		var lift: float = (sin(t * 2.4) + 1.0) * 0.5
 		_ellipse(c, pc, rx * (0.42 - 0.06 * lift), ry * (0.55 - 0.08 * lift), Color(0.25, 0.13, 0.05, 0.22))
@@ -312,28 +306,30 @@ func _draw_stage(c: Control) -> void:
 		c.draw_circle(sp, 2.6 * a + 1.0, Color(1.0, 0.93, 0.6, 0.8 * a))
 
 
-## Ana sayfa arka planı: cover yerleşimli yumuşak mutfak, kaidenin arkasından başlayan ahşap masa.
+## Ana sayfa arka planının ekrandaki yeri (cover: taşan kenar kırpılır, kaide hep görünür).
+func home_bg_rect(sz: Vector2) -> Rect2:
+	var sc: float = maxf(sz.x / HOME_BG_SIZE.x, sz.y / HOME_BG_SIZE.y)
+	var d: Vector2 = HOME_BG_SIZE * sc
+	return Rect2((sz - d) * Vector2(0.5, 0.75), d)
+
+
+## Görsel pikselini ekran noktasına çevirir.
+func home_img_to_screen(sz: Vector2, p: Vector2) -> Vector2:
+	var r: Rect2 = home_bg_rect(sz)
+	return r.position + p * (r.size.x / HOME_BG_SIZE.x)
+
+
+func home_scale(sz: Vector2) -> float:
+	return home_bg_rect(sz).size.x / HOME_BG_SIZE.x
+
+
 func _draw_home_back(c: Control) -> void:
 	if _home_bg == null and ResourceLoader.exists(HOME_BG_PATH):
 		_home_bg = load(HOME_BG_PATH) as Texture2D
-		_table_tex = load(TABLE_PATH) as Texture2D if ResourceLoader.exists(TABLE_PATH) else null
-	var sz: Vector2 = c.size
 	if _home_bg != null:
-		var ts: Vector2 = _home_bg.get_size()
-		var sc: float = maxf(sz.x / ts.x, sz.y / ts.y)
-		var d: Vector2 = ts * sc
-		c.draw_texture_rect(_home_bg, Rect2((sz - d) * Vector2(0.5, 0.35), d), false)
+		c.draw_texture_rect(_home_bg, home_bg_rect(c.size), false)
 	else:
-		c.draw_rect(Rect2(Vector2.ZERO, sz), Color("#E9C79A"))
-	var edge: float = podium_center.y - podium_w * PODIUM_RX * 0.30
-	var tr_: Rect2 = Rect2(-2.0, edge, sz.x + 4.0, sz.y - edge + 2.0)
-	if _table_tex != null:
-		c.draw_texture_rect(_table_tex, tr_, false)
-	else:
-		c.draw_rect(tr_, Color("#B9824E"))
-	# Masanın arkasına düşen yumuşak gölge
-	for i: int in range(6):
-		c.draw_rect(Rect2(0.0, edge - 2.0 - float(i) * 3.0, sz.x, 3.0), Color(0.3, 0.17, 0.08, 0.05 * float(6 - i) / 6.0))
+		c.draw_rect(Rect2(Vector2.ZERO, c.size), Color("#E9C79A"))
 
 
 func _update_steam(delta: float) -> void:

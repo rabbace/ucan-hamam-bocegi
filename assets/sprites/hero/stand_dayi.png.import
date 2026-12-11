@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cifioxlxuvm16"
-path="res://.godot/imported/home_bg.jpg-a59a4ea5550b6dacd9ef12e3ba8e9f20.ctex"
+uid="uid://bid2ada6ft4m4"
+path="res://.godot/imported/stand_dayi.png-631f35ab3e2d859fd33d0af46f9fd3bb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/home/home_bg.jpg"
-dest_files=["res://.godot/imported/home_bg.jpg-a59a4ea5550b6dacd9ef12e3ba8e9f20.ctex"]
+source_file="res://assets/sprites/hero/stand_dayi.png"
+dest_files=["res://.godot/imported/stand_dayi.png-631f35ab3e2d859fd33d0af46f9fd3bb.ctex"]
 
 [params]
 

@@ -19,12 +19,29 @@ const GLASS_PRESSED: Color = Color(1.0, 0.90, 0.74, 0.85)
 const GLASS_BORDER: Color = Color(1.0, 1.0, 1.0, 0.75)
 const HOME_OUTLINE: Color = Color("#4A2A14")
 const HOME_DARK_TEXT: Color = Color("#3B2414")
-const NAV_BG: Color = Color("#2F3947")
-const NAV_ACTIVE: Color = Color("#4A5970")
-const NAV_LINE: Color = Color("#232B36")
-const NAV_TEXT: Color = Color("#C9D2DE")
+const NAV_BG: Color = Color("#2E3645")
+const NAV_ACTIVE: Color = Color("#58677E")
+const NAV_LINE: Color = Color("#1F2530")
+const NAV_TEXT: Color = Color("#C3CCD8")
 const AVATAR_RING: Color = Color("#3A7BD5")
 const HOME_LOGO_PATH: String = "res://assets/sprites/home/logo_kanat.png"
+const GLASS_TEX_PATH: String = "res://assets/sprites/home/glass.png"
+const GLASS_SHADER_PATH: String = "res://core/frosted_glass.gdshader"
+const OYNA_TEX_PATH: String = "res://assets/sprites/home/oyna_btn.png"
+const CHIP_TEX_PATH: String = "res://assets/sprites/home/chip_btn.png"
+const AVATAR_KLASIK_PATH: String = "res://assets/sprites/home/avatar_klasik.png"
+const MOCK_OUTLINE: Color = Color("#2A2E38")
+## Taslak A ölçüleri (taslak görselinin pikseli, 1530x2720): [x0, y0, x1, y1]
+const MOCK_LOGO: Rect2 = Rect2(425.0, 99.0, 666.0, 439.0)
+const MOCK_PROFILE: Rect2 = Rect2(57.0, 629.0, 566.0, 142.0)
+const MOCK_CRUMB: Rect2 = Rect2(1034.0, 629.0, 439.0, 142.0)
+const MOCK_TILE: Vector2 = Vector2(221.0, 226.0)
+const MOCK_TILE_X_L: float = 62.0
+const MOCK_TILE_X_R_END: float = 1473.0
+const MOCK_TILE_Y: Array[float] = [1128.0, 1400.0]
+const MOCK_CHIP: Rect2 = Rect2(176.0, 2159.0, 501.0, 164.0)
+const MOCK_PLAY: Rect2 = Rect2(744.0, 2104.0, 611.0, 269.0)
+var _glass_mat: ShaderMaterial = null
 const DARK_PILL_BG: Color = Color(0.11, 0.07, 0.05, 0.74)
 const DARK_BAR_BG: Color = Color("#2A1B14")
 const CREAM_TEXT: Color = Color("#FFF6E6")
@@ -216,13 +233,34 @@ class Avatar extends Control:
 		custom_minimum_size = Vector2(p_size, p_size)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
+	## Taslak A görünümü: mavi zemin, gümüş halka; klasik böcekte taslağın kendi rozeti
+	var mock: bool = false
+	var _mock_tex: Texture2D = null
+
 	func set_char(char_id: String) -> void:
 		tex = CharacterData.portrait_texture(char_id)
+		_mock_tex = null
+		if mock and char_id == "klasik" and ResourceLoader.exists(AVATAR_KLASIK_PATH):
+			_mock_tex = load(AVATAR_KLASIK_PATH) as Texture2D
 		queue_redraw()
 
 	func _draw() -> void:
 		var r: float = minf(size.x, size.y) * 0.5
 		var c: Vector2 = size * 0.5
+		if mock:
+			draw_circle(c + Vector2(0.0, 4.0), r, Color(0.0, 0.0, 0.0, 0.25))
+			if _mock_tex != null:
+				draw_texture_rect(_mock_tex, Rect2(Vector2.ZERO, size), false)
+				return
+			draw_circle(c, r, Color("#B9C3CF"))
+			draw_circle(c, r * 0.86, Color("#3E8FC9"))
+			draw_circle(c + Vector2(0.0, -r * 0.2), r * 0.6, Color(0.55, 0.8, 0.95, 0.5))
+			if tex != null:
+				var s2: float = r * 1.6
+				draw_texture_rect(tex, Rect2(c - Vector2(s2, s2) * 0.5 + Vector2(0.0, r * 0.12), Vector2(s2, s2)), false)
+			draw_arc(c, r * 0.93, 0.0, TAU, 48, Color("#E8EDF2"), r * 0.14, true)
+			draw_arc(c, r - 1.5, 0.0, TAU, 48, Color("#5E6B7A"), 3.0, true)
+			return
 		draw_circle(c + Vector2(0.0, 3.0), r, Color(0.141, 0.086, 0.055, 0.12))
 		draw_circle(c, r, GameConfig.COLOR_PEACH)
 		if tex != null:
@@ -699,18 +737,33 @@ func _style_dark_pill(b: Button) -> void:
 	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 
 
-## Açık cam kart (yön A): yarı saydam krem zemin, beyaz kenar, yumuşak gölge.
-func _style_glass(b: Button, radius: int) -> void:
-	var sb: StyleBoxFlat = StyleBoxFlat.new()
-	sb.bg_color = GLASS_BG
-	sb.border_color = GLASS_BORDER
-	sb.set_border_width_all(3)
-	sb.set_corner_radius_all(radius)
-	sb.shadow_color = Color(0.25, 0.13, 0.05, 0.30)
-	sb.shadow_size = 8
-	sb.shadow_offset = Vector2(0.0, 4.0)
-	var pressed_sb: StyleBoxFlat = sb.duplicate() as StyleBoxFlat
-	pressed_sb.bg_color = GLASS_PRESSED
+## Buzlu cam kart (taslak A): arkası bulanık, sütlü dolgu, koyu dış + beyaz iç kenar.
+func _style_glass(b: Button, _radius: int) -> void:
+	if _glass_mat == null and ResourceLoader.exists(GLASS_SHADER_PATH):
+		_glass_mat = ShaderMaterial.new()
+		_glass_mat.shader = load(GLASS_SHADER_PATH) as Shader
+	var sb: StyleBoxTexture = StyleBoxTexture.new()
+	sb.texture = load(GLASS_TEX_PATH) as Texture2D
+	sb.set_texture_margin_all(36.0)
+	sb.set_content_margin_all(10.0)
+	var pressed_sb: StyleBoxTexture = sb.duplicate() as StyleBoxTexture
+	pressed_sb.modulate_color = Color(1.0, 0.93, 0.82)
+	for st: String in ["normal", "hover", "disabled"]:
+		b.add_theme_stylebox_override(st, sb)
+	b.add_theme_stylebox_override("pressed", pressed_sb)
+	b.add_theme_stylebox_override("hover_pressed", pressed_sb)
+	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	b.material = _glass_mat
+
+
+## Taslaktaki hazır düğme görseli (yazısı silinmiş) 9-patch olarak.
+func _style_image_button(b: Button, path: String, margin: float) -> void:
+	var sb: StyleBoxTexture = StyleBoxTexture.new()
+	sb.texture = load(path) as Texture2D
+	sb.set_texture_margin_all(margin)
+	sb.set_content_margin_all(8.0)
+	var pressed_sb: StyleBoxTexture = sb.duplicate() as StyleBoxTexture
+	pressed_sb.modulate_color = Color(0.9, 0.86, 0.8)
 	for st: String in ["normal", "hover", "disabled"]:
 		b.add_theme_stylebox_override(st, sb)
 	b.add_theme_stylebox_override("pressed", pressed_sb)
@@ -721,7 +774,8 @@ func _style_glass(b: Button, radius: int) -> void:
 ## Beyaz, kalın kahve dış çizgili oyun yazısı.
 func _home_label(lbl: Label, fs: int, col: Color = Color.WHITE, outline: int = 8) -> void:
 	ComicUiHelper.style_label(lbl, fs, col, true)
-	lbl.add_theme_color_override("font_outline_color", HOME_OUTLINE)
+	lbl.add_theme_font_override("font", AssetHelper.get_title_font())
+	lbl.add_theme_color_override("font_outline_color", MOCK_OUTLINE)
 	lbl.add_theme_constant_override("outline_size", outline)
 
 
@@ -768,7 +822,7 @@ func _build_home_pills(page: Control) -> void:
 	page.add_child(_home_profile)
 	var av: Avatar = Avatar.new(AVATAR_SIZE)
 	av.name = "Avatar"
-	av.ring = AVATAR_RING
+	av.mock = true
 	av.ring_w = 6.0
 	_home_profile.add_child(av)
 	_home_avatar = av
@@ -792,7 +846,7 @@ func _build_home_pills(page: Control) -> void:
 	_style_glass(_home_crumb, 24)
 	_home_crumb.pressed.connect(_open_shop)
 	page.add_child(_home_crumb)
-	var ci: MenuIcon = MenuIcon.new("crumb", PILL_ICON, 3.0)
+	var ci: MenuIcon = MenuIcon.new("crumb2", PILL_ICON, 3.0)
 	ci.name = "Icon"
 	_home_crumb.add_child(ci)
 	_home_crumb_label = Label.new()
@@ -809,41 +863,42 @@ func _build_home_pills(page: Control) -> void:
 	unit.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_home_label(unit, GameConfig.FS_BASE_TINY, Color("#FFD34D"), 5)
 	_home_crumb.add_child(unit)
-	var plus: MenuIcon = MenuIcon.new("plus", PILL_ICON, 3.0)
+	var plus: MenuIcon = MenuIcon.new("plus2", PILL_ICON, 3.0)
 	plus.name = "Plus"
 	_home_crumb.add_child(plus)
 
 
-## Profil ve kırıntı kartlarının iç yerleşimi (boyut _relayout'tan gelir).
-func _layout_home_pills(prof: Rect2, crumb: Rect2) -> void:
+## Profil ve kırıntı kartlarının iç yerleşimi (taslak A ölçüleri; k = taslak pikseli → ekran).
+func _layout_home_pills(prof: Rect2, crumb: Rect2, k: float) -> void:
 	_home_profile.position = prof.position
 	_home_profile.size = prof.size
-	var h: float = prof.size.y
-	var av_s: float = h * 1.22
+	var av_s: float = 194.0 * k
 	_home_avatar.custom_minimum_size = Vector2(av_s, av_s)
 	_home_avatar.size = Vector2(av_s, av_s)
-	_home_avatar.position = Vector2(-h * 0.16, (h - av_s) * 0.5)
-	var tx: float = av_s - h * 0.16 + 8.0
-	_home_name.position = Vector2(tx, h * 0.06)
-	_home_name.size = Vector2(prof.size.x - tx - 14.0, h * 0.48)
-	_home_bar.position = Vector2(tx, h * 0.58)
-	_home_bar.size = Vector2(prof.size.x - tx - 18.0, h * 0.24)
+	_home_avatar.position = Vector2(-5.0 * k, (prof.size.y - av_s) * 0.5)
+	_home_name.position = Vector2(170.0 * k, 22.0 * k)
+	_home_name.size = Vector2(prof.size.x - 200.0 * k, 54.0 * k)
+	_home_name.add_theme_font_size_override("font_size", int(50.0 * k))
+	_home_bar.position = Vector2(173.0 * k, 80.0 * k)
+	_home_bar.size = Vector2(prof.size.x - 215.0 * k, 40.0 * k)
 	_home_crumb.position = crumb.position
 	_home_crumb.size = crumb.size
-	var ch: float = crumb.size.y
 	var ci: Control = _home_crumb.get_node("Icon") as Control
-	ci.size = Vector2(ch * 0.78, ch * 0.78)
-	ci.position = Vector2(10.0, ch * 0.11)
+	ci.size = Vector2(118.0 * k, 118.0 * k)
+	ci.position = Vector2(22.0 * k, 12.0 * k)
 	var pl: Control = _home_crumb.get_node("Plus") as Control
-	pl.size = Vector2(ch * 0.66, ch * 0.66)
-	pl.position = Vector2(crumb.size.x - ch * 0.66 - 10.0, ch * 0.17)
-	var mid_x: float = ci.position.x + ci.size.x + 2.0
-	var mid_w: float = pl.position.x - mid_x - 2.0
-	_home_crumb_label.position = Vector2(mid_x, ch * 0.02)
-	_home_crumb_label.size = Vector2(mid_w, ch * 0.58)
+	pl.size = Vector2(114.0 * k, 114.0 * k)
+	pl.position = Vector2(crumb.size.x - 126.0 * k, 14.0 * k)
+	var mid_x: float = 140.0 * k
+	var mid_w: float = pl.position.x - mid_x
+	_home_crumb_label.position = Vector2(mid_x, 14.0 * k)
+	_home_crumb_label.size = Vector2(mid_w, 66.0 * k)
+	_home_crumb_label.add_theme_font_size_override("font_size", int(50.0 * k))
 	var unit: Label = _home_crumb.get_node("Unit") as Label
-	unit.position = Vector2(mid_x, ch * 0.56)
-	unit.size = Vector2(mid_w, ch * 0.36)
+	unit.position = Vector2(mid_x, 80.0 * k)
+	unit.size = Vector2(mid_w, 40.0 * k)
+	unit.add_theme_font_size_override("font_size", int(30.0 * k))
+	unit.add_theme_color_override("font_color", Color("#FFB627"))
 
 
 func _build_pages() -> void:
@@ -898,7 +953,7 @@ func _build_home_page(page: Control) -> void:
 	_play_btn = Button.new()
 	_play_btn.name = "PlayButton"
 	_play_btn.focus_mode = Control.FOCUS_NONE
-	ComicUiHelper.style_bitten_button(_play_btn, PLAY_GOLD, AssetHelper.get_title_font(), GameConfig.FS_H1, 103)
+	_style_image_button(_play_btn, OYNA_TEX_PATH, 70.0)
 	_play_btn.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
 	var pv: VBoxContainer = VBoxContainer.new()
 	pv.name = "Box"
@@ -914,9 +969,10 @@ func _build_home_page(page: Control) -> void:
 	pl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pl.name = "PlayLabel"
 	ComicUiHelper.style_label(pl, PLAY_FONT + 6, Color("#FFFDF5"), true)
-	pl.add_theme_color_override("font_outline_color", Color("#8A4A10"))
-	pl.add_theme_constant_override("outline_size", 14)
-	pl.add_theme_color_override("font_shadow_color", Color(0.45, 0.2, 0.02, 0.6))
+	pl.add_theme_font_override("font", AssetHelper.get_title_font())
+	pl.add_theme_color_override("font_outline_color", Color("#6B3410"))
+	pl.add_theme_constant_override("outline_size", 18)
+	pl.add_theme_color_override("font_shadow_color", Color(0.42, 0.18, 0.03, 0.9))
 	pl.add_theme_constant_override("shadow_offset_y", 4)
 	pl.add_theme_constant_override("shadow_outline_size", 12)
 	pv.add_child(pl)
@@ -959,7 +1015,7 @@ func _build_home_page(page: Control) -> void:
 	_mode_chip.name = "ModeChip"
 	_mode_chip.focus_mode = Control.FOCUS_NONE
 	_mode_chip.tooltip_text = tr("NASIL OYNAYALIM?")
-	_style_glass(_mode_chip, 22)
+	_style_image_button(_mode_chip, CHIP_TEX_PATH, 40.0)
 	var mh: HBoxContainer = HBoxContainer.new()
 	mh.name = "Box"
 	mh.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -977,16 +1033,14 @@ func _build_home_page(page: Control) -> void:
 	_mode_chip_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_mode_chip_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_mode_chip_label.uppercase = true
-	ComicUiHelper.style_label(_mode_chip_label, GameConfig.FS_BODY, HOME_DARK_TEXT, true)
-	_mode_chip_label.add_theme_color_override("font_outline_color", Color(1.0, 1.0, 1.0, 0.55))
-	_mode_chip_label.add_theme_constant_override("outline_size", 4)
+	_home_label(_mode_chip_label, GameConfig.FS_BODY, Color.WHITE, 8)
 	mh.add_child(_mode_chip_label)
 	ComicUiHelper.fit_text(_mode_chip_label, GameConfig.FS_BODY, 2, GameConfig.FS_BASE_TINY)
 	var arrow: Label = Label.new()
 	arrow.name = "Arrow"
 	arrow.text = "▾"
 	arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ComicUiHelper.style_label(arrow, GameConfig.FS_BODY, HOME_DARK_TEXT, true)
+	_home_label(arrow, GameConfig.FS_BODY, Color.WHITE, 8)
 	mh.add_child(arrow)
 	_mode_chip.pressed.connect(_open_mode_sheet)
 	page.add_child(_mode_chip)
@@ -999,8 +1053,10 @@ func _build_nav() -> void:
 	# Yön A: arduvaz renkli, tam genişlik alt çubuk; sekmeler ince çizgilerle ayrılır (iç boşluklar _relayout'ta)
 	var nav_sb: StyleBoxFlat = StyleBoxFlat.new()
 	nav_sb.bg_color = NAV_BG
-	nav_sb.border_color = Color("#5C6D85")
-	nav_sb.border_width_top = 3
+	nav_sb.border_color = Color("#56647A")
+	nav_sb.border_width_top = 4
+	nav_sb.corner_radius_top_left = 18
+	nav_sb.corner_radius_top_right = 18
 	nav_sb.shadow_color = Color(0.0, 0.0, 0.0, 0.30)
 	nav_sb.shadow_size = 12
 	_nav_panel.add_theme_stylebox_override("panel", nav_sb)
@@ -1015,14 +1071,14 @@ func _build_nav() -> void:
 		var is_home: bool = t == "home"
 		# Büyük yazıda etiket uzar; ikon o kadar küçülür ki çubuğa sığsın
 		var grow: float = float(GameConfig.FS_TINY - GameConfig.FS_BASE_TINY) * NAV_ICON_FONT_SHRINK
-		var nb: Button = _make_icon_button(str(icons[t]), str(TAB_NAMES[t]), GameConfig.FS_TINY, true, (NAV_HOME_ICON * 1.7 if is_home else NAV_ICON_SIZE * 1.15) - grow)
+		var nb: Button = _make_icon_button(str(icons[t]), str(TAB_NAMES[t]), GameConfig.FS_TINY, true, (NAV_HOME_ICON * 1.95 if is_home else NAV_ICON_SIZE * 1.3) - grow)
 		nb.name = "Nav_%s" % t
 		nb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		nb.size_flags_stretch_ratio = 1.25 if is_home else 1.0
 		nb.pressed.connect(_switch_tab.bind(t))
 		if is_home:
 			# Ana Sayfa amblemi çubuğun üstüne taşar
-			(nb.get_node("Box") as Control).offset_top = -46.0
+			(nb.get_node("Box") as Control).offset_top = -62.0
 		(nb.get_node("Box/Label") as Label).uppercase = true
 		nav_row.add_child(nb)
 		_nav_buttons[t] = nb
@@ -1056,8 +1112,9 @@ func _style_nav() -> void:
 		nb.add_theme_stylebox_override("hover_pressed", pressed_sb)
 		var lbl: Label = nb.get_node("Box/Label") as Label
 		ComicUiHelper.style_label(lbl, GameConfig.FS_TINY, Color.WHITE if active else NAV_TEXT, true)
-		lbl.add_theme_color_override("font_outline_color", Color("#161C24"))
-		lbl.add_theme_constant_override("outline_size", 5)
+		lbl.add_theme_font_override("font", AssetHelper.get_title_font())
+		lbl.add_theme_color_override("font_outline_color", Color("#161B24"))
+		lbl.add_theme_constant_override("outline_size", 7)
 		# Uzun dillerde / büyük yazıda dar sekmeye sığsın (en az 18)
 		ComicUiHelper.fit_text(lbl, GameConfig.FS_TINY, 1, GameConfig.FS_BASE_TINY)
 
@@ -1108,57 +1165,55 @@ func _relayout() -> void:
 		page.position.y = off
 		if t == _tab:
 			page.position.x = 0.0
-	# --- Ana Sayfa (Gemini taslağı A oranları; sayfa koordinatı) ---
-	var W: float = pr.size.x
-	var H: float = vis.y
-	var ox: float = -pr.position.x   # sayfa → ekran kenarı (karolar ekran kenarına yakın)
-	var full_w: float = vis.x
-	var top0: float = H * 0.018
-	var logo_h: float = H * 0.185
-	var logo_w: float = minf(full_w * 0.66, logo_h / 0.683)
-	_logo.size = Vector2(logo_w, logo_w * 0.683)
-	_logo.position = Vector2((W - logo_w) * 0.5, top0)
-	var pill_h: float = clampf(H * 0.052, 62.0, 84.0)
-	var pill_y: float = _logo.position.y + _logo.size.y + H * 0.012
-	var mx: float = ox + full_w * 0.045
-	var prof_w: float = full_w * 0.40
-	var crumb_w: float = full_w * 0.31
-	_layout_home_pills(Rect2(mx + pill_h * 0.16, pill_y, prof_w, pill_h), Rect2(ox + full_w * 0.955 - crumb_w, pill_y, crumb_w, pill_h))
-	# OYNA satırı: alt çubuğun hemen üstü
-	var play_h: float = clampf(H * 0.085, 96.0, 140.0)
-	var play_y: float = (nav_top - pr.position.y) - H * 0.022 - play_h
-	var chip_w: float = full_w * 0.33
-	var gap: float = full_w * 0.045
-	var play_w: float = full_w * 0.40
-	var row_w: float = chip_w + gap + play_w
-	var row_x: float = ox + (full_w - row_w) * 0.5
-	_mode_chip.position = Vector2(row_x, play_y + play_h * 0.16)
-	_mode_chip.size = Vector2(chip_w, play_h * 0.70)
-	_play_btn.position = Vector2(row_x + chip_w + gap, play_y)
-	_play_btn.size = Vector2(play_w, play_h)
+	# --- Ana Sayfa: taslak A ölçüleri birebir (taslak pikseli × k). Arka plan da aynı ölçekte. ---
+	# ky: dikey konum (arka planla aynı ölçek, kaideyle hizalı); k: boyut (ekran genişliğine sığar)
+	var ky: float = _kitchen.home_scale(vis)
+	var k: float = minf(ky, vis.x / 1400.0)
+	var dy: float = maxf(0.0, safe_top + 8.0 - MOCK_LOGO.position.y * ky)
+	var o: Vector2 = pr.position   # ekran → sayfa
+	var cx: float = vis.x * 0.5
+	var mc: float = 765.0   # taslağın yatay merkezi
+	_logo.size = MOCK_LOGO.size * k
+	_logo.position = Vector2(cx - _logo.size.x * 0.5, MOCK_LOGO.position.y * ky + dy) - o
+	var prof: Rect2 = Rect2(Vector2(MOCK_PROFILE.position.x * k, _logo.position.y + o.y + _logo.size.y + 60.0 * k) - o, MOCK_PROFILE.size * k)
+	var cr_w: float = MOCK_CRUMB.size.x * k
+	var crumb: Rect2 = Rect2(Vector2(vis.x - (1530.0 - MOCK_CRUMB.end.x) * k - cr_w, prof.position.y + o.y) - o, MOCK_CRUMB.size * k)
+	_layout_home_pills(prof, crumb, k)
 	# Yan karolar
-	var tile: Vector2 = Vector2(full_w * 0.15, H * 0.072)
-	tile.y = maxf(tile.y, tile.x * 1.02)
-	var tgap: float = H * 0.012
-	var col_y: float = pill_y + pill_h + H * 0.11
-	var tx_l: float = ox + full_w * 0.035
-	var tx_r: float = ox + full_w * 0.965 - tile.x
-	var slots: Array[Vector2] = [
-		Vector2(tx_l, col_y), Vector2(tx_l, col_y + tile.y + tgap),
-		Vector2(tx_r, col_y), Vector2(tx_r, col_y + tile.y + tgap),
-	]
+	var tile: Vector2 = MOCK_TILE * k
+	var slots: Array[Vector2] = []
+	for side: int in range(2):
+		for row: int in range(2):
+			var x: float = MOCK_TILE_X_L * k if side == 0 else vis.x - (1530.0 - MOCK_TILE_X_R_END) * k - tile.x
+			slots.append(Vector2(x, (MOCK_TILE_Y[row] + MOCK_TILE.y * 0.5) * ky + dy - tile.y * 0.5) - o)
 	for i: int in range(mini(_side_tiles.size(), slots.size())):
 		_side_tiles[i].size = tile
 		_side_tiles[i].position = slots[i]
 		var ic: Control = _side_tiles[i].get_node("Box/Icon") as Control
-		ic.custom_minimum_size = Vector2(tile.x * 0.62, tile.x * 0.62)
-	notice_label.size = Vector2(W - 2.0 * (tile.x + full_w * 0.05), 0.0)
-	notice_label.position = Vector2((W - notice_label.size.x) * 0.5, pill_y + pill_h + H * 0.01)
-	# Kaide ve kahraman: OYNA satırının üstünde
-	var podium_w: float = full_w * 0.70
-	var podium_c: Vector2 = Vector2(vis.x * 0.5, pr.position.y + play_y - H * 0.085)
-	var hero_px: float = clampf(podium_c.y - (pr.position.y + pill_y + pill_h) - H * 0.03, 220.0, H * 0.36)
-	_kitchen.set_hero_layout(podium_c, podium_w, hero_px)
+		ic.custom_minimum_size = Vector2(150.0 * k, 150.0 * k)
+		var tl: Label = _side_tiles[i].get_node("Box/Label") as Label
+		tl.add_theme_font_size_override("font_size", int(36.0 * k))
+	# OYNA satırı: taslaktaki yer; alt çubuğa binerse yukarı kayar
+	var row_cy: float = (MOCK_PLAY.position.y + MOCK_PLAY.size.y * 0.5) * ky
+	var play: Rect2 = Rect2(cx + (MOCK_PLAY.position.x - mc) * k, row_cy - MOCK_PLAY.size.y * k * 0.5, MOCK_PLAY.size.x * k, MOCK_PLAY.size.y * k)
+	var chip: Rect2 = Rect2(cx + (MOCK_CHIP.position.x - mc) * k, row_cy - MOCK_CHIP.size.y * k * 0.5, MOCK_CHIP.size.x * k, MOCK_CHIP.size.y * k)
+	var lift: float = maxf(0.0, play.end.y - (nav_top - 14.0))
+	play.position.y -= lift
+	chip.position.y -= lift
+	_play_btn.position = play.position - o
+	_play_btn.size = play.size
+	(_play_btn.get_node("Box/PlayLabel") as Label).add_theme_font_size_override("font_size", int(118.0 * k))
+	_mode_chip.position = chip.position - o
+	_mode_chip.size = chip.size
+	_mode_chip_label.add_theme_font_size_override("font_size", int(44.0 * k))
+	(_mode_chip.get_node("Box/Arrow") as Label).add_theme_font_size_override("font_size", int(40.0 * k))
+	notice_label.size = Vector2(vis.x - 2.0 * (tile.x + 80.0 * k), 0.0)
+	notice_label.position = Vector2((vis.x - notice_label.size.x) * 0.5, prof.end.y + o.y + 10.0) - o
+	# Kaide (arka plan görselinde) ve kahraman
+	var ks: float = _kitchen.home_scale(vis)
+	var podium_c: Vector2 = _kitchen.home_img_to_screen(vis, KitchenScene.HOME_PODIUM_IMG)
+	var podium_w: float = KitchenScene.HOME_PODIUM_RX * ks / KitchenScene.PODIUM_RX
+	_kitchen.set_hero_layout(podium_c, podium_w, 990.0 * ks)
 	_place_actor_tap()
 	for t: String in TAB_ORDER:
 		if t != "home" and (_pages[t] as Control).get_child_count() > 0:

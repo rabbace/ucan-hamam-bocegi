@@ -85,6 +85,13 @@ func _run() -> void:
 		menu.call("_switch_tab", "quests")
 		await _shot(menu, "gorevler")
 		menu.call("_switch_tab", "home")
+		# Ana sayfada seçili böcek değişince kahraman da değişir
+		var prev_char: String = str(_nm.get("selected_char_id"))
+		_nm.set("selected_char_id", "diva")
+		menu.call("_refresh_profile")
+		await _shot(menu, "ana_diva")
+		_nm.set("selected_char_id", prev_char)
+		menu.call("_refresh_profile")
 		menu.call("_open_settings_modal")
 		await _shot(menu, "ayarlar")
 	if _only.is_empty() or _only == "game":

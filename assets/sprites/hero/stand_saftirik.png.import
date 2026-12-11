@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ddkbds5xab2t0"
-path="res://.godot/imported/podium.png-92b5a49a0da41fc20720a6b33341287c.ctex"
+uid="uid://dduy6tueqyy4t"
+path="res://.godot/imported/stand_saftirik.png-9c8d8118be4dc99bae0bd35ed1037d42.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/home/podium.png"
-dest_files=["res://.godot/imported/podium.png-92b5a49a0da41fc20720a6b33341287c.ctex"]
+source_file="res://assets/sprites/hero/stand_saftirik.png"
+dest_files=["res://.godot/imported/stand_saftirik.png-9c8d8118be4dc99bae0bd35ed1037d42.ctex"]
 
 [params]
 
