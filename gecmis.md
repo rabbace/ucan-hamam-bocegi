@@ -862,3 +862,8 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 - **Kostümler:** eski "Kostüm #1/#2" hiçbir şey değiştirmiyordu. Yeni: `assets/shaders/skin_recolor.gdshader` (kahverengi gövde tonlarında HSV kaydırma), `GameConfig.SKIN_PALETTES` (13 renk) + `CHAR_SKINS` (her böceğe 2). Mağazada renkli önizleme, Giy/Çıkar; satın alınca otomatik giyilir. Maçta, lobide, HUD'da, mutfakta görünür; `request_skin` RPC ile herkes görür.
 - **Rekabet:** böcek gelişimi arkadaş/çok oyunculu maçlarda kapalı (`Monetization.bug_mastery_active`); lobide "TAÇ xN"; yeni unvanlar "Kıl Payı İkinci", "Taç Avcısı"; seri şampiyonası (oda sahibi 3/5/7 maç seçer, sonunda "SERİ ŞAMPİYONU"); sataşma tepkileri (konuşma balonu + ezilme + kısa sarsıntı).
 - `tools/ios_preview.gd`: kostumler, ana_kostum, gunluk_odul çekimleri.
+
+## #89 — Açılış logosu kayması, görev noktası, büyük güçlendirme yuvaları (2026-12-12)
+- **Logo sağda başlayıp ortaya kayıyordu:** Intro ekran boyutunu yalnız `_ready`'de ölçüyordu; telefonda ilk kare geçici (daha geniş) boyutla geliyor. Intro artık `size_changed` ile `_relayout` yapıyor (logo, mutfak, ilerleme çizgisi, kapak logosu); logo-only akışında kapak logosu hedefi her adımda güncel yerleşimden okunuyor; animasyon bitince logo menüdeki yerine oturtuluyor.
+- **Görevler kırmızı noktası:** bitmemiş görev varken de yanıyordu (hep ödül varmış gibi). Artık yalnız alınacak ödül (biten görev, seri ödülü, sürpriz kutu) varken.
+- **1-2-3 güçlendirme yuvaları:** 88 → 108 px (~59 pt), aralık 10 px; yuvaların arası/kenarı ölü bölge değil, tepsiye dokunuş en yakın yuvaya gider; Ayarlar'daki düğme boyutu tepsiyi de büyütür.

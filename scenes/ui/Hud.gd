@@ -63,8 +63,8 @@ const STACK_MAX_W: float = 640.0          # üst bildirim yığını en fazla ge
 const STACK_GAP: int = 8
 const EVENT_FEED_MAX: int = 3
 const EVENT_FEED_LIFE: float = 2.4
-const SLOT_SIZE: float = 88.0             # güçlendirme yuvası
-const SLOT_GAP: float = 8.0
+const SLOT_SIZE: float = 108.0            # güçlendirme yuvası (~58 pt; 88 px parmakla zor tutturuluyordu)
+const SLOT_GAP: float = 10.0
 const SLOT_RADIUS: int = 24
 const SLOT_ICON_SIZE: float = 44.0
 ## Sıralama ekranındaki yerel oyuncu portresinin boyu.
@@ -1076,6 +1076,8 @@ func _build_bottom_strip() -> void:
 	tray_style.set_border_width_all(2)
 	tray_style.set_corner_radius_all(SLOT_RADIUS + int(TRAY_PAD))
 	_powerup_tray.add_theme_stylebox_override("panel", tray_style)
+	# Yuvaların arası/kenarı ölü bölge olmasın: tepsiye dokunuş en yakın yuvaya gider
+	_powerup_tray.gui_input.connect(_on_tray_gui_input)
 	_counter_strip.add_child(_powerup_tray)
 
 	_slot_buttons.clear()
@@ -1474,7 +1476,7 @@ func _relayout_hud() -> void:
 	var abil_w: float = ab * 0.5 + diag + ab2 * 0.5
 	var tray_nat: Vector2 = _tray_natural_size()
 	var free_w: float = (right_x - left_x) - abil_w - STRIP_MID_GAP
-	var tsc: float = clampf(free_w / tray_nat.x, TRAY_MIN_SCALE, 1.0)
+	var tsc: float = clampf(free_w / tray_nat.x, TRAY_MIN_SCALE, maxf(1.0, bsc))
 	_powerup_tray.size = tray_nat
 	_powerup_tray.scale = Vector2(tsc, tsc)
 	var tray_w: float = tray_nat.x * tsc
@@ -1637,6 +1639,18 @@ func _unhandled_input(event: InputEvent) -> void:
 			_on_powerup_slot_clicked(1)
 		elif key_ev.keycode == KEY_3:
 			_on_powerup_slot_clicked(2)
+
+
+func _on_tray_gui_input(ev: InputEvent) -> void:
+	var mb: InputEventMouseButton = ev as InputEventMouseButton
+	if mb == null or not mb.pressed or mb.button_index != MOUSE_BUTTON_LEFT:
+		return
+	var n: int = _slot_buttons.size()
+	if n == 0:
+		return
+	var idx: int = clampi(int(floor((mb.position.x - TRAY_PAD + SLOT_GAP * 0.5) / (SLOT_SIZE + SLOT_GAP))), 0, n - 1)
+	_powerup_tray.accept_event()
+	_on_powerup_slot_clicked(idx)
 
 
 func _on_powerup_slot_clicked(slot_idx: int) -> void:

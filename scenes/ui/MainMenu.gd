@@ -1656,7 +1656,8 @@ func _refresh_quest_badge() -> void:
 	if _quest_icon == null:
 		return
 	var n: int = Monetization.pending_reward_count()
-	ComicUiHelper.set_badge_dot(_quest_icon, n > 0 or Monetization.has_unfinished_quests(), n)
+	# Yalnız alınacak ödül varken (bitmemiş görev nokta yakmaz; sürekli ödül varmış gibi duruyordu)
+	ComicUiHelper.set_badge_dot(_quest_icon, n > 0, n)
 	_refresh_streak_pill()
 	_refresh_daily_badge()
 

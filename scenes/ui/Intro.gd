@@ -77,6 +77,9 @@ func _ready() -> void:
 		return
 	kind = pick_kind(AudioManager.intro_enabled, AudioManager.intro_seen)
 	_build()
+	# Telefonda ilk karede pencere boyutu geçici olabilir (daha geniş gelir); boyut
+	# değişince logo ve mutfak yeniden ortalanır, yoksa logo sağda kalıp menüde ortaya kayar.
+	get_viewport().size_changed.connect(_relayout)
 	_start_loads()
 	match kind:
 		KIND_FULL:
@@ -177,6 +180,34 @@ func _build() -> void:
 	_cover_logo.position = Vector2((vis.x - cw) * 0.5, vis.y * 0.36 - cw * 0.683 * 0.5)
 	_cover_logo.visible = false
 	_cover.add_child(_cover_logo)
+
+
+## Ekran boyutu değişince yerleşimi yeniler. Logonun dikey hareketi tween'de sürer;
+## yatay konum ve boyut hemen, animasyon bittiyse dikey konum da menüdeki yerine oturur.
+func _relayout() -> void:
+	if _kitchen == null or _logo == null:
+		return
+	var vis: Vector2 = ComicUiHelper.visible_size(self)
+	var ins: Dictionary = ComicUiHelper.safe_insets(self)
+	var L: Dictionary = KitchenScene.menu_layout(vis, ins)
+	for key: String in L.keys():
+		_layout[key] = L[key]
+	_kitchen.counter_y = float(_layout["counter_y"])
+	_kitchen.pivot_offset = vis * 0.5
+	var ks: float = _kitchen.home_scale(vis)
+	_kitchen.set_hero_layout(_kitchen.home_img_to_screen(vis, KitchenScene.HOME_PODIUM_IMG), KitchenScene.HOME_PODIUM_RX * ks / KitchenScene.PODIUM_RX, 990.0 * ks)
+	var lr: Rect2 = home_logo_rect(vis, ins, ks)
+	_layout["logo"] = lr
+	_logo.size = lr.size
+	_logo.position.x = lr.position.x
+	if _anim_done:
+		_logo.position.y = lr.position.y
+	_bar.size = Vector2(lr.size.x * 0.6, 10.0)
+	_bar.position = Vector2(lr.position.x + lr.size.x * 0.2, lr.end.y + GameConfig.SP_M)
+	if _cover_logo != null and not _cover_logo.visible:
+		var cw: float = vis.x * 0.72
+		_cover_logo.size = Vector2(cw, cw * 0.683)
+		_cover_logo.position = Vector2((vis.x - cw) * 0.5, vis.y * 0.36 - cw * 0.683 * 0.5)
 
 
 func _pop_label(text: String, fs: int, col: Color) -> Label:
@@ -303,8 +334,19 @@ func _play_logo_only() -> void:
 		_logo.visible = true
 		_cover_logo.visible = true
 	)
-	tl.tween_property(_cover_logo, "position", lr.position, 0.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tl.parallel().tween_property(_cover_logo, "size", lr.size, 0.4)
+	# Hedef her adımda güncel yerleşimden okunur (boyut arada değişse de ortada biter)
+	var from_pos: Vector2 = _cover_logo.position
+	var from_size: Vector2 = _cover_logo.size
+	tl.tween_callback(func() -> void:
+		from_pos = _cover_logo.position
+		from_size = _cover_logo.size
+	)
+	tl.tween_method(func(t: float) -> void:
+		var cur: Rect2 = _layout["logo"] as Rect2
+		var e: float = 0.5 - 0.5 * cos(PI * t)
+		_cover_logo.position = from_pos.lerp(cur.position, e)
+		_cover_logo.size = from_size.lerp(cur.size, e)
+	, 0.0, 1.0, 0.4)
 	tl.parallel().tween_property(_cover, "color:a", 0.0, 0.4)
 	tl.parallel().tween_property(_splash, "modulate:a", 0.0, 0.4)
 	tl.tween_callback(_on_anim_done)
@@ -367,6 +409,7 @@ func skip() -> void:
 
 func _on_anim_done() -> void:
 	_anim_done = true
+	_relayout()
 	if kind == KIND_FULL:
 		AudioManager.mark_intro_seen()
 	_logo.floating = true
