@@ -2544,3 +2544,6 @@ msgstr "Segundo por um triz"
 
 msgid "Taç Avcısı"
 msgstr "Caçador de coroa"
+
+msgid "Bedava Diril (günde 1 hak)"
+msgstr "Reviver grátis (1 por dia)"

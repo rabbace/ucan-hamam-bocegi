@@ -2544,3 +2544,6 @@ msgstr "Haarscharf Zweiter"
 
 msgid "Taç Avcısı"
 msgstr "Kronenjäger"
+
+msgid "Bedava Diril (günde 1 hak)"
+msgstr "Gratis wiederbeleben (1× pro Tag)"

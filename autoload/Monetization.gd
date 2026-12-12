@@ -109,6 +109,22 @@ func load_save() -> void:
 			store_granted_tokens.append(str(t_v))
 	max_seen_date = str(cfg.get_value("eco", "max_seen_date", last_daily_date))
 	costume_parts = int(cfg.get_value("eco", "costume_parts", 0))
+	free_revive_date = str(cfg.get_value("eco", "free_revive_date", ""))
+
+
+## Günde bir ücretsiz dirilme (2026-12-12, 3 yapay zekâ kararı). Kullanıldığı gün saklanır;
+## saat geri alınarak tekrar kazanılmasın diye görülen en ileri tarihten küçükse de verilmez.
+var free_revive_date: String = ""
+
+
+func free_revive_available() -> bool:
+	var today: String = _today_str()
+	return today != free_revive_date and today >= max_seen_date
+
+
+func use_free_revive() -> void:
+	free_revive_date = _today_str()
+	save_data()
 
 
 func save_data() -> void:
@@ -125,6 +141,7 @@ func save_data() -> void:
 	cfg.set_value("eco", "matches_since_interstitial", matches_since_interstitial)
 	cfg.set_value("eco", "max_seen_date", max_seen_date)
 	cfg.set_value("eco", "costume_parts", costume_parts)
+	cfg.set_value("eco", "free_revive_date", free_revive_date)
 	cfg.set_value("store", "granted_tokens", store_granted_tokens)
 	_save_cfg(cfg)
 

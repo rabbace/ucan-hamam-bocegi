@@ -2592,3 +2592,6 @@ msgstr "الثاني بفارق شعرة"
 
 msgid "Taç Avcısı"
 msgstr "صياد التاج"
+
+msgid "Bedava Diril (günde 1 hak)"
+msgstr "إحياء مجاني (مرة يوميًا)"

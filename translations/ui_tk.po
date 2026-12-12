@@ -2528,3 +2528,6 @@ msgstr "Gyl ýaly tapawutly ikinji"
 
 msgid "Taç Avcısı"
 msgstr "Täj awçysy"
+
+msgid "Bedava Diril (günde 1 hak)"
+msgstr "Mugt direl (günde 1 gezek)"

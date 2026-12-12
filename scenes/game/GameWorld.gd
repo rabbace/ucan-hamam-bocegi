@@ -786,9 +786,11 @@ func _can_offer_revive() -> bool:
 	return Monetization.kirinti >= _revive_cost() or _revive_ad_allowed()
 
 
-## Bu dirilmenin kırıntı fiyatı: ilki ucuz, ikincisi pahalı.
+## Bu dirilmenin kırıntı fiyatı (skora bağlı); günün ilk dirilmesi 0 (ücretsiz).
 func _revive_cost() -> int:
-	return GameConfig.REVIVE_COST_KIRINTI if revives_used == 0 else GameConfig.REVIVE_COST_SECOND_KIRINTI
+	if revives_used == 0 and Monetization.free_revive_available():
+		return 0
+	return GameConfig.revive_cost_for(score, revives_used)
 
 
 func _revive_ad_allowed() -> bool:
@@ -801,7 +803,9 @@ func _ask_and_revive() -> bool:
 	hud.show_revive_offer(cost, Monetization.kirinti >= cost, _revive_ad_allowed())
 	var choice: String = await hud.revive_chosen
 	if choice == "kirinti":
-		if not Monetization.spend_kirinti(cost):
+		if cost <= 0:
+			Monetization.use_free_revive()
+		elif not Monetization.spend_kirinti(cost):
 			return false
 	elif choice == "reklam":
 		var result: Array = [null]

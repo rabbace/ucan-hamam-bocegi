@@ -2529,3 +2529,6 @@ msgstr "Runner-up by a Whisker"
 
 msgid "Taç Avcısı"
 msgstr "Crown Hunter"
+
+msgid "Bedava Diril (günde 1 hak)"
+msgstr "Free Revive (1 per day)"

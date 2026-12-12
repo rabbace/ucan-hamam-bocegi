@@ -2544,3 +2544,6 @@ msgstr "دوم با یک مو فاصله"
 
 msgid "Taç Avcısı"
 msgstr "شکارچی تاج"
+
+msgid "Bedava Diril (günde 1 hak)"
+msgstr "زنده شدن رایگان (روزی ۱ بار)"

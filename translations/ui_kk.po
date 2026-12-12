@@ -2528,3 +2528,6 @@ msgstr "Қыл мойынмен екінші"
 
 msgid "Taç Avcısı"
 msgstr "Тәж аңшысы"
+
+msgid "Bedava Diril (günde 1 hak)"
+msgstr "Тегін тірілу (күніне 1 рет)"

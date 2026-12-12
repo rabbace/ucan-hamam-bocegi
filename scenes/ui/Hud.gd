@@ -2428,7 +2428,10 @@ func show_revive_offer(cost: int, can_afford: bool, ad_available: bool) -> void:
 
 	var k_btn: Button = Button.new()
 	k_btn.name = "ReviveKirinti"
-	k_btn.text = GameConfig.crumbs_text("Diril · %d Kırıntı", cost) if can_afford else (tr("Kırıntın yetmiyor (%d / %d)") % [Monetization.kirinti, cost])
+	if cost <= 0:
+		k_btn.text = tr("Bedava Diril (günde 1 hak)")
+	else:
+		k_btn.text = GameConfig.crumbs_text("Diril · %d Kırıntı", cost) if can_afford else (tr("Kırıntın yetmiyor (%d / %d)") % [Monetization.kirinti, cost])
 	k_btn.disabled = not can_afford
 	k_btn.custom_minimum_size = Vector2(0.0, 68.0)
 	ComicUiHelper.style_bitten_button(k_btn, GameConfig.COLOR_GOLD if can_afford else GameConfig.COLOR_CREAM.darkened(0.08), AssetHelper.get_title_font(), GameConfig.FS_BUTTON, 621)

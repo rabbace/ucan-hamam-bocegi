@@ -2528,3 +2528,6 @@ msgstr "Bir tuk farq bilan ikkinchi"
 
 msgid "Taç Avcısı"
 msgstr "Toj ovchisi"
+
+msgid "Bedava Diril (günde 1 hak)"
+msgstr "Bepul tirilish (kuniga 1 marta)"

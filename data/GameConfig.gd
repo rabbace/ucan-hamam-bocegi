@@ -312,6 +312,13 @@ const ONLINE_SOON_TEXT: String = "Uzaktaki kankalarla oynamak için mutfağı ha
 ## iOS'ta Wi-Fi oyunu kapalıyken (Platform.lan_available false)
 const ONLINE_SOON_TEXT_NO_LAN: String = "Uzaktaki kankalarla oynamak için mutfağı hazırlıyoruz. Şimdilik botlarla oynayabilirsin."
 const SAVE_PATH: String = "user://save.cfg"
+
+
+## Dirilme fiyatı (kırıntı). nth: 0 = ilk dirilme, 1 = ikinci.
+static func revive_cost_for(score_v: int, nth: int) -> int:
+	if nth <= 0:
+		return clampi(int(ceilf(float(score_v) * REVIVE_COST_RATIO)), REVIVE_COST_MIN, REVIVE_COST_MAX)
+	return clampi(int(ceilf(float(score_v) * REVIVE_COST_SECOND_RATIO)), REVIVE_COST_SECOND_MIN, REVIVE_COST_SECOND_MAX)
 const KIRINTI_DAILY_BONUS: int = 25
 ## İlk kurulumda bir kez verilir: ilk ücretli böcek (Saftirik 2000) birkaç günde açılabilsin.
 const KIRINTI_WELCOME_GIFT: int = 1000
@@ -325,10 +332,17 @@ const AGUCUK_COOLDOWN_SEC: float = 10.0
 ## Füze iniş sesi (3.7 sn) en fazla bu aralıkla; yağmurdaki diğer füzelerde kısa ses.
 const FUZE_INIS_COOLDOWN_SEC: float = 5.0
 
-const REVIVE_COST_KIRINTI: int = 100
+## Dirilme fiyatı skora bağlı (2026-12-12, Claude + ChatGPT + Gemini): eski sabit 100/250 maçta kazanılandan
+## fazlaydı, baştan başlamak daha mantıklı geliyordu. 1. dirilme = clamp(⌈skor×0,5⌉; 5; 40),
+## 2. dirilme = clamp(⌈skor×0,8⌉; 20; 100). Günde ilk dirilme ücretsiz (Monetization.free_revive_available).
+const REVIVE_COST_RATIO: float = 0.5
+const REVIVE_COST_MIN: int = 5
+const REVIVE_COST_MAX: int = 40
 ## 2. dirilme daha pahalı ve yalnız rekora yaklaşmışken (skor >= rekorun bu oranı) teklif edilir.
 ## Reklamla dirilme maçta en fazla REVIVE_AD_MAX_PER_RUN kez (2026-11-29).
-const REVIVE_COST_SECOND_KIRINTI: int = 250
+const REVIVE_COST_SECOND_RATIO: float = 0.8
+const REVIVE_COST_SECOND_MIN: int = 20
+const REVIVE_COST_SECOND_MAX: int = 100
 const REVIVE_SECOND_BEST_RATIO: float = 0.8
 const REVIVE_AD_MAX_PER_RUN: int = 1
 const REVIVE_MAX_PER_RUN: int = 2
@@ -415,6 +429,9 @@ const TEST_INTERSTITIAL_ID: String = "ca-app-pub-3940256099942544/1033173712"
 ## ve project.godot admob/general/ios/app_id. TestFlight denemesi: Codemagic "ios_test_ads" özelliğiyle derler,
 ## o derlemede Google test reklamları çıkar (mağaza derlemesinde bu özellik yok).
 const IOS_ADS_ENABLED: bool = false
+## iOS uygulama içi satın alma. App Store Connect'te Ücretli Uygulamalar Sözleşmesi + ürünler hazır olunca true.
+## Kapalıyken Paketler sekmesi "Kasa şimdilik kapalı" der, Geri Yükle gizlenir (1.0 incelemesi satın almasız).
+const IOS_IAP_ENABLED: bool = false
 const IOS_ADMOB_APP_ID: String = "ca-app-pub-3940256099942544~1458002511"
 const IOS_REWARDED_ID: String = ""
 const IOS_INTERSTITIAL_ID: String = ""

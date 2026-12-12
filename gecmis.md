@@ -867,3 +867,8 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 - **Logo sağda başlayıp ortaya kayıyordu:** Intro ekran boyutunu yalnız `_ready`'de ölçüyordu; telefonda ilk kare geçici (daha geniş) boyutla geliyor. Intro artık `size_changed` ile `_relayout` yapıyor (logo, mutfak, ilerleme çizgisi, kapak logosu); logo-only akışında kapak logosu hedefi her adımda güncel yerleşimden okunuyor; animasyon bitince logo menüdeki yerine oturtuluyor.
 - **Görevler kırmızı noktası:** bitmemiş görev varken de yanıyordu (hep ödül varmış gibi). Artık yalnız alınacak ödül (biten görev, seri ödülü, sürpriz kutu) varken.
 - **1-2-3 güçlendirme yuvaları:** 88 → 108 px (~59 pt), aralık 10 px; yuvaların arası/kenarı ölü bölge değil, tepsiye dokunuş en yakın yuvaya gider; Ayarlar'daki düğme boyutu tepsiyi de büyütür.
+
+## #90 — Dirilme skora bağlı + günde 1 bedava, iOS'ta kasa kapalı (2026-12-12)
+- Oyuncu: dirilme ücreti (100/250) maçta kazanılandan fazla, baştan başlamak mantıklı. 3 yapay zekâ (2 tur) sonucu: `GameConfig.revive_cost_for` → 1. dirilme clamp(⌈skor×0,5⌉; 5; 40), 2. clamp(⌈skor×0,8⌉; 20; 100); günde ilk dirilme ücretsiz (`Monetization.free_revive_available/use_free_revive`, `free_revive_date`, saat geri alınırsa verilmez). Düğme: "Bedava Diril (günde 1 hak)".
+- `GameConfig.IOS_IAP_ENABLED=false`: Ücretli Uygulamalar Sözleşmesi imzalanana kadar iOS'ta StoreService kapalı → Paketler "Kasa şimdilik kapalı", Geri Yükle gizli. App Store 1.0 ücretsiz, reklamsız, satın almasız gider; DSA: kullanıcı "tüccar değilim" seçti (reklam/satın alma açılınca güncellenecek).
+- Diğer öneriler BACKLOG "Bağlılık" bölümünde.

@@ -2544,3 +2544,6 @@ msgstr "Segundo por un pelo"
 
 msgid "Taç Avcısı"
 msgstr "Cazacoronas"
+
+msgid "Bedava Diril (günde 1 hak)"
+msgstr "Revivir gratis (1 al día)"

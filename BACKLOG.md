@@ -5,6 +5,15 @@ Yeni istekler buraya eklenir; yapılınca `gecmis.md`'ye taşınır.
 ## Oyun / arayüz
 
 
+## Bağlılık (2026-12-12, Claude + ChatGPT + Gemini, 2. tur)
+- ✅ Dirilme skora bağlı: 1. = clamp(⌈skor×0,5⌉; 5; 40), 2. = clamp(⌈skor×0,8⌉; 20; 100), günde 1 ücretsiz (ChatGPT evet, Gemini "reklam gelirini keser" dedi; reklam henüz kapalı, sonra izlenir).
+1. Arkadaşına Meydan Oku: paylaşılabilir parkur kodu (tohum), farklı cihaz ve zamanda aynı parkur; elenme kartında "kodu gönder". [M] (ChatGPT)
+2. Maç içi mikro hedef: isteğe bağlı küçük hedefler (art arda 3 yakın kaçış vb.), unvan/ustalık ilerlemesi. [S] (ChatGPT, Gemini "yakın kaçış hedefi")
+3. Haftalık Boss Mutfağı: özel terlik desenli haftalık parkur, bitirince koleksiyon rozeti. [M] (ChatGPT)
+4. Günün Mutfağı'na bronz/gümüş/altın hedef (15/30/50 Kırıntı). [S] (ChatGPT 1. tur)
+5. Wi-Fi rakip karnesi: kişiye karşı galibiyet geçmişi, rövanş serisi (Böcek Ligi'nin küçük hali). [M] (ikisi de)
+- Kişisel istatistik: toplam yakın kaçış sayacı, en iyi seri çizgisi. [S] (Gemini)
+
 ## Rekabet (2026-12-12, Claude + ChatGPT + Gemini ortak karar)
 
 1. ✅ Böcek gelişiminin bekleme süresi avantajı çok oyunculuda kapalı (üçü de "adaletsiz" dedi). [S]

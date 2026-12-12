@@ -2528,3 +2528,6 @@ msgstr "Кыл менен экинчи"
 
 msgid "Taç Avcısı"
 msgstr "Таж мергени"
+
+msgid "Bedava Diril (günde 1 hak)"
+msgstr "Акысыз тирилүү (күнүнө 1 жолу)"

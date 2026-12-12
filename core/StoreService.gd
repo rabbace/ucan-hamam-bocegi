@@ -24,7 +24,8 @@ var _apple_restored_any: bool = false
 
 static func plugin_present() -> bool:
 	if AppleBridge.available():
-		return true
+		# Ücretli Uygulamalar Sözleşmesi imzalanıp ürünler incelemeye girene kadar iOS'ta kasa kapalı
+		return GameConfig.IOS_IAP_ENABLED
 	return OS.get_name() == "Android" and Engine.has_singleton("GodotGooglePlayBilling")
 
 

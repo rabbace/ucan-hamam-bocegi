@@ -2528,3 +2528,6 @@ msgstr "Tük qədər fərqlə ikinci"
 
 msgid "Taç Avcısı"
 msgstr "Tac ovçusu"
+
+msgid "Bedava Diril (günde 1 hak)"
+msgstr "Pulsuz dirçəl (gündə 1 haqq)"
