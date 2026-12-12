@@ -92,10 +92,13 @@ def esc(s: str) -> str:
     return s.replace("\\", "\\\\").replace('"', '\\"')
 
 
+HAS_ATT = True   # main() Info.plist'e bakıp ayarlar: reklamsız derlemede ATT anahtarı yoksa çevirisi de yazılmaz
+
+
 def write_strings(lproj: pathlib.Path, lang: str) -> None:
     lproj.mkdir(parents=True, exist_ok=True)
     lines = ["/* Localized versions of Info.plist keys */", ""]
-    lines += ['%s = "%s";' % (k, esc(v)) for k, v in TEXTS[lang].items()]
+    lines += ['%s = "%s";' % (k, esc(v)) for k, v in TEXTS[lang].items() if k != ATT or HAS_ATT]
     (lproj / "InfoPlist.strings").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -135,6 +138,10 @@ def main() -> None:
     if len(en_dirs) != 1:
         sys.exit("en.lproj bulunamadı ya da birden fazla: %s" % en_dirs)
     res = en_dirs[0].parent
+    global HAS_ATT
+    plists = [p for p in out.rglob("*Info.plist") if ".xcodeproj" not in str(p)]
+    HAS_ATT = any(ATT in p.read_text(encoding="utf-8", errors="ignore") for p in plists)
+    print("ATT anahtarı Info.plist'te:", HAS_ATT)
     for lang in TEXTS:
         write_strings(res / ("%s.lproj" % lang), lang)
     patch_pbxproj(projs[0] / "project.pbxproj")

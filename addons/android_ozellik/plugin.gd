@@ -56,6 +56,10 @@ class IosNativeExport extends EditorExportPlugin:
 				call("add_apple_embedded_platform_framework", fw)
 			else:
 				call("add_ios_framework", fw)
+		# ATT izin metni yalnız reklam açıkken (test reklamlı derleme ya da IOS_ADS_ENABLED): reklamsız mağaza
+		# derlemesinde bu anahtar olursa App Store "takip izni istiyor" deyip gizlilik etiketiyle çelişir.
+		if not (features.has("ios_test_ads") or GameConfig.IOS_ADS_ENABLED):
+			return
 		var plist: String = "<key>NSUserTrackingUsageDescription</key><string>%s</string>\n" % TRACKING_TEXT
 		if has_method("add_apple_embedded_platform_plist_content"):
 			call("add_apple_embedded_platform_plist_content", plist)
