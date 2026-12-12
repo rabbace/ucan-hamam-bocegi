@@ -4,6 +4,7 @@ Yeni istekler buraya eklenir; yapılınca `gecmis.md`'ye taşınır.
 
 ## Oyun / arayüz
 
+- [ ] Hangi böceği seçersem seçeyim seviye aynı kalıyor: seviye/ilerleme karakterden bağımsız görünüyor; karakter başına seviye mi olsun yoksa ortak mı, karar verip ekranlarda tutarlı göster (2026-12-12, kullanıcı isteği)
 
 ## Bağlılık (2026-12-12, Claude + ChatGPT + Gemini, 2. tur)
 - ✅ Dirilme skora bağlı: 1. = clamp(⌈skor×0,5⌉; 5; 40), 2. = clamp(⌈skor×0,8⌉; 20; 100), günde 1 ücretsiz (ChatGPT evet, Gemini "reklam gelirini keser" dedi; reklam henüz kapalı, sonra izlenir).
