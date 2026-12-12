@@ -4,6 +4,7 @@ Yeni istekler buraya eklenir; yapılınca `gecmis.md`'ye taşınır.
 
 ## Oyun / arayüz
 
+- [ ] Paylaşım/çizgi roman görselinin alt şeridi (logo + "Google Play: Uçan Hamam Böceği") eski uygulama adını kullanıyor; yeni ad "Uçan Hamam Böceği: Terlik Kaç" ve iOS/App Store bilgisi ile güncelle. Aynı eski adın geçtiği diğer yerleri de tara: paylaşım kartı, intro, menü, mağaza görselleri (2026-12-12, kullanıcı isteği)
 - [ ] Hangi böceği seçersem seçeyim seviye aynı kalıyor: seviye/ilerleme karakterden bağımsız görünüyor; karakter başına seviye mi olsun yoksa ortak mı, karar verip ekranlarda tutarlı göster (2026-12-12, kullanıcı isteği)
 
 ## Bağlılık (2026-12-12, Claude + ChatGPT + Gemini, 2. tur)
