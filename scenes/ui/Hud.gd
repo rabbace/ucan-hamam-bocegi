@@ -3127,6 +3127,8 @@ func set_death_card_data(recorder: DeathFrameRecorder, cause: String, char_id: S
 	_death_card_data = {
 		"before": recorder.before_frame,
 		"death": recorder.death_frame,
+		"before_state": recorder.before_state,
+		"death_state": recorder.death_state,
 		"before_focus": recorder.before_focus,
 		"death_focus": recorder.death_focus,
 		"cause": cause,

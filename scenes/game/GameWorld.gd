@@ -109,6 +109,8 @@ func _ready() -> void:
 	)
 	bg_a.texture = bg_tex
 	bg_b.texture = bg_tex
+	bg_a.flip_h = false
+	bg_b.flip_h = true
 	bg_a.position = Vector2.ZERO
 	bg_b.position = Vector2(GameConfig.VIEWPORT_WIDTH, 0.0)
 
@@ -129,6 +131,7 @@ func _ready() -> void:
 	_death_recorder = DeathFrameRecorder.new()
 	_death_recorder.name = "DeathFrameRecorder"
 	_death_recorder.focus_source = _local_focus_ratio
+	_death_recorder.state_source = _capture_death_card_state
 	add_child(_death_recorder)
 
 	events_dir = EventDirector.new()
@@ -1746,6 +1749,85 @@ func _local_focus_ratio() -> Vector2:
 	var vis: Vector2 = get_viewport().get_visible_rect().size
 	var pos: Vector2 = local_player.get_global_transform_with_canvas().origin
 	return Vector2(pos.x / maxf(vis.x, 1.0), pos.y / maxf(vis.y, 1.0))
+
+
+## Ölüm Karesi için o anki hafif sahne durumunu toplar (GPU okuması yok; kart açılınca offscreen çizilir).
+func _capture_death_card_state() -> Dictionary:
+	var vis: Vector2 = get_viewport().get_visible_rect().size
+	if vis.x <= 0.0 or vis.y <= 0.0:
+		vis = Vector2(float(GameConfig.VIEWPORT_WIDTH), float(GameConfig.VIEWPORT_HEIGHT))
+	var scrim: ColorRect = $BgLayer.get_node_or_null("BgScrim") as ColorRect
+	var scrim_col: Color = scrim.color if scrim != null else Color(0.06, 0.05, 0.06, GameConfig.BG_SCRIM_ALPHA)
+	var obs_list: Array[Dictionary] = []
+	for child: Node in obstacle_layer.get_children():
+		if not is_instance_valid(child) or not child.has_method("set_people"):
+			continue
+		var obs_node: Node2D = child as Node2D
+		if obs_node == null:
+			continue
+		if obs_node.position.x < -260.0 or obs_node.position.x > vis.x + 260.0:
+			continue
+		var top_area_n: Node2D = obs_node.get("top_area") as Node2D
+		var bot_area_n: Node2D = obs_node.get("bottom_area") as Node2D
+		var fly_n: Node2D = obs_node.get("_flying_slipper") as Node2D
+		obs_list.append({
+			"x": obs_node.position.x,
+			"gap_y": float(obs_node.get("gap_y")),
+			"gap_size": float(obs_node.get("gap_size")),
+			"top_y": top_area_n.position.y if top_area_n != null else 0.0,
+			"bot_y": bot_area_n.position.y if bot_area_n != null else 0.0,
+			"top_type": str(obs_node.get("top_type")),
+			"bottom_type": str(obs_node.get("bottom_type")),
+			"is_guest": bool(obs_node.get("is_guest")),
+			"is_frozen": bool(obs_node.get("is_frozen")),
+			"has_spray": bool(obs_node.get("has_spray")),
+			"surprise_type": str(obs_node.get("surprise_type")),
+			"fly_vis": fly_n != null and fly_n.visible,
+			"fly_pos": fly_n.position if fly_n != null else Vector2.ZERO,
+			"fly_rot": fly_n.rotation if fly_n != null else 0.0,
+		})
+	var missile_list: Array[Dictionary] = []
+	for m: Area2D in active_missiles:
+		if not is_instance_valid(m) or not m.visible:
+			continue
+		missile_list.append({
+			"pos": m.position,
+			"rot": m.rotation,
+			"scale": m.scale,
+			"alpha": m.modulate.a,
+		})
+	var player_list: Array[Dictionary] = []
+	for child: Node in players_layer.get_children():
+		if not is_instance_valid(child) or not (child is Node2D):
+			continue
+		var p_node: Node2D = child as Node2D
+		if not p_node.visible:
+			continue
+		var sp: Sprite2D = p_node.get("sprite") as Sprite2D
+		if sp == null:
+			continue
+		player_list.append({
+			"pos": p_node.position,
+			"rot": p_node.rotation,
+			"scale": p_node.scale * sp.scale,
+			"char_id": str(p_node.get("char_id")),
+			"flip_h": sp.flip_h,
+			"modulate": p_node.modulate,
+			"z": p_node.z_index,
+		})
+	return {
+		"vis_size": vis,
+		"bg_id": NetworkManager.selected_bg_id,
+		"bg_scale": bg_a.scale.x,
+		"bg_a_x": bg_a.position.x,
+		"bg_b_x": bg_b.position.x,
+		"bg_b_flip": bg_b.flip_h,
+		"bg_modulate": bg_a.modulate,
+		"scrim_color": scrim_col,
+		"obstacles": obs_list,
+		"missiles": missile_list,
+		"players": player_list,
+	}
 
 
 # ---------------------------------------------------------------------------

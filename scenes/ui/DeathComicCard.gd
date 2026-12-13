@@ -6,6 +6,7 @@ extends Node
 ## data: before (Image|null), death (Image|null), cause, char_id, line, score, narration, bg_id
 
 const PORTRAIT_SCENE: PackedScene = preload("res://scenes/ui/CharacterPortrait.tscn")
+const SLIPPER_SCENE: PackedScene = preload("res://scenes/entities/SlipperObstacle.tscn")
 const NARRATION_BG: Color = Color("#FBE38E")
 const BURST_FILL: Color = Color("#F6D04D")
 const BURST_EDGE: Color = Color("#D9605A")
@@ -86,10 +87,12 @@ func build_into(root: Node, data: Dictionary) -> void:
 	var cid: String = str(data.get("char_id", "klasik"))
 	var before_img: Image = data.get("before") as Image
 	var death_img: Image = data.get("death") as Image
+	var before_state: Dictionary = data.get("before_state", {}) as Dictionary
+	var death_state: Dictionary = data.get("death_state", {}) as Dictionary
 
 	# 1. kare: ölümden hemen önce + sarı anlatı kutusu
 	var c1: Control = _make_panel(root, r1)
-	_fill_frame(c1, before_img, cid, false, str(data.get("bg_id", "")), data.get("before_focus", Vector2(0.5, 0.5)) as Vector2)
+	_fill_frame(c1, before_img, cid, false, str(data.get("bg_id", "")), data.get("before_focus", Vector2(0.5, 0.5)) as Vector2, before_state)
 	_add_narration(c1, str(data.get("narration", GameConfig.DEATH_CARD_NARRATION_SHORT)), r1.size)
 	_add_border(root, r1)
 
@@ -103,7 +106,7 @@ func build_into(root: Node, data: Dictionary) -> void:
 	zoom_box.scale = Vector2.ONE * GameConfig.DEATH_CARD_ZOOM
 	zoom_box.rotation = deg_to_rad(GameConfig.DEATH_CARD_TILT_DEG)
 	c2.add_child(zoom_box)
-	_fill_frame(zoom_box, death_img, cid, true, str(data.get("bg_id", "")), death_focus)
+	_fill_frame(zoom_box, death_img, cid, true, str(data.get("bg_id", "")), death_focus, death_state)
 	# Yazı böceğin üstünü kapatmasın: tavanda ölünce alta, diğerlerinde üste
 	var sfx_y: float = SFX_LOW_Y if death_focus.y < 0.5 else SFX_HIGH_Y
 	_add_sfx(c2, GameConfig.death_card_sfx(str(data.get("cause", ""))), r2.size, sfx_y)
@@ -150,8 +153,8 @@ func _make_panel(root: Node, r: Rect2) -> Control:
 	return c
 
 
-## Yakalanan kareyi doldurur; yoksa mekan + böcek yedek sahnesi çizer.
-func _fill_frame(parent: Control, img: Image, cid: String, is_death: bool, bg_id: String, focus: Vector2) -> void:
+## Yakalanan kareyi (ya da hafif sahne durumunu) offscreen panelde çizer; yoksa mekan + böcek yedek sahnesi.
+func _fill_frame(parent: Control, img: Image, cid: String, is_death: bool, bg_id: String, focus: Vector2, state: Dictionary = {}) -> void:
 	var sz: Vector2 = parent.size
 	if img != null and not img.is_empty():
 		# Kareyi kaplayacak kadar büyüt; taşan kısmı böcek ortada kalacak şekilde kırp
@@ -168,6 +171,9 @@ func _fill_frame(parent: Control, img: Image, cid: String, is_death: bool, bg_id
 		tr.position = off
 		tr.size = dsz
 		parent.add_child(tr)
+		return
+	if not state.is_empty():
+		_fill_from_state(parent, state, focus)
 		return
 	var theme: Dictionary = GameConfig.get_bg_theme(bg_id if not bg_id.is_empty() else NetworkManager.selected_bg_id)
 	var bg_tr: TextureRect = TextureRect.new()
@@ -190,6 +196,120 @@ func _fill_frame(parent: Control, img: Image, cid: String, is_death: bool, bg_id
 		bug.rotation = deg_to_rad(150.0)
 		bug.modulate = GameConfig.COLOR_DEAD_GRAY
 	parent.add_child(bug)
+
+
+## Hafif sahne durumundan (konum/engel/arka plan) gerçek oyun anını tek seferde offscreen panele çizer.
+func _fill_from_state(parent: Control, state: Dictionary, focus: Vector2) -> void:
+	var sz: Vector2 = parent.size
+	var vis: Vector2 = state.get("vis_size", Vector2(float(GameConfig.VIEWPORT_WIDTH), float(GameConfig.VIEWPORT_HEIGHT))) as Vector2
+	if vis.x <= 0.0 or vis.y <= 0.0:
+		vis = Vector2(float(GameConfig.VIEWPORT_WIDTH), float(GameConfig.VIEWPORT_HEIGHT))
+	var k: float = maxf(sz.x / vis.x, sz.y / vis.y)
+	var dsz: Vector2 = vis * k
+	var off: Vector2 = sz * 0.5 - focus * dsz
+	off.x = clampf(off.x, sz.x - dsz.x, 0.0)
+	off.y = clampf(off.y, sz.y - dsz.y, 0.0)
+
+	var world_n: Node2D = Node2D.new()
+	world_n.position = off
+	world_n.scale = Vector2(k, k)
+	world_n.process_mode = Node.PROCESS_MODE_DISABLED
+	parent.add_child(world_n)
+
+	# 1. Arka plan (ayna döngü ve renk tonu + perde dahil)
+	var bg_id_s: String = str(state.get("bg_id", NetworkManager.selected_bg_id))
+	var theme: Dictionary = GameConfig.get_bg_theme(bg_id_s)
+	var bg_tex: Texture2D = AssetHelper.texture(str(theme["path"]), str(theme["kind"]), GameConfig.BG_SIZE)
+	var bg_sc: float = float(state.get("bg_scale", 1.0))
+	var bg_mod: Color = state.get("bg_modulate", Color.WHITE) as Color
+
+	var sp_a: Sprite2D = Sprite2D.new()
+	sp_a.texture = bg_tex
+	sp_a.centered = false
+	sp_a.flip_h = false
+	sp_a.position = Vector2(float(state.get("bg_a_x", 0.0)), 0.0)
+	sp_a.scale = Vector2(bg_sc, bg_sc)
+	sp_a.modulate = bg_mod
+	world_n.add_child(sp_a)
+
+	var sp_b: Sprite2D = Sprite2D.new()
+	sp_b.texture = bg_tex
+	sp_b.centered = false
+	sp_b.flip_h = bool(state.get("bg_b_flip", true))
+	sp_b.position = Vector2(float(state.get("bg_b_x", float(GameConfig.BG_SIZE.x) * bg_sc)), 0.0)
+	sp_b.scale = Vector2(bg_sc, bg_sc)
+	sp_b.modulate = bg_mod
+	world_n.add_child(sp_b)
+
+	var scrim: ColorRect = ColorRect.new()
+	scrim.position = Vector2.ZERO
+	scrim.size = vis
+	scrim.color = state.get("scrim_color", Color(0.06, 0.05, 0.06, GameConfig.BG_SCRIM_ALPHA)) as Color
+	world_n.add_child(scrim)
+
+	# 2. Engeller (gerçek SlipperObstacle görseli, fizik/process kapalı)
+	var obs_arr: Array = state.get("obstacles", []) as Array
+	for item_v: Variant in obs_arr:
+		var od: Dictionary = item_v as Dictionary
+		if od.is_empty():
+			continue
+		var obs: Node2D = SLIPPER_SCENE.instantiate() as Node2D
+		obs.process_mode = Node.PROCESS_MODE_DISABLED
+		world_n.add_child(obs)
+		obs.setup(
+			0,
+			0.0,
+			float(od.get("gap_y", 640.0)),
+			float(od.get("gap_size", 300.0)),
+			bool(od.get("has_spray", false)),
+			str(od.get("surprise_type", "")),
+			0.0
+		)
+		obs.set_people(str(od.get("top_type", "anne")), str(od.get("bottom_type", "amca")))
+		obs.set_guest(bool(od.get("is_guest", false)))
+		obs.set_frozen(bool(od.get("is_frozen", false)))
+		obs.position = Vector2(float(od.get("x", 0.0)), 0.0)
+		var top_a: Node2D = obs.get("top_area") as Node2D
+		if top_a != null:
+			top_a.position.y = float(od.get("top_y", top_a.position.y))
+		var bot_a: Node2D = obs.get("bottom_area") as Node2D
+		if bot_a != null:
+			bot_a.position.y = float(od.get("bot_y", bot_a.position.y))
+		var fly_n: Node2D = obs.get("_flying_slipper") as Node2D
+		if fly_n != null:
+			fly_n.visible = bool(od.get("fly_vis", false))
+			fly_n.position = od.get("fly_pos", Vector2.ZERO) as Vector2
+			fly_n.rotation = float(od.get("fly_rot", 0.0))
+
+	# 3. Füzeler
+	var m_arr: Array = state.get("missiles", []) as Array
+	if not m_arr.is_empty():
+		var m_tex: Texture2D = AssetHelper.texture(GameConfig.MISSILE_TEX_PATH, "fuze", GameConfig.MISSILE_SIZE)
+		for mv: Variant in m_arr:
+			var md: Dictionary = mv as Dictionary
+			var ms: Sprite2D = Sprite2D.new()
+			ms.texture = m_tex
+			ms.position = md.get("pos", Vector2.ZERO) as Vector2
+			ms.rotation = float(md.get("rot", 0.0))
+			ms.scale = md.get("scale", Vector2.ONE) as Vector2
+			ms.modulate.a = float(md.get("alpha", 1.0))
+			world_n.add_child(ms)
+
+	# 4. Oyuncular (yerel + diğer böcekler)
+	var p_arr: Array = state.get("players", []) as Array
+	for pv: Variant in p_arr:
+		var pd: Dictionary = pv as Dictionary
+		var p_cid: String = str(pd.get("char_id", "klasik"))
+		var cdata: Dictionary = CharacterData.get_character(p_cid)
+		var psp: Sprite2D = Sprite2D.new()
+		psp.texture = AssetHelper.texture(str(cdata["sprite_path"]), str(cdata["fallback_kind"]), GameConfig.PLAYER_SPRITE_SIZE)
+		psp.position = pd.get("pos", Vector2.ZERO) as Vector2
+		psp.rotation = float(pd.get("rot", 0.0))
+		psp.scale = pd.get("scale", Vector2.ONE) as Vector2
+		psp.flip_h = bool(pd.get("flip_h", false))
+		psp.modulate = pd.get("modulate", Color.WHITE) as Color
+		psp.z_index = int(pd.get("z", 10))
+		world_n.add_child(psp)
 
 
 func _add_narration(parent: Control, text: String, sz: Vector2) -> void:
