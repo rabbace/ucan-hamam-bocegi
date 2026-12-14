@@ -2693,3 +2693,45 @@ msgstr "Күндүн ашканасы: %s медаль!"
 
 msgid "Günün Mutfağı madalyaları"
 msgstr "Күндүн ашканасы медалдары"
+
+msgid "Bu hafta: %s"
+msgstr "Бул жума: %s"
+
+msgid "%d terlik çiftini geç, rozeti kap."
+msgstr "%d жуп тапочкадан өтүп, белгини ал."
+
+msgid "Rozet koleksiyonunda!"
+msgstr "Белги топтомуңда!"
+
+msgid "Haftalık Boss Mutfağı"
+msgstr "Жумалык босс ашканасы"
+
+msgid "Boss rozetleri"
+msgstr "Босс белгилери"
+
+msgid "BOSS MUTFAĞI BİTTİ! %s"
+msgstr "БОСС АШКАНАСЫ ӨТҮЛДҮ! %s"
+
+msgid "Koleksiyona yeni rozet: %s"
+msgstr "Топтомго жаңы белги: %s"
+
+msgid "BOSS MUTFAĞI BİTTİ!"
+msgstr "БОСС АШКАНАСЫ ӨТҮЛДҮ!"
+
+msgid "Dalga Deseni"
+msgstr "Толкун оюму"
+
+msgid "Zikzak Deseni"
+msgstr "Зигзаг оюму"
+
+msgid "Merdiven Deseni"
+msgstr "Тепкич оюму"
+
+msgid "Dalgalı Terlik Rozeti"
+msgstr "Толкундуу тапочка белгиси"
+
+msgid "Zikzak Terlik Rozeti"
+msgstr "Зигзаг тапочка белгиси"
+
+msgid "Merdiven Terlik Rozeti"
+msgstr "Тепкич тапочка белгиси"

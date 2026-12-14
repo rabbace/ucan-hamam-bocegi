@@ -449,6 +449,16 @@ class MenuIcon extends Control:
 				_seg(c + Vector2(-s * 0.34, -s * 0.10), c + Vector2(s * 0.34, -s * 0.10))
 				draw_circle(c + Vector2(0.0, s * 0.14), s * 0.11, Color("#F2C96B"))
 				draw_arc(c + Vector2(0.0, s * 0.14), s * 0.11, 0.0, TAU, 16, ink, line_w * 0.7, true)
+			"boss":
+				# Desenli büyük terlik (dalga çizgisi)
+				_poly(PackedVector2Array([
+					c + Vector2(-s * 0.36, s * 0.10), c + Vector2(-s * 0.10, -s * 0.30),
+					c + Vector2(s * 0.30, -s * 0.22), c + Vector2(s * 0.36, s * 0.16),
+					c + Vector2(-s * 0.20, s * 0.32),
+				]), true)
+				for wi: int in range(4):
+					var wx: float = -s * 0.2 + float(wi) * s * 0.13
+					_seg(c + Vector2(wx, s * 0.02), c + Vector2(wx + s * 0.065, -s * 0.06))
 			"challenge":
 				# İki böcek karşı karşıya, arada kâğıt (kod)
 				_bug(c + Vector2(-s * 0.24, s * 0.16), s * 0.15, GameConfig.COLOR_BROWN)
@@ -1890,6 +1900,7 @@ func _on_resume_pressed() -> void:
 	NetworkManager.prepare_single_player_seed(int(d["seed"]))
 	NetworkManager.is_daily_match = bool(d.get("daily", false))
 	NetworkManager.kaos_rule = str(d.get("kaos", ""))
+	NetworkManager.boss_week = str(d.get("boss", ""))
 	if d.get("challenge") is Dictionary:
 		NetworkManager.challenge = d["challenge"] as Dictionary
 	var cid: String = str(d.get("char", "klasik"))
@@ -2110,6 +2121,7 @@ func stats_rows() -> Array[Array]:
 	if nxt > 0:
 		mtxt += " " + (tr("(sonraki unvana %d)") % (nxt - done))
 	rows.append([tr("Ustalık"), mtxt])
+	rows.append([tr("Boss rozetleri"), str(Monetization.boss_badges().size())])
 	var med: Array[int] = Monetization.daily_medal_totals()
 	rows.append([tr("Günün Mutfağı madalyaları"), "%s %d · %s %d · %s %d" % [tr("Bronz"), med[0], tr("Gümüş"), med[1], tr("Altın"), med[2]]])
 	return rows
@@ -2263,6 +2275,14 @@ func _open_mode_sheet() -> void:
 	(solo_card.get_node("V") as VBoxContainer).add_child(_difficulty_row())
 	(solo_card.get_node("V") as VBoxContainer).add_child(daily)
 	body.add_child(solo_card)
+	var bweek: String = BossKitchen.week_id()
+	var bpat: Dictionary = BossKitchen.pattern_for(bweek)
+	var bdesc: String = (tr("Bu hafta: %s") % tr(str(bpat["name"]))) + " · " + (tr("%d terlik çiftini geç, rozeti kap.") % BossKitchen.TARGET_PAIRS)
+	if Monetization.has_boss_badge(bweek):
+		bdesc = (tr("Bu hafta: %s") % tr(str(bpat["name"]))) + " · " + tr("Rozet koleksiyonunda!")
+	var boss_card: PanelContainer = _mode_card(root, "boss", "Haftalık Boss Mutfağı", bdesc, false, _on_boss_pressed)
+	boss_card.name = "Card_boss"
+	body.add_child(boss_card)
 	body.add_child(_mode_card(root, "challenge", "Arkadaşına Meydan Oku", "Arkadaşının gönderdiği parkur kodunu yaz, aynı parkurda skorunu geç.", false, _open_challenge_modal))
 	var rule: Dictionary = GameConfig.kaos_rule_this_week()
 	var kaos_on: bool = GameConfig.is_weekend()
@@ -2491,6 +2511,17 @@ func _on_kaos_pressed() -> void:
 	NetworkManager.prepare_single_player_seed()
 	NetworkManager.kaos_rule = str(GameConfig.kaos_rule_this_week()["id"])
 	get_tree().change_scene_to_file("res://scenes/game/GameWorld.tscn")
+
+
+## 1.4.5 Haftalık Boss Mutfağı: haftanın tohumu ve deseni, Normal zorluk.
+func _on_boss_pressed() -> void:
+	_commit_name()
+	var week: String = BossKitchen.week_id()
+	NetworkManager.prepare_single_player_seed(BossKitchen.seed_for(week))
+	NetworkManager.kaos_rule = ""
+	NetworkManager.boss_week = week
+	if is_inside_tree():
+		get_tree().change_scene_to_file("res://scenes/game/GameWorld.tscn")
 
 
 ## 1.4.5 Meydan Oku: kodu yaz, aynı parkur (tohum + zorluk + ısınma) açılır.

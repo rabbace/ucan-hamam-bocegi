@@ -2693,3 +2693,45 @@ msgstr "Günüň aşhanasy: %s medal!"
 
 msgid "Günün Mutfağı madalyaları"
 msgstr "Günüň aşhanasy medallary"
+
+msgid "Bu hafta: %s"
+msgstr "Şu hepde: %s"
+
+msgid "%d terlik çiftini geç, rozeti kap."
+msgstr "%d jübüt şypbykdan geç-de, nyşany al."
+
+msgid "Rozet koleksiyonunda!"
+msgstr "Nyşan ýygyndyňda!"
+
+msgid "Haftalık Boss Mutfağı"
+msgstr "Hepdelik boss aşhanasy"
+
+msgid "Boss rozetleri"
+msgstr "Boss nyşanlary"
+
+msgid "BOSS MUTFAĞI BİTTİ! %s"
+msgstr "BOSS AŞHANASY GUTARDY! %s"
+
+msgid "Koleksiyona yeni rozet: %s"
+msgstr "Ýygyndya täze nyşan: %s"
+
+msgid "BOSS MUTFAĞI BİTTİ!"
+msgstr "BOSS AŞHANASY GUTARDY!"
+
+msgid "Dalga Deseni"
+msgstr "Tolkun nagşy"
+
+msgid "Zikzak Deseni"
+msgstr "Zigzag nagşy"
+
+msgid "Merdiven Deseni"
+msgstr "Basgançak nagşy"
+
+msgid "Dalgalı Terlik Rozeti"
+msgstr "Tolkunly şypbyk nyşany"
+
+msgid "Zikzak Terlik Rozeti"
+msgstr "Zigzag şypbyk nyşany"
+
+msgid "Merdiven Terlik Rozeti"
+msgstr "Basgançak şypbyk nyşany"

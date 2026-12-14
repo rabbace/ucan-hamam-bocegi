@@ -2709,3 +2709,45 @@ msgstr "Küche des Tages: %s-Medaille!"
 
 msgid "Günün Mutfağı madalyaları"
 msgstr "Medaillen Küche des Tages"
+
+msgid "Bu hafta: %s"
+msgstr "Diese Woche: %s"
+
+msgid "%d terlik çiftini geç, rozeti kap."
+msgstr "Passiere %d Pantoffelpaare und hol dir das Abzeichen."
+
+msgid "Rozet koleksiyonunda!"
+msgstr "Abzeichen ist in deiner Sammlung!"
+
+msgid "Haftalık Boss Mutfağı"
+msgstr "Wöchentliche Boss-Küche"
+
+msgid "Boss rozetleri"
+msgstr "Boss-Abzeichen"
+
+msgid "BOSS MUTFAĞI BİTTİ! %s"
+msgstr "BOSS-KÜCHE GESCHAFFT! %s"
+
+msgid "Koleksiyona yeni rozet: %s"
+msgstr "Neues Abzeichen für die Sammlung: %s"
+
+msgid "BOSS MUTFAĞI BİTTİ!"
+msgstr "BOSS-KÜCHE GESCHAFFT!"
+
+msgid "Dalga Deseni"
+msgstr "Wellenmuster"
+
+msgid "Zikzak Deseni"
+msgstr "Zickzackmuster"
+
+msgid "Merdiven Deseni"
+msgstr "Treppenmuster"
+
+msgid "Dalgalı Terlik Rozeti"
+msgstr "Wellenpantoffel-Abzeichen"
+
+msgid "Zikzak Terlik Rozeti"
+msgstr "Zickzackpantoffel-Abzeichen"
+
+msgid "Merdiven Terlik Rozeti"
+msgstr "Treppenpantoffel-Abzeichen"

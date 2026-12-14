@@ -1322,3 +1322,26 @@ func daily_medal_line() -> String:
 	if tier == 0:
 		return tr("Hedef: %d Kırıntı ile %s madalya") % [next_k, next_name]
 	return (tr("Bugün: %s madalya") % tr(DAILY_MEDAL_NAMES[tier - 1])) + " · " + (tr("%s için %d Kırıntı") % [next_name, next_k])
+
+
+
+# --- 1.4.5: Haftalık Boss Mutfağı rozet koleksiyonu (save.cfg [boss]) ---
+
+## Haftanın rozeti ilk kez alındıysa true. {hafta: desen}
+func record_boss_badge(week: String, pattern_id: String) -> bool:
+	var cfg: ConfigFile = _load_cfg()
+	var b: Dictionary = (cfg.get_value("boss", "badges", {}) as Dictionary).duplicate()
+	if b.has(week):
+		return false
+	b[week] = pattern_id
+	cfg.set_value("boss", "badges", b)
+	_save_cfg(cfg)
+	return true
+
+
+func boss_badges() -> Dictionary:
+	return (_load_cfg().get_value("boss", "badges", {}) as Dictionary).duplicate()
+
+
+func has_boss_badge(week: String) -> bool:
+	return boss_badges().has(week)

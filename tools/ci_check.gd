@@ -2002,6 +2002,7 @@ func _v145_checks() -> void:
 	await _challenge_checks()
 	await _goal_stats_checks()
 	_daily_medal_checks()
+	await _boss_checks()
 	print("1.4.5 kontrolleri bitti.")
 
 
@@ -2346,7 +2347,7 @@ func _daily_medal_checks() -> void:
 	for k: int in cases.keys():
 		if Monetization.daily_medal_for(k) != int(cases[k]):
 			_fail("Madalya eşiği hatalı: %d Kırıntı" % k)
-	var day: String = "2099-01-01"
+	var day: String = "2099-ci-%d" % Time.get_ticks_usec()
 	var tot0: Array[int] = Monetization.daily_medal_totals()
 	if not Monetization.record_daily_medal(day, 2) or Monetization.daily_medal(day) != 2:
 		_fail("Günün madalyası yazılmadı")
@@ -2357,3 +2358,63 @@ func _daily_medal_checks() -> void:
 	if Monetization.daily_medal_line().is_empty():
 		_fail("Madalya menü satırı boş")
 	print("Günün Mutfağı madalya kontrolleri bitti.")
+
+
+## B7: Haftalık Boss Mutfağı: ISO hafta, desenli ama geçilebilir parkur, haftalık rozet.
+func _boss_checks() -> void:
+	var mk: Callable = func(y: int, m: int, d: int) -> int:
+		return int(Time.get_unix_time_from_datetime_dict({"year": y, "month": m, "day": d, "hour": 12, "minute": 0, "second": 0}))
+	var weeks: Dictionary = {"2026-H51": mk.call(2026, 12, 14), "2026-H53": mk.call(2027, 1, 1), "2027-H01": mk.call(2027, 1, 4), "2026-H01": mk.call(2026, 1, 1)}
+	for w: String in weeks.keys():
+		if BossKitchen.week_id(int(weeks[w])) != w:
+			_fail("Boss haftası yanlış: %s != %s" % [BossKitchen.week_id(int(weeks[w])), w])
+	if BossKitchen.seed_for("2026-H51") != BossKitchen.seed_for("2026-H51") or BossKitchen.seed_for("2026-H51") == BossKitchen.seed_for("2026-H52"):
+		_fail("Boss tohumu haftaya bağlı değil")
+	for pat: Dictionary in BossKitchen.PATTERNS:
+		var t: ObstacleTimeline = ObstacleTimeline.new()
+		t.pattern = str(pat["id"])
+		t.generate(BossKitchen.seed_for("2026-H51"), false)
+		var plain: ObstacleTimeline = ObstacleTimeline.new()
+		plain.generate(BossKitchen.seed_for("2026-H51"), false)
+		var differs: bool = false
+		for i: int in range(1, mini(t.slippers.size(), 60)):
+			var a: Dictionary = t.slippers[i - 1]
+			var b: Dictionary = t.slippers[i]
+			if absf(float(b["gap_y"]) - float(a["gap_y"])) > GameConfig.GAP_MAX_DELTA_Y + 0.5:
+				_fail("Boss deseni geçilemez sıçrama yaptı (%s)" % pat["id"])
+				break
+			var gs: float = float(b["gap_size"])
+			if str(b.get("surprise_type", "")).is_empty() and float(b["gap_y"]) - gs * 0.5 < GameConfig.GAP_TOP_EDGE_MIN - 0.5 or str(b.get("surprise_type", "")).is_empty() and float(b["gap_y"]) + gs * 0.5 > GameConfig.GAP_BOTTOM_EDGE_MAX + 0.5:
+				_fail("Boss deseni aralığı ekrandan taşırdı (%s)" % pat["id"])
+				break
+			if i < plain.slippers.size() and not is_equal_approx(float(b["gap_y"]), float(plain.slippers[i]["gap_y"])):
+				differs = true
+		if not differs:
+			_fail("Boss deseni parkuru değiştirmedi (%s)" % pat["id"])
+	# Oyunda: desen uygulanır, hedefte rozet bir kez verilir
+	NetworkManager.prepare_single_player_seed(BossKitchen.seed_for("2099-H01"))
+	NetworkManager.boss_week = "2099-H01"
+	var world: Node = (load("res://scenes/game/GameWorld.tscn") as PackedScene).instantiate()
+	get_tree().root.add_child(world)
+	await get_tree().process_frame
+	if (world.get("timeline") as ObstacleTimeline).pattern.is_empty():
+		_fail("Boss Mutfağı'nda desen uygulanmadı")
+	var t0: int = Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t0 < 6000 and not bool(world.get("match_active")):
+		await get_tree().process_frame
+	var had: bool = Monetization.has_boss_badge("2099-H01")
+	var k0: int = Monetization.kirinti
+	world.call("_on_boss_cleared")
+	if not Monetization.has_boss_badge("2099-H01"):
+		_fail("Boss rozeti kaydedilmedi")
+	if not had and Monetization.kirinti != k0 + BossKitchen.REWARD_KIRINTI:
+		_fail("Boss ödülü verilmedi")
+	var k1: int = Monetization.kirinti
+	world.call("_on_boss_cleared")
+	if Monetization.kirinti != k1:
+		_fail("Boss ödülü aynı haftada iki kez verildi")
+	world.queue_free()
+	NetworkManager.prepare_single_player_seed()
+	await get_tree().process_frame
+	RunResume.clear()
+	print("Boss Mutfağı kontrolleri bitti.")

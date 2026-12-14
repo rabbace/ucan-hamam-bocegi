@@ -2709,3 +2709,45 @@ msgstr "آشپزخانه‌ی روز: مدال %s!"
 
 msgid "Günün Mutfağı madalyaları"
 msgstr "مدال‌های آشپزخانه‌ی روز"
+
+msgid "Bu hafta: %s"
+msgstr "این هفته: %s"
+
+msgid "%d terlik çiftini geç, rozeti kap."
+msgstr "از %d جفت دمپایی رد شو و نشان را بگیر."
+
+msgid "Rozet koleksiyonunda!"
+msgstr "نشان در مجموعه‌ی توست!"
+
+msgid "Haftalık Boss Mutfağı"
+msgstr "آشپزخانه‌ی غول هفتگی"
+
+msgid "Boss rozetleri"
+msgstr "نشان‌های غول"
+
+msgid "BOSS MUTFAĞI BİTTİ! %s"
+msgstr "آشپزخانه‌ی غول تمام شد! %s"
+
+msgid "Koleksiyona yeni rozet: %s"
+msgstr "نشان تازه برای مجموعه: %s"
+
+msgid "BOSS MUTFAĞI BİTTİ!"
+msgstr "آشپزخانه‌ی غول تمام شد!"
+
+msgid "Dalga Deseni"
+msgstr "طرح موج"
+
+msgid "Zikzak Deseni"
+msgstr "طرح زیگزاگ"
+
+msgid "Merdiven Deseni"
+msgstr "طرح پله"
+
+msgid "Dalgalı Terlik Rozeti"
+msgstr "نشان دمپایی موجی"
+
+msgid "Zikzak Terlik Rozeti"
+msgstr "نشان دمپایی زیگزاگ"
+
+msgid "Merdiven Terlik Rozeti"
+msgstr "نشان دمپایی پله‌ای"

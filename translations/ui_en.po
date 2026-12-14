@@ -2694,3 +2694,45 @@ msgstr "Daily Kitchen: %s medal!"
 
 msgid "Günün Mutfağı madalyaları"
 msgstr "Daily Kitchen medals"
+
+msgid "Bu hafta: %s"
+msgstr "This week: %s"
+
+msgid "%d terlik çiftini geç, rozeti kap."
+msgstr "Pass %d slipper pairs and grab the badge."
+
+msgid "Rozet koleksiyonunda!"
+msgstr "Badge is in your collection!"
+
+msgid "Haftalık Boss Mutfağı"
+msgstr "Weekly Boss Kitchen"
+
+msgid "Boss rozetleri"
+msgstr "Boss badges"
+
+msgid "BOSS MUTFAĞI BİTTİ! %s"
+msgstr "BOSS KITCHEN CLEARED! %s"
+
+msgid "Koleksiyona yeni rozet: %s"
+msgstr "New badge for your collection: %s"
+
+msgid "BOSS MUTFAĞI BİTTİ!"
+msgstr "BOSS KITCHEN CLEARED!"
+
+msgid "Dalga Deseni"
+msgstr "Wave Pattern"
+
+msgid "Zikzak Deseni"
+msgstr "Zigzag Pattern"
+
+msgid "Merdiven Deseni"
+msgstr "Staircase Pattern"
+
+msgid "Dalgalı Terlik Rozeti"
+msgstr "Wavy Slipper Badge"
+
+msgid "Zikzak Terlik Rozeti"
+msgstr "Zigzag Slipper Badge"
+
+msgid "Merdiven Terlik Rozeti"
+msgstr "Staircase Slipper Badge"

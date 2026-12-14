@@ -48,6 +48,8 @@ var kaos_rule: String = ""
 ## 1.4.5 Meydan Oku: kodla açılan parkur ({"seed","difficulty","newcomer","code"}); boşsa yok.
 ## Yeni tek oyunculu tohumda sıfırlanır.
 var challenge: Dictionary = {}
+## 1.4.5 Haftalık Boss Mutfağı: oynanan haftanın kimliği ("" = değil)
+var boss_week: String = ""
 
 var is_multiplayer_match: bool = false
 var is_dedicated_mode: bool = false
@@ -288,6 +290,7 @@ func prepare_single_player_seed(custom_seed: int = 0) -> int:
 	is_multiplayer_match = false
 	is_daily_match = false
 	challenge = {}
+	boss_week = ""
 	is_dedicated_mode = false
 	room_code = ""
 	room_owner_id = 1

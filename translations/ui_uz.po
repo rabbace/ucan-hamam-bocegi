@@ -2693,3 +2693,45 @@ msgstr "Kun oshxonasi: %s medal!"
 
 msgid "Günün Mutfağı madalyaları"
 msgstr "Kun oshxonasi medallari"
+
+msgid "Bu hafta: %s"
+msgstr "Shu hafta: %s"
+
+msgid "%d terlik çiftini geç, rozeti kap."
+msgstr "%d juft shippakdan o‘tib, nishonni ol."
+
+msgid "Rozet koleksiyonunda!"
+msgstr "Nishon to‘plamingda!"
+
+msgid "Haftalık Boss Mutfağı"
+msgstr "Haftalik boss oshxonasi"
+
+msgid "Boss rozetleri"
+msgstr "Boss nishonlari"
+
+msgid "BOSS MUTFAĞI BİTTİ! %s"
+msgstr "BOSS OSHXONASI O‘TILDI! %s"
+
+msgid "Koleksiyona yeni rozet: %s"
+msgstr "To‘plamga yangi nishon: %s"
+
+msgid "BOSS MUTFAĞI BİTTİ!"
+msgstr "BOSS OSHXONASI O‘TILDI!"
+
+msgid "Dalga Deseni"
+msgstr "To‘lqin naqshi"
+
+msgid "Zikzak Deseni"
+msgstr "Zigzag naqshi"
+
+msgid "Merdiven Deseni"
+msgstr "Zinapoya naqshi"
+
+msgid "Dalgalı Terlik Rozeti"
+msgstr "To‘lqinli shippak nishoni"
+
+msgid "Zikzak Terlik Rozeti"
+msgstr "Zigzag shippak nishoni"
+
+msgid "Merdiven Terlik Rozeti"
+msgstr "Zinapoya shippak nishoni"

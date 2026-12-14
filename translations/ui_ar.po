@@ -2757,3 +2757,45 @@ msgstr "مطبخ اليوم: ميدالية %s!"
 
 msgid "Günün Mutfağı madalyaları"
 msgstr "ميداليات مطبخ اليوم"
+
+msgid "Bu hafta: %s"
+msgstr "هذا الأسبوع: %s"
+
+msgid "%d terlik çiftini geç, rozeti kap."
+msgstr "اجتز %d زوج شباشب واحصل على الشارة."
+
+msgid "Rozet koleksiyonunda!"
+msgstr "الشارة في مجموعتك!"
+
+msgid "Haftalık Boss Mutfağı"
+msgstr "مطبخ الزعيم الأسبوعي"
+
+msgid "Boss rozetleri"
+msgstr "شارات الزعيم"
+
+msgid "BOSS MUTFAĞI BİTTİ! %s"
+msgstr "تم اجتياز مطبخ الزعيم! %s"
+
+msgid "Koleksiyona yeni rozet: %s"
+msgstr "شارة جديدة لمجموعتك: %s"
+
+msgid "BOSS MUTFAĞI BİTTİ!"
+msgstr "تم اجتياز مطبخ الزعيم!"
+
+msgid "Dalga Deseni"
+msgstr "نمط الموجة"
+
+msgid "Zikzak Deseni"
+msgstr "نمط متعرج"
+
+msgid "Merdiven Deseni"
+msgstr "نمط السلم"
+
+msgid "Dalgalı Terlik Rozeti"
+msgstr "شارة الشبشب المتموج"
+
+msgid "Zikzak Terlik Rozeti"
+msgstr "شارة الشبشب المتعرج"
+
+msgid "Merdiven Terlik Rozeti"
+msgstr "شارة شبشب السلم"

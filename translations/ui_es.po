@@ -2709,3 +2709,45 @@ msgstr "Cocina del día: ¡medalla de %s!"
 
 msgid "Günün Mutfağı madalyaları"
 msgstr "Medallas de la cocina del día"
+
+msgid "Bu hafta: %s"
+msgstr "Esta semana: %s"
+
+msgid "%d terlik çiftini geç, rozeti kap."
+msgstr "Pasa %d pares de chanclas y llévate la insignia."
+
+msgid "Rozet koleksiyonunda!"
+msgstr "¡La insignia ya es tuya!"
+
+msgid "Haftalık Boss Mutfağı"
+msgstr "Cocina jefe semanal"
+
+msgid "Boss rozetleri"
+msgstr "Insignias jefe"
+
+msgid "BOSS MUTFAĞI BİTTİ! %s"
+msgstr "¡COCINA JEFE SUPERADA! %s"
+
+msgid "Koleksiyona yeni rozet: %s"
+msgstr "Nueva insignia para tu colección: %s"
+
+msgid "BOSS MUTFAĞI BİTTİ!"
+msgstr "¡COCINA JEFE SUPERADA!"
+
+msgid "Dalga Deseni"
+msgstr "Patrón de olas"
+
+msgid "Zikzak Deseni"
+msgstr "Patrón zigzag"
+
+msgid "Merdiven Deseni"
+msgstr "Patrón escalera"
+
+msgid "Dalgalı Terlik Rozeti"
+msgstr "Insignia chancla ondulada"
+
+msgid "Zikzak Terlik Rozeti"
+msgstr "Insignia chancla zigzag"
+
+msgid "Merdiven Terlik Rozeti"
+msgstr "Insignia chancla escalera"

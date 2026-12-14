@@ -10,6 +10,8 @@ var seed_value: int = 1
 var is_multiplayer: bool = false
 ## Zorluk kimliği (GameConfig.DIFFICULTIES); generate() öncesi atanır
 var difficulty: String = GameConfig.DIFFICULTY_NORMAL
+## 1.4.5: Boss Mutfağı deseni ("" = yok; yalnız tek başına)
+var pattern: String = ""
 ## Geniş aralıklı ısınma çifti sayısı (GameWorld yeni oyuncuda artırır)
 var warmup_pairs: int = GameConfig.WARMUP_PAIR_COUNT
 var slippers: Array[Dictionary] = []
@@ -217,6 +219,11 @@ func _generate_slippers(rng: RandomNumberGenerator) -> void:
 
 		# İki rastgelenin ortalaması: ortaya yakın aralıklar daha sık, kenarlara dizilme seyrek.
 		var gap_y: float = (rng.randf_range(min_y, max_y) + rng.randf_range(min_y, max_y)) * 0.5
+		# 1.4.5 Boss Mutfağı: aralık haftanın desenini izler (tırmanma/düşme sınırında kırpılır)
+		if not pattern.is_empty() and idx >= warmup_pairs:
+			var g_min: float = GameConfig.GAP_TOP_EDGE_MIN + gap_size * 0.5
+			var g_max: float = GameConfig.GAP_BOTTOM_EDGE_MAX - gap_size * 0.5
+			gap_y = clampf(BossKitchen.desired_y(pattern, idx, g_min, g_max), min_y, max_y)
 		var has_spray: bool = false
 		var surprise_type: String = ""
 		var surprise_chance: float = float(lv_cfg["surprise_chance"])

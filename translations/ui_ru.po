@@ -2705,3 +2705,45 @@ msgstr "Кухня дня: медаль — %s!"
 
 msgid "Günün Mutfağı madalyaları"
 msgstr "Медали «Кухни дня»"
+
+msgid "Bu hafta: %s"
+msgstr "На этой неделе: %s"
+
+msgid "%d terlik çiftini geç, rozeti kap."
+msgstr "Пролети %d пар тапок и забери значок."
+
+msgid "Rozet koleksiyonunda!"
+msgstr "Значок уже в коллекции!"
+
+msgid "Haftalık Boss Mutfağı"
+msgstr "Босс-кухня недели"
+
+msgid "Boss rozetleri"
+msgstr "Значки босса"
+
+msgid "BOSS MUTFAĞI BİTTİ! %s"
+msgstr "БОСС-КУХНЯ ПРОЙДЕНА! %s"
+
+msgid "Koleksiyona yeni rozet: %s"
+msgstr "Новый значок в коллекцию: %s"
+
+msgid "BOSS MUTFAĞI BİTTİ!"
+msgstr "БОСС-КУХНЯ ПРОЙДЕНА!"
+
+msgid "Dalga Deseni"
+msgstr "Узор «Волна»"
+
+msgid "Zikzak Deseni"
+msgstr "Узор «Зигзаг»"
+
+msgid "Merdiven Deseni"
+msgstr "Узор «Лестница»"
+
+msgid "Dalgalı Terlik Rozeti"
+msgstr "Значок «Волнистый тапок»"
+
+msgid "Zikzak Terlik Rozeti"
+msgstr "Значок «Тапок-зигзаг»"
+
+msgid "Merdiven Terlik Rozeti"
+msgstr "Значок «Тапок-лестница»"

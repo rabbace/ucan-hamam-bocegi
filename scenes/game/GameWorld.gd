@@ -231,6 +231,8 @@ func _start_new_run() -> void:
 		match_difficulty = AudioManager.difficulty
 		if not NetworkManager.kaos_rule.is_empty():
 			match_difficulty = "kaos_" + NetworkManager.kaos_rule
+		if not NetworkManager.boss_week.is_empty():
+			match_difficulty = GameConfig.DIFFICULTY_NORMAL
 		# Meydan Oku: kodun zorluğu (Kaos dahil) aynen; böylece parkur birebir aynı
 		if not NetworkManager.challenge.is_empty():
 			match_difficulty = str(NetworkManager.challenge.get("difficulty", GameConfig.DIFFICULTY_NORMAL))
@@ -248,6 +250,10 @@ func _start_new_run() -> void:
 			timeline.warmup_pairs = GameConfig.NEWCOMER_WARMUP_PAIRS if bool(NetworkManager.challenge.get("newcomer", false)) else GameConfig.WARMUP_PAIR_COUNT
 		if _resume.has("warmup"):
 			timeline.warmup_pairs = int(_resume["warmup"])
+	timeline.pattern = ""
+	if not NetworkManager.is_multiplayer_match and not NetworkManager.boss_week.is_empty():
+		timeline.pattern = str(BossKitchen.pattern_for(NetworkManager.boss_week)["id"])
+		timeline.warmup_pairs = GameConfig.WARMUP_PAIR_COUNT
 	timeline.generate(world_seed, NetworkManager.is_multiplayer_match)
 	_record_flash_done = NetworkManager.is_multiplayer_match
 	_run_best = 0 if NetworkManager.is_multiplayer_match else hud._load_best_score()
@@ -589,6 +595,8 @@ func _spawn_upcoming_slippers(current_dist: float) -> void:
 		obs.set_drum(sig_drum_remaining > 0.0)
 		obs.set_people(str(data.get("top_type", "anne")), str(data.get("bottom_type", "amca")))
 		obs.set_guest(events_dir != null and events_dir.is_guest_active())
+		if not timeline.pattern.is_empty():
+			obs.modulate = BossKitchen.TINT
 		obs.position.x = screen_x
 		active_slippers.append(obs)
 		if surprise == "sopa":
@@ -623,6 +631,8 @@ func _update_active_slippers(current_dist: float) -> void:
 				bg_tw.tween_property(bg_a, "modulate", tint, 0.8)
 				bg_tw.tween_property(bg_b, "modulate", tint, 0.8)
 			hud.set_level_progress(current_level, passed_pairs)
+			if passed_pairs == BossKitchen.TARGET_PAIRS and not timeline.pattern.is_empty():
+				_on_boss_cleared()
 
 			if local_player != null and local_player.state == local_player.State.ACTIVE:
 				var extra_px: float = GameConfig.SIG_TEA_SCARE_EXTRA_PX if sig_tea_remaining > 0.0 else 0.0
@@ -1967,6 +1977,7 @@ func resume_state() -> Dictionary:
 		"tray": tray,
 		"y": local_player.position.y if local_player != null else GameConfig.PLAYER_START_Y,
 		"warmup": timeline.warmup_pairs,
+		"boss": NetworkManager.boss_week,
 		"closes": _run_closes,
 		"best_combo": _run_best_combo,
 		"goal_progress": _goal.progress if _goal != null else 0,
@@ -2086,3 +2097,19 @@ func _commit_run_stats() -> void:
 	_run_stats_committed = true
 	if Monetization.add_run_stats(_run_closes, _run_best_combo) and _run_best_combo >= 3:
 		hud.push_event_feed(tr("Yeni en iyi kıl payı serin: %d!") % _run_best_combo)
+
+
+
+## 1.4.5 Boss Mutfağı: hedef çift geçildi; haftanın rozeti (haftada bir kez Kırıntı).
+func _on_boss_cleared() -> void:
+	if local_player == null or local_player.state != local_player.State.ACTIVE:
+		return
+	var week: String = NetworkManager.boss_week
+	var pat: Dictionary = BossKitchen.pattern_for(week)
+	if Monetization.record_boss_badge(week, str(pat["id"])):
+		Monetization.add_kirinti(BossKitchen.REWARD_KIRINTI)
+		hud.show_phase_banner(tr("BOSS MUTFAĞI BİTTİ! %s") % tr(str(pat["badge"])).to_upper())
+		hud.push_event_feed(tr("Koleksiyona yeni rozet: %s") % tr(str(pat["badge"])))
+		AudioManager.play_sfx("res://assets/sounds/odul.ogg")
+	else:
+		hud.show_phase_banner(tr("BOSS MUTFAĞI BİTTİ!"))

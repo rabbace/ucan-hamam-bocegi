@@ -2693,3 +2693,45 @@ msgstr "Günün mətbəxi: %s medal!"
 
 msgid "Günün Mutfağı madalyaları"
 msgstr "Günün mətbəxi medalları"
+
+msgid "Bu hafta: %s"
+msgstr "Bu həftə: %s"
+
+msgid "%d terlik çiftini geç, rozeti kap."
+msgstr "%d cüt başmaqdan keç, nişanı qap."
+
+msgid "Rozet koleksiyonunda!"
+msgstr "Nişan kolleksiyanda!"
+
+msgid "Haftalık Boss Mutfağı"
+msgstr "Həftəlik Boss mətbəxi"
+
+msgid "Boss rozetleri"
+msgstr "Boss nişanları"
+
+msgid "BOSS MUTFAĞI BİTTİ! %s"
+msgstr "BOSS MƏTBƏXİ BİTDİ! %s"
+
+msgid "Koleksiyona yeni rozet: %s"
+msgstr "Kolleksiyaya yeni nişan: %s"
+
+msgid "BOSS MUTFAĞI BİTTİ!"
+msgstr "BOSS MƏTBƏXİ BİTDİ!"
+
+msgid "Dalga Deseni"
+msgstr "Dalğa naxışı"
+
+msgid "Zikzak Deseni"
+msgstr "Ziqzaq naxışı"
+
+msgid "Merdiven Deseni"
+msgstr "Pilləkən naxışı"
+
+msgid "Dalgalı Terlik Rozeti"
+msgstr "Dalğalı başmaq nişanı"
+
+msgid "Zikzak Terlik Rozeti"
+msgstr "Ziqzaq başmaq nişanı"
+
+msgid "Merdiven Terlik Rozeti"
+msgstr "Pilləkən başmaq nişanı"
