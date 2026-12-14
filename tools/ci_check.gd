@@ -2003,6 +2003,7 @@ func _v145_checks() -> void:
 	await _goal_stats_checks()
 	_daily_medal_checks()
 	await _boss_checks()
+	_rival_checks()
 	print("1.4.5 kontrolleri bitti.")
 
 
@@ -2418,3 +2419,40 @@ func _boss_checks() -> void:
 	await get_tree().process_frame
 	RunResume.clear()
 	print("Boss Mutfağı kontrolleri bitti.")
+
+
+## B9: Wi-Fi rakip karnesi: kişi başı galibiyet/yenilgi, rövanş serisi, bot sayılmaz.
+func _rival_checks() -> void:
+	var key: String = Monetization.rival_key("", "CI Rakip %d" % Time.get_ticks_usec())
+	var r: Dictionary = Monetization.record_rival_result(key, "Ayşe", true)
+	r = Monetization.record_rival_result(key, "Ayşe", true)
+	if int(r["w"]) != 2 or int(r["l"]) != 0 or int(r["streak"]) != 2 or int(r["best"]) != 2:
+		_fail("Rakip karnesi galibiyet serisi hatalı")
+	r = Monetization.record_rival_result(key, "Ayşe", false)
+	r = Monetization.record_rival_result(key, "Ayşe", false)
+	if int(r["l"]) != 2 or int(r["streak"]) != -2 or int(r["best"]) != 2:
+		_fail("Rakip karnesi yenilgi serisi hatalı")
+	if not Monetization.rival_line(r).contains("2-2"):
+		_fail("Rakip karnesi satırı hatalı: " + Monetization.rival_line(r))
+	if not Monetization.rival_book().has(key):
+		_fail("Rakip karnesi kaydedilmedi")
+	# Oyunda: arkadaş maçı sonucu insan rakiplere yazılır, botlar sayılmaz
+	var gw: Node = (load("res://scenes/game/GameWorld.gd") as GDScript).new() as Node
+	var mp0: bool = NetworkManager.is_multiplayer_match
+	var bots0: bool = NetworkManager.is_offline_bots
+	NetworkManager.is_multiplayer_match = true
+	NetworkManager.is_offline_bots = false
+	var res: Array = [
+		{"rank": 1, "peer_id": 1, "name": "Ben"},
+		{"rank": 2, "peer_id": 77, "name": "CI Kanka %d" % Time.get_ticks_usec()},
+		{"rank": 3, "peer_id": -1, "name": "Bot"},
+	]
+	var lines: Array = gw.call("rival_updates", res, 1)
+	if lines.size() != 1 or not str(lines[0]).contains("1-0"):
+		_fail("Maç sonu rakip karnesi hatalı: %s" % str(lines))
+	NetworkManager.is_multiplayer_match = mp0
+	NetworkManager.is_offline_bots = bots0
+	gw.free()
+	if Monetization.rival_key("7K3MQX9P", "x") != "7K3MQX9P":
+		_fail("Rakip anahtarı Böcek Kimliğini kullanmıyor")
+	print("Rakip karnesi kontrolleri bitti.")

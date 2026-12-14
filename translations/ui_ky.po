@@ -2735,3 +2735,18 @@ msgstr "Зигзаг тапочка белгиси"
 
 msgid "Merdiven Terlik Rozeti"
 msgstr "Тепкич тапочка белгиси"
+
+msgid "%s ile karne: %d-%d"
+msgstr "%s менен эсеп: %d-%d"
+
+msgid "%d maçtır sen kazanıyorsun"
+msgstr "%d оюндан бери сен утуп жатасың"
+
+msgid "%d maçtır o kazanıyor, rövanş!"
+msgstr "%d оюндан бери ал утуп жатат, реванш!"
+
+msgid "Rakip karnesi"
+msgstr "Атаандаш эсеби"
+
+msgid "Arkadaşlarınla aynı Wi-Fi'de oynadıkça kime kaç kez üstün geldiğin burada birikir."
+msgstr "Досторуң менен бир Wi-Fi'да ойногон сайын кимди канча жолу жеңгениң ушул жерге топтолот."

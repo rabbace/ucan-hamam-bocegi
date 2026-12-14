@@ -2735,3 +2735,18 @@ msgstr "Zigzag shippak nishoni"
 
 msgid "Merdiven Terlik Rozeti"
 msgstr "Zinapoya shippak nishoni"
+
+msgid "%s ile karne: %d-%d"
+msgstr "%s bilan hisob: %d-%d"
+
+msgid "%d maçtır sen kazanıyorsun"
+msgstr "%d o‘yindan beri sen yutyapsan"
+
+msgid "%d maçtır o kazanıyor, rövanş!"
+msgstr "%d o‘yindan beri u yutyapti, revansh!"
+
+msgid "Rakip karnesi"
+msgstr "Raqiblar hisobi"
+
+msgid "Arkadaşlarınla aynı Wi-Fi'de oynadıkça kime kaç kez üstün geldiğin burada birikir."
+msgstr "Do‘stlaring bilan bir Wi-Fi’da o‘ynaganing sari kimni necha marta yutganing shu yerda yig‘iladi."

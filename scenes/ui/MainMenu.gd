@@ -2100,6 +2100,7 @@ func _open_profile_sheet() -> void:
 	_refresh_identity()
 
 	_build_stats_card(body)
+	_build_rival_card(body)
 	_build_menu_links(body, root)
 	root.tree_exiting.connect(func() -> void:
 		_commit_name()
@@ -2163,6 +2164,32 @@ func _build_stats_card(body: VBoxContainer) -> void:
 		h.add_child(val)
 		v.add_child(h)
 	body.add_child(card)
+
+
+## 1.4.5: Rakip karnesi (arkadaş maçları; en son karşılaşılan 6 kişi).
+func rival_lines() -> Array[String]:
+	var book: Dictionary = Monetization.rival_book()
+	var keys: Array = book.keys()
+	keys.sort_custom(func(a: Variant, b: Variant) -> bool:
+		return int((book[a] as Dictionary).get("last", 0)) > int((book[b] as Dictionary).get("last", 0)))
+	var out: Array[String] = []
+	for k: Variant in keys.slice(0, 6):
+		out.append(Monetization.rival_line(book[k] as Dictionary))
+	return out
+
+
+func _build_rival_card(body: VBoxContainer) -> void:
+	var lines: Array[String] = rival_lines()
+	var v: VBoxContainer = VBoxContainer.new()
+	v.name = "RivalCard"
+	v.add_theme_constant_override("separation", 2)
+	_section_label(v, "Rakip karnesi")
+	if lines.is_empty():
+		_hint_label(v, "Arkadaşlarınla aynı Wi-Fi'de oynadıkça kime kaç kez üstün geldiğin burada birikir.")
+	for ln: String in lines:
+		var l: Label = _hint_label(v, ln)
+		l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	body.add_child(v)
 
 
 static func _menu_cfg_get_section(section: String, key: String, def: Variant) -> Variant:

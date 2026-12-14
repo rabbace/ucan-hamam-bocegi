@@ -2751,3 +2751,18 @@ msgstr "Insignia chancla zigzag"
 
 msgid "Merdiven Terlik Rozeti"
 msgstr "Insignia chancla escalera"
+
+msgid "%s ile karne: %d-%d"
+msgstr "Contra %s: %d-%d"
+
+msgid "%d maçtır sen kazanıyorsun"
+msgstr "llevas %d victorias seguidas"
+
+msgid "%d maçtır o kazanıyor, rövanş!"
+msgstr "lleva %d victorias seguidas, ¡revancha!"
+
+msgid "Rakip karnesi"
+msgstr "Historial de rivales"
+
+msgid "Arkadaşlarınla aynı Wi-Fi'de oynadıkça kime kaç kez üstün geldiğin burada birikir."
+msgstr "Al jugar con amigos en el mismo Wi-Fi, aquí se acumulan tus victorias y derrotas contra cada uno."

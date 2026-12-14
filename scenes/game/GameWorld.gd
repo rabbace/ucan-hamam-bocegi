@@ -1415,6 +1415,7 @@ func _on_results_ready(results: Array) -> void:
 	_record_stats_once()
 	_announce_muhtar_toppled(_winner_from_results(results))
 	hud.show_results_ranking(results, local_uid, NetworkManager.is_room_owner())
+	_record_rivals(results, local_uid)
 
 
 func _on_winner_announced(winner_id: int, is_draw: bool) -> void:
@@ -2113,3 +2114,37 @@ func _on_boss_cleared() -> void:
 		AudioManager.play_sfx("res://assets/sounds/odul.ogg")
 	else:
 		hud.show_phase_banner(tr("BOSS MUTFAĞI BİTTİ!"))
+
+
+
+## 1.4.5 Rakip karnesi: arkadaş maçında (bot değil) her insan rakibe karşı galibiyet/yenilgi.
+func _record_rivals(results: Array, local_uid: int) -> void:
+	for line: String in rival_updates(results, local_uid):
+		hud.push_event_feed(line)
+
+
+func rival_updates(results: Array, local_uid: int) -> Array[String]:
+	var lines: Array[String] = []
+	if not NetworkManager.is_multiplayer_match or NetworkManager.is_offline_bots:
+		return lines
+	var my_rank: int = 0
+	for r_v: Variant in results:
+		if int((r_v as Dictionary).get("peer_id", 0)) == local_uid:
+			my_rank = int((r_v as Dictionary).get("rank", 0))
+	if my_rank <= 0:
+		return lines
+	for r_v: Variant in results:
+		var r: Dictionary = r_v as Dictionary
+		var pid: int = int(r.get("peer_id", 0))
+		if pid == local_uid or NetworkManager.is_bot_id(pid):
+			continue
+		var their: int = int(r.get("rank", 0))
+		if their <= 0 or their == my_rank:
+			continue
+		var pdata: Dictionary = NetworkManager.players.get(pid, {}) as Dictionary
+		var nm: String = str(r.get("name", pdata.get("name", "?")))
+		var key: String = Monetization.rival_key(str(pdata.get("uid", "")), nm)
+		var rec: Dictionary = Monetization.record_rival_result(key, nm, my_rank < their)
+		if lines.size() < 3:
+			lines.append(Monetization.rival_line(rec))
+	return lines

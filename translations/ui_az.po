@@ -2735,3 +2735,18 @@ msgstr "Ziqzaq başmaq nişanı"
 
 msgid "Merdiven Terlik Rozeti"
 msgstr "Pilləkən başmaq nişanı"
+
+msgid "%s ile karne: %d-%d"
+msgstr "%s ilə hesab: %d-%d"
+
+msgid "%d maçtır sen kazanıyorsun"
+msgstr "%d oyundur sən qalib gəlirsən"
+
+msgid "%d maçtır o kazanıyor, rövanş!"
+msgstr "%d oyundur o qalib gəlir, revanş!"
+
+msgid "Rakip karnesi"
+msgstr "Rəqib hesabı"
+
+msgid "Arkadaşlarınla aynı Wi-Fi'de oynadıkça kime kaç kez üstün geldiğin burada birikir."
+msgstr "Dostlarınla eyni Wi-Fi-da oynadıqca kimə neçə dəfə üstün gəldiyin burada toplanır."

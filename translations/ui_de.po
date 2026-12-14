@@ -2751,3 +2751,18 @@ msgstr "Zickzackpantoffel-Abzeichen"
 
 msgid "Merdiven Terlik Rozeti"
 msgstr "Treppenpantoffel-Abzeichen"
+
+msgid "%s ile karne: %d-%d"
+msgstr "Gegen %s: %d-%d"
+
+msgid "%d maçtır sen kazanıyorsun"
+msgstr "du gewinnst seit %d Spielen"
+
+msgid "%d maçtır o kazanıyor, rövanş!"
+msgstr "er gewinnt seit %d Spielen, Revanche!"
+
+msgid "Rakip karnesi"
+msgstr "Gegnerbilanz"
+
+msgid "Arkadaşlarınla aynı Wi-Fi'de oynadıkça kime kaç kez üstün geldiğin burada birikir."
+msgstr "Wenn du mit Freunden im selben WLAN spielst, sammelt sich hier, wie oft du gegen wen gewonnen hast."

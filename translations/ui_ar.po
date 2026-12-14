@@ -2799,3 +2799,18 @@ msgstr "شارة الشبشب المتعرج"
 
 msgid "Merdiven Terlik Rozeti"
 msgstr "شارة شبشب السلم"
+
+msgid "%s ile karne: %d-%d"
+msgstr "ضد %s: %d-%d"
+
+msgid "%d maçtır sen kazanıyorsun"
+msgstr "فزت %d مرات متتالية"
+
+msgid "%d maçtır o kazanıyor, rövanş!"
+msgstr "فاز %d مرات متتالية، ثأر!"
+
+msgid "Rakip karnesi"
+msgstr "سجل المنافسين"
+
+msgid "Arkadaşlarınla aynı Wi-Fi'de oynadıkça kime kaç kez üstün geldiğin burada birikir."
+msgstr "كلما لعبت مع أصدقائك على نفس الواي فاي، يتجمع هنا سجل فوزك وخسارتك أمام كل منهم."

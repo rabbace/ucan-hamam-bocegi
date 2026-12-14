@@ -2747,3 +2747,18 @@ msgstr "Значок «Тапок-зигзаг»"
 
 msgid "Merdiven Terlik Rozeti"
 msgstr "Значок «Тапок-лестница»"
+
+msgid "%s ile karne: %d-%d"
+msgstr "Против %s: %d-%d"
+
+msgid "%d maçtır sen kazanıyorsun"
+msgstr "ты выигрываешь %d матча подряд"
+
+msgid "%d maçtır o kazanıyor, rövanş!"
+msgstr "соперник выигрывает %d подряд, реванш!"
+
+msgid "Rakip karnesi"
+msgstr "Счёт с соперниками"
+
+msgid "Arkadaşlarınla aynı Wi-Fi'de oynadıkça kime kaç kez üstün geldiğin burada birikir."
+msgstr "Играя с друзьями в одной Wi-Fi-сети, здесь копится твой счёт против каждого."

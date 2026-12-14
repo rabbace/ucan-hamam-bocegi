@@ -2736,3 +2736,18 @@ msgstr "Zigzag Slipper Badge"
 
 msgid "Merdiven Terlik Rozeti"
 msgstr "Staircase Slipper Badge"
+
+msgid "%s ile karne: %d-%d"
+msgstr "vs %s: %d-%d"
+
+msgid "%d maçtır sen kazanıyorsun"
+msgstr "you've won %d in a row"
+
+msgid "%d maçtır o kazanıyor, rövanş!"
+msgstr "they've won %d in a row, rematch!"
+
+msgid "Rakip karnesi"
+msgstr "Rival record"
+
+msgid "Arkadaşlarınla aynı Wi-Fi'de oynadıkça kime kaç kez üstün geldiğin burada birikir."
+msgstr "As you play friends on the same Wi-Fi, your wins and losses against each of them pile up here."

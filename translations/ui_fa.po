@@ -2751,3 +2751,18 @@ msgstr "نشان دمپایی زیگزاگ"
 
 msgid "Merdiven Terlik Rozeti"
 msgstr "نشان دمپایی پله‌ای"
+
+msgid "%s ile karne: %d-%d"
+msgstr "در برابر %s: %d-%d"
+
+msgid "%d maçtır sen kazanıyorsun"
+msgstr "%d بازی پشت سر هم برده‌ای"
+
+msgid "%d maçtır o kazanıyor, rövanş!"
+msgstr "%d بازی پشت سر هم برده، انتقام!"
+
+msgid "Rakip karnesi"
+msgstr "کارنامه‌ی رقیبان"
+
+msgid "Arkadaşlarınla aynı Wi-Fi'de oynadıkça kime kaç kez üstün geldiğin burada birikir."
+msgstr "هر چه با دوستانت روی همان وای‌فای بازی کنی، برد و باختت با هر کدام اینجا جمع می‌شود."

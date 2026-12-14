@@ -2735,3 +2735,18 @@ msgstr "Zigzag şypbyk nyşany"
 
 msgid "Merdiven Terlik Rozeti"
 msgstr "Basgançak şypbyk nyşany"
+
+msgid "%s ile karne: %d-%d"
+msgstr "%s bilen hasap: %d-%d"
+
+msgid "%d maçtır sen kazanıyorsun"
+msgstr "%d oýundan bäri sen ýeňýärsiň"
+
+msgid "%d maçtır o kazanıyor, rövanş!"
+msgstr "%d oýundan bäri ol ýeňýär, rewanş!"
+
+msgid "Rakip karnesi"
+msgstr "Garşydaş hasaby"
+
+msgid "Arkadaşlarınla aynı Wi-Fi'de oynadıkça kime kaç kez üstün geldiğin burada birikir."
+msgstr "Dostlaryň bilen bir Wi-Fi-da oýnadygyňça kime näçe gezek ýeňendigiň şu ýerde jemlenýär."

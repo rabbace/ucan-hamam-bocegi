@@ -1345,3 +1345,64 @@ func boss_badges() -> Dictionary:
 
 func has_boss_badge(week: String) -> bool:
 	return boss_badges().has(week)
+
+
+
+# --- 1.4.5: Wi-Fi / arkadaş rakip karnesi (save.cfg [rivals]) ---
+# Bot maçları sayılmaz. Anahtar: rakibin Böcek Kimliği varsa o, yoksa adı ("n:<ad>").
+# Kayıt: {name, w, l, streak (+ art arda galibiyet, - art arda yenilgi), best (en uzun galibiyet serisi), last}
+
+const RIVALS_MAX: int = 40
+
+
+static func rival_key(uid: String, rival_name: String) -> String:
+	return uid if not uid.is_empty() else "n:" + rival_name.strip_edges().to_lower()
+
+
+## Bir rakibe karşı sonuç (won: ondan önde bitirdin). Güncel kaydı döner.
+func record_rival_result(key: String, rival_name: String, won: bool, now_unix: int = -1) -> Dictionary:
+	var cfg: ConfigFile = _load_cfg()
+	var all: Dictionary = (cfg.get_value("rivals", "book", {}) as Dictionary).duplicate(true)
+	var r: Dictionary = (all.get(key, {}) as Dictionary).duplicate()
+	r["name"] = rival_name
+	r["w"] = int(r.get("w", 0))
+	r["l"] = int(r.get("l", 0))
+	var st: int = int(r.get("streak", 0))
+	if won:
+		r["w"] = int(r.get("w", 0)) + 1
+		st = st + 1 if st > 0 else 1
+	else:
+		r["l"] = int(r.get("l", 0)) + 1
+		st = st - 1 if st < 0 else -1
+	r["streak"] = st
+	r["best"] = maxi(int(r.get("best", 0)), st)
+	r["last"] = now_unix if now_unix >= 0 else int(Time.get_unix_time_from_system())
+	all[key] = r
+	# En eski karşılaşmalar atılır
+	while all.size() > RIVALS_MAX:
+		var oldest: String = ""
+		var oldest_t: int = 1 << 62
+		for k: Variant in all.keys():
+			var t: int = int((all[k] as Dictionary).get("last", 0))
+			if t < oldest_t:
+				oldest_t = t
+				oldest = str(k)
+		all.erase(oldest)
+	cfg.set_value("rivals", "book", all)
+	_save_cfg(cfg)
+	return r
+
+
+func rival_book() -> Dictionary:
+	return (_load_cfg().get_value("rivals", "book", {}) as Dictionary).duplicate(true)
+
+
+## Kısa karne satırı: "Ayşe: 3-1 · 2 maçtır yeniyorsun"
+func rival_line(r: Dictionary) -> String:
+	var line: String = tr("%s ile karne: %d-%d") % [str(r.get("name", "?")), int(r.get("w", 0)), int(r.get("l", 0))]
+	var st: int = int(r.get("streak", 0))
+	if st >= 2:
+		line += " · " + (tr("%d maçtır sen kazanıyorsun") % st)
+	elif st <= -2:
+		line += " · " + (tr("%d maçtır o kazanıyor, rövanş!") % -st)
+	return line
