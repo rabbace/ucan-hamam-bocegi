@@ -34,6 +34,7 @@ NetworkManager="*res://autoload/NetworkManager.gd"
 AudioManager="*res://autoload/AudioManager.gd"
 Monetization="*res://autoload/Monetization.gd"
 Mahalle="*res://autoload/Mahalle.gd"
+KeyboardAvoider="*res://ui/KeyboardAvoider.gd"
 
 [display]
 

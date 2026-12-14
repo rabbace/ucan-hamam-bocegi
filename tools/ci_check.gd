@@ -1998,6 +1998,7 @@ func _v145_checks() -> void:
 	await _resume_checks()
 	_store_title_checks()
 	await _level_label_checks()
+	await _keyboard_checks()
 	print("1.4.5 kontrolleri bitti.")
 
 
@@ -2180,3 +2181,35 @@ func _level_label_checks() -> void:
 	holder.queue_free()
 	print("Seviye etiketi kontrolleri bitti.")
 
+
+## B3: ekran klavyesi açılınca odaktaki yazı alanı klavyenin üstüne kayar, kapanınca geri gelir.
+func _keyboard_checks() -> void:
+	if KeyboardAvoider.needed_shift(Rect2(0, 1100, 300, 60), 1280.0, 500.0) <= 0.0:
+		_fail("Klavye kaydırma hesabı: alttaki alan kaydırılmıyor")
+	if KeyboardAvoider.needed_shift(Rect2(0, 200, 300, 60), 1280.0, 500.0) != 0.0:
+		_fail("Klavye kaydırma hesabı: üstteki alan boşuna kaydırılıyor")
+	var root: Control = Control.new()
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	get_tree().root.add_child(root)
+	var vis_h: float = root.get_viewport().get_visible_rect().size.y
+	var le: LineEdit = LineEdit.new()
+	le.position = Vector2(40.0, vis_h - 120.0)
+	le.size = Vector2(300.0, 60.0)
+	root.add_child(le)
+	await get_tree().process_frame
+	le.grab_focus()
+	KeyboardAvoider.debug_kb_height = vis_h * 0.4
+	for i: int in range(90):
+		await get_tree().process_frame
+	var kb_top: float = vis_h - KeyboardAvoider.debug_kb_height
+	if le.get_global_rect().end.y > kb_top + 1.0:
+		_fail("Klavye açıkken yazı alanı klavyenin altında kaldı (%.0f > %.0f)" % [le.get_global_rect().end.y, kb_top])
+	KeyboardAvoider.debug_kb_height = 0.0
+	for i: int in range(90):
+		await get_tree().process_frame
+	if absf(root.position.y) > 0.5:
+		_fail("Klavye kapanınca ekran yerine dönmedi")
+	KeyboardAvoider.debug_kb_height = -1.0
+	root.queue_free()
+	await get_tree().process_frame
+	print("Klavye kaçınma kontrolleri bitti.")
