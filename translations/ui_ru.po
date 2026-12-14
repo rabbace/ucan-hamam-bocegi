@@ -2543,3 +2543,24 @@ msgstr "Охотник за короной"
 
 msgid "Bedava Diril (günde 1 hak)"
 msgstr "Бесплатное воскрешение (1 в день)"
+
+msgid "Kaldığın yerden devam! Birkaç saniye korumadasın."
+msgstr "Продолжаем с того же места! Пару секунд ты под защитой."
+
+msgid "%s · skor %d · %d sn uçtun"
+msgstr "%s · счёт %d · полёт %d с"
+
+msgid "YARIM KALAN KOŞU"
+msgstr "НЕЗАКОНЧЕННЫЙ ЗАБЕГ"
+
+msgid "Uygulama kapanmadan önce uçuyordun. Kaldığın yerden devam edebilirsin."
+msgstr "Ты летел, когда приложение закрылось. Можно продолжить с того же места."
+
+msgid "Kaldığın yerden devam et"
+msgstr "Продолжить с того же места"
+
+msgid "Vazgeç (koşu silinir)"
+msgstr "Отказаться (забег удалится)"
+
+msgid "Devam edilecek koşu bulunamadı."
+msgstr "Нет забега для продолжения."

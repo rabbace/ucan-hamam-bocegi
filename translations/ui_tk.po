@@ -2531,3 +2531,24 @@ msgstr "Täj awçysy"
 
 msgid "Bedava Diril (günde 1 hak)"
 msgstr "Mugt direl (günde 1 gezek)"
+
+msgid "Kaldığın yerden devam! Birkaç saniye korumadasın."
+msgstr "Galan ýeriňden dowam! Birnäçe sekunt goragdasyň."
+
+msgid "%s · skor %d · %d sn uçtun"
+msgstr "%s · utuk %d · %d sek uçduň"
+
+msgid "YARIM KALAN KOŞU"
+msgstr "ÝARYM GALAN YLGAW"
+
+msgid "Uygulama kapanmadan önce uçuyordun. Kaldığın yerden devam edebilirsin."
+msgstr "Programma ýapylanda uçýardyň. Galan ýeriňden dowam edip bilersiň."
+
+msgid "Kaldığın yerden devam et"
+msgstr "Galan ýeriňden dowam et"
+
+msgid "Vazgeç (koşu silinir)"
+msgstr "Ýatyr (ylgaw pozulýar)"
+
+msgid "Devam edilecek koşu bulunamadı."
+msgstr "Dowam etjek ylgaw tapylmady."

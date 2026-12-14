@@ -2532,3 +2532,24 @@ msgstr "Crown Hunter"
 
 msgid "Bedava Diril (günde 1 hak)"
 msgstr "Free Revive (1 per day)"
+
+msgid "Kaldığın yerden devam! Birkaç saniye korumadasın."
+msgstr "Back where you left off! You're shielded for a few seconds."
+
+msgid "%s · skor %d · %d sn uçtun"
+msgstr "%s · score %d · flew %d s"
+
+msgid "YARIM KALAN KOŞU"
+msgstr "UNFINISHED RUN"
+
+msgid "Uygulama kapanmadan önce uçuyordun. Kaldığın yerden devam edebilirsin."
+msgstr "You were mid-flight when the app closed. You can pick up where you left off."
+
+msgid "Kaldığın yerden devam et"
+msgstr "Continue where you left off"
+
+msgid "Vazgeç (koşu silinir)"
+msgstr "Discard (run is deleted)"
+
+msgid "Devam edilecek koşu bulunamadı."
+msgstr "No run to continue."

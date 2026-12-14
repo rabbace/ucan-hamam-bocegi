@@ -2547,3 +2547,24 @@ msgstr "شکارچی تاج"
 
 msgid "Bedava Diril (günde 1 hak)"
 msgstr "زنده شدن رایگان (روزی ۱ بار)"
+
+msgid "Kaldığın yerden devam! Birkaç saniye korumadasın."
+msgstr "از همان‌جا ادامه بده! چند ثانیه محافظت می‌شوی."
+
+msgid "%s · skor %d · %d sn uçtun"
+msgstr "%s · امتیاز %d · %d ثانیه پرواز"
+
+msgid "YARIM KALAN KOŞU"
+msgstr "دور نیمه‌تمام"
+
+msgid "Uygulama kapanmadan önce uçuyordun. Kaldığın yerden devam edebilirsin."
+msgstr "وقتی برنامه بسته شد در حال پرواز بودی. می‌توانی از همان‌جا ادامه بدهی."
+
+msgid "Kaldığın yerden devam et"
+msgstr "ادامه از همان‌جا"
+
+msgid "Vazgeç (koşu silinir)"
+msgstr "بی‌خیال (دور پاک می‌شود)"
+
+msgid "Devam edilecek koşu bulunamadı."
+msgstr "دوری برای ادامه پیدا نشد."

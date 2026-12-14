@@ -2547,3 +2547,24 @@ msgstr "Kronenjäger"
 
 msgid "Bedava Diril (günde 1 hak)"
 msgstr "Gratis wiederbeleben (1× pro Tag)"
+
+msgid "Kaldığın yerden devam! Birkaç saniye korumadasın."
+msgstr "Weiter, wo du aufgehört hast! Ein paar Sekunden bist du geschützt."
+
+msgid "%s · skor %d · %d sn uçtun"
+msgstr "%s · Punkte %d · %d s geflogen"
+
+msgid "YARIM KALAN KOŞU"
+msgstr "UNBEENDETER LAUF"
+
+msgid "Uygulama kapanmadan önce uçuyordun. Kaldığın yerden devam edebilirsin."
+msgstr "Du warst mitten im Flug, als die App zuging. Du kannst dort weitermachen."
+
+msgid "Kaldığın yerden devam et"
+msgstr "Weitermachen, wo du warst"
+
+msgid "Vazgeç (koşu silinir)"
+msgstr "Verwerfen (Lauf wird gelöscht)"
+
+msgid "Devam edilecek koşu bulunamadı."
+msgstr "Kein Lauf zum Fortsetzen."

@@ -2531,3 +2531,24 @@ msgstr "Таж мергени"
 
 msgid "Bedava Diril (günde 1 hak)"
 msgstr "Акысыз тирилүү (күнүнө 1 жолу)"
+
+msgid "Kaldığın yerden devam! Birkaç saniye korumadasın."
+msgstr "Токтогон жериңден улант! Бир нече секунд коргоодосуң."
+
+msgid "%s · skor %d · %d sn uçtun"
+msgstr "%s · упай %d · %d сек учтуң"
+
+msgid "YARIM KALAN KOŞU"
+msgstr "БҮТПӨЙ КАЛГАН ЖАРЫШ"
+
+msgid "Uygulama kapanmadan önce uçuyordun. Kaldığın yerden devam edebilirsin."
+msgstr "Колдонмо жабылганда учуп жүргөнсүң. Токтогон жериңден уланта аласың."
+
+msgid "Kaldığın yerden devam et"
+msgstr "Токтогон жерден улантуу"
+
+msgid "Vazgeç (koşu silinir)"
+msgstr "Баш тартуу (жарыш өчөт)"
+
+msgid "Devam edilecek koşu bulunamadı."
+msgstr "Уланта турган жарыш табылган жок."

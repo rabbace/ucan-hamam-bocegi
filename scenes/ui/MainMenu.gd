@@ -1835,6 +1835,58 @@ func _start_first_run_flow(link_pending: bool) -> void:
 		tm.start()
 	else:
 		_check_streak_celebration()
+		# 1.4.5: yarım kalan tek oyunculu koşu varsa sor
+		if RunResume.has_saved():
+			call_deferred("_open_resume_prompt")
+
+
+# ---------------------------------------------------------------------------
+# 1.4.5: Kaldığın yerden devam
+# ---------------------------------------------------------------------------
+
+func _resume_desc(d: Dictionary) -> String:
+	var cname: String = tr(str(CharacterData.get_character(str(d.get("char", "klasik"))).get("display_name", "")))
+	return tr("%s · skor %d · %d sn uçtun") % [cname, int(d.get("score", 0)), int(float(d.get("time", 0.0)))]
+
+
+func _open_resume_prompt() -> void:
+	var d: Dictionary = RunResume.load_saved()
+	if d.is_empty() or is_tour_running():
+		return
+	var m: Dictionary = ComicUiHelper.build_modal(self, "YARIM KALAN KOŞU", GameConfig.COLOR_CREAM, 0.0, false)
+	var root: Control = m["root"] as Control
+	root.name = "ModalResume"
+	var body: VBoxContainer = m["body"] as VBoxContainer
+	_hint_label(body, "Uygulama kapanmadan önce uçuyordun. Kaldığın yerden devam edebilirsin.")
+	_hint_label(body, _resume_desc(d))
+	var go: Button = _modal_button("Kaldığın yerden devam et", GameConfig.COLOR_GOLD, 72.0)
+	go.name = "ResumeGo"
+	go.pressed.connect(func() -> void:
+		ComicUiHelper.close_modal(root)
+		_on_resume_pressed()
+	)
+	(m["footer"] as VBoxContainer).add_child(go)
+	_add_close_button(m, "Vazgeç (koşu silinir)", func() -> void: RunResume.clear())
+
+
+## Kayıtlı koşuyu aynı tohum, böcek, mekân ve zorlukla açar; GameWorld kalınan saniyeye atlar.
+func _on_resume_pressed() -> void:
+	var d: Dictionary = RunResume.load_saved()
+	if d.is_empty():
+		_show_notice("Devam edilecek koşu bulunamadı.")
+		return
+	_commit_name()
+	NetworkManager.prepare_single_player_seed(int(d["seed"]))
+	NetworkManager.is_daily_match = bool(d.get("daily", false))
+	NetworkManager.kaos_rule = str(d.get("kaos", ""))
+	var cid: String = str(d.get("char", "klasik"))
+	if Monetization.is_char_unlocked(cid):
+		NetworkManager.selected_char_id = cid
+	var bg: String = str(d.get("bg", NetworkManager.selected_bg_id))
+	if GameConfig.get_bg_theme(bg).size() > 0:
+		NetworkManager.selected_bg_id = bg
+	RunResume.pending = d
+	get_tree().change_scene_to_file("res://scenes/game/GameWorld.tscn")
 
 
 # ---------------------------------------------------------------------------
@@ -2116,6 +2168,11 @@ func _open_mode_sheet() -> void:
 	var last: String = last_mode()
 
 	_build_theme_strip(body)
+	var saved_run: Dictionary = RunResume.load_saved()
+	if not saved_run.is_empty():
+		var rc: PanelContainer = _mode_card(root, "solo", "Kaldığın yerden devam et", _resume_desc(saved_run), true, _on_resume_pressed)
+		rc.name = "Mode_resume"
+		body.add_child(rc)
 	var solo_card: PanelContainer = _mode_card(root, "solo", "Tek Başına", "Mutfak senin, terlikler senin. Hemen uç.", last == "solo" or last == "daily", _on_solo_pressed)
 	var daily: Button = _modal_button("Günün Mutfağı · bugün herkes aynı parkurda", GameConfig.COLOR_DUST_BLUE, 56.0, GameConfig.FS_SMALL)
 	daily.name = "Mode_daily"

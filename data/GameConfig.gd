@@ -607,6 +607,8 @@ const COMBO_TITLES: Array[Dictionary] = [
 ]
 
 const POWERUP_SLOTS: int = 3
+## 1.4.5: tek oyunculu koşu durumu bu aralıkla user://devam.dat'a yazılır
+const RESUME_SAVE_EVERY_SEC: float = 5.0
 const POWERUP_SLOT_SIZE: float = 74.0
 const POWERUP_GLOBAL_COOLDOWN: float = 1.5
 const POWERUP_SPAWN_MIN_STEP: int = 5

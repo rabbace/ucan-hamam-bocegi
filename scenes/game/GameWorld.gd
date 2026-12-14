@@ -84,6 +84,10 @@ var tutorial: GameTutorial = null
 var _waiting_first_flap: bool = false
 
 var _shake_remaining: float = 0.0
+## 1.4.5: kaldığın yerden devam (yalnız tek oyunculu)
+var _resume: Dictionary = {}
+var _resume_protect: bool = false
+var _resume_save_timer: float = 0.0
 var _shake_rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 @onready var bg_a: Sprite2D = $BgLayer/BgA
@@ -207,12 +211,24 @@ func _start_new_run() -> void:
 	var world_seed: int = NetworkManager.current_seed
 	if world_seed == 0:
 		world_seed = NetworkManager.prepare_single_player_seed()
+	# Devam kaydı: menüden "Devam et" geldiyse kullanılır; yeni tek oyunculu koşu eski kaydı siler
+	_resume = {}
+	_resume_protect = false
+	_resume_save_timer = 0.0
+	if not NetworkManager.is_multiplayer_match:
+		if not RunResume.pending.is_empty() and int(RunResume.pending.get("seed", 0)) == world_seed:
+			_resume = RunResume.pending
+		RunResume.pending = {}
+		RunResume.clear()
 
 	match_difficulty = GameConfig.DIFFICULTY_NORMAL
 	if not NetworkManager.is_multiplayer_match and not NetworkManager.is_daily_match:
 		match_difficulty = AudioManager.difficulty
 		if not NetworkManager.kaos_rule.is_empty():
 			match_difficulty = "kaos_" + NetworkManager.kaos_rule
+		var r_diff: String = str(_resume.get("difficulty", ""))
+		if not _resume.is_empty() and (GameConfig.DIFFICULTIES.has(r_diff) or r_diff.begins_with("kaos_")):
+			match_difficulty = r_diff
 	timeline.difficulty = match_difficulty
 	hud.set("match_difficulty", match_difficulty)
 	# Faz 14: yeni oyuncunun ilk tek başına maçlarında ısınma daha uzun (Günün Mutfağı herkese aynı kalır)
@@ -286,6 +302,9 @@ func _start_new_run() -> void:
 	hud.set_spectator_mode(false)
 	var counts: Vector2i = NetworkManager.get_alive_counts()
 	hud.set_alive_count(counts.x, counts.y)
+
+	if not _resume.is_empty():
+		_apply_resume(_resume)
 
 	if NetworkManager.is_multiplayer_match:
 		NetworkManager.client_loaded.rpc_id(1)
@@ -401,7 +420,7 @@ func _run_countdown() -> void:
 	hud.hide_countdown()
 	hud.hide_match_skill_summary()
 	# İlk oyun: dünya durur, oyuncu ilk kez dokununca uçuş başlar
-	if tutorial != null and tutorial.needs_flap_step() and local_player != null:
+	if tutorial != null and tutorial.needs_flap_step() and local_player != null and not _resume_protect:
 		_waiting_first_flap = true
 		tutorial.begin_flap_wait()
 		return
@@ -437,6 +456,10 @@ func _begin_flight() -> void:
 	for p: Area2D in players_by_id.values():
 		if is_instance_valid(p):
 			p.start_flying()
+	if _resume_protect and local_player != null:
+		# Devam: birkaç saniye dokunulmaz (yanıp söner), terlikler ancak sonra vurur
+		local_player.set("_post_invuln_remaining", RunResume.PROTECT_SEC)
+		hud.show_toast("Kaldığın yerden devam! Birkaç saniye korumadasın.")
 
 
 func _process(delta: float) -> void:
@@ -479,6 +502,10 @@ func _process(delta: float) -> void:
 	_update_previous_run(delta)
 	if tutorial != null:
 		tutorial.tick(delta)
+	_resume_save_timer += delta
+	if _resume_save_timer >= GameConfig.RESUME_SAVE_EVERY_SEC:
+		_resume_save_timer = 0.0
+		_save_resume_state()
 
 
 func _relayout_for_viewport() -> void:
@@ -747,6 +774,8 @@ func _update_screen_shake(delta: float) -> void:
 
 
 func _on_local_player_died(cause: String) -> void:
+	if not NetworkManager.is_multiplayer_match:
+		RunResume.clear()
 	if NetworkManager.is_multiplayer_match:
 		_record_stats_once()
 	combo_count = 0
@@ -1401,6 +1430,9 @@ func _on_voice_speaking(pid: int, active: bool) -> void:
 
 func _on_menu_requested() -> void:
 	get_tree().paused = false
+	# Menüye bilerek dönmek koşuyu bırakmaktır
+	if not NetworkManager.is_multiplayer_match:
+		RunResume.clear()
 	Monetization.quest_match_abort()
 	if NetworkManager.is_offline_bots:
 		NetworkManager.leave_game()
@@ -1413,6 +1445,9 @@ func _on_menu_requested() -> void:
 ## O8: Tek oyunculuda uygulama arka plana gidince / pencere odağı kaybolunca otomatik duraklat.
 ## Android Geri tuşu da duraklatır (oyundan yanlışlıkla çıkılmasın).
 func _notification(what: int) -> void:
+	# 1.4.5: arka plana alınınca / kapatılırken koşu durumu hemen yazılır
+	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_save_resume_state()
 	var lost_focus: bool = what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT
 	var back_pressed: bool = what == NOTIFICATION_WM_GO_BACK_REQUEST
 	if not (lost_focus or back_pressed):
@@ -1854,3 +1889,104 @@ func _record_album_scare(type_id: String) -> void:
 		hud.push_event_feed(str(msg_v))
 		if str(msg_v).contains("unvan") and local_player != null:
 			local_player.set_album_title(GameConfig.title_text(Monetization.album_title_id()))
+
+
+# ---------------------------------------------------------------------------
+# 1.4.5: Kaldığın yerden devam
+# ---------------------------------------------------------------------------
+
+func _resume_eligible() -> bool:
+	if NetworkManager.is_multiplayer_match or not match_active or match_ended or _waiting_first_flap:
+		return false
+	if local_player == null or not is_instance_valid(local_player) or local_player.state != local_player.State.ACTIVE:
+		return false
+	return match_time >= RunResume.MIN_TIME_SEC
+
+
+## Koşunun hafif durumu (engeller tohumdan yeniden üretilir).
+func resume_state() -> Dictionary:
+	var tray: Array = []
+	for i: int in range(GameConfig.POWERUP_SLOTS):
+		var it: String = hud.get_powerup_at(i)
+		if not it.is_empty():
+			tray.append(it)
+	return {
+		"seed": timeline.seed_value,
+		"time": match_time,
+		"score": score,
+		"pairs": passed_pairs,
+		"level": current_level,
+		"char": local_player.char_id if local_player != null else NetworkManager.selected_char_id,
+		"bg": NetworkManager.selected_bg_id,
+		"difficulty": match_difficulty,
+		"kaos": NetworkManager.kaos_rule,
+		"daily": NetworkManager.is_daily_match,
+		"date": Time.get_date_string_from_system(),
+		"revives": revives_used,
+		"ad_revives": ad_revives_used,
+		"clean": _clean_levels,
+		"tray": tray,
+		"y": local_player.position.y if local_player != null else GameConfig.PLAYER_START_Y,
+	}
+
+
+func _save_resume_state() -> void:
+	if not _resume_eligible():
+		return
+	RunResume.save(resume_state())
+
+
+## Kaydedilen saniyeye atlar: geçilmiş engel/kutu/füze/olay atlanır, önü boş bırakılır.
+func _apply_resume(d: Dictionary) -> void:
+	match_time = maxf(float(d.get("time", 0.0)), 0.0)
+	NetworkManager.current_match_time = match_time
+	score = maxi(int(d.get("score", 0)), 0)
+	passed_pairs = maxi(int(d.get("pairs", 0)), 0)
+	current_level = maxi(int(d.get("level", GameConfig.level_for_passed_pairs(passed_pairs))), 1)
+	revives_used = int(d.get("revives", 0))
+	ad_revives_used = int(d.get("ad_revives", 0))
+	_clean_levels = maxi(int(d.get("clean", 0)), 0)
+	var dist: float = timeline.distance_at(match_time)
+	var clear_to: float = dist + RunResume.CLEAR_AHEAD_PX
+	next_slipper_idx = 0
+	while next_slipper_idx < timeline.slippers.size() and float(timeline.slippers[next_slipper_idx]["distance"]) < clear_to:
+		next_slipper_idx += 1
+	next_powerup_idx = 0
+	while next_powerup_idx < timeline.powerups.size() and float(timeline.powerups[next_powerup_idx]["distance"]) < dist:
+		next_powerup_idx += 1
+	next_warn_idx = 0
+	while next_warn_idx < timeline.missiles.size() and float(timeline.missiles[next_warn_idx]["launch_time"]) < match_time + RunResume.PROTECT_SEC:
+		next_warn_idx += 1
+	next_launch_idx = next_warn_idx
+	next_phase_idx = 0
+	while next_phase_idx < timeline.dark_phases.size() and float(timeline.dark_phases[next_phase_idx]["end_time"]) <= match_time:
+		next_phase_idx += 1
+	next_intro_idx = 0
+	while next_intro_idx < timeline.surprise_intros.size() and float(timeline.surprise_intros[next_intro_idx]["trigger_dist"]) <= dist:
+		next_intro_idx += 1
+	# Hayalet örnekleri zamanla hizalı kalsın
+	_ghost_samples = PackedFloat32Array()
+	var n: int = mini(int(match_time / GameConfig.GHOST_RUN_STEP_SEC), GameConfig.GHOST_RUN_MAX_SAMPLES)
+	_ghost_samples.resize(n)
+	_ghost_samples.fill(GameConfig.PLAYER_START_Y)
+	if _run_best > 0 and score > _run_best:
+		_record_flash_done = true
+	var tint: Color = GameConfig.LEVEL_BG_TINTS[(current_level - 1) % GameConfig.LEVEL_BG_TINTS.size()]
+	bg_a.modulate = tint
+	bg_b.modulate = tint
+	hud.set_score(score)
+	hud.set_level_progress(current_level, passed_pairs)
+	hud.set_clean_mult(_clean_mult(), _clean_levels > 0)
+	var tray: Variant = d.get("tray", [])
+	if tray is Array:
+		for it_v: Variant in (tray as Array):
+			var it: String = str(it_v)
+			if GameConfig.POWERUP_DEFS.has(it) or GameConfig.SIGNATURE_DEFS.has(it):
+				hud.add_powerup(it)
+	# Önündeki ilk aralığın ortasından başlar
+	if local_player != null:
+		var safe_y: float = clampf(float(d.get("y", GameConfig.PLAYER_START_Y)), GameConfig.GAP_MIN_Y, GameConfig.GAP_MAX_Y)
+		if next_slipper_idx < timeline.slippers.size():
+			safe_y = clampf(float(timeline.slippers[next_slipper_idx]["gap_y"]), GameConfig.GAP_MIN_Y, GameConfig.GAP_MAX_Y)
+		local_player.position.y = safe_y
+	_resume_protect = true

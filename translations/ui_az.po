@@ -2531,3 +2531,24 @@ msgstr "Tac ovçusu"
 
 msgid "Bedava Diril (günde 1 hak)"
 msgstr "Pulsuz dirçəl (gündə 1 haqq)"
+
+msgid "Kaldığın yerden devam! Birkaç saniye korumadasın."
+msgstr "Qaldığın yerdən davam! Bir neçə saniyə qorunursan."
+
+msgid "%s · skor %d · %d sn uçtun"
+msgstr "%s · xal %d · %d san uçdun"
+
+msgid "YARIM KALAN KOŞU"
+msgstr "YARIMÇIQ QAÇIŞ"
+
+msgid "Uygulama kapanmadan önce uçuyordun. Kaldığın yerden devam edebilirsin."
+msgstr "Tətbiq bağlananda uçurdun. Qaldığın yerdən davam edə bilərsən."
+
+msgid "Kaldığın yerden devam et"
+msgstr "Qaldığın yerdən davam et"
+
+msgid "Vazgeç (koşu silinir)"
+msgstr "İmtina (qaçış silinir)"
+
+msgid "Devam edilecek koşu bulunamadı."
+msgstr "Davam ediləcək qaçış tapılmadı."

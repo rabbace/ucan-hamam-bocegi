@@ -2547,3 +2547,24 @@ msgstr "Cazacoronas"
 
 msgid "Bedava Diril (günde 1 hak)"
 msgstr "Revivir gratis (1 al día)"
+
+msgid "Kaldığın yerden devam! Birkaç saniye korumadasın."
+msgstr "¡Sigues donde lo dejaste! Tienes protección unos segundos."
+
+msgid "%s · skor %d · %d sn uçtun"
+msgstr "%s · puntos %d · %d s de vuelo"
+
+msgid "YARIM KALAN KOŞU"
+msgstr "PARTIDA A MEDIAS"
+
+msgid "Uygulama kapanmadan önce uçuyordun. Kaldığın yerden devam edebilirsin."
+msgstr "Estabas volando cuando se cerró la app. Puedes seguir donde lo dejaste."
+
+msgid "Kaldığın yerden devam et"
+msgstr "Seguir donde lo dejaste"
+
+msgid "Vazgeç (koşu silinir)"
+msgstr "Descartar (se borra la partida)"
+
+msgid "Devam edilecek koşu bulunamadı."
+msgstr "No hay partida para continuar."

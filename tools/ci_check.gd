@@ -1995,6 +1995,7 @@ func _fail(msg: String) -> void:
 
 func _v145_checks() -> void:
 	_save_migration_checks()
+	await _resume_checks()
 	print("1.4.5 kontrolleri bitti.")
 
 
@@ -2064,4 +2065,73 @@ func _save_migration_checks() -> void:
 		if FileAccess.file_exists(p):
 			DirAccess.remove_absolute(p)
 	print("Kayıt göçü kontrolleri bitti.")
+
+
+## Kaldığın yerden devam: kayıt/okuma, geçerlilik, GameWorld'ün kalınan saniyeye atlaması, ölünce silinme.
+func _resume_checks() -> void:
+	RunResume.clear()
+	var base: Dictionary = {
+		"seed": 4242, "time": 30.0, "score": 17, "pairs": 15, "level": 2, "char": "klasik", "bg": "mutfak",
+		"difficulty": GameConfig.DIFFICULTY_NORMAL, "kaos": "", "daily": false, "date": Time.get_date_string_from_system(),
+		"revives": 0, "ad_revives": 0, "clean": 1, "tray": ["turbo", "kalkan"], "y": 600.0,
+	}
+	RunResume.save(base)
+	var d: Dictionary = RunResume.load_saved()
+	if d.is_empty() or int(d["seed"]) != 4242 or int(d["score"]) != 17:
+		_fail("Devam kaydı okunamadı")
+		return
+	if not RunResume.load_saved(int(Time.get_unix_time_from_system()) + 8 * 24 * 3600).is_empty():
+		_fail("Çok eski devam kaydı geçerli sayıldı")
+	var daily_old: Dictionary = d.duplicate()
+	daily_old["daily"] = true
+	daily_old["date"] = "2000-01-01"
+	if RunResume.is_valid(daily_old):
+		_fail("Dünkü Günün Mutfağı kaydı geçerli sayıldı")
+	var short: Dictionary = d.duplicate()
+	short["time"] = 1.0
+	if RunResume.is_valid(short):
+		_fail("Çok kısa koşu devam kaydı sayıldı")
+	# Oyunda devam
+	NetworkManager.prepare_single_player_seed(4242)
+	NetworkManager.selected_char_id = "klasik"
+	RunResume.pending = d
+	var world: Node = (load("res://scenes/game/GameWorld.tscn") as PackedScene).instantiate()
+	get_tree().root.add_child(world)
+	await get_tree().process_frame
+	if RunResume.has_saved():
+		_fail("Devam başlayınca eski kayıt silinmedi")
+	if float(world.get("match_time")) < 30.0 or int(world.get("score")) != 17 or int(world.get("passed_pairs")) != 15:
+		_fail("Devam: süre/skor geri yüklenmedi")
+	var hud: Node = world.get("hud") as Node
+	if str(hud.call("get_powerup_at", 0)) != "turbo" or str(hud.call("get_powerup_at", 1)) != "kalkan":
+		_fail("Devam: güçlendiriciler geri yüklenmedi")
+	var tl: ObstacleTimeline = world.get("timeline") as ObstacleTimeline
+	var idx: int = int(world.get("next_slipper_idx"))
+	if idx <= 0 or idx >= tl.slippers.size() or float(tl.slippers[idx]["distance"]) < tl.distance_at(30.0):
+		_fail("Devam: geçilmiş engeller atlanmadı")
+	var t0: int = Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t0 < 6000:
+		await get_tree().process_frame
+		if bool(world.get("match_active")):
+			break
+	var lp: Node = world.get("local_player") as Node
+	if not bool(world.get("match_active")) or lp == null:
+		_fail("Devam: geri sayım sonrası uçuş başlamadı")
+	elif float(lp.get("_post_invuln_remaining")) <= 0.0:
+		_fail("Devam: koruma verilmedi")
+	# Arka plana alınma bildirimi kaydı yazar, ölüm siler
+	world.set("match_time", 31.0)
+	world.notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+	if not RunResume.has_saved():
+		_fail("Arka plana alınınca koşu kaydedilmedi")
+	if lp != null:
+		lp.call("die", "ci")
+	await get_tree().process_frame
+	if RunResume.has_saved():
+		_fail("Ölünce devam kaydı silinmedi")
+	get_tree().paused = false
+	world.queue_free()
+	await get_tree().process_frame
+	RunResume.clear()
+	print("Kaldığın yerden devam kontrolleri bitti.")
 

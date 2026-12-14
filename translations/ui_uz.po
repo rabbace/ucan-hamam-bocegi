@@ -2531,3 +2531,24 @@ msgstr "Toj ovchisi"
 
 msgid "Bedava Diril (günde 1 hak)"
 msgstr "Bepul tirilish (kuniga 1 marta)"
+
+msgid "Kaldığın yerden devam! Birkaç saniye korumadasın."
+msgstr "Qolgan joyingdan davom! Bir necha soniya himoyadasan."
+
+msgid "%s · skor %d · %d sn uçtun"
+msgstr "%s · ochko %d · %d s uchding"
+
+msgid "YARIM KALAN KOŞU"
+msgstr "CHALA QOLGAN YUGURISH"
+
+msgid "Uygulama kapanmadan önce uçuyordun. Kaldığın yerden devam edebilirsin."
+msgstr "Ilova yopilganda uchayotgan eding. Qolgan joyingdan davom etishing mumkin."
+
+msgid "Kaldığın yerden devam et"
+msgstr "Qolgan joydan davom etish"
+
+msgid "Vazgeç (koşu silinir)"
+msgstr "Voz kechish (yugurish o‘chadi)"
+
+msgid "Devam edilecek koşu bulunamadı."
+msgstr "Davom ettiriladigan yugurish topilmadi."

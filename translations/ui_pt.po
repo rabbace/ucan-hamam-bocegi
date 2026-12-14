@@ -2547,3 +2547,24 @@ msgstr "Caçador de coroa"
 
 msgid "Bedava Diril (günde 1 hak)"
 msgstr "Reviver grátis (1 por dia)"
+
+msgid "Kaldığın yerden devam! Birkaç saniye korumadasın."
+msgstr "De volta de onde parou! Você está protegido por alguns segundos."
+
+msgid "%s · skor %d · %d sn uçtun"
+msgstr "%s · pontos %d · voou %d s"
+
+msgid "YARIM KALAN KOŞU"
+msgstr "CORRIDA INACABADA"
+
+msgid "Uygulama kapanmadan önce uçuyordun. Kaldığın yerden devam edebilirsin."
+msgstr "Você estava voando quando o app fechou. Pode continuar de onde parou."
+
+msgid "Kaldığın yerden devam et"
+msgstr "Continuar de onde parou"
+
+msgid "Vazgeç (koşu silinir)"
+msgstr "Descartar (a corrida é apagada)"
+
+msgid "Devam edilecek koşu bulunamadı."
+msgstr "Nenhuma corrida para continuar."

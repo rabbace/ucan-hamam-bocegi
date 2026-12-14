@@ -2595,3 +2595,24 @@ msgstr "صياد التاج"
 
 msgid "Bedava Diril (günde 1 hak)"
 msgstr "إحياء مجاني (مرة يوميًا)"
+
+msgid "Kaldığın yerden devam! Birkaç saniye korumadasın."
+msgstr "تابع من حيث توقفت! أنت محمي لبضع ثوانٍ."
+
+msgid "%s · skor %d · %d sn uçtun"
+msgstr "%s · النتيجة %d · طرت %d ث"
+
+msgid "YARIM KALAN KOŞU"
+msgstr "جولة لم تكتمل"
+
+msgid "Uygulama kapanmadan önce uçuyordun. Kaldığın yerden devam edebilirsin."
+msgstr "كنت تطير عندما أُغلق التطبيق. يمكنك المتابعة من حيث توقفت."
+
+msgid "Kaldığın yerden devam et"
+msgstr "تابع من حيث توقفت"
+
+msgid "Vazgeç (koşu silinir)"
+msgstr "تجاهل (تُحذف الجولة)"
+
+msgid "Devam edilecek koşu bulunamadı."
+msgstr "لا توجد جولة للمتابعة."

@@ -2531,3 +2531,24 @@ msgstr "Тәж аңшысы"
 
 msgid "Bedava Diril (günde 1 hak)"
 msgstr "Тегін тірілу (күніне 1 рет)"
+
+msgid "Kaldığın yerden devam! Birkaç saniye korumadasın."
+msgstr "Тоқтаған жерден жалғастыр! Бірнеше секунд қорғаудасың."
+
+msgid "%s · skor %d · %d sn uçtun"
+msgstr "%s · ұпай %d · %d с ұштың"
+
+msgid "YARIM KALAN KOŞU"
+msgstr "АЯҚТАЛМАҒАН ЖҮГІРІС"
+
+msgid "Uygulama kapanmadan önce uçuyordun. Kaldığın yerden devam edebilirsin."
+msgstr "Қолданба жабылғанда ұшып жүр едің. Тоқтаған жерден жалғастыра аласың."
+
+msgid "Kaldığın yerden devam et"
+msgstr "Тоқтаған жерден жалғастыру"
+
+msgid "Vazgeç (koşu silinir)"
+msgstr "Бас тарту (жүгіріс өшеді)"
+
+msgid "Devam edilecek koşu bulunamadı."
+msgstr "Жалғастыратын жүгіріс табылмады."
