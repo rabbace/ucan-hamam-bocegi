@@ -2001,6 +2001,7 @@ func _v145_checks() -> void:
 	await _keyboard_checks()
 	await _challenge_checks()
 	await _goal_stats_checks()
+	_daily_medal_checks()
 	print("1.4.5 kontrolleri bitti.")
 
 
@@ -2337,3 +2338,22 @@ func _goal_stats_checks() -> void:
 	await get_tree().process_frame
 	RunResume.clear()
 	print("Mikro hedef ve istatistik kontrolleri bitti.")
+
+
+## B8: Günün Mutfağı bronz/gümüş/altın (15/30/50 Kırıntı); gün başına en iyisi, düşüş yazılmaz.
+func _daily_medal_checks() -> void:
+	var cases: Dictionary = {0: 0, 14: 0, 15: 1, 29: 1, 30: 2, 49: 2, 50: 3, 400: 3}
+	for k: int in cases.keys():
+		if Monetization.daily_medal_for(k) != int(cases[k]):
+			_fail("Madalya eşiği hatalı: %d Kırıntı" % k)
+	var day: String = "2099-01-01"
+	var tot0: Array[int] = Monetization.daily_medal_totals()
+	if not Monetization.record_daily_medal(day, 2) or Monetization.daily_medal(day) != 2:
+		_fail("Günün madalyası yazılmadı")
+	if Monetization.record_daily_medal(day, 1) or Monetization.daily_medal(day) != 2:
+		_fail("Daha düşük madalya iyisini ezdi")
+	if not Monetization.record_daily_medal(day, 3) or Monetization.daily_medal_totals()[2] != tot0[2] + 1:
+		_fail("Altına yükseltme sayılmadı")
+	if Monetization.daily_medal_line().is_empty():
+		_fail("Madalya menü satırı boş")
+	print("Günün Mutfağı madalya kontrolleri bitti.")

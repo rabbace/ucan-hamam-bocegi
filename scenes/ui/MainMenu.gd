@@ -2110,6 +2110,8 @@ func stats_rows() -> Array[Array]:
 	if nxt > 0:
 		mtxt += " " + (tr("(sonraki unvana %d)") % (nxt - done))
 	rows.append([tr("Ustalık"), mtxt])
+	var med: Array[int] = Monetization.daily_medal_totals()
+	rows.append([tr("Günün Mutfağı madalyaları"), "%s %d · %s %d · %s %d" % [tr("Bronz"), med[0], tr("Gümüş"), med[1], tr("Altın"), med[2]]])
 	return rows
 
 
@@ -2250,10 +2252,10 @@ func _open_mode_sheet() -> void:
 		rc.name = "Mode_resume"
 		body.add_child(rc)
 	var solo_card: PanelContainer = _mode_card(root, "solo", "Tek Başına", "Mutfak senin, terlikler senin. Hemen uç.", last == "solo" or last == "daily", _on_solo_pressed)
-	var daily: Button = _modal_button("Günün Mutfağı · bugün herkes aynı parkurda", GameConfig.COLOR_DUST_BLUE, 56.0, GameConfig.FS_SMALL)
+	var daily: Button = _modal_button(tr("Günün Mutfağı · bugün herkes aynı parkurda") + "\n" + Monetization.daily_medal_line(), GameConfig.COLOR_DUST_BLUE, 72.0, GameConfig.FS_SMALL)
 	daily.name = "Mode_daily"
 	daily.clip_text = true
-	ComicUiHelper.fit_text(daily, GameConfig.FS_SMALL, 1, GameConfig.FS_BASE_TINY)
+	ComicUiHelper.fit_text(daily, GameConfig.FS_SMALL, 2, GameConfig.FS_BASE_TINY)
 	daily.pressed.connect(func() -> void:
 		ComicUiHelper.close_modal(root)
 		_on_daily_pressed()

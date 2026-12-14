@@ -2730,3 +2730,30 @@ msgstr "الإتقان"
 
 msgid "İstatistiklerin"
 msgstr "إحصاءاتك"
+
+msgid "Bronz"
+msgstr "برونزية"
+
+msgid "Gümüş"
+msgstr "فضية"
+
+msgid "Altın"
+msgstr "ذهبية"
+
+msgid "Bugün: %s madalya!"
+msgstr "اليوم: ميدالية %s!"
+
+msgid "Hedef: %d Kırıntı ile %s madalya"
+msgstr "الهدف: %d فتات لميدالية %s"
+
+msgid "Bugün: %s madalya"
+msgstr "اليوم: ميدالية %s"
+
+msgid "%s için %d Kırıntı"
+msgstr "%s عند %d فتات"
+
+msgid "Günün Mutfağı: %s madalya!"
+msgstr "مطبخ اليوم: ميدالية %s!"
+
+msgid "Günün Mutfağı madalyaları"
+msgstr "ميداليات مطبخ اليوم"

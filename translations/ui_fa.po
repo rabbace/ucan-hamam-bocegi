@@ -2682,3 +2682,30 @@ msgstr "استادی"
 
 msgid "İstatistiklerin"
 msgstr "آمار تو"
+
+msgid "Bronz"
+msgstr "برنز"
+
+msgid "Gümüş"
+msgstr "نقره"
+
+msgid "Altın"
+msgstr "طلا"
+
+msgid "Bugün: %s madalya!"
+msgstr "امروز: مدال %s!"
+
+msgid "Hedef: %d Kırıntı ile %s madalya"
+msgstr "هدف: %d خرده برای مدال %s"
+
+msgid "Bugün: %s madalya"
+msgstr "امروز: مدال %s"
+
+msgid "%s için %d Kırıntı"
+msgstr "%s با %d خرده"
+
+msgid "Günün Mutfağı: %s madalya!"
+msgstr "آشپزخانه‌ی روز: مدال %s!"
+
+msgid "Günün Mutfağı madalyaları"
+msgstr "مدال‌های آشپزخانه‌ی روز"

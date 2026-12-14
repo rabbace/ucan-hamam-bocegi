@@ -2667,3 +2667,30 @@ msgstr "Mastery"
 
 msgid "İstatistiklerin"
 msgstr "Your stats"
+
+msgid "Bronz"
+msgstr "Bronze"
+
+msgid "Gümüş"
+msgstr "Silver"
+
+msgid "Altın"
+msgstr "Gold"
+
+msgid "Bugün: %s madalya!"
+msgstr "Today: %s medal!"
+
+msgid "Hedef: %d Kırıntı ile %s madalya"
+msgstr "Goal: %d Crumbs for a %s medal"
+
+msgid "Bugün: %s madalya"
+msgstr "Today: %s medal"
+
+msgid "%s için %d Kırıntı"
+msgstr "%s at %d Crumbs"
+
+msgid "Günün Mutfağı: %s madalya!"
+msgstr "Daily Kitchen: %s medal!"
+
+msgid "Günün Mutfağı madalyaları"
+msgstr "Daily Kitchen medals"

@@ -2682,3 +2682,30 @@ msgstr "Meisterschaft"
 
 msgid "İstatistiklerin"
 msgstr "Deine Statistik"
+
+msgid "Bronz"
+msgstr "Bronze"
+
+msgid "Gümüş"
+msgstr "Silber"
+
+msgid "Altın"
+msgstr "Gold"
+
+msgid "Bugün: %s madalya!"
+msgstr "Heute: %s-Medaille!"
+
+msgid "Hedef: %d Kırıntı ile %s madalya"
+msgstr "Ziel: %d Krümel für %s"
+
+msgid "Bugün: %s madalya"
+msgstr "Heute: %s-Medaille"
+
+msgid "%s için %d Kırıntı"
+msgstr "%s ab %d Krümeln"
+
+msgid "Günün Mutfağı: %s madalya!"
+msgstr "Küche des Tages: %s-Medaille!"
+
+msgid "Günün Mutfağı madalyaları"
+msgstr "Medaillen Küche des Tages"

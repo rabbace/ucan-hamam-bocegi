@@ -2666,3 +2666,30 @@ msgstr "Mahorat"
 
 msgid "İstatistiklerin"
 msgstr "Statistikang"
+
+msgid "Bronz"
+msgstr "Bronza"
+
+msgid "Gümüş"
+msgstr "Kumush"
+
+msgid "Altın"
+msgstr "Oltin"
+
+msgid "Bugün: %s madalya!"
+msgstr "Bugun: %s medal!"
+
+msgid "Hedef: %d Kırıntı ile %s madalya"
+msgstr "Maqsad: %d ushoq bilan %s medal"
+
+msgid "Bugün: %s madalya"
+msgstr "Bugun: %s medal"
+
+msgid "%s için %d Kırıntı"
+msgstr "%s uchun %d ushoq"
+
+msgid "Günün Mutfağı: %s madalya!"
+msgstr "Kun oshxonasi: %s medal!"
+
+msgid "Günün Mutfağı madalyaları"
+msgstr "Kun oshxonasi medallari"

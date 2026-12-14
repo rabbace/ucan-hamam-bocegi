@@ -908,6 +908,11 @@ func _finish_single_death(cause: String) -> void:
 	earned = int(ceilf(float(earned) * float(GameConfig.get_difficulty(match_difficulty)["reward"])))
 	earned = int(ceilf(float(earned) * _bonus_mult()))
 	Monetization.add_kirinti(earned)
+	# 1.4.5: Günün Mutfağı bronz/gümüş/altın (15/30/50 Kırıntı)
+	if NetworkManager.is_daily_match and NetworkManager.challenge.is_empty():
+		var medal: int = Monetization.daily_medal_for(earned)
+		if Monetization.record_daily_medal(Time.get_date_string_from_system(), medal):
+			hud.push_event_feed(tr("Günün Mutfağı: %s madalya!") % tr(Monetization.DAILY_MEDAL_NAMES[medal - 1]))
 	LocalStats.note_solo_match(score)
 	Monetization.quest_match_end({
 		"char": NetworkManager.selected_char_id,

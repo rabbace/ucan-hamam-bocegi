@@ -2678,3 +2678,30 @@ msgstr "Мастерство"
 
 msgid "İstatistiklerin"
 msgstr "Твоя статистика"
+
+msgid "Bronz"
+msgstr "Бронза"
+
+msgid "Gümüş"
+msgstr "Серебро"
+
+msgid "Altın"
+msgstr "Золото"
+
+msgid "Bugün: %s madalya!"
+msgstr "Сегодня: медаль — %s!"
+
+msgid "Hedef: %d Kırıntı ile %s madalya"
+msgstr "Цель: %d крошек — медаль %s"
+
+msgid "Bugün: %s madalya"
+msgstr "Сегодня: медаль — %s"
+
+msgid "%s için %d Kırıntı"
+msgstr "%s — от %d крошек"
+
+msgid "Günün Mutfağı: %s madalya!"
+msgstr "Кухня дня: медаль — %s!"
+
+msgid "Günün Mutfağı madalyaları"
+msgstr "Медали «Кухни дня»"

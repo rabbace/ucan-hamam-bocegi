@@ -1262,3 +1262,63 @@ func stats_best_combo_value() -> int:
 func mastery_done_value() -> int:
 	_ensure_stats()
 	return mastery_done
+
+
+
+# --- 1.4.5: Günün Mutfağı madalyaları (save.cfg [medals]) ---
+# Bronz/gümüş/altın: o günkü koşuda kazanılan Kırıntı 15/30/50. Gün başına en iyisi saklanır.
+
+const DAILY_MEDAL_KIRINTI: Array[int] = [15, 30, 50]
+const DAILY_MEDAL_NAMES: Array[String] = ["Bronz", "Gümüş", "Altın"]
+
+
+static func daily_medal_for(kirinti_earned: int) -> int:
+	var tier: int = 0
+	for i: int in range(DAILY_MEDAL_KIRINTI.size()):
+		if kirinti_earned >= DAILY_MEDAL_KIRINTI[i]:
+			tier = i + 1
+	return tier
+
+
+func daily_medal(date: String) -> int:
+	var cfg: ConfigFile = _load_cfg()
+	return int((cfg.get_value("medals", "days", {}) as Dictionary).get(date, 0))
+
+
+## Günün madalyası yükseldiyse true (yalnız iyileşme yazılır; son 60 gün tutulur).
+func record_daily_medal(date: String, tier: int) -> bool:
+	if tier <= 0:
+		return false
+	var cfg: ConfigFile = _load_cfg()
+	var days: Dictionary = (cfg.get_value("medals", "days", {}) as Dictionary).duplicate()
+	if int(days.get(date, 0)) >= tier:
+		return false
+	days[date] = tier
+	var keys: Array = days.keys()
+	keys.sort()
+	while keys.size() > 60:
+		days.erase(keys.pop_front())
+	var totals: Dictionary = (cfg.get_value("medals", "totals", {}) as Dictionary).duplicate()
+	totals[str(tier)] = int(totals.get(str(tier), 0)) + 1
+	cfg.set_value("medals", "days", days)
+	cfg.set_value("medals", "totals", totals)
+	_save_cfg(cfg)
+	return true
+
+
+## Toplam kazanılan madalya sayıları [bronz, gümüş, altın] (yükseltmeler ayrı sayılır).
+func daily_medal_totals() -> Array[int]:
+	var t: Dictionary = _load_cfg().get_value("medals", "totals", {}) as Dictionary
+	return [int(t.get("1", 0)), int(t.get("2", 0)), int(t.get("3", 0))]
+
+
+## Menü için: bugünkü madalya durumu satırı.
+func daily_medal_line() -> String:
+	var tier: int = daily_medal(_today_str())
+	if tier >= DAILY_MEDAL_KIRINTI.size():
+		return tr("Bugün: %s madalya!") % tr(DAILY_MEDAL_NAMES[tier - 1])
+	var next_k: int = DAILY_MEDAL_KIRINTI[tier]
+	var next_name: String = tr(DAILY_MEDAL_NAMES[tier])
+	if tier == 0:
+		return tr("Hedef: %d Kırıntı ile %s madalya") % [next_k, next_name]
+	return (tr("Bugün: %s madalya") % tr(DAILY_MEDAL_NAMES[tier - 1])) + " · " + (tr("%s için %d Kırıntı") % [next_name, next_k])
