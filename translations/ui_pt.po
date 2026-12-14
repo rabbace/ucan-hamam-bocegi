@@ -2607,3 +2607,78 @@ msgstr "Entrar no percurso"
 
 msgid "Bu kod tutmadı. Harfleri bir daha kontrol et."
 msgstr "Esse código não funcionou. Confira as letras."
+
+msgid "Hedef: %s"
+msgstr "Meta: %s"
+
+msgid "Hedef tamam: %s!"
+msgstr "Meta cumprida: %s!"
+
+msgid "Hedef tamam! +%d Kırıntı"
+msgstr "Meta cumprida! +%d migalhas"
+
+msgid "YENİ UNVAN: %s"
+msgstr "NOVO TÍTULO: %s"
+
+msgid "Yeni en iyi kıl payı serin: %d!"
+msgstr "Nova melhor sequência por um triz: %d!"
+
+msgid "Art arda 3 kıl payı"
+msgstr "3 por um triz seguidos"
+
+msgid "Bu koşuda 6 kıl payı"
+msgstr "6 por um triz nesta corrida"
+
+msgid "2 kutu topla"
+msgstr "Pegue 2 caixas"
+
+msgid "Aşama 3'e ulaş"
+msgstr "Chegue à etapa 3"
+
+msgid "2 aşamayı darbesiz geç"
+msgstr "Passe 2 etapas sem levar golpe"
+
+msgid "30 terlik çifti geç"
+msgstr "Passe 30 pares de chinelos"
+
+msgid "Çaylak Kaçak"
+msgstr "Fujão novato"
+
+msgid "Kıl Payı Çırağı"
+msgstr "Aprendiz do triz"
+
+msgid "Terlik Bükücü"
+msgstr "Entortador de chinelos"
+
+msgid "Mutfak Ustası"
+msgstr "Mestre da cozinha"
+
+msgid "Mahalle Efsanesi"
+msgstr "Lenda do bairro"
+
+msgid "Oyuncu Sv."
+msgstr "Nv. de jogador"
+
+msgid "Toplam kıl payı"
+msgstr "Total por um triz"
+
+msgid "En iyi kıl payı serisi"
+msgstr "Melhor sequência por um triz"
+
+msgid "En iyi skor"
+msgstr "Melhor pontuação"
+
+msgid "henüz yok"
+msgstr "ainda nenhum"
+
+msgid "%d hedef"
+msgstr "%d metas"
+
+msgid "(sonraki unvana %d)"
+msgstr "(%d para o próximo título)"
+
+msgid "Ustalık"
+msgstr "Maestria"
+
+msgid "İstatistiklerin"
+msgstr "Suas estatísticas"

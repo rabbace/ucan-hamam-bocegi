@@ -2591,3 +2591,78 @@ msgstr "Трассага кир"
 
 msgid "Bu kod tutmadı. Harfleri bir daha kontrol et."
 msgstr "Бул код туура эмес. Тамгаларды кайра текшер."
+
+msgid "Hedef: %s"
+msgstr "Максат: %s"
+
+msgid "Hedef tamam: %s!"
+msgstr "Максат аткарылды: %s!"
+
+msgid "Hedef tamam! +%d Kırıntı"
+msgstr "Максат аткарылды! +%d күкүм"
+
+msgid "YENİ UNVAN: %s"
+msgstr "ЖАҢЫ НААМ: %s"
+
+msgid "Yeni en iyi kıl payı serin: %d!"
+msgstr "Кыл учундагы эң мыкты сериаң: %d!"
+
+msgid "Art arda 3 kıl payı"
+msgstr "Катары менен 3 кыл учунда"
+
+msgid "Bu koşuda 6 kıl payı"
+msgstr "Бул жарышта 6 кыл учунда"
+
+msgid "2 kutu topla"
+msgstr "2 куту чогулт"
+
+msgid "Aşama 3'e ulaş"
+msgstr "3-этапка жет"
+
+msgid "2 aşamayı darbesiz geç"
+msgstr "2 этапты сокку жебей өт"
+
+msgid "30 terlik çifti geç"
+msgstr "30 жуп тапочкадан өт"
+
+msgid "Çaylak Kaçak"
+msgstr "Жаңы качкын"
+
+msgid "Kıl Payı Çırağı"
+msgstr "Кыл учунун шакирти"
+
+msgid "Terlik Bükücü"
+msgstr "Тапочка бүккүч"
+
+msgid "Mutfak Ustası"
+msgstr "Ашкана чебери"
+
+msgid "Mahalle Efsanesi"
+msgstr "Маалла уламышы"
+
+msgid "Oyuncu Sv."
+msgstr "Оюнчу деңг."
+
+msgid "Toplam kıl payı"
+msgstr "Бардыгы кыл учунда"
+
+msgid "En iyi kıl payı serisi"
+msgstr "Эң мыкты кыл учу сериясы"
+
+msgid "En iyi skor"
+msgstr "Эң мыкты упай"
+
+msgid "henüz yok"
+msgstr "азырынча жок"
+
+msgid "%d hedef"
+msgstr "%d максат"
+
+msgid "(sonraki unvana %d)"
+msgstr "(кийинки наамга %d)"
+
+msgid "Ustalık"
+msgstr "Чеберчилик"
+
+msgid "İstatistiklerin"
+msgstr "Статистикаң"

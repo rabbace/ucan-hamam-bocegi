@@ -2591,3 +2591,78 @@ msgstr "Ýola gir"
 
 msgid "Bu kod tutmadı. Harfleri bir daha kontrol et."
 msgstr "Bu kod bolmady. Harplary ýene bir gezek barla."
+
+msgid "Hedef: %s"
+msgstr "Maksat: %s"
+
+msgid "Hedef tamam: %s!"
+msgstr "Maksat ýerine ýetdi: %s!"
+
+msgid "Hedef tamam! +%d Kırıntı"
+msgstr "Maksat ýerine ýetdi! +%d owuntyk"
+
+msgid "YENİ UNVAN: %s"
+msgstr "TÄZE AT: %s"
+
+msgid "Yeni en iyi kıl payı serin: %d!"
+msgstr "Iň gowy azajyk galdy tapgyryň: %d!"
+
+msgid "Art arda 3 kıl payı"
+msgstr "Yzly-yzyna 3 azajyk galdy"
+
+msgid "Bu koşuda 6 kıl payı"
+msgstr "Bu ylgawda 6 azajyk galdy"
+
+msgid "2 kutu topla"
+msgstr "2 guty ýygna"
+
+msgid "Aşama 3'e ulaş"
+msgstr "3-nji tapgyra ýet"
+
+msgid "2 aşamayı darbesiz geç"
+msgstr "2 tapgyry urgusyz geç"
+
+msgid "30 terlik çifti geç"
+msgstr "30 jübüt şypbykdan geç"
+
+msgid "Çaylak Kaçak"
+msgstr "Täze gaçgak"
+
+msgid "Kıl Payı Çırağı"
+msgstr "Azajyk galdy şägirdi"
+
+msgid "Terlik Bükücü"
+msgstr "Şypbyk egiji"
+
+msgid "Mutfak Ustası"
+msgstr "Aşhana ussady"
+
+msgid "Mahalle Efsanesi"
+msgstr "Etrap rowaýaty"
+
+msgid "Oyuncu Sv."
+msgstr "Oýunçy dr."
+
+msgid "Toplam kıl payı"
+msgstr "Jemi azajyk galdy"
+
+msgid "En iyi kıl payı serisi"
+msgstr "Iň gowy azajyk tapgyry"
+
+msgid "En iyi skor"
+msgstr "Iň gowy utuk"
+
+msgid "henüz yok"
+msgstr "entek ýok"
+
+msgid "%d hedef"
+msgstr "%d maksat"
+
+msgid "(sonraki unvana %d)"
+msgstr "(indiki ada %d)"
+
+msgid "Ustalık"
+msgstr "Ussatlyk"
+
+msgid "İstatistiklerin"
+msgstr "Statistikaň"

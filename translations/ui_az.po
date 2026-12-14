@@ -2591,3 +2591,78 @@ msgstr "Parkura gir"
 
 msgid "Bu kod tutmadı. Harfleri bir daha kontrol et."
 msgstr "Bu kod tutmadı. Hərfləri bir daha yoxla."
+
+msgid "Hedef: %s"
+msgstr "Hədəf: %s"
+
+msgid "Hedef tamam: %s!"
+msgstr "Hədəf tamam: %s!"
+
+msgid "Hedef tamam! +%d Kırıntı"
+msgstr "Hədəf tamam! +%d qırıntı"
+
+msgid "YENİ UNVAN: %s"
+msgstr "YENİ TİTUL: %s"
+
+msgid "Yeni en iyi kıl payı serin: %d!"
+msgstr "Ən yaxşı \"az qaldı\" seriyan: %d!"
+
+msgid "Art arda 3 kıl payı"
+msgstr "Ardıcıl 3 \"az qaldı\""
+
+msgid "Bu koşuda 6 kıl payı"
+msgstr "Bu qaçışda 6 \"az qaldı\""
+
+msgid "2 kutu topla"
+msgstr "2 qutu topla"
+
+msgid "Aşama 3'e ulaş"
+msgstr "3-cü mərhələyə çat"
+
+msgid "2 aşamayı darbesiz geç"
+msgstr "2 mərhələni zərbəsiz keç"
+
+msgid "30 terlik çifti geç"
+msgstr "30 cüt başmaqdan keç"
+
+msgid "Çaylak Kaçak"
+msgstr "Naşı qaçaq"
+
+msgid "Kıl Payı Çırağı"
+msgstr "\"Az qaldı\" şagirdi"
+
+msgid "Terlik Bükücü"
+msgstr "Başmaq bükən"
+
+msgid "Mutfak Ustası"
+msgstr "Mətbəx ustası"
+
+msgid "Mahalle Efsanesi"
+msgstr "Məhəllə əfsanəsi"
+
+msgid "Oyuncu Sv."
+msgstr "Oyunçu Sv."
+
+msgid "Toplam kıl payı"
+msgstr "Cəmi \"az qaldı\""
+
+msgid "En iyi kıl payı serisi"
+msgstr "Ən yaxşı \"az qaldı\" seriyası"
+
+msgid "En iyi skor"
+msgstr "Ən yaxşı xal"
+
+msgid "henüz yok"
+msgstr "hələ yoxdur"
+
+msgid "%d hedef"
+msgstr "%d hədəf"
+
+msgid "(sonraki unvana %d)"
+msgstr "(növbəti titula %d)"
+
+msgid "Ustalık"
+msgstr "Ustalıq"
+
+msgid "İstatistiklerin"
+msgstr "Statistikan"

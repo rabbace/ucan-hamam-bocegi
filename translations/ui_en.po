@@ -2592,3 +2592,78 @@ msgstr "Enter the course"
 
 msgid "Bu kod tutmadı. Harfleri bir daha kontrol et."
 msgstr "That code didn't work. Check the letters again."
+
+msgid "Hedef: %s"
+msgstr "Goal: %s"
+
+msgid "Hedef tamam: %s!"
+msgstr "Goal done: %s!"
+
+msgid "Hedef tamam! +%d Kırıntı"
+msgstr "Goal done! +%d Crumbs"
+
+msgid "YENİ UNVAN: %s"
+msgstr "NEW TITLE: %s"
+
+msgid "Yeni en iyi kıl payı serin: %d!"
+msgstr "New best close-call streak: %d!"
+
+msgid "Art arda 3 kıl payı"
+msgstr "3 close calls in a row"
+
+msgid "Bu koşuda 6 kıl payı"
+msgstr "6 close calls this run"
+
+msgid "2 kutu topla"
+msgstr "Grab 2 boxes"
+
+msgid "Aşama 3'e ulaş"
+msgstr "Reach stage 3"
+
+msgid "2 aşamayı darbesiz geç"
+msgstr "Clear 2 stages without a hit"
+
+msgid "30 terlik çifti geç"
+msgstr "Pass 30 slipper pairs"
+
+msgid "Çaylak Kaçak"
+msgstr "Rookie Runaway"
+
+msgid "Kıl Payı Çırağı"
+msgstr "Close-Call Apprentice"
+
+msgid "Terlik Bükücü"
+msgstr "Slipper Bender"
+
+msgid "Mutfak Ustası"
+msgstr "Kitchen Master"
+
+msgid "Mahalle Efsanesi"
+msgstr "Neighborhood Legend"
+
+msgid "Oyuncu Sv."
+msgstr "Player Lv."
+
+msgid "Toplam kıl payı"
+msgstr "Total close calls"
+
+msgid "En iyi kıl payı serisi"
+msgstr "Best close-call streak"
+
+msgid "En iyi skor"
+msgstr "Best score"
+
+msgid "henüz yok"
+msgstr "none yet"
+
+msgid "%d hedef"
+msgstr "%d goals"
+
+msgid "(sonraki unvana %d)"
+msgstr "(%d to next title)"
+
+msgid "Ustalık"
+msgstr "Mastery"
+
+msgid "İstatistiklerin"
+msgstr "Your stats"

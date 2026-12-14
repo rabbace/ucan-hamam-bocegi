@@ -2655,3 +2655,78 @@ msgstr "ادخل المسار"
 
 msgid "Bu kod tutmadı. Harfleri bir daha kontrol et."
 msgstr "هذا الرمز لم ينجح. تحقق من الحروف مرة أخرى."
+
+msgid "Hedef: %s"
+msgstr "الهدف: %s"
+
+msgid "Hedef tamam: %s!"
+msgstr "تم الهدف: %s!"
+
+msgid "Hedef tamam! +%d Kırıntı"
+msgstr "تم الهدف! +%d فتات"
+
+msgid "YENİ UNVAN: %s"
+msgstr "لقب جديد: %s"
+
+msgid "Yeni en iyi kıl payı serin: %d!"
+msgstr "أفضل سلسلة مراوغات جديدة: %d!"
+
+msgid "Art arda 3 kıl payı"
+msgstr "3 مراوغات متتالية"
+
+msgid "Bu koşuda 6 kıl payı"
+msgstr "6 مراوغات في هذه الجولة"
+
+msgid "2 kutu topla"
+msgstr "اجمع صندوقين"
+
+msgid "Aşama 3'e ulaş"
+msgstr "اصل إلى المرحلة 3"
+
+msgid "2 aşamayı darbesiz geç"
+msgstr "اجتز مرحلتين دون ضربة"
+
+msgid "30 terlik çifti geç"
+msgstr "اجتز 30 زوج شباشب"
+
+msgid "Çaylak Kaçak"
+msgstr "هارب مبتدئ"
+
+msgid "Kıl Payı Çırağı"
+msgstr "متدرب المراوغة"
+
+msgid "Terlik Bükücü"
+msgstr "ثاني الشباشب"
+
+msgid "Mutfak Ustası"
+msgstr "سيد المطبخ"
+
+msgid "Mahalle Efsanesi"
+msgstr "أسطورة الحي"
+
+msgid "Oyuncu Sv."
+msgstr "مستوى اللاعب"
+
+msgid "Toplam kıl payı"
+msgstr "مجموع المراوغات"
+
+msgid "En iyi kıl payı serisi"
+msgstr "أفضل سلسلة مراوغات"
+
+msgid "En iyi skor"
+msgstr "أفضل نتيجة"
+
+msgid "henüz yok"
+msgstr "لا شيء بعد"
+
+msgid "%d hedef"
+msgstr "%d أهداف"
+
+msgid "(sonraki unvana %d)"
+msgstr "(%d للقب التالي)"
+
+msgid "Ustalık"
+msgstr "الإتقان"
+
+msgid "İstatistiklerin"
+msgstr "إحصاءاتك"

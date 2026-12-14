@@ -88,6 +88,11 @@ var _shake_remaining: float = 0.0
 var _resume: Dictionary = {}
 var _resume_protect: bool = false
 var _resume_save_timer: float = 0.0
+## 1.4.5: koşu içi sayaçlar (koşu bitince tek seferde kaydedilir) ve mikro hedef
+var _run_closes: int = 0
+var _run_best_combo: int = 0
+var _run_stats_committed: bool = false
+var _goal: MicroGoals = null
 var _shake_rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 @onready var bg_a: Sprite2D = $BgLayer/BgA
@@ -291,6 +296,12 @@ func _start_new_run() -> void:
 	_ghost_samples = PackedFloat32Array()
 	_ghost_sample_timer = 0.0
 	_local_survive_sec = -1.0
+	_run_closes = 0
+	_run_best_combo = 0
+	_run_stats_committed = false
+	_goal = null
+	if not NetworkManager.is_multiplayer_match:
+		_goal = MicroGoals.for_seed(world_seed)
 	hud.set_death_card_data(null, "", "", 0, 0.0)
 	Monetization.quest_match_begin()
 	# Kilitli karakterle oynanamaz; deneme hakkı maç BAŞINDA tüketilir.
@@ -305,6 +316,7 @@ func _start_new_run() -> void:
 	hud.set_score(0)
 	hud.set_level_progress(1, 0)
 	hud.set_seed_text(world_seed)
+	_refresh_goal_chip(false)
 	hud.set_character_badge(NetworkManager.local_player_name, str(cdata["display_name"]))
 	hud.set_spectator_mode(false)
 	var counts: Vector2i = NetworkManager.get_alive_counts()
@@ -605,6 +617,7 @@ func _update_active_slippers(current_dist: float) -> void:
 				_advance_clean_streak()
 				if local_player != null and local_player.state == local_player.State.ACTIVE:
 					Monetization.quest_event("level", current_level)
+					_goal_event("stage", current_level)
 				var tint: Color = GameConfig.LEVEL_BG_TINTS[(current_level - 1) % GameConfig.LEVEL_BG_TINTS.size()]
 				var bg_tw: Tween = create_tween().set_parallel(true)
 				bg_tw.tween_property(bg_a, "modulate", tint, 0.8)
@@ -617,8 +630,13 @@ func _update_active_slippers(current_dist: float) -> void:
 				var is_close: bool = side != 0
 				obs.trigger_scare(is_close, side)
 				Monetization.quest_event("pass")
+				_goal_event("pass")
 				if is_close:
 					combo_count += 1
+					_run_closes += 1
+					_run_best_combo = maxi(_run_best_combo, combo_count)
+					_goal_event("close")
+					_goal_event("combo", combo_count)
 					Monetization.quest_event("close")
 					Monetization.quest_event("combo", combo_count)
 					if sig_tea_remaining > 0.0:
@@ -881,6 +899,7 @@ func _revive_local_player() -> void:
 ## Tek başına maçın gerçek sonu: kayıt, ödül, görevler ve elenme paneli.
 func _finish_single_death(cause: String) -> void:
 	_record_stats_once()
+	_commit_run_stats()
 	_save_current_run()
 	# Tasarım: engel başına 1, yakın kaçış başına +1 (skor zaten bunların toplamı).
 	var earned: int = maxi(score, 1)
@@ -961,6 +980,7 @@ func _update_active_powerups(current_dist: float, delta: float) -> void:
 			if box.position.distance_to(local_player.position) <= 56.0:
 				var item_id: String = str(box.get_meta("item_id"))
 				Monetization.quest_event("box")
+				_goal_event("box")
 				if item_id == GameConfig.MYSTERY_ITEM_ID:
 					Monetization.quest_event("mystery")
 					# Faz 10.2: gizemli kutu, toplayanın karakterine göre imza ödülüne dönüşür
@@ -1441,6 +1461,8 @@ func _on_menu_requested() -> void:
 	# Menüye bilerek dönmek koşuyu bırakmaktır
 	if not NetworkManager.is_multiplayer_match:
 		RunResume.clear()
+	if match_active and _run_closes > 0:
+		_commit_run_stats()
 	Monetization.quest_match_abort()
 	if NetworkManager.is_offline_bots:
 		NetworkManager.leave_game()
@@ -1530,6 +1552,7 @@ func _record_stats_once() -> void:
 		return
 	_stats_recorded = true
 	NetworkManager.record_local_match(current_level)
+	_commit_run_stats()
 
 
 # ---------------------------------------------------------------------------
@@ -1579,6 +1602,7 @@ func _advance_clean_streak() -> void:
 		return
 	_clean_levels = mini(_clean_levels + 1, GameConfig.CLEAN_MULTS.size() - 1)
 	hud.set_clean_mult(_clean_mult(), true)
+	_goal_event("clean", _clean_levels)
 
 
 ## Kalkan kırıldı, yedek bacak koptu ya da dirilindi: seri sıfırlanır.
@@ -1938,6 +1962,10 @@ func resume_state() -> Dictionary:
 		"tray": tray,
 		"y": local_player.position.y if local_player != null else GameConfig.PLAYER_START_Y,
 		"warmup": timeline.warmup_pairs,
+		"closes": _run_closes,
+		"best_combo": _run_best_combo,
+		"goal_progress": _goal.progress if _goal != null else 0,
+		"goal_done": _goal.done if _goal != null else false,
 		"challenge": NetworkManager.challenge,
 	}
 
@@ -1958,6 +1986,12 @@ func _apply_resume(d: Dictionary) -> void:
 	revives_used = int(d.get("revives", 0))
 	ad_revives_used = int(d.get("ad_revives", 0))
 	_clean_levels = maxi(int(d.get("clean", 0)), 0)
+	_run_closes = maxi(int(d.get("closes", 0)), 0)
+	_run_best_combo = maxi(int(d.get("best_combo", 0)), 0)
+	if _goal != null:
+		_goal.progress = mini(maxi(int(d.get("goal_progress", 0)), 0), _goal.target())
+		_goal.done = bool(d.get("goal_done", false))
+		_refresh_goal_chip(false)
 	var dist: float = timeline.distance_at(match_time)
 	var clear_to: float = dist + RunResume.CLEAR_AHEAD_PX
 	next_slipper_idx = 0
@@ -2008,3 +2042,42 @@ func _apply_resume(d: Dictionary) -> void:
 ## 1.4.5 Meydan Oku: bu parkurun paylaşılabilir kodu (tohum + zorluk + ısınma).
 func challenge_code() -> String:
 	return ChallengeCode.encode(timeline.seed_value, match_difficulty, timeline.warmup_pairs == GameConfig.NEWCOMER_WARMUP_PAIRS and GameConfig.NEWCOMER_WARMUP_PAIRS != GameConfig.WARMUP_PAIR_COUNT)
+
+
+
+# ---------------------------------------------------------------------------
+# 1.4.5: mikro hedef, ustalık ve kişisel istatistik
+# ---------------------------------------------------------------------------
+
+func _refresh_goal_chip(just_done: bool) -> void:
+	if _goal == null:
+		hud.set_micro_goal("", 0, 0, false)
+		return
+	hud.set_micro_goal(_goal.text(), _goal.progress, _goal.target(), _goal.done)
+	if just_done:
+		AudioManager.play_sfx("res://assets/sounds/kutu_al.ogg", 1.08, 1.12)
+
+
+## Yerel oyuncunun olayını mikro hedefe iletir (yalnız tek başına; değişince HUD güncellenir).
+func _goal_event(event: String, value: int = 1) -> void:
+	if _goal == null or _goal.done or local_player == null or local_player.state != local_player.State.ACTIVE:
+		return
+	var before: int = _goal.progress
+	var finished: bool = _goal.on_event(event, value)
+	if finished:
+		Monetization.add_kirinti(MicroGoals.REWARD_KIRINTI)
+		var new_title: String = Monetization.add_mastery_goal()
+		hud.push_event_feed(tr("Hedef tamam! +%d Kırıntı") % MicroGoals.REWARD_KIRINTI)
+		if not new_title.is_empty():
+			hud.show_phase_banner(tr("YENİ UNVAN: %s") % tr(new_title).to_upper())
+	if finished or _goal.progress != before:
+		_refresh_goal_chip(finished)
+
+
+## Koşunun yakın kaçış sayısı ve en iyi serisi kalıcı istatistiğe eklenir (koşu başına bir kez).
+func _commit_run_stats() -> void:
+	if _run_stats_committed:
+		return
+	_run_stats_committed = true
+	if Monetization.add_run_stats(_run_closes, _run_best_combo) and _run_best_combo >= 3:
+		hud.push_event_feed(tr("Yeni en iyi kıl payı serin: %d!") % _run_best_combo)

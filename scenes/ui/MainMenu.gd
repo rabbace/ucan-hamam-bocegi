@@ -2088,11 +2088,74 @@ func _open_profile_sheet() -> void:
 	id_row.visible = GameConfig.ONLINE_ENABLED
 	_refresh_identity()
 
+	_build_stats_card(body)
 	_build_menu_links(body, root)
 	root.tree_exiting.connect(func() -> void:
 		_commit_name()
 		_refresh_profile()
 	)
+
+
+## 1.4.5: kişisel istatistik kartı (yakın kaçış, en iyi seri, ustalık unvanı ve diğer kalıcı rozetler).
+func stats_rows() -> Array[Array]:
+	var rows: Array[Array] = []
+	rows.append([tr("Oyuncu Sv."), str(Monetization.account_level())])
+	rows.append([tr("Toplam kıl payı"), _format_thousands(Monetization.stats_close_total_value())])
+	rows.append([tr("En iyi kıl payı serisi"), str(Monetization.stats_best_combo_value())])
+	rows.append([tr("En iyi skor"), str(int(_menu_cfg_get_section("records", "best_score", 0)))])
+	var title: String = Monetization.mastery_title()
+	var done: int = Monetization.mastery_done_value()
+	var nxt: int = MicroGoals.next_title_at(done)
+	var mtxt: String = (tr(title) if not title.is_empty() else tr("henüz yok")) + "  ·  " + (tr("%d hedef") % done)
+	if nxt > 0:
+		mtxt += " " + (tr("(sonraki unvana %d)") % (nxt - done))
+	rows.append([tr("Ustalık"), mtxt])
+	return rows
+
+
+func _build_stats_card(body: VBoxContainer) -> void:
+	var card: PanelContainer = PanelContainer.new()
+	card.name = "StatsCard"
+	var sb: StyleBoxFlat = StyleBoxFlat.new()
+	sb.bg_color = PANEL_SOFT_BG
+	sb.border_color = Color(GameConfig.COLOR_BROWN, 0.5)
+	sb.set_border_width_all(2)
+	sb.corner_radius_top_left = 18
+	sb.corner_radius_top_right = 15
+	sb.corner_radius_bottom_right = 19
+	sb.corner_radius_bottom_left = 16
+	sb.set_content_margin_all(GameConfig.SP_S)
+	card.add_theme_stylebox_override("panel", sb)
+	var v: VBoxContainer = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 4)
+	card.add_child(v)
+	_section_label(v, "İstatistiklerin")
+	for row: Array in stats_rows():
+		var h: HBoxContainer = HBoxContainer.new()
+		L10n.follow_locale_direction(h)
+		var k: Label = Label.new()
+		k.text = str(row[0])
+		k.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		k.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		ComicUiHelper.style_label(k, GameConfig.FS_SMALL, GameConfig.COLOR_BROWN, false)
+		h.add_child(k)
+		var val: Label = Label.new()
+		val.text = str(row[1])
+		val.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		val.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		val.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		val.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		ComicUiHelper.style_label(val, GameConfig.FS_SMALL, GameConfig.COLOR_INK, true)
+		h.add_child(val)
+		v.add_child(h)
+	body.add_child(card)
+
+
+static func _menu_cfg_get_section(section: String, key: String, def: Variant) -> Variant:
+	var cfg: ConfigFile = ConfigFile.new()
+	if cfg.load(GameConfig.SETTINGS_PATH) != OK:
+		return def
+	return cfg.get_value(section, key, def)
 
 
 ## Dişli: Albüm, Ayarlar, Nasıl Oynanır, Emeği Geçenler (+ Hesabım)

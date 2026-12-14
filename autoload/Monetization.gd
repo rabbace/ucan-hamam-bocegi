@@ -1190,3 +1190,75 @@ func pop_pending_level_ups() -> Array[Dictionary]:
 	var out: Array[Dictionary] = pending_level_ups.duplicate()
 	pending_level_ups.clear()
 	return out
+
+
+
+# --- 1.4.5: kişisel istatistik ve ustalık (save.cfg [stats], [mastery]) ---
+# Maç sırasında dosyaya yazılmaz; koşu bitince tek seferde eklenir (oynanış akıcı kalsın).
+
+var stats_close_total: int = 0
+var stats_best_combo: int = 0
+var stats_runs: int = 0
+var mastery_done: int = 0
+var _stats_loaded: bool = false
+
+
+func _ensure_stats() -> void:
+	if _stats_loaded:
+		return
+	_stats_loaded = true
+	var cfg: ConfigFile = _load_cfg()
+	stats_close_total = maxi(int(cfg.get_value("stats", "close_total", 0)), 0)
+	stats_best_combo = maxi(int(cfg.get_value("stats", "best_combo", 0)), 0)
+	stats_runs = maxi(int(cfg.get_value("stats", "runs", 0)), 0)
+	mastery_done = maxi(int(cfg.get_value("mastery", "done", 0)), 0)
+
+
+func _save_stats() -> void:
+	var cfg: ConfigFile = _load_cfg()
+	cfg.set_value("stats", "close_total", stats_close_total)
+	cfg.set_value("stats", "best_combo", stats_best_combo)
+	cfg.set_value("stats", "runs", stats_runs)
+	cfg.set_value("mastery", "done", mastery_done)
+	_save_cfg(cfg)
+
+
+## Koşu sonu: yakın kaçış sayısı ve koşunun en iyi kıl payı serisi. En iyi seri yükseldiyse true.
+func add_run_stats(closes: int, best_combo: int) -> bool:
+	_ensure_stats()
+	stats_close_total += maxi(closes, 0)
+	stats_runs += 1
+	var record: bool = best_combo > stats_best_combo
+	stats_best_combo = maxi(stats_best_combo, best_combo)
+	_save_stats()
+	return record
+
+
+## Mikro hedef tamamlandı: ustalık +1. Yeni unvan açıldıysa unvanı, yoksa "" döner.
+func add_mastery_goal() -> String:
+	_ensure_stats()
+	var before: String = MicroGoals.title_for(mastery_done)
+	mastery_done += 1
+	_save_stats()
+	var after: String = MicroGoals.title_for(mastery_done)
+	return after if after != before else ""
+
+
+func mastery_title() -> String:
+	_ensure_stats()
+	return MicroGoals.title_for(mastery_done)
+
+
+func stats_close_total_value() -> int:
+	_ensure_stats()
+	return stats_close_total
+
+
+func stats_best_combo_value() -> int:
+	_ensure_stats()
+	return stats_best_combo
+
+
+func mastery_done_value() -> int:
+	_ensure_stats()
+	return mastery_done

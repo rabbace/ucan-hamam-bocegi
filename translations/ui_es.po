@@ -2607,3 +2607,78 @@ msgstr "Entrar al recorrido"
 
 msgid "Bu kod tutmadı. Harfleri bir daha kontrol et."
 msgstr "Ese código no funciona. Revisa las letras."
+
+msgid "Hedef: %s"
+msgstr "Meta: %s"
+
+msgid "Hedef tamam: %s!"
+msgstr "¡Meta cumplida: %s!"
+
+msgid "Hedef tamam! +%d Kırıntı"
+msgstr "¡Meta cumplida! +%d migas"
+
+msgid "YENİ UNVAN: %s"
+msgstr "NUEVO TÍTULO: %s"
+
+msgid "Yeni en iyi kıl payı serin: %d!"
+msgstr "¡Nueva mejor racha por los pelos: %d!"
+
+msgid "Art arda 3 kıl payı"
+msgstr "3 por los pelos seguidos"
+
+msgid "Bu koşuda 6 kıl payı"
+msgstr "6 por los pelos en esta partida"
+
+msgid "2 kutu topla"
+msgstr "Recoge 2 cajas"
+
+msgid "Aşama 3'e ulaş"
+msgstr "Llega a la etapa 3"
+
+msgid "2 aşamayı darbesiz geç"
+msgstr "Supera 2 etapas sin golpes"
+
+msgid "30 terlik çifti geç"
+msgstr "Pasa 30 pares de chanclas"
+
+msgid "Çaylak Kaçak"
+msgstr "Fugitivo novato"
+
+msgid "Kıl Payı Çırağı"
+msgstr "Aprendiz de los pelos"
+
+msgid "Terlik Bükücü"
+msgstr "Doblachanclas"
+
+msgid "Mutfak Ustası"
+msgstr "Maestro de la cocina"
+
+msgid "Mahalle Efsanesi"
+msgstr "Leyenda del barrio"
+
+msgid "Oyuncu Sv."
+msgstr "Nv. de jugador"
+
+msgid "Toplam kıl payı"
+msgstr "Por los pelos en total"
+
+msgid "En iyi kıl payı serisi"
+msgstr "Mejor racha por los pelos"
+
+msgid "En iyi skor"
+msgstr "Mejor puntuación"
+
+msgid "henüz yok"
+msgstr "aún ninguno"
+
+msgid "%d hedef"
+msgstr "%d metas"
+
+msgid "(sonraki unvana %d)"
+msgstr "(%d para el próximo título)"
+
+msgid "Ustalık"
+msgstr "Maestría"
+
+msgid "İstatistiklerin"
+msgstr "Tus estadísticas"

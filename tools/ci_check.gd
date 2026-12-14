@@ -2000,6 +2000,7 @@ func _v145_checks() -> void:
 	await _level_label_checks()
 	await _keyboard_checks()
 	await _challenge_checks()
+	await _goal_stats_checks()
 	print("1.4.5 kontrolleri bitti.")
 
 
@@ -2279,3 +2280,60 @@ func _challenge_checks() -> void:
 	NetworkManager.prepare_single_player_seed()
 	await get_tree().process_frame
 	print("Meydan Oku kontrolleri bitti.")
+
+
+## B6 + B10: mikro hedef, ustalık unvanı ve kişisel istatistik (yakın kaçış toplamı, en iyi seri).
+func _goal_stats_checks() -> void:
+	var g1: MicroGoals = MicroGoals.for_seed(555)
+	var g2: MicroGoals = MicroGoals.for_seed(555)
+	if g1.def != g2.def:
+		_fail("Mikro hedef aynı tohumda farklı")
+	var seen: Dictionary = {}
+	for sd: int in range(1, 60):
+		seen[str(MicroGoals.for_seed(sd).def["id"])] = true
+	if seen.size() < MicroGoals.DEFS.size():
+		_fail("Mikro hedeflerin bazıları hiç çıkmıyor")
+	var g: MicroGoals = MicroGoals.new()
+	g.def = MicroGoals.DEFS[0] # art arda 3 kıl payı
+	if g.on_event("combo", 2) or g.progress != 2 or g.on_event("box") or not g.on_event("combo", 3) or not g.done or g.on_event("combo", 4):
+		_fail("Mikro hedef ilerlemesi hatalı")
+	if MicroGoals.title_for(0) != "" or MicroGoals.title_for(3) != "Çaylak Kaçak" or MicroGoals.title_for(1000) != "Mahalle Efsanesi" or MicroGoals.next_title_at(4) != 10:
+		_fail("Ustalık unvan eşikleri hatalı")
+	# Kalıcı istatistik: koşu sonu tek seferde eklenir
+	var close0: int = Monetization.stats_close_total_value()
+	var best0: int = Monetization.stats_best_combo_value()
+	Monetization.add_run_stats(7, best0 + 2)
+	if Monetization.stats_close_total_value() != close0 + 7 or Monetization.stats_best_combo_value() != best0 + 2:
+		_fail("Kişisel istatistik eklenmedi")
+	Monetization.add_run_stats(1, 1)
+	if Monetization.stats_best_combo_value() != best0 + 2:
+		_fail("En iyi seri düşük değerle ezildi")
+	var cfg: ConfigFile = ConfigFile.new()
+	cfg.load_encrypted_pass(GameConfig.SAVE_PATH, GameConfig.SAVE_PASS)
+	if int(cfg.get_value("stats", "close_total", -1)) != close0 + 8:
+		_fail("İstatistik kayda yazılmadı")
+	# Oyunda: hedef satırı görünür, tamamlanınca Kırıntı + ustalık
+	NetworkManager.prepare_single_player_seed(31337)
+	var world: Node = (load("res://scenes/game/GameWorld.tscn") as PackedScene).instantiate()
+	get_tree().root.add_child(world)
+	await get_tree().process_frame
+	var chip: Label = (world.get("hud") as Node).find_child("MicroGoalChip", true, false) as Label
+	if chip == null or not chip.visible or not chip.text.contains("0/"):
+		_fail("Mikro hedef satırı HUD'da yok")
+	var t0: int = Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t0 < 6000 and not bool(world.get("match_active")):
+		await get_tree().process_frame
+	var goal: MicroGoals = world.get("_goal") as MicroGoals
+	goal.def = MicroGoals.DEFS[0]
+	goal.progress = 0
+	var k0: int = Monetization.kirinti
+	var m0: int = Monetization.mastery_done_value()
+	world.call("_goal_event", "combo", 3)
+	if not goal.done or Monetization.kirinti != k0 + MicroGoals.REWARD_KIRINTI or Monetization.mastery_done_value() != m0 + 1:
+		_fail("Mikro hedef tamamlanınca ödül/ustalık verilmedi")
+	if not FileAccess.get_file_as_string("res://scenes/ui/MainMenu.gd").contains("_build_stats_card(body)"):
+		_fail("Profilde istatistik kartı yok")
+	world.queue_free()
+	await get_tree().process_frame
+	RunResume.clear()
+	print("Mikro hedef ve istatistik kontrolleri bitti.")

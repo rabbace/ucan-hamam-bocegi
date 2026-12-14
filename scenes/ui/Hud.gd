@@ -274,6 +274,33 @@ func set_clean_mult(mult: float, animate: bool) -> void:
 		push_event_feed(tr("Temiz seri bozuldu!"))
 
 
+## 1.4.5: skorun altında isteğe bağlı mikro hedef satırı ("" = gizli). Yalnız değişince çağrılır.
+var _goal_chip: Label = null
+
+
+func set_micro_goal(text: String, progress: int, target: int, done: bool) -> void:
+	if _goal_chip == null or not is_instance_valid(_goal_chip):
+		_goal_chip = Label.new()
+		_goal_chip.name = "MicroGoalChip"
+		_goal_chip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_goal_chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ComicUiHelper.style_label(_goal_chip, GameConfig.FS_TINY, Color("#FFF6E8"), true)
+		_goal_chip.add_theme_color_override("font_outline_color", Color("#4A3426"))
+		_goal_chip.add_theme_constant_override("outline_size", 6)
+		score_label.add_child(_goal_chip)
+	_goal_chip.visible = not text.is_empty()
+	if text.is_empty():
+		return
+	_goal_chip.text = (tr("Hedef tamam: %s!") % tr(text)) if done else (tr("Hedef: %s") % tr(text)) + "  %d/%d" % [progress, target]
+	_goal_chip.modulate = Color(0.85, 1.0, 0.8) if done else Color(1, 1, 1, 0.92)
+	_goal_chip.size = Vector2(maxf(score_label.size.x, 420.0), 30.0)
+	_goal_chip.position = Vector2((score_label.size.x - _goal_chip.size.x) * 0.5, score_label.size.y + 26.0)
+	if done:
+		_goal_chip.pivot_offset = _goal_chip.size * 0.5
+		_goal_chip.scale = Vector2(1.2, 1.2)
+		create_tween().tween_property(_goal_chip, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
 static func _fmt_mult(m: float) -> String:
 	var t: String = "%.2f" % m
 	t = t.rstrip("0").rstrip(".")

@@ -2607,3 +2607,78 @@ msgstr "ورود به مسیر"
 
 msgid "Bu kod tutmadı. Harfleri bir daha kontrol et."
 msgstr "این کد درست نبود. حروف را دوباره بررسی کن."
+
+msgid "Hedef: %s"
+msgstr "هدف: %s"
+
+msgid "Hedef tamam: %s!"
+msgstr "هدف انجام شد: %s!"
+
+msgid "Hedef tamam! +%d Kırıntı"
+msgstr "هدف انجام شد! +%d خرده"
+
+msgid "YENİ UNVAN: %s"
+msgstr "لقب جدید: %s"
+
+msgid "Yeni en iyi kıl payı serin: %d!"
+msgstr "بهترین رشته‌ی جاخالی جدید: %d!"
+
+msgid "Art arda 3 kıl payı"
+msgstr "۳ جاخالی پشت سر هم"
+
+msgid "Bu koşuda 6 kıl payı"
+msgstr "۶ جاخالی در این دور"
+
+msgid "2 kutu topla"
+msgstr "۲ جعبه جمع کن"
+
+msgid "Aşama 3'e ulaş"
+msgstr "به مرحله ۳ برس"
+
+msgid "2 aşamayı darbesiz geç"
+msgstr "۲ مرحله را بدون ضربه رد کن"
+
+msgid "30 terlik çifti geç"
+msgstr "از ۳۰ جفت دمپایی رد شو"
+
+msgid "Çaylak Kaçak"
+msgstr "فراری تازه‌کار"
+
+msgid "Kıl Payı Çırağı"
+msgstr "شاگرد جاخالی"
+
+msgid "Terlik Bükücü"
+msgstr "دمپایی‌خم‌کن"
+
+msgid "Mutfak Ustası"
+msgstr "استاد آشپزخانه"
+
+msgid "Mahalle Efsanesi"
+msgstr "افسانه‌ی محله"
+
+msgid "Oyuncu Sv."
+msgstr "سطح بازیکن"
+
+msgid "Toplam kıl payı"
+msgstr "مجموع جاخالی‌ها"
+
+msgid "En iyi kıl payı serisi"
+msgstr "بهترین رشته‌ی جاخالی"
+
+msgid "En iyi skor"
+msgstr "بهترین امتیاز"
+
+msgid "henüz yok"
+msgstr "هنوز نه"
+
+msgid "%d hedef"
+msgstr "%d هدف"
+
+msgid "(sonraki unvana %d)"
+msgstr "(%d تا لقب بعدی)"
+
+msgid "Ustalık"
+msgstr "استادی"
+
+msgid "İstatistiklerin"
+msgstr "آمار تو"

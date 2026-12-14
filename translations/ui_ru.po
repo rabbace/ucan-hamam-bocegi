@@ -2603,3 +2603,78 @@ msgstr "На трассу"
 
 msgid "Bu kod tutmadı. Harfleri bir daha kontrol et."
 msgstr "Код не подошёл. Проверь буквы ещё раз."
+
+msgid "Hedef: %s"
+msgstr "Цель: %s"
+
+msgid "Hedef tamam: %s!"
+msgstr "Цель выполнена: %s!"
+
+msgid "Hedef tamam! +%d Kırıntı"
+msgstr "Цель выполнена! +%d крошек"
+
+msgid "YENİ UNVAN: %s"
+msgstr "НОВОЕ ЗВАНИЕ: %s"
+
+msgid "Yeni en iyi kıl payı serin: %d!"
+msgstr "Новая лучшая серия «на волоске»: %d!"
+
+msgid "Art arda 3 kıl payı"
+msgstr "3 раза на волоске подряд"
+
+msgid "Bu koşuda 6 kıl payı"
+msgstr "6 раз на волоске за забег"
+
+msgid "2 kutu topla"
+msgstr "Собери 2 коробки"
+
+msgid "Aşama 3'e ulaş"
+msgstr "Дойди до этапа 3"
+
+msgid "2 aşamayı darbesiz geç"
+msgstr "Пройди 2 этапа без удара"
+
+msgid "30 terlik çifti geç"
+msgstr "Пролети 30 пар тапок"
+
+msgid "Çaylak Kaçak"
+msgstr "Начинающий беглец"
+
+msgid "Kıl Payı Çırağı"
+msgstr "Ученик «на волоске»"
+
+msgid "Terlik Bükücü"
+msgstr "Гнущий тапки"
+
+msgid "Mutfak Ustası"
+msgstr "Мастер кухни"
+
+msgid "Mahalle Efsanesi"
+msgstr "Легенда района"
+
+msgid "Oyuncu Sv."
+msgstr "Ур. игрока"
+
+msgid "Toplam kıl payı"
+msgstr "Всего «на волоске»"
+
+msgid "En iyi kıl payı serisi"
+msgstr "Лучшая серия «на волоске»"
+
+msgid "En iyi skor"
+msgstr "Лучший счёт"
+
+msgid "henüz yok"
+msgstr "пока нет"
+
+msgid "%d hedef"
+msgstr "целей: %d"
+
+msgid "(sonraki unvana %d)"
+msgstr "(до следующего звания: %d)"
+
+msgid "Ustalık"
+msgstr "Мастерство"
+
+msgid "İstatistiklerin"
+msgstr "Твоя статистика"

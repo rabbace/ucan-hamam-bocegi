@@ -2607,3 +2607,78 @@ msgstr "Strecke starten"
 
 msgid "Bu kod tutmadı. Harfleri bir daha kontrol et."
 msgstr "Der Code passt nicht. Prüf die Buchstaben noch mal."
+
+msgid "Hedef: %s"
+msgstr "Ziel: %s"
+
+msgid "Hedef tamam: %s!"
+msgstr "Ziel geschafft: %s!"
+
+msgid "Hedef tamam! +%d Kırıntı"
+msgstr "Ziel geschafft! +%d Krümel"
+
+msgid "YENİ UNVAN: %s"
+msgstr "NEUER TITEL: %s"
+
+msgid "Yeni en iyi kıl payı serin: %d!"
+msgstr "Neue beste Knapp-Serie: %d!"
+
+msgid "Art arda 3 kıl payı"
+msgstr "3× knapp hintereinander"
+
+msgid "Bu koşuda 6 kıl payı"
+msgstr "6× knapp in diesem Lauf"
+
+msgid "2 kutu topla"
+msgstr "Sammle 2 Kisten"
+
+msgid "Aşama 3'e ulaş"
+msgstr "Erreiche Etappe 3"
+
+msgid "2 aşamayı darbesiz geç"
+msgstr "Schaff 2 Etappen ohne Treffer"
+
+msgid "30 terlik çifti geç"
+msgstr "Passiere 30 Pantoffelpaare"
+
+msgid "Çaylak Kaçak"
+msgstr "Flucht-Neuling"
+
+msgid "Kıl Payı Çırağı"
+msgstr "Knapp-Lehrling"
+
+msgid "Terlik Bükücü"
+msgstr "Pantoffelbieger"
+
+msgid "Mutfak Ustası"
+msgstr "Küchenmeister"
+
+msgid "Mahalle Efsanesi"
+msgstr "Legende des Viertels"
+
+msgid "Oyuncu Sv."
+msgstr "Spieler-Lv."
+
+msgid "Toplam kıl payı"
+msgstr "Knapp insgesamt"
+
+msgid "En iyi kıl payı serisi"
+msgstr "Beste Knapp-Serie"
+
+msgid "En iyi skor"
+msgstr "Bester Punktestand"
+
+msgid "henüz yok"
+msgstr "noch keiner"
+
+msgid "%d hedef"
+msgstr "%d Ziele"
+
+msgid "(sonraki unvana %d)"
+msgstr "(%d bis zum nächsten Titel)"
+
+msgid "Ustalık"
+msgstr "Meisterschaft"
+
+msgid "İstatistiklerin"
+msgstr "Deine Statistik"

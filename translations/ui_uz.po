@@ -2591,3 +2591,78 @@ msgstr "Yo‘lga kir"
 
 msgid "Bu kod tutmadı. Harfleri bir daha kontrol et."
 msgstr "Bu kod to‘g‘ri kelmadi. Harflarni yana tekshir."
+
+msgid "Hedef: %s"
+msgstr "Maqsad: %s"
+
+msgid "Hedef tamam: %s!"
+msgstr "Maqsad bajarildi: %s!"
+
+msgid "Hedef tamam! +%d Kırıntı"
+msgstr "Maqsad bajarildi! +%d ushoq"
+
+msgid "YENİ UNVAN: %s"
+msgstr "YANGI UNVON: %s"
+
+msgid "Yeni en iyi kıl payı serin: %d!"
+msgstr "Eng yaxshi \"qil ustida\" seriyang: %d!"
+
+msgid "Art arda 3 kıl payı"
+msgstr "Ketma-ket 3 qil ustida"
+
+msgid "Bu koşuda 6 kıl payı"
+msgstr "Bu yugurishda 6 qil ustida"
+
+msgid "2 kutu topla"
+msgstr "2 quti yig‘"
+
+msgid "Aşama 3'e ulaş"
+msgstr "3-bosqichga yet"
+
+msgid "2 aşamayı darbesiz geç"
+msgstr "2 bosqichni zarbasiz o‘t"
+
+msgid "30 terlik çifti geç"
+msgstr "30 juft shippakdan o‘t"
+
+msgid "Çaylak Kaçak"
+msgstr "Yangi qochoq"
+
+msgid "Kıl Payı Çırağı"
+msgstr "Qil ustida shogirdi"
+
+msgid "Terlik Bükücü"
+msgstr "Shippak bukuvchi"
+
+msgid "Mutfak Ustası"
+msgstr "Oshxona ustasi"
+
+msgid "Mahalle Efsanesi"
+msgstr "Mahalla afsonasi"
+
+msgid "Oyuncu Sv."
+msgstr "O‘yinchi dar."
+
+msgid "Toplam kıl payı"
+msgstr "Jami qil ustida"
+
+msgid "En iyi kıl payı serisi"
+msgstr "Eng yaxshi qil ustida seriyasi"
+
+msgid "En iyi skor"
+msgstr "Eng yaxshi ochko"
+
+msgid "henüz yok"
+msgstr "hali yo‘q"
+
+msgid "%d hedef"
+msgstr "%d maqsad"
+
+msgid "(sonraki unvana %d)"
+msgstr "(keyingi unvonga %d)"
+
+msgid "Ustalık"
+msgstr "Mahorat"
+
+msgid "İstatistiklerin"
+msgstr "Statistikang"
