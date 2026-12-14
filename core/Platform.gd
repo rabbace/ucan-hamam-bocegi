@@ -21,6 +21,19 @@ static func store_name() -> String:
 	return "App Store" if is_ios() else "Google Play"
 
 
+## Paylaşım görsellerinin alt satırı: "Google Play: <ad>" / "App Store: Uçan Hamam Böceği: Terlik Kaç".
+static func store_line() -> String:
+	return store_name() + ": " + L10n.store_title(is_ios())
+
+
+## Etiket yazısı genişliğe sığana kadar puntoyu küçültür (uzun mağaza adı şeritten taşmasın).
+static func fit_label_font(lbl: Label, font: Font, max_size: int, min_size: int = 14) -> void:
+	var fs: int = max_size
+	while fs > min_size and font.get_string_size(lbl.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > lbl.size.x - 4.0:
+		fs -= 1
+	lbl.add_theme_font_size_override("font_size", fs)
+
+
 ## Aynı Wi-Fi'de oyun: iOS'ta Apple'ın multicast izni (com.apple.developer.networking.multicast) gelene kadar kapalı.
 static func lan_available() -> bool:
 	return not is_ios() or GameConfig.IOS_LAN_ENABLED

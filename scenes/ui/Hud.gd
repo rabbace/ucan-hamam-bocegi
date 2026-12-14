@@ -3088,12 +3088,12 @@ func share_portrait_card(char_id: String, expression: String, line: String, stat
 	vp.add_child(stat)
 
 	var cta: Label = Label.new()
-	cta.text = tr("Sıra sende!  ") + Platform.store_name() + ": " + L10n.game_title()
+	cta.text = tr("Sıra sende!  ") + Platform.store_line()
 	cta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	cta.position = Vector2(40.0, 1240.0)
 	cta.size = Vector2(1000.0, 60.0)
 	cta.add_theme_font_override("font", font)
-	cta.add_theme_font_size_override("font_size", 34)
+	Platform.fit_label_font(cta, font, 34)
 	cta.add_theme_color_override("font_color", GameConfig.COLOR_BROWN)
 	vp.add_child(cta)
 

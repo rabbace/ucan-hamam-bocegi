@@ -1996,6 +1996,7 @@ func _fail(msg: String) -> void:
 func _v145_checks() -> void:
 	_save_migration_checks()
 	await _resume_checks()
+	_store_title_checks()
 	print("1.4.5 kontrolleri bitti.")
 
 
@@ -2135,3 +2136,23 @@ func _resume_checks() -> void:
 	RunResume.clear()
 	print("Kaldığın yerden devam kontrolleri bitti.")
 
+
+## B1: paylaşım görsellerinde yeni mağaza adı, platforma göre mağaza.
+func _store_title_checks() -> void:
+	if L10n.store_title(false, L10n.LANG_TR) != "Uçan Hamam Böceği: Terlik Kaç" or L10n.store_title(true, L10n.LANG_EN) != "Uçan Hamam Böceği: Terlik Kaç":
+		_fail("Mağaza adı (Terlik Kaç) yanlış")
+	var line: String = Platform.store_line()
+	if not line.begins_with(Platform.store_name() + ": "):
+		_fail("Paylaşım mağaza satırı hatalı: " + line)
+	for path: String in ["res://scenes/ui/DeathComicCard.gd", "res://scenes/ui/Hud.gd"]:
+		var src: String = FileAccess.get_file_as_string(path)
+		if src.contains("store_name() + \": \" + L10n.game_title()") or not src.contains("Platform.store_line()"):
+			_fail("Eski uygulama adı paylaşım şeridinde: " + path)
+	var lbl: Label = Label.new()
+	lbl.size = Vector2(200.0, 40.0)
+	lbl.text = "App Store: Uçan Hamam Böceği: Terlik Kaç"
+	Platform.fit_label_font(lbl, AssetHelper.get_ui_font(), 34)
+	if lbl.get_theme_font_size("font_size") >= 34:
+		_fail("Uzun mağaza adı şeride sığdırılmadı")
+	lbl.free()
+	print("Mağaza adı kontrolleri bitti.")

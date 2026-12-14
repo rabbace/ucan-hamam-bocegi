@@ -284,6 +284,18 @@ static func game_title(lang: String = "") -> String:
 	return str(_row(code).get("title", TITLE_KEY))
 
 
+## 1.4.5: mağazadaki tam ad. App Store'da (tek, Türkçe kayıt) ve Türkçede her zaman
+## "Uçan Hamam Böceği: Terlik Kaç"; Google Play'in yerel dillerdeki kaydı o dilin adını taşır.
+const STORE_TITLE: String = "Uçan Hamam Böceği: Terlik Kaç"
+
+
+static func store_title(ios: bool = false, lang: String = "") -> String:
+	var code: String = current() if lang.is_empty() else lang
+	if ios or code == LANG_TR:
+		return STORE_TITLE
+	return game_title(code)
+
+
 ## Godot tek fallback dili destekler (proje ayarında "tr"). Türkçe ve İngilizce dışındaki dillerde
 ## eksik ya da boş girdiler Türkçe görünmesin diye o dilin kodlu ek çevirisi kurulur: yalnız o dilde
 ## olmayan msgid'ler İngilizce metinle. TranslationServer bir çeviride bulamayınca aynı dildeki

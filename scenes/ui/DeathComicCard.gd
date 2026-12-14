@@ -453,11 +453,11 @@ func _add_strip(root: Node, r: Rect2, score_val: int) -> void:
 	score_lbl.add_theme_color_override("font_color", GameConfig.COLOR_INK)
 	root.add_child(score_lbl)
 	var link: Label = Label.new()
-	link.text = Platform.store_name() + ": " + L10n.game_title()
+	link.text = Platform.store_line()
 	link.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	link.position = Vector2(r.position.x + logo_w, r.position.y + r.size.y * 0.55)
 	link.size = Vector2(r.size.x - logo_w, r.size.y * 0.4)
 	link.add_theme_font_override("font", AssetHelper.get_ui_font())
-	link.add_theme_font_size_override("font_size", LINK_FONT_SIZE)
+	Platform.fit_label_font(link, AssetHelper.get_ui_font(), LINK_FONT_SIZE)
 	link.add_theme_color_override("font_color", GameConfig.COLOR_BROWN)
 	root.add_child(link)
