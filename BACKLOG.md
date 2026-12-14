@@ -4,18 +4,20 @@ Yeni istekler buraya eklenir; yapılınca `gecmis.md`'ye taşınır.
 
 ## Oyun / arayüz
 
-- [ ] Paylaşım/çizgi roman görselinin alt şeridi (logo + "Google Play: Uçan Hamam Böceği") eski uygulama adını kullanıyor; yeni ad "Uçan Hamam Böceği: Terlik Kaç" ve iOS/App Store bilgisi ile güncelle. Aynı eski adın geçtiği diğer yerleri de tara: paylaşım kartı, intro, menü, mağaza görselleri (2026-12-12, kullanıcı isteği)
-- [ ] Hangi böceği seçersem seçeyim seviye aynı kalıyor: seviye/ilerleme karakterden bağımsız görünüyor; karakter başına seviye mi olsun yoksa ortak mı, karar verip ekranlarda tutarlı göster (2026-12-12, kullanıcı isteği)
-- [ ] Ekran klavyesi yazı alanını kapatıyor: Ana menüde isim yazarken isim alanı (MainMenu.gd name_input) klavyenin altında kalıyor. Kodda DisplayServer.virtual_keyboard_get_height() kullanan hiçbir yer yok; FriendsUi.gd'deki kod/isim alanları ve MainMenu'deki ip/kod/host alanları da aynı sorunu yaşayabilir. Çözüm: odaklanan LineEdit için klavye yüksekliğini her karede okuyan tek bir yardımcı (ör. ui/KeyboardAvoider) yaz; alan klavyenin üstünde kalacak kadar ilgili paneli yukarı kaydır, klavye kapanınca geri al. Android ve iOS'ta test et. Bir sonraki büyük güncellemeyle yayınlanacak (Ölüm Karesi kostüm/dondurma düzeltmesi de o güncellemede iOS 1.4.5 olarak çıkacak). (2026-12-14, kullanıcı isteği)
+- ✅ (1.4.5) Kaldığın yerden devam: tek oyunculu koşu arka plana alınınca/kapanınca/güncellemede kaybolmaz; kayıt dosyalarına sürüm + göç (2026-12-14, kullanıcı isteği)
+
+- ✅ (1.4.5) Paylaşım/çizgi roman görselinin alt şeridi (logo + "Google Play: Uçan Hamam Böceği") eski uygulama adını kullanıyor; yeni ad "Uçan Hamam Böceği: Terlik Kaç" ve iOS/App Store bilgisi ile güncelle. Aynı eski adın geçtiği diğer yerleri de tara: paylaşım kartı, intro, menü, mağaza görselleri (2026-12-12, kullanıcı isteği)
+- ✅ (1.4.5: ortak "Oyuncu Sv." + kartta ayrı "Böcek Sv.") Hangi böceği seçersem seçeyim seviye aynı kalıyor: seviye/ilerleme karakterden bağımsız görünüyor; karakter başına seviye mi olsun yoksa ortak mı, karar verip ekranlarda tutarlı göster (2026-12-12, kullanıcı isteği)
+- ✅ (1.4.5: ui/KeyboardAvoider; telefonda denenecek) Ekran klavyesi yazı alanını kapatıyor: Ana menüde isim yazarken isim alanı (MainMenu.gd name_input) klavyenin altında kalıyor. Kodda DisplayServer.virtual_keyboard_get_height() kullanan hiçbir yer yok; FriendsUi.gd'deki kod/isim alanları ve MainMenu'deki ip/kod/host alanları da aynı sorunu yaşayabilir. Çözüm: odaklanan LineEdit için klavye yüksekliğini her karede okuyan tek bir yardımcı (ör. ui/KeyboardAvoider) yaz; alan klavyenin üstünde kalacak kadar ilgili paneli yukarı kaydır, klavye kapanınca geri al. Android ve iOS'ta test et. Bir sonraki büyük güncellemeyle yayınlanacak (Ölüm Karesi kostüm/dondurma düzeltmesi de o güncellemede iOS 1.4.5 olarak çıkacak). (2026-12-14, kullanıcı isteği)
 
 ## Bağlılık (2026-12-12, Claude + ChatGPT + Gemini, 2. tur)
 - ✅ Dirilme skora bağlı: 1. = clamp(⌈skor×0,5⌉; 5; 40), 2. = clamp(⌈skor×0,8⌉; 20; 100), günde 1 ücretsiz (ChatGPT evet, Gemini "reklam gelirini keser" dedi; reklam henüz kapalı, sonra izlenir).
-1. Arkadaşına Meydan Oku: paylaşılabilir parkur kodu (tohum), farklı cihaz ve zamanda aynı parkur; elenme kartında "kodu gönder". [M] (ChatGPT)
-2. Maç içi mikro hedef: isteğe bağlı küçük hedefler (art arda 3 yakın kaçış vb.), unvan/ustalık ilerlemesi. [S] (ChatGPT, Gemini "yakın kaçış hedefi")
-3. Haftalık Boss Mutfağı: özel terlik desenli haftalık parkur, bitirince koleksiyon rozeti. [M] (ChatGPT)
-4. Günün Mutfağı'na bronz/gümüş/altın hedef (15/30/50 Kırıntı). [S] (ChatGPT 1. tur)
-5. Wi-Fi rakip karnesi: kişiye karşı galibiyet geçmişi, rövanş serisi (Böcek Ligi'nin küçük hali). [M] (ikisi de)
-- Kişisel istatistik: toplam yakın kaçış sayacı, en iyi seri çizgisi. [S] (Gemini)
+1. ✅ (1.4.5) Arkadaşına Meydan Oku: paylaşılabilir parkur kodu (tohum), farklı cihaz ve zamanda aynı parkur; elenme kartında "kodu gönder". [M] (ChatGPT)
+2. ✅ (1.4.5) Maç içi mikro hedef: isteğe bağlı küçük hedefler (art arda 3 yakın kaçış vb.), unvan/ustalık ilerlemesi. [S] (ChatGPT, Gemini "yakın kaçış hedefi")
+3. ✅ (1.4.5) Haftalık Boss Mutfağı: özel terlik desenli haftalık parkur, bitirince koleksiyon rozeti. [M] (ChatGPT)
+4. ✅ (1.4.5) Günün Mutfağı'na bronz/gümüş/altın hedef (15/30/50 Kırıntı). [S] (ChatGPT 1. tur)
+5. ✅ (1.4.5) Wi-Fi rakip karnesi: kişiye karşı galibiyet geçmişi, rövanş serisi (Böcek Ligi'nin küçük hali). [M] (ikisi de)
+- ✅ (1.4.5) Kişisel istatistik: toplam yakın kaçış sayacı, en iyi seri çizgisi. [S] (Gemini)
 
 ## Rekabet (2026-12-12, Claude + ChatGPT + Gemini ortak karar)
 
