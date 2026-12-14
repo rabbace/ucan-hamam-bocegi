@@ -260,7 +260,7 @@ func _fill_from_state(parent: Control, state: Dictionary, focus: Vector2) -> voi
 			0,
 			0.0,
 			float(od.get("gap_y", 640.0)),
-			float(od.get("gap_size", 300.0)),
+			float(od.get("base_gap_size", od.get("gap_size", 300.0))),
 			bool(od.get("has_spray", false)),
 			str(od.get("surprise_type", "")),
 			0.0
@@ -295,22 +295,36 @@ func _fill_from_state(parent: Control, state: Dictionary, focus: Vector2) -> voi
 			ms.modulate.a = float(md.get("alpha", 1.0))
 			world_n.add_child(ms)
 
-	# 4. Oyuncular (yerel + diğer böcekler)
+	# 4. Oyuncular (yerel + diğer böcekler): oyun içi hiyerarşi aynen (oyuncu düğümü > rig + sprite ofseti/ölçeği)
 	var p_arr: Array = state.get("players", []) as Array
 	for pv: Variant in p_arr:
 		var pd: Dictionary = pv as Dictionary
 		var p_cid: String = str(pd.get("char_id", "klasik"))
 		var cdata: Dictionary = CharacterData.get_character(p_cid)
+		var pnode: Node2D = Node2D.new()
+		pnode.position = pd.get("pos", Vector2.ZERO) as Vector2
+		pnode.rotation = float(pd.get("rot", 0.0))
+		pnode.modulate = pd.get("modulate", Color.WHITE) as Color
+		pnode.z_index = int(pd.get("z", 10))
 		var psp: Sprite2D = Sprite2D.new()
+		psp.name = "Sprite"
 		psp.texture = AssetHelper.texture(str(cdata["sprite_path"]), str(cdata["fallback_kind"]), GameConfig.PLAYER_SPRITE_SIZE)
-		psp.position = pd.get("pos", Vector2.ZERO) as Vector2
-		psp.rotation = float(pd.get("rot", 0.0))
-		psp.scale = pd.get("scale", Vector2.ONE) as Vector2
 		psp.flip_h = bool(pd.get("flip_h", false))
-		psp.modulate = pd.get("modulate", Color.WHITE) as Color
-		psp.z_index = int(pd.get("z", 10))
-		world_n.add_child(psp)
-
+		if pd.has("player_scale"):
+			pnode.scale = pd.get("player_scale", Vector2.ONE) as Vector2
+			psp.scale = pd.get("sprite_scale", Vector2.ONE) as Vector2
+		else:
+			psp.scale = pd.get("scale", Vector2.ONE) as Vector2
+		# Ofset oyuncu ölçeğiyle (ve dönüşüyle) çarpılır: düğüm dönüşümü bunu sağlar.
+		psp.position = pd.get("sprite_pos", Vector2.ZERO) as Vector2
+		CharacterData.apply_skin(psp, str(pd.get("skin_key", "")))
+		world_n.add_child(pnode)
+		# Kanat/bacak iskeleti statik (process kapalı), oyundaki gibi sprite'ın arkasında
+		var rig: CharacterRig = CharacterRig.new()
+		rig.name = "CharacterRig"
+		pnode.add_child(rig)
+		rig.setup(p_cid)
+		pnode.add_child(psp)
 
 func _add_narration(parent: Control, text: String, sz: Vector2) -> void:
 	var box: PanelContainer = PanelContainer.new()

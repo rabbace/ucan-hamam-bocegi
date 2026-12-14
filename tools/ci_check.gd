@@ -438,6 +438,44 @@ func _faz11b_checks(world: Node) -> void:
 	var img: Image = await maker.render({"cause": "zemin", "char_id": "klasik", "score": 3})
 	if DisplayServer.get_name() == "headless" and img != null:
 		push_error("Headless'ta kart PNG'si üretilmemeliydi")
+	# Durumdan çizim: kostüm rengi, sprite ofseti ve dondurulmuş aralık (tek kez genişlemeli)
+	var skin_k: String = "klasik_kostum_1"
+	if CharacterData.skin_info(skin_k).is_empty():
+		push_error("Test kostümü tanımsız: " + skin_k)
+	var fake_state: Dictionary = {
+		"vis_size": Vector2(720.0, 1280.0),
+		"bg_id": NetworkManager.selected_bg_id,
+		"obstacles": [{"x": 300.0, "gap_y": 640.0, "gap_size": 390.0, "base_gap_size": 300.0,
+			"top_y": 10.0, "bot_y": 20.0, "is_frozen": true}],
+		"players": [{"pos": Vector2(200.0, 600.0), "player_scale": Vector2(2.0, 2.0), "sprite_scale": Vector2(0.5, 0.5),
+			"sprite_pos": Vector2(4.0, -6.0), "skin_key": skin_k, "char_id": "klasik"}],
+	}
+	var st_holder: Control = Control.new()
+	st_holder.size = Vector2(360.0, 360.0)
+	maker.add_child(st_holder)
+	maker._fill_from_state(st_holder, fake_state, Vector2(0.5, 0.5))
+	var st_world: Node2D = st_holder.get_child(0) as Node2D
+	var st_obs: Node = null
+	var st_psp: Sprite2D = null
+	for c: Node in st_world.get_children():
+		if c.has_method("set_frozen"):
+			st_obs = c
+		elif c.get_node_or_null("Sprite") != null:
+			st_psp = c.get_node("Sprite") as Sprite2D
+	if st_obs == null or not bool(st_obs.get("is_frozen")):
+		push_error("Ölüm Karesi durum çizimi: dondurulmuş engel yok")
+	elif absf(float(st_obs.get("_base_gap_size")) - 300.0) > 0.01:
+		push_error("Ölüm Karesi dondurma aralığı iki kez genişledi: taban %.1f" % float(st_obs.get("_base_gap_size")))
+	if st_psp == null:
+		push_error("Ölüm Karesi durum çizimi: oyuncu sprite'ı yok")
+	else:
+		var want: Vector2 = Vector2(200.0, 600.0) + Vector2(4.0, -6.0) * 2.0
+		if st_psp.global_position.distance_to(st_world.global_position + want * st_world.scale) > 0.5:
+			push_error("Ölüm Karesi sprite ofseti hatalı: %s" % str(st_psp.global_position))
+		if not skin_k.is_empty() and st_psp.material == null:
+			push_error("Ölüm Karesi kostüm rengi uygulanmadı: " + skin_k)
+		if st_psp.get_parent().get_node_or_null("CharacterRig") == null:
+			push_error("Ölüm Karesi kanat/bacak iskeleti yok")
 	maker.queue_free()
 	rec.queue_free()
 	var hud: Node = world.get("hud") as Node
