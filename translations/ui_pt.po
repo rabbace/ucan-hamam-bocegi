@@ -2568,3 +2568,12 @@ msgstr "Descartar (a corrida é apagada)"
 
 msgid "Devam edilecek koşu bulunamadı."
 msgstr "Nenhuma corrida para continuar."
+
+msgid "OYUNCU SV. %d"
+msgstr "JOGADOR NV. %d"
+
+msgid "Oyuncu Sv. senin genel seviyen, hangi böceği seçersen seç aynı kalır. Böcek Sv. (1-6) ise yalnız o böcekle uçtukça yükselir."
+msgstr "O Nv. de jogador é seu nível geral e fica igual com qualquer inseto. O Nv. do inseto (1-6) só sobe voando com aquele inseto."
+
+msgid "Oyuncu Sv. %d'de kendiliğinden açılır."
+msgstr "Desbloqueia sozinho no Nv. de jogador %d."

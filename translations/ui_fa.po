@@ -2568,3 +2568,12 @@ msgstr "بی‌خیال (دور پاک می‌شود)"
 
 msgid "Devam edilecek koşu bulunamadı."
 msgstr "دوری برای ادامه پیدا نشد."
+
+msgid "OYUNCU SV. %d"
+msgstr "سطح بازیکن %d"
+
+msgid "Oyuncu Sv. senin genel seviyen, hangi böceği seçersen seç aynı kalır. Böcek Sv. (1-6) ise yalnız o böcekle uçtukça yükselir."
+msgstr "سطح بازیکن سطح کلی توست و با هر حشره‌ای یکی است. سطح حشره (۱ تا ۶) فقط با پرواز همان حشره بالا می‌رود."
+
+msgid "Oyuncu Sv. %d'de kendiliğinden açılır."
+msgstr "در سطح بازیکن %d خودش باز می‌شود."

@@ -2552,3 +2552,12 @@ msgstr "Баш тартуу (жарыш өчөт)"
 
 msgid "Devam edilecek koşu bulunamadı."
 msgstr "Уланта турган жарыш табылган жок."
+
+msgid "OYUNCU SV. %d"
+msgstr "ОЮНЧУ ДЕҢГ. %d"
+
+msgid "Oyuncu Sv. senin genel seviyen, hangi böceği seçersen seç aynı kalır. Böcek Sv. (1-6) ise yalnız o böcekle uçtukça yükselir."
+msgstr "Оюнчу деңгээли — жалпы деңгээлиң, кайсы коңузду тандасаң да өзгөрбөйт. Коңуз деңгээли (1-6) ошол коңуз менен учканда гана өсөт."
+
+msgid "Oyuncu Sv. %d'de kendiliğinden açılır."
+msgstr "Оюнчу деңгээли %d болгондо өзү ачылат."

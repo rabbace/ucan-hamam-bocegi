@@ -1997,6 +1997,7 @@ func _v145_checks() -> void:
 	_save_migration_checks()
 	await _resume_checks()
 	_store_title_checks()
+	await _level_label_checks()
 	print("1.4.5 kontrolleri bitti.")
 
 
@@ -2156,3 +2157,26 @@ func _store_title_checks() -> void:
 		_fail("Uzun mağaza adı şeride sığdırılmadı")
 	lbl.free()
 	print("Mağaza adı kontrolleri bitti.")
+
+
+## B2: "Oyuncu Sv." ortak, "Böcek Sv." böceğe özel ve kartta ayrı görünür.
+func _level_label_checks() -> void:
+	for path: String in ["res://scenes/ui/MainMenu.gd", "res://scenes/ui/Hud.gd"]:
+		var src: String = FileAccess.get_file_as_string(path)
+		if src.contains("tr(\"SEV. %d\")") or not src.contains("OYUNCU SV. %d"):
+			_fail("Oyuncu seviyesi 'Oyuncu Sv.' olarak etiketlenmemiş: " + path)
+	if not FileAccess.get_file_as_string("res://scenes/ui/Lobby.gd").contains("tr(\"Böcek Sv. %d\")"):
+		_fail("Lobi böcek seviyesini 'Böcek Sv.' göstermiyor")
+	var holder: Control = Control.new()
+	get_tree().root.add_child(holder)
+	var card: Node = (load("res://scenes/ui/CharacterCard.tscn") as PackedScene).instantiate()
+	holder.add_child(card)
+	card.call("setup", "klasik")
+	card.call("set_compact_wanted", true)
+	await get_tree().process_frame
+	var badge: Label = card.find_child("BugLevelBadge", true, false) as Label
+	if badge == null or not badge.visible or badge.text != tr("Böcek Sv. %d") % Monetization.bug_level("klasik"):
+		_fail("Karakter kartında Böcek Sv. rozeti yok")
+	holder.queue_free()
+	print("Seviye etiketi kontrolleri bitti.")
+

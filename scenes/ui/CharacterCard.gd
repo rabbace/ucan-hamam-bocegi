@@ -38,6 +38,39 @@ func _ready() -> void:
 	_apply_style()
 
 
+## 1.4.5: böceğe özel gelişim seviyesi rozeti (Böcek Sv. 1-6). Oyuncu seviyesinden ayrı ve
+## her böcekte farklıdır; kilitli böcekte gösterilmez.
+func _refresh_bug_badge(show: bool) -> void:
+	_ensure_stamp()
+	var badge: Label = _stamp_layer.get_node_or_null("BugLevelBadge") as Label
+	if badge == null:
+		badge = Label.new()
+		badge.name = "BugLevelBadge"
+		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		badge.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		ComicUiHelper.style_label(badge, GameConfig.FS_TINY, Color.WHITE, true)
+		var sb: StyleBoxFlat = StyleBoxFlat.new()
+		sb.bg_color = Color("#6B4F8C")
+		sb.set_corner_radius_all(10)
+		sb.content_margin_left = 7.0
+		sb.content_margin_right = 7.0
+		badge.add_theme_stylebox_override("normal", sb)
+		_stamp_layer.add_child(badge)
+	var lv: int = Monetization.bug_level(char_id)
+	badge.text = tr("Böcek Sv. %d") % lv
+	badge.tooltip_text = Monetization.bug_mastery_text(char_id)
+	badge.visible = show
+	badge.reset_size()
+	badge.position = Vector2(maxf(size.x - badge.size.x - 6.0, 0.0), 30.0 if _compact_mode else 4.0)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_RESIZED:
+		var badge: Label = null if _stamp_layer == null else _stamp_layer.get_node_or_null("BugLevelBadge") as Label
+		if badge != null:
+			badge.position = Vector2(maxf(size.x - badge.size.x - 6.0, 0.0), 30.0 if _compact_mode else 4.0)
+
+
 func _ensure_stamp() -> void:
 	if _stamp_label != null:
 		return
@@ -117,6 +150,7 @@ func setup(p_char_id: String, extra_line: String = "", brief: bool = false) -> v
 	if not extra_line.is_empty():
 		desc += "\n" + tr(extra_line)
 	desc_label.text = desc
+	_refresh_bug_badge(Monetization.is_char_unlocked(char_id))
 	_apply_style()
 
 

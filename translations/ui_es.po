@@ -2568,3 +2568,12 @@ msgstr "Descartar (se borra la partida)"
 
 msgid "Devam edilecek koşu bulunamadı."
 msgstr "No hay partida para continuar."
+
+msgid "OYUNCU SV. %d"
+msgstr "JUGADOR NV. %d"
+
+msgid "Oyuncu Sv. senin genel seviyen, hangi böceği seçersen seç aynı kalır. Böcek Sv. (1-6) ise yalnız o böcekle uçtukça yükselir."
+msgstr "El Nv. de jugador es tu nivel general y no cambia con el bicho que elijas. El Nv. de bicho (1-6) solo sube al volar con ese bicho."
+
+msgid "Oyuncu Sv. %d'de kendiliğinden açılır."
+msgstr "Se desbloquea solo en el Nv. de jugador %d."

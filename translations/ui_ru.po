@@ -2564,3 +2564,12 @@ msgstr "Отказаться (забег удалится)"
 
 msgid "Devam edilecek koşu bulunamadı."
 msgstr "Нет забега для продолжения."
+
+msgid "OYUNCU SV. %d"
+msgstr "ИГРОК УР. %d"
+
+msgid "Oyuncu Sv. senin genel seviyen, hangi böceği seçersen seç aynı kalır. Böcek Sv. (1-6) ise yalnız o böcekle uçtukça yükselir."
+msgstr "Ур. игрока — твой общий уровень, он одинаков для любого жука. Ур. жука (1-6) растёт, только когда летаешь этим жуком."
+
+msgid "Oyuncu Sv. %d'de kendiliğinden açılır."
+msgstr "Открывается сам на ур. игрока %d."

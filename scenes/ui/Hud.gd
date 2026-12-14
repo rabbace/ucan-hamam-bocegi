@@ -294,9 +294,9 @@ func _refresh_xp_line() -> void:
 	var pr: Vector2i = Monetization.level_progress()
 	var line: String = tr("+%d XP") % Monetization.last_match_xp
 	if Monetization.pending_level_ups.size() > 0:
-		line += "  ·  " + tr("SEVİYE ATLADIN!") + " " + (tr("SEV. %d") % lv)
+		line += "  ·  " + tr("SEVİYE ATLADIN!") + " " + (tr("OYUNCU SV. %d") % lv)
 	elif pr.y > 0:
-		line += "  ·  " + (tr("SEV. %d") % lv) + " (%d/%d)" % [pr.x, pr.y]
+		line += "  ·  " + (tr("OYUNCU SV. %d") % lv) + " (%d/%d)" % [pr.x, pr.y]
 	if not Monetization.last_bug_level_up.is_empty():
 		var bcid: String = str(Monetization.last_bug_level_up["char"])
 		var bname: String = tr(str(CharacterData.get_character(bcid)["display_name"]))

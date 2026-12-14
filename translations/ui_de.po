@@ -2568,3 +2568,12 @@ msgstr "Verwerfen (Lauf wird gelöscht)"
 
 msgid "Devam edilecek koşu bulunamadı."
 msgstr "Kein Lauf zum Fortsetzen."
+
+msgid "OYUNCU SV. %d"
+msgstr "SPIELER-LV. %d"
+
+msgid "Oyuncu Sv. senin genel seviyen, hangi böceği seçersen seç aynı kalır. Böcek Sv. (1-6) ise yalnız o böcekle uçtukça yükselir."
+msgstr "Spieler-Lv. ist dein Gesamtlevel und bleibt bei jedem Käfer gleich. Käfer-Lv. (1-6) steigt nur, wenn du mit diesem Käfer fliegst."
+
+msgid "Oyuncu Sv. %d'de kendiliğinden açılır."
+msgstr "Wird bei Spieler-Lv. %d automatisch freigeschaltet."

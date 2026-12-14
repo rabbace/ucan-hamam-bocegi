@@ -2552,3 +2552,12 @@ msgstr "Ýatyr (ylgaw pozulýar)"
 
 msgid "Devam edilecek koşu bulunamadı."
 msgstr "Dowam etjek ylgaw tapylmady."
+
+msgid "OYUNCU SV. %d"
+msgstr "OÝUNÇY DR. %d"
+
+msgid "Oyuncu Sv. senin genel seviyen, hangi böceği seçersen seç aynı kalır. Böcek Sv. (1-6) ise yalnız o böcekle uçtukça yükselir."
+msgstr "Oýunçy derejesi umumy derejäň, haýsy mör-möjegi saýlasaň-da üýtgemeýär. Mör-möjek derejesi (1-6) diňe şol mör-möjek bilen uçanyňda ýokarlanýar."
+
+msgid "Oyuncu Sv. %d'de kendiliğinden açılır."
+msgstr "Oýunçy derejesi %d bolanda özi açylýar."

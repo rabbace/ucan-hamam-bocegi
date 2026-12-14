@@ -1437,6 +1437,7 @@ func _page_shell(page: Control, title_text: String) -> VBoxContainer:
 func _build_bugs_page(page: Control) -> void:
 	var body: VBoxContainer = _page_shell(page, "BÖCEKLERİN")
 	_hint_label(body, "Kime dokunursan o uçar. Yeteneklerine aşağıdan bakabilirsin.")
+	_hint_label(body, "Oyuncu Sv. senin genel seviyen, hangi böceği seçersen seç aynı kalır. Böcek Sv. (1-6) ise yalnız o böcekle uçtukça yükselir.").name = "LevelExplain"
 	var grid: GridContainer = GridContainer.new()
 	grid.name = "CharGrid"
 	var cols: int = maxi(2, int((page.size.x - 80.0) / (CARD_SIZE.x + GameConfig.SP_S)))
@@ -3519,7 +3520,7 @@ func _build_surprise_box() -> PanelContainer:
 func _refresh_level_pill() -> void:
 	if _home_name == null:
 		return
-	_home_name.text = tr("SEV. %d") % Monetization.account_level()
+	_home_name.text = tr("OYUNCU SV. %d") % Monetization.account_level()
 	var pr: Vector2i = Monetization.level_progress()
 	(_home_bar as StreakBar).ratio = 1.0 if pr.y <= 0 else float(pr.x) / float(pr.y)
 	_home_bar.queue_redraw()

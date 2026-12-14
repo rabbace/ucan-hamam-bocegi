@@ -2552,3 +2552,12 @@ msgstr "Voz kechish (yugurish o‘chadi)"
 
 msgid "Devam edilecek koşu bulunamadı."
 msgstr "Davom ettiriladigan yugurish topilmadi."
+
+msgid "OYUNCU SV. %d"
+msgstr "O‘YINCHI DAR. %d"
+
+msgid "Oyuncu Sv. senin genel seviyen, hangi böceği seçersen seç aynı kalır. Böcek Sv. (1-6) ise yalnız o böcekle uçtukça yükselir."
+msgstr "O‘yinchi darajasi umumiy darajang, qaysi qo‘ng‘izni tanlasang ham o‘zgarmaydi. Qo‘ng‘iz darajasi (1-6) faqat o‘sha qo‘ng‘iz bilan uchganingda oshadi."
+
+msgid "Oyuncu Sv. %d'de kendiliğinden açılır."
+msgstr "O‘yinchi darajasi %d bo‘lganda o‘zi ochiladi."

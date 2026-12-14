@@ -212,9 +212,9 @@ func _build_char_buttons() -> void:
 		elif on_trial:
 			trial_lbl.text = tr("deneme")
 		else:
-			trial_lbl.text = tr("Sv. %d") % blv
+			trial_lbl.text = tr("Böcek Sv. %d") % blv
 		trial_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		trial_lbl.visible = not unlocked or on_trial or blv > 1
+		trial_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		trial_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		v.add_child(trial_lbl)
 

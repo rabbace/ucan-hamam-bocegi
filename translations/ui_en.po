@@ -2553,3 +2553,12 @@ msgstr "Discard (run is deleted)"
 
 msgid "Devam edilecek koşu bulunamadı."
 msgstr "No run to continue."
+
+msgid "OYUNCU SV. %d"
+msgstr "PLAYER LV. %d"
+
+msgid "Oyuncu Sv. senin genel seviyen, hangi böceği seçersen seç aynı kalır. Böcek Sv. (1-6) ise yalnız o böcekle uçtukça yükselir."
+msgstr "Player Lv. is your overall level and stays the same whichever bug you pick. Bug Lv. (1-6) only rises as you fly with that bug."
+
+msgid "Oyuncu Sv. %d'de kendiliğinden açılır."
+msgstr "Unlocks by itself at Player Lv. %d."

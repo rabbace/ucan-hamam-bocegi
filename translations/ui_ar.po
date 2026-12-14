@@ -2616,3 +2616,12 @@ msgstr "تجاهل (تُحذف الجولة)"
 
 msgid "Devam edilecek koşu bulunamadı."
 msgstr "لا توجد جولة للمتابعة."
+
+msgid "OYUNCU SV. %d"
+msgstr "مستوى اللاعب %d"
+
+msgid "Oyuncu Sv. senin genel seviyen, hangi böceği seçersen seç aynı kalır. Böcek Sv. (1-6) ise yalnız o böcekle uçtukça yükselir."
+msgstr "مستوى اللاعب هو مستواك العام ويبقى نفسه مع أي حشرة تختارها. مستوى الحشرة (1-6) يرتفع فقط عندما تطير بتلك الحشرة."
+
+msgid "Oyuncu Sv. %d'de kendiliğinden açılır."
+msgstr "يُفتح تلقائيًا عند مستوى اللاعب %d."

@@ -2552,3 +2552,12 @@ msgstr "Бас тарту (жүгіріс өшеді)"
 
 msgid "Devam edilecek koşu bulunamadı."
 msgstr "Жалғастыратын жүгіріс табылмады."
+
+msgid "OYUNCU SV. %d"
+msgstr "ОЙЫНШЫ ДЕҢГ. %d"
+
+msgid "Oyuncu Sv. senin genel seviyen, hangi böceği seçersen seç aynı kalır. Böcek Sv. (1-6) ise yalnız o böcekle uçtukça yükselir."
+msgstr "Ойыншы деңгейі — жалпы деңгейің, қай қоңызды таңдасаң да өзгермейді. Қоңыз деңгейі (1-6) тек сол қоңызбен ұшқанда өседі."
+
+msgid "Oyuncu Sv. %d'de kendiliğinden açılır."
+msgstr "Ойыншы деңгейі %d болғанда өзі ашылады."

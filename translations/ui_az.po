@@ -2552,3 +2552,12 @@ msgstr "İmtina (qaçış silinir)"
 
 msgid "Devam edilecek koşu bulunamadı."
 msgstr "Davam ediləcək qaçış tapılmadı."
+
+msgid "OYUNCU SV. %d"
+msgstr "OYUNÇU SV. %d"
+
+msgid "Oyuncu Sv. senin genel seviyen, hangi böceği seçersen seç aynı kalır. Böcek Sv. (1-6) ise yalnız o böcekle uçtukça yükselir."
+msgstr "Oyunçu Sv. ümumi səviyyəndir, hansı böcəyi seçsən də eyni qalır. Böcək Sv. (1-6) isə yalnız o böcəklə uçduqca artır."
+
+msgid "Oyuncu Sv. %d'de kendiliğinden açılır."
+msgstr "Oyunçu Sv. %d-də özü açılır."
