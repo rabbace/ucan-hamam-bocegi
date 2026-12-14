@@ -21,7 +21,7 @@ var costume_parts: int = 0
 
 
 ## Kayıt dosyası şifreli tutulur (düz metin düzenlemeye karşı caydırıcı; tam koruma değildir).
-const SAVE_PASS: String = "ucan-hamam-bocegi-kirinti-v1"
+const SAVE_PASS: String = GameConfig.SAVE_PASS
 
 ## Bu maç için kullanılan deneme karakteri (hak maç başında tüketilir, maç bitene kadar geçerli).
 var _match_trial_char: String = ""
@@ -65,10 +65,13 @@ func _load_cfg() -> ConfigFile:
 	if plain.load(GameConfig.SAVE_PATH) == OK:
 		plain.save_encrypted_pass(GameConfig.SAVE_PATH, SAVE_PASS)
 		return plain
+	# Okunamayan kayıt üzerine yazılmadan önce kenara alınır (ilerleme kaybolmasın)
+	SaveMigration.backup_unreadable(GameConfig.SAVE_PATH)
 	return ConfigFile.new()
 
 
 func _save_cfg(cfg: ConfigFile) -> void:
+	cfg.set_value(SaveMigration.META, "version", SaveMigration.CURRENT)
 	cfg.save_encrypted_pass(GameConfig.SAVE_PATH, SAVE_PASS)
 
 

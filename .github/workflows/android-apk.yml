@@ -122,7 +122,7 @@ jobs:
       - name: Kod kontrolü ve duman testi
         run: |
           timeout 300 ~/godot/godot --headless res://tools/CiCheck.tscn 2>&1 | tee ci.log
-          if grep -q "SCRIPT ERROR\|Derlenemedi\|İkon yok\|İmza ödülü yok" ci.log; then
+          if grep -q "SCRIPT ERROR\|Derlenemedi\|İkon yok\|İmza ödülü yok\|TEST HATASI" ci.log; then
             echo "::error::Kontrolde hata bulundu"; exit 1
           fi
           grep -q "Portre ekranları denendi" ci.log

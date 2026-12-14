@@ -78,6 +78,7 @@ func _run_smoke_test() -> void:
 	await _rtl_align_checks()
 	await _audit64_checks()
 	_ios_checks()
+	await _v145_checks()
 	get_tree().quit(0)
 
 
@@ -1982,3 +1983,85 @@ func _gd_files(dir_path: String) -> PackedStringArray:
 	for d: String in dir.get_directories():
 		out.append_array(_gd_files(dir_path.path_join(d)))
 	return out
+
+
+# ---------------------------------------------------------------------------
+# 1.4.5 kontrolleri. Hata "TEST HATASI" ile başlar; CI bu satırı görünce düşer.
+# ---------------------------------------------------------------------------
+
+func _fail(msg: String) -> void:
+	push_error("TEST HATASI: " + msg)
+
+
+func _v145_checks() -> void:
+	_save_migration_checks()
+	print("1.4.5 kontrolleri bitti.")
+
+
+## Eski sürüm (1.4.4, [meta] yok) kaydı: göçten sonra hiçbir ilerleme kaybolmamalı.
+func _save_migration_checks() -> void:
+	var path: String = "user://ci_eski_save.cfg"
+	var spath: String = "user://ci_eski_settings.cfg"
+	for p: String in [path, spath, "user://ci_eski_save_yedek_v0.cfg", "user://ci_eski_settings_yedek_v0.cfg"]:
+		if FileAccess.file_exists(p):
+			DirAccess.remove_absolute(p)
+	var old: ConfigFile = ConfigFile.new()
+	old.set_value("eco", "kirinti", 1234)
+	old.set_value("eco", "unlocked_chars", ["klasik", "plaza", "deli"]) # temel böceklerden bazıları eksik
+	old.set_value("eco", "unlocked_skins", ["plaza_kostum_1"])
+	old.set_value("eco", "selected_skins", {"plaza": "plaza_kostum_1"})
+	old.set_value("eco", "last_daily_date", "2026-12-01")
+	old.set_value("streak", "count", 9)
+	old.set_value("streak", "best", 4) # bozuk: en iyi < güncel
+	old.set_value("level", "xp", 2500)
+	old.set_value("bugs", "xp", {"plaza": 340, "deli": "70"})
+	old.set_value("album", "counts", {"anne": 3})
+	old.set_value("quests", "date", "2026-12-01")
+	old.save_encrypted_pass(path, GameConfig.SAVE_PASS)
+	if SaveMigration.run_save_file(path, GameConfig.SAVE_PASS) != 0:
+		_fail("Eski kayıt sürümü 0 okunmadı")
+	var cfg: ConfigFile = ConfigFile.new()
+	if cfg.load_encrypted_pass(path, GameConfig.SAVE_PASS) != OK:
+		_fail("Göç sonrası kayıt açılamadı")
+		return
+	if SaveMigration.version_of(cfg) != SaveMigration.CURRENT:
+		_fail("Göç sonrası sürüm yazılmadı")
+	if int(cfg.get_value("eco", "kirinti", 0)) != 1234 or int(cfg.get_value("level", "xp", 0)) != 2500:
+		_fail("Göçte Kırıntı/seviye kayboldu")
+	var uc: Array = cfg.get_value("eco", "unlocked_chars", []) as Array
+	for c: String in ["klasik", "plaza", "deli", "diva", "duktur", "halaybasi"]:
+		if not uc.has(c):
+			_fail("Göçte böcek kayboldu: " + c)
+	if not (cfg.get_value("eco", "unlocked_skins", []) as Array).has("plaza_kostum_1") or str((cfg.get_value("eco", "selected_skins", {}) as Dictionary).get("plaza", "")) != "plaza_kostum_1":
+		_fail("Göçte kostüm kayboldu")
+	if int(cfg.get_value("streak", "count", 0)) != 9 or int(cfg.get_value("streak", "best", 0)) != 9:
+		_fail("Göçte seri düzeltilmedi")
+	var bx: Dictionary = cfg.get_value("bugs", "xp", {}) as Dictionary
+	if int(bx.get("plaza", 0)) != 340 or int(bx.get("deli", 0)) != 70:
+		_fail("Göçte böcek gelişimi kayboldu")
+	if int((cfg.get_value("album", "counts", {}) as Dictionary).get("anne", 0)) != 3 or str(cfg.get_value("quests", "date", "")) != "2026-12-01":
+		_fail("Göçte albüm/görev kayboldu")
+	if not FileAccess.file_exists("user://ci_eski_save_yedek_v0.cfg"):
+		_fail("Göç öncesi yedek alınmadı")
+	# İkinci açılış: zaten güncel, dokunulmaz
+	if SaveMigration.run_save_file(path, GameConfig.SAVE_PASS) != SaveMigration.CURRENT:
+		_fail("Güncel kayıt yeniden göç etti")
+	# Ayarlar/rekorlar
+	var st: ConfigFile = ConfigFile.new()
+	st.set_value("records", "best_score", 88.0)
+	st.set_value("records", "best_score_zor", 41)
+	st.set_value("game", "best_score", 120)
+	st.set_value("audio", "muted", true)
+	st.save(spath)
+	SaveMigration.run_plain_file(spath)
+	st = ConfigFile.new()
+	st.load(spath)
+	if int(st.get_value("records", "best_score", 0)) != 120 or int(st.get_value("records", "best_score_zor", 0)) != 41 or not bool(st.get_value("audio", "muted", false)):
+		_fail("Ayar/rekor göçü hatalı")
+	if SaveMigration.version_of(st) != SaveMigration.CURRENT:
+		_fail("Ayar dosyasına sürüm yazılmadı")
+	for p: String in [path, spath, "user://ci_eski_save_yedek_v0.cfg", "user://ci_eski_settings_yedek_v0.cfg"]:
+		if FileAccess.file_exists(p):
+			DirAccess.remove_absolute(p)
+	print("Kayıt göçü kontrolleri bitti.")
+

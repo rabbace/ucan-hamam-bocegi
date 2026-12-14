@@ -312,6 +312,8 @@ const ONLINE_SOON_TEXT: String = "Uzaktaki kankalarla oynamak için mutfağı ha
 ## iOS'ta Wi-Fi oyunu kapalıyken (Platform.lan_available false)
 const ONLINE_SOON_TEXT_NO_LAN: String = "Uzaktaki kankalarla oynamak için mutfağı hazırlıyoruz. Şimdilik botlarla oynayabilirsin."
 const SAVE_PATH: String = "user://save.cfg"
+## save.cfg şifresi (değiştirilirse eski kayıtlar açılmaz: DEĞİŞTİRME)
+const SAVE_PASS: String = "ucan-hamam-bocegi-kirinti-v1"
 
 
 ## Dirilme fiyatı (kırıntı). nth: 0 = ilk dirilme, 1 = ikinci.

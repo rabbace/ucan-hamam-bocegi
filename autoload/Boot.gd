@@ -5,6 +5,9 @@ extends Node
 
 func _ready() -> void:
 	var args: PackedStringArray = OS.get_cmdline_user_args()
+	# 1.4.5: kayıt dosyaları güncel sürüme (diğer autoload'lar okumadan önce; ilerleme silinmez)
+	if not args.has("--matchmaker") and not args.has("--room"):
+		SaveMigration.run_startup()
 	if args.has("--matchmaker"):
 		call_deferred("_switch_to", "res://server/Matchmaker.tscn")
 	elif args.has("--room"):
