@@ -2577,3 +2577,33 @@ msgstr "Spieler-Lv. ist dein Gesamtlevel und bleibt bei jedem Käfer gleich. Kä
 
 msgid "Oyuncu Sv. %d'de kendiliğinden açılır."
 msgstr "Wird bei Spieler-Lv. %d automatisch freigeschaltet."
+
+msgid "Bu parkurda %d puan yaptım, sen geçebilir misin? Parkur kodu: %s. %s oyununda Oyna > Arkadaşına Meydan Oku'ya kodu yaz. %s"
+msgstr "Ich habe auf dieser Strecke %d Punkte geholt, schaffst du mehr? Streckencode: %s. In %s unter Spielen > Freund herausfordern den Code eingeben. %s"
+
+msgid "Kod kopyalandı: %s"
+msgstr "Code kopiert: %s"
+
+msgid "Kodu gönder: arkadaşına meydan oku"
+msgstr "Code senden: Freund herausfordern"
+
+msgid "Arkadaşına Meydan Oku"
+msgstr "Freund herausfordern"
+
+msgid "Arkadaşının gönderdiği parkur kodunu yaz, aynı parkurda skorunu geç."
+msgstr "Gib den Streckencode deines Freundes ein und schlag seinen Punktestand auf derselben Strecke."
+
+msgid "MEYDAN OKU"
+msgstr "HERAUSFORDERUNG"
+
+msgid "Arkadaşın elenince 'Kodu gönder' ile sana bir parkur kodu yollar. Kodu yaz, aynı terlikler aynı yerden gelsin."
+msgstr "Wenn dein Freund rausfliegt, schickt er dir mit 'Code senden' einen Streckencode. Gib ihn ein, dann kommen dieselben Pantoffeln von denselben Stellen."
+
+msgid "ör. 7K3M-QX9P"
+msgstr "z. B. 7K3M-QX9P"
+
+msgid "Parkura gir"
+msgstr "Strecke starten"
+
+msgid "Bu kod tutmadı. Harfleri bir daha kontrol et."
+msgstr "Der Code passt nicht. Prüf die Buchstaben noch mal."

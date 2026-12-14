@@ -226,6 +226,9 @@ func _start_new_run() -> void:
 		match_difficulty = AudioManager.difficulty
 		if not NetworkManager.kaos_rule.is_empty():
 			match_difficulty = "kaos_" + NetworkManager.kaos_rule
+		# Meydan Oku: kodun zorluğu (Kaos dahil) aynen; böylece parkur birebir aynı
+		if not NetworkManager.challenge.is_empty():
+			match_difficulty = str(NetworkManager.challenge.get("difficulty", GameConfig.DIFFICULTY_NORMAL))
 		var r_diff: String = str(_resume.get("difficulty", ""))
 		if not _resume.is_empty() and (GameConfig.DIFFICULTIES.has(r_diff) or r_diff.begins_with("kaos_")):
 			match_difficulty = r_diff
@@ -236,6 +239,10 @@ func _start_new_run() -> void:
 	if not NetworkManager.is_multiplayer_match and not NetworkManager.is_daily_match:
 		if int(NetworkManager.get_local_profile().y) < GameConfig.NEWCOMER_MATCHES:
 			timeline.warmup_pairs = GameConfig.NEWCOMER_WARMUP_PAIRS
+		if not NetworkManager.challenge.is_empty():
+			timeline.warmup_pairs = GameConfig.NEWCOMER_WARMUP_PAIRS if bool(NetworkManager.challenge.get("newcomer", false)) else GameConfig.WARMUP_PAIR_COUNT
+		if _resume.has("warmup"):
+			timeline.warmup_pairs = int(_resume["warmup"])
 	timeline.generate(world_seed, NetworkManager.is_multiplayer_match)
 	_record_flash_done = NetworkManager.is_multiplayer_match
 	_run_best = 0 if NetworkManager.is_multiplayer_match else hud._load_best_score()
@@ -892,6 +899,7 @@ func _finish_single_death(cause: String) -> void:
 	Monetization.consume_trial()
 	Monetization.record_match_end_and_check_interstitial()
 	var suffix: String = GameConfig.EVENT_GUEST_DEATH_SUFFIX if events_dir.is_guest_active() else ""
+	hud.set_challenge_code(challenge_code(), score)
 	await get_tree().create_timer(GameConfig.DEATH_PANEL_DELAY).timeout
 	hud.show_death_panel(score, NetworkManager.selected_char_id, cause, earned, suffix)
 
@@ -1618,9 +1626,11 @@ func _apply_match_modifiers() -> void:
 
 func _on_same_course_requested() -> void:
 	Monetization.quest_event("same_course")
+	var keep_challenge: Dictionary = NetworkManager.challenge
 	Monetization.show_interstitial_if_due(func() -> void:
 		_quick_restart = true
 		NetworkManager.prepare_single_player_seed(timeline.seed_value)
+		NetworkManager.challenge = keep_challenge
 		get_tree().reload_current_scene()
 	)
 
@@ -1927,6 +1937,8 @@ func resume_state() -> Dictionary:
 		"clean": _clean_levels,
 		"tray": tray,
 		"y": local_player.position.y if local_player != null else GameConfig.PLAYER_START_Y,
+		"warmup": timeline.warmup_pairs,
+		"challenge": NetworkManager.challenge,
 	}
 
 
@@ -1990,3 +2002,9 @@ func _apply_resume(d: Dictionary) -> void:
 			safe_y = clampf(float(timeline.slippers[next_slipper_idx]["gap_y"]), GameConfig.GAP_MIN_Y, GameConfig.GAP_MAX_Y)
 		local_player.position.y = safe_y
 	_resume_protect = true
+
+
+
+## 1.4.5 Meydan Oku: bu parkurun paylaşılabilir kodu (tohum + zorluk + ısınma).
+func challenge_code() -> String:
+	return ChallengeCode.encode(timeline.seed_value, match_difficulty, timeline.warmup_pairs == GameConfig.NEWCOMER_WARMUP_PAIRS and GameConfig.NEWCOMER_WARMUP_PAIRS != GameConfig.WARMUP_PAIR_COUNT)

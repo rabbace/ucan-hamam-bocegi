@@ -2577,3 +2577,33 @@ msgstr "O Nv. de jogador é seu nível geral e fica igual com qualquer inseto. O
 
 msgid "Oyuncu Sv. %d'de kendiliğinden açılır."
 msgstr "Desbloqueia sozinho no Nv. de jogador %d."
+
+msgid "Bu parkurda %d puan yaptım, sen geçebilir misin? Parkur kodu: %s. %s oyununda Oyna > Arkadaşına Meydan Oku'ya kodu yaz. %s"
+msgstr "Fiz %d pontos neste percurso, consegue passar? Código: %s. No %s, vá em Jogar > Desafiar amigo e digite o código. %s"
+
+msgid "Kod kopyalandı: %s"
+msgstr "Código copiado: %s"
+
+msgid "Kodu gönder: arkadaşına meydan oku"
+msgstr "Enviar código: desafie um amigo"
+
+msgid "Arkadaşına Meydan Oku"
+msgstr "Desafiar amigo"
+
+msgid "Arkadaşının gönderdiği parkur kodunu yaz, aynı parkurda skorunu geç."
+msgstr "Digite o código que seu amigo mandou e supere a pontuação dele no mesmo percurso."
+
+msgid "MEYDAN OKU"
+msgstr "DESAFIO"
+
+msgid "Arkadaşın elenince 'Kodu gönder' ile sana bir parkur kodu yollar. Kodu yaz, aynı terlikler aynı yerden gelsin."
+msgstr "Quando seu amigo cai, ele te manda um código com 'Enviar código'. Digite e os mesmos chinelos virão dos mesmos lugares."
+
+msgid "ör. 7K3M-QX9P"
+msgstr "ex. 7K3M-QX9P"
+
+msgid "Parkura gir"
+msgstr "Entrar no percurso"
+
+msgid "Bu kod tutmadı. Harfleri bir daha kontrol et."
+msgstr "Esse código não funcionou. Confira as letras."

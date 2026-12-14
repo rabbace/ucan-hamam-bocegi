@@ -41,6 +41,10 @@ var _rematch_pressed: bool = false
 var _death_card_data: Dictionary = {}
 var _death_card_img: Image = null
 var _death_card_btn: Button = null
+## 1.4.5 Meydan Oku: elenme kartındaki "Kodu gönder"
+var _challenge_btn: Button = null
+var _challenge_code: String = ""
+var _challenge_score: int = 0
 var _death_card_busy: bool = false
 # Faz 11.4: maç içi görev bildirimi
 var _quest_notice: Label = null
@@ -2962,10 +2966,51 @@ func _pulse_button(btn: Button) -> void:
 	_pulse_tween.tween_property(btn, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_SINE)
 
 
+## 1.4.5: bu koşunun parkur kodu (elenme kartında "Kodu gönder" ile paylaşılır).
+func set_challenge_code(code: String, final_score: int) -> void:
+	_challenge_code = code
+	_challenge_score = final_score
+	if _challenge_btn != null and is_instance_valid(_challenge_btn):
+		_challenge_btn.visible = not code.is_empty()
+
+
+## Meydan okuma mesajı: skor, kod, mağaza adı ve bağlantı.
+func challenge_share_text() -> String:
+	return tr("Bu parkurda %d puan yaptım, sen geçebilir misin? Parkur kodu: %s. %s oyununda Oyna > Arkadaşına Meydan Oku'ya kodu yaz. %s") % [_challenge_score, _challenge_code, L10n.store_title(Platform.is_ios()), Platform.share_url()]
+
+
+func _send_challenge_code() -> void:
+	if _challenge_code.is_empty():
+		return
+	Monetization.quest_event("challenge_share")
+	var txt: String = challenge_share_text()
+	if not ShareHelper.share_text(txt):
+		DisplayServer.clipboard_set(txt)
+		show_toast(tr("Kod kopyalandı: %s") % _challenge_code)
+
+
+func _ensure_challenge_button(vbox: Node, font: Font) -> void:
+	if _challenge_btn != null and is_instance_valid(_challenge_btn):
+		_challenge_btn.visible = not _challenge_code.is_empty() and not NetworkManager.is_multiplayer_match
+		return
+	_challenge_btn = Button.new()
+	_challenge_btn.name = "ChallengeSend"
+	_challenge_btn.text = "Kodu gönder: arkadaşına meydan oku"
+	_challenge_btn.custom_minimum_size = Vector2(0.0, GameConfig.TOUCH_MIN_SIZE)
+	ComicUiHelper.style_bitten_button(_challenge_btn, GameConfig.COLOR_PEACH, font, GameConfig.FS_SMALL, 733)
+	_challenge_btn.clip_text = true
+	_challenge_btn.pressed.connect(_send_challenge_code)
+	vbox.add_child(_challenge_btn)
+	vbox.move_child(_challenge_btn, menu_button.get_parent().get_index() + 1 if menu_button.get_parent() != vbox else menu_button.get_index())
+	_connect_button_tween(_challenge_btn)
+	_challenge_btn.visible = not _challenge_code.is_empty() and not NetworkManager.is_multiplayer_match
+
+
 func _ensure_death_share_button() -> void:
 	if _death_share_btn != null and is_instance_valid(_death_share_btn):
 		if _death_card_btn != null and is_instance_valid(_death_card_btn):
 			_death_card_btn.visible = has_death_card()
+		_ensure_challenge_button(_death_share_btn.get_parent().get_parent(), AssetHelper.get_ui_font())
 		return
 	var font: Font = AssetHelper.get_ui_font()
 	_death_share_btn = Button.new()
@@ -2994,6 +3039,7 @@ func _ensure_death_share_button() -> void:
 	var second: Node = vbox.get_node_or_null("SecondaryRow")
 	(second if second != null else share_row).add_child(_death_card_btn)
 	_death_card_btn.visible = has_death_card()
+	_ensure_challenge_button(vbox, font)
 
 
 ## Çok oyunculu elenme anında köşede kısa süre küçük sinirli portre gösterir (izlemeyi engellemez).

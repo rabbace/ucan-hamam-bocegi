@@ -449,6 +449,16 @@ class MenuIcon extends Control:
 				_seg(c + Vector2(-s * 0.34, -s * 0.10), c + Vector2(s * 0.34, -s * 0.10))
 				draw_circle(c + Vector2(0.0, s * 0.14), s * 0.11, Color("#F2C96B"))
 				draw_arc(c + Vector2(0.0, s * 0.14), s * 0.11, 0.0, TAU, 16, ink, line_w * 0.7, true)
+			"challenge":
+				# İki böcek karşı karşıya, arada kâğıt (kod)
+				_bug(c + Vector2(-s * 0.24, s * 0.16), s * 0.15, GameConfig.COLOR_BROWN)
+				_bug(c + Vector2(s * 0.24, s * 0.16), s * 0.15, Color("#E8B4BC"))
+				_poly(PackedVector2Array([
+					c + Vector2(-s * 0.16, -s * 0.36), c + Vector2(s * 0.16, -s * 0.36),
+					c + Vector2(s * 0.16, -s * 0.06), c + Vector2(-s * 0.16, -s * 0.06),
+				]), true)
+				_seg(c + Vector2(-s * 0.09, -s * 0.26), c + Vector2(s * 0.09, -s * 0.26))
+				_seg(c + Vector2(-s * 0.09, -s * 0.16), c + Vector2(s * 0.05, -s * 0.16))
 			"bots":
 				_bug(c + Vector2(-s * 0.16, s * 0.14), s * 0.2, GameConfig.COLOR_BROWN)
 				_bug(c + Vector2(s * 0.20, s * 0.18), s * 0.16, Color("#A9BCD0"))
@@ -1880,6 +1890,8 @@ func _on_resume_pressed() -> void:
 	NetworkManager.prepare_single_player_seed(int(d["seed"]))
 	NetworkManager.is_daily_match = bool(d.get("daily", false))
 	NetworkManager.kaos_rule = str(d.get("kaos", ""))
+	if d.get("challenge") is Dictionary:
+		NetworkManager.challenge = d["challenge"] as Dictionary
 	var cid: String = str(d.get("char", "klasik"))
 	if Monetization.is_char_unlocked(cid):
 		NetworkManager.selected_char_id = cid
@@ -2186,6 +2198,7 @@ func _open_mode_sheet() -> void:
 	(solo_card.get_node("V") as VBoxContainer).add_child(_difficulty_row())
 	(solo_card.get_node("V") as VBoxContainer).add_child(daily)
 	body.add_child(solo_card)
+	body.add_child(_mode_card(root, "challenge", "Arkadaşına Meydan Oku", "Arkadaşının gönderdiği parkur kodunu yaz, aynı parkurda skorunu geç.", false, _open_challenge_modal))
 	var rule: Dictionary = GameConfig.kaos_rule_this_week()
 	var kaos_on: bool = GameConfig.is_weekend()
 	var kaos_desc: String = (tr("Bu hafta sonu: %s") % tr(str(rule["name"]))) + " · " + tr(str(rule["desc"])) + " " + tr("Kırıntı ×1,5")
@@ -2413,6 +2426,53 @@ func _on_kaos_pressed() -> void:
 	NetworkManager.prepare_single_player_seed()
 	NetworkManager.kaos_rule = str(GameConfig.kaos_rule_this_week()["id"])
 	get_tree().change_scene_to_file("res://scenes/game/GameWorld.tscn")
+
+
+## 1.4.5 Meydan Oku: kodu yaz, aynı parkur (tohum + zorluk + ısınma) açılır.
+func _open_challenge_modal() -> void:
+	_commit_name()
+	var m: Dictionary = ComicUiHelper.build_modal(self, "MEYDAN OKU", GameConfig.COLOR_CREAM, 0.0, true)
+	var root: Control = m["root"] as Control
+	root.name = "ModalChallenge"
+	var body: VBoxContainer = m["body"] as VBoxContainer
+	_hint_label(body, "Arkadaşın elenince 'Kodu gönder' ile sana bir parkur kodu yollar. Kodu yaz, aynı terlikler aynı yerden gelsin.")
+	var le: LineEdit = LineEdit.new()
+	le.name = "ChallengeCodeInput"
+	le.placeholder_text = "ör. 7K3M-QX9P"
+	le.max_length = 12
+	le.custom_minimum_size = Vector2(0.0, 72.0)
+	le.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	le.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_DEFAULT
+	_style_line_edit(le)
+	body.add_child(le)
+	var err: Label = _hint_label(body, "")
+	err.name = "ChallengeError"
+	err.visible = false
+	var go: Button = _modal_button("Parkura gir", GameConfig.COLOR_GOLD, 72.0)
+	go.name = "ChallengeGo"
+	var submit: Callable = func(_t: String = "") -> void:
+		if not start_challenge(le.text):
+			err.text = tr("Bu kod tutmadı. Harfleri bir daha kontrol et.")
+			err.visible = true
+	go.pressed.connect(submit)
+	le.text_submitted.connect(submit)
+	(m["footer"] as VBoxContainer).add_child(go)
+	_add_close_button(m)
+
+
+## Kod geçerliyse parkuru başlatır.
+func start_challenge(code: String) -> bool:
+	var info: Dictionary = ChallengeCode.decode(code)
+	if info.is_empty():
+		return false
+	NetworkManager.prepare_single_player_seed(int(info["seed"]))
+	NetworkManager.kaos_rule = ""
+	info["code"] = ChallengeCode.encode(int(info["seed"]), str(info["difficulty"]), bool(info["newcomer"]))
+	NetworkManager.challenge = info
+	Monetization.quest_event("challenge_play")
+	if is_inside_tree():
+		get_tree().change_scene_to_file("res://scenes/game/GameWorld.tscn")
+	return true
 
 
 func _on_solo_pressed() -> void:

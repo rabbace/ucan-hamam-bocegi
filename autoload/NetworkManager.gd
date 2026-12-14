@@ -45,6 +45,9 @@ var current_seed: int = 0
 var is_daily_match: bool = false
 ## Hafta sonu Kaos Mutfağı kuralı ("" = yok). Menüye dönünce sıfırlanır, Tekrar Dene'de korunur.
 var kaos_rule: String = ""
+## 1.4.5 Meydan Oku: kodla açılan parkur ({"seed","difficulty","newcomer","code"}); boşsa yok.
+## Yeni tek oyunculu tohumda sıfırlanır.
+var challenge: Dictionary = {}
 
 var is_multiplayer_match: bool = false
 var is_dedicated_mode: bool = false
@@ -284,6 +287,7 @@ func prepare_single_player_seed(custom_seed: int = 0) -> int:
 		leave_game()
 	is_multiplayer_match = false
 	is_daily_match = false
+	challenge = {}
 	is_dedicated_mode = false
 	room_code = ""
 	room_owner_id = 1

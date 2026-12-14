@@ -2562,3 +2562,33 @@ msgstr "Player Lv. is your overall level and stays the same whichever bug you pi
 
 msgid "Oyuncu Sv. %d'de kendiliğinden açılır."
 msgstr "Unlocks by itself at Player Lv. %d."
+
+msgid "Bu parkurda %d puan yaptım, sen geçebilir misin? Parkur kodu: %s. %s oyununda Oyna > Arkadaşına Meydan Oku'ya kodu yaz. %s"
+msgstr "I scored %d on this course, can you beat it? Course code: %s. In %s, go to Play > Challenge a Friend and type the code. %s"
+
+msgid "Kod kopyalandı: %s"
+msgstr "Code copied: %s"
+
+msgid "Kodu gönder: arkadaşına meydan oku"
+msgstr "Send the code: challenge a friend"
+
+msgid "Arkadaşına Meydan Oku"
+msgstr "Challenge a Friend"
+
+msgid "Arkadaşının gönderdiği parkur kodunu yaz, aynı parkurda skorunu geç."
+msgstr "Type the course code your friend sent and beat their score on the same course."
+
+msgid "MEYDAN OKU"
+msgstr "CHALLENGE"
+
+msgid "Arkadaşın elenince 'Kodu gönder' ile sana bir parkur kodu yollar. Kodu yaz, aynı terlikler aynı yerden gelsin."
+msgstr "When your friend is knocked out, they can send you a course code with 'Send the code'. Type it and the same slippers come from the same spots."
+
+msgid "ör. 7K3M-QX9P"
+msgstr "e.g. 7K3M-QX9P"
+
+msgid "Parkura gir"
+msgstr "Enter the course"
+
+msgid "Bu kod tutmadı. Harfleri bir daha kontrol et."
+msgstr "That code didn't work. Check the letters again."

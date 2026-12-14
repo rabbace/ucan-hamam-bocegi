@@ -2561,3 +2561,33 @@ msgstr "Oyunçu Sv. ümumi səviyyəndir, hansı böcəyi seçsən də eyni qal�
 
 msgid "Oyuncu Sv. %d'de kendiliğinden açılır."
 msgstr "Oyunçu Sv. %d-də özü açılır."
+
+msgid "Bu parkurda %d puan yaptım, sen geçebilir misin? Parkur kodu: %s. %s oyununda Oyna > Arkadaşına Meydan Oku'ya kodu yaz. %s"
+msgstr "Bu parkurda %d xal yığdım, keçə bilərsənmi? Parkur kodu: %s. %s oyununda Oyna > Dostuna meydan oxu bölməsinə kodu yaz. %s"
+
+msgid "Kod kopyalandı: %s"
+msgstr "Kod kopyalandı: %s"
+
+msgid "Kodu gönder: arkadaşına meydan oku"
+msgstr "Kodu göndər: dostuna meydan oxu"
+
+msgid "Arkadaşına Meydan Oku"
+msgstr "Dostuna meydan oxu"
+
+msgid "Arkadaşının gönderdiği parkur kodunu yaz, aynı parkurda skorunu geç."
+msgstr "Dostunun göndərdiyi parkur kodunu yaz, eyni parkurda xalını keç."
+
+msgid "MEYDAN OKU"
+msgstr "MEYDAN OXU"
+
+msgid "Arkadaşın elenince 'Kodu gönder' ile sana bir parkur kodu yollar. Kodu yaz, aynı terlikler aynı yerden gelsin."
+msgstr "Dostun elənəndə 'Kodu göndər' ilə sənə parkur kodu yollayır. Kodu yaz, eyni başmaqlar eyni yerdən gəlsin."
+
+msgid "ör. 7K3M-QX9P"
+msgstr "məs. 7K3M-QX9P"
+
+msgid "Parkura gir"
+msgstr "Parkura gir"
+
+msgid "Bu kod tutmadı. Harfleri bir daha kontrol et."
+msgstr "Bu kod tutmadı. Hərfləri bir daha yoxla."

@@ -2577,3 +2577,33 @@ msgstr "سطح بازیکن سطح کلی توست و با هر حشره‌ای 
 
 msgid "Oyuncu Sv. %d'de kendiliğinden açılır."
 msgstr "در سطح بازیکن %d خودش باز می‌شود."
+
+msgid "Bu parkurda %d puan yaptım, sen geçebilir misin? Parkur kodu: %s. %s oyununda Oyna > Arkadaşına Meydan Oku'ya kodu yaz. %s"
+msgstr "در این مسیر %d امتیاز گرفتم، می‌توانی بیشتر بگیری؟ کد مسیر: %s. در %s برو به بازی > دوستت را به چالش بکش و کد را بنویس. %s"
+
+msgid "Kod kopyalandı: %s"
+msgstr "کد کپی شد: %s"
+
+msgid "Kodu gönder: arkadaşına meydan oku"
+msgstr "کد را بفرست: دوستت را به چالش بکش"
+
+msgid "Arkadaşına Meydan Oku"
+msgstr "دوستت را به چالش بکش"
+
+msgid "Arkadaşının gönderdiği parkur kodunu yaz, aynı parkurda skorunu geç."
+msgstr "کد مسیری را که دوستت فرستاده بنویس و در همان مسیر از امتیازش جلو بزن."
+
+msgid "MEYDAN OKU"
+msgstr "چالش"
+
+msgid "Arkadaşın elenince 'Kodu gönder' ile sana bir parkur kodu yollar. Kodu yaz, aynı terlikler aynı yerden gelsin."
+msgstr "وقتی دوستت ببازد با «کد را بفرست» برایت کد مسیر می‌فرستد. آن را بنویس تا همان دمپایی‌ها از همان‌جاها بیایند."
+
+msgid "ör. 7K3M-QX9P"
+msgstr "مثلاً 7K3M-QX9P"
+
+msgid "Parkura gir"
+msgstr "ورود به مسیر"
+
+msgid "Bu kod tutmadı. Harfleri bir daha kontrol et."
+msgstr "این کد درست نبود. حروف را دوباره بررسی کن."

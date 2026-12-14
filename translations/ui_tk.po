@@ -2561,3 +2561,33 @@ msgstr "Oýunçy derejesi umumy derejäň, haýsy mör-möjegi saýlasaň-da ü�
 
 msgid "Oyuncu Sv. %d'de kendiliğinden açılır."
 msgstr "Oýunçy derejesi %d bolanda özi açylýar."
+
+msgid "Bu parkurda %d puan yaptım, sen geçebilir misin? Parkur kodu: %s. %s oyununda Oyna > Arkadaşına Meydan Oku'ya kodu yaz. %s"
+msgstr "Bu ýolda %d utuk aldym, geçip bilermiň? Ýol kody: %s. %s oýnunda Oýna > Dostuňa bäsleş bölümine kody ýaz. %s"
+
+msgid "Kod kopyalandı: %s"
+msgstr "Kod göçürildi: %s"
+
+msgid "Kodu gönder: arkadaşına meydan oku"
+msgstr "Kody iber: dostuňa bäsleş"
+
+msgid "Arkadaşına Meydan Oku"
+msgstr "Dostuňa bäsleş"
+
+msgid "Arkadaşının gönderdiği parkur kodunu yaz, aynı parkurda skorunu geç."
+msgstr "Dostuňyň iberen ýol koduny ýaz, şol ýolda onuň utugyndan geç."
+
+msgid "MEYDAN OKU"
+msgstr "BÄSLEŞ"
+
+msgid "Arkadaşın elenince 'Kodu gönder' ile sana bir parkur kodu yollar. Kodu yaz, aynı terlikler aynı yerden gelsin."
+msgstr "Dostuň çykanda 'Kody iber' bilen saňa ýol kody iberýär. Kody ýaz, şol bir şypbyklar şol ýerden gelsin."
+
+msgid "ör. 7K3M-QX9P"
+msgstr "meselem 7K3M-QX9P"
+
+msgid "Parkura gir"
+msgstr "Ýola gir"
+
+msgid "Bu kod tutmadı. Harfleri bir daha kontrol et."
+msgstr "Bu kod bolmady. Harplary ýene bir gezek barla."

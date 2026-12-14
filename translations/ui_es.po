@@ -2577,3 +2577,33 @@ msgstr "El Nv. de jugador es tu nivel general y no cambia con el bicho que elija
 
 msgid "Oyuncu Sv. %d'de kendiliğinden açılır."
 msgstr "Se desbloquea solo en el Nv. de jugador %d."
+
+msgid "Bu parkurda %d puan yaptım, sen geçebilir misin? Parkur kodu: %s. %s oyununda Oyna > Arkadaşına Meydan Oku'ya kodu yaz. %s"
+msgstr "Hice %d puntos en este recorrido, ¿me superas? Código: %s. En %s ve a Jugar > Reta a un amigo y escribe el código. %s"
+
+msgid "Kod kopyalandı: %s"
+msgstr "Código copiado: %s"
+
+msgid "Kodu gönder: arkadaşına meydan oku"
+msgstr "Envía el código: reta a un amigo"
+
+msgid "Arkadaşına Meydan Oku"
+msgstr "Reta a un amigo"
+
+msgid "Arkadaşının gönderdiği parkur kodunu yaz, aynı parkurda skorunu geç."
+msgstr "Escribe el código que te envió tu amigo y supera su puntuación en el mismo recorrido."
+
+msgid "MEYDAN OKU"
+msgstr "RETO"
+
+msgid "Arkadaşın elenince 'Kodu gönder' ile sana bir parkur kodu yollar. Kodu yaz, aynı terlikler aynı yerden gelsin."
+msgstr "Cuando tu amigo cae, te manda un código con 'Envía el código'. Escríbelo y las mismas chanclas saldrán del mismo sitio."
+
+msgid "ör. 7K3M-QX9P"
+msgstr "p. ej. 7K3M-QX9P"
+
+msgid "Parkura gir"
+msgstr "Entrar al recorrido"
+
+msgid "Bu kod tutmadı. Harfleri bir daha kontrol et."
+msgstr "Ese código no funciona. Revisa las letras."

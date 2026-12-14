@@ -2625,3 +2625,33 @@ msgstr "مستوى اللاعب هو مستواك العام ويبقى نفسه
 
 msgid "Oyuncu Sv. %d'de kendiliğinden açılır."
 msgstr "يُفتح تلقائيًا عند مستوى اللاعب %d."
+
+msgid "Bu parkurda %d puan yaptım, sen geçebilir misin? Parkur kodu: %s. %s oyununda Oyna > Arkadaşına Meydan Oku'ya kodu yaz. %s"
+msgstr "سجلت %d نقطة في هذا المسار، هل تتفوق علي؟ رمز المسار: %s. في %s ادخل إلى العب > تحدَّ صديقًا واكتب الرمز. %s"
+
+msgid "Kod kopyalandı: %s"
+msgstr "تم نسخ الرمز: %s"
+
+msgid "Kodu gönder: arkadaşına meydan oku"
+msgstr "أرسل الرمز: تحدَّ صديقًا"
+
+msgid "Arkadaşına Meydan Oku"
+msgstr "تحدَّ صديقًا"
+
+msgid "Arkadaşının gönderdiği parkur kodunu yaz, aynı parkurda skorunu geç."
+msgstr "اكتب رمز المسار الذي أرسله صديقك وتفوّق على نتيجته في المسار نفسه."
+
+msgid "MEYDAN OKU"
+msgstr "تحدٍّ"
+
+msgid "Arkadaşın elenince 'Kodu gönder' ile sana bir parkur kodu yollar. Kodu yaz, aynı terlikler aynı yerden gelsin."
+msgstr "عندما يُقصى صديقك يرسل لك رمز مسار عبر 'أرسل الرمز'. اكتبه فتأتي الشباشب نفسها من الأماكن نفسها."
+
+msgid "ör. 7K3M-QX9P"
+msgstr "مثال: 7K3M-QX9P"
+
+msgid "Parkura gir"
+msgstr "ادخل المسار"
+
+msgid "Bu kod tutmadı. Harfleri bir daha kontrol et."
+msgstr "هذا الرمز لم ينجح. تحقق من الحروف مرة أخرى."

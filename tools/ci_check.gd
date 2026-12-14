@@ -1999,6 +1999,7 @@ func _v145_checks() -> void:
 	_store_title_checks()
 	await _level_label_checks()
 	await _keyboard_checks()
+	await _challenge_checks()
 	print("1.4.5 kontrolleri bitti.")
 
 
@@ -2213,3 +2214,68 @@ func _keyboard_checks() -> void:
 	root.queue_free()
 	await get_tree().process_frame
 	print("Klavye kaçınma kontrolleri bitti.")
+
+
+## B5: Meydan Oku kodu: tohum/zorluk/ısınma taşınır, yazım hatası yakalanır, parkur birebir aynı.
+func _challenge_checks() -> void:
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = 77
+	for i: int in range(200):
+		var sd: int = int(rng.randi()) | 1
+		var df: String = ChallengeCode.DIFFS[i % ChallengeCode.DIFFS.size()]
+		var nc: bool = i % 3 == 0
+		var code: String = ChallengeCode.encode(sd, df, nc)
+		var back: Dictionary = ChallengeCode.decode(code.to_lower().replace("0", "o"))
+		if back.is_empty() or int(back["seed"]) != sd or str(back["difficulty"]) != df or bool(back["newcomer"]) != nc:
+			_fail("Meydan Oku kodu geri çözülmedi: %s" % code)
+			return
+	var caught: int = 0
+	for i: int in range(100):
+		var c: String = ChallengeCode.encode(1000 + i * 7919, "normal")
+		var pos: int = [0, 1, 2, 3, 5, 6, 7, 8][i % 8]
+		var ch: String = c[pos]
+		var rep: String = ChallengeCode.ALPHABET[(ChallengeCode.ALPHABET.find(ch) + 1 + i % 5) % 32]
+		if ChallengeCode.decode(c.substr(0, pos) + rep + c.substr(pos + 1)).is_empty():
+			caught += 1
+	if caught < 80:
+		_fail("Meydan Oku kodu yazım hatalarını yakalamıyor (%d/100)" % caught)
+	if not ChallengeCode.decode("ABC").is_empty() or not ChallengeCode.decode("!!!!-!!!!").is_empty():
+		_fail("Geçersiz kod kabul edildi")
+	# Aynı kod = aynı parkur (iki ayrı üretim)
+	var a: ObstacleTimeline = ObstacleTimeline.new()
+	var b: ObstacleTimeline = ObstacleTimeline.new()
+	for t: ObstacleTimeline in [a, b]:
+		t.difficulty = "zor"
+		t.warmup_pairs = GameConfig.WARMUP_PAIR_COUNT
+		t.generate(123456789, false)
+	for i: int in range(mini(a.slippers.size(), 40)):
+		if not is_equal_approx(float(a.slippers[i]["gap_y"]), float(b.slippers[i]["gap_y"])) or not is_equal_approx(float(a.slippers[i]["distance"]), float(b.slippers[i]["distance"])):
+			_fail("Aynı tohum farklı parkur üretti")
+			break
+	# Oyunda: kodla açılan koşu zorluğu ve ısınmayı koddan alır, elenme kartında kod gönderilir
+	var code2: String = ChallengeCode.encode(987654, "kolay", true)
+	var info: Dictionary = ChallengeCode.decode(code2)
+	NetworkManager.prepare_single_player_seed(987654)
+	info["code"] = code2
+	NetworkManager.challenge = info
+	var world: Node = (load("res://scenes/game/GameWorld.tscn") as PackedScene).instantiate()
+	get_tree().root.add_child(world)
+	await get_tree().process_frame
+	if str(world.get("match_difficulty")) != "kolay" or (world.get("timeline") as ObstacleTimeline).warmup_pairs != GameConfig.NEWCOMER_WARMUP_PAIRS:
+		_fail("Meydan Oku koşusu kodun zorluk/ısınmasını almadı")
+	if str(world.call("challenge_code")) != code2:
+		_fail("Meydan Oku: koşunun kodu farklı (%s != %s)" % [str(world.call("challenge_code")), code2])
+	var hud: Node = world.get("hud") as Node
+	hud.call("set_challenge_code", code2, 42)
+	if not str(hud.call("challenge_share_text")).contains(code2):
+		_fail("Meydan Oku paylaşım metninde kod yok")
+	hud.call("show_death_panel", 42, "klasik", "ust_engel")
+	for i: int in range(5):
+		await get_tree().process_frame
+	var send: Button = hud.find_child("ChallengeSend", true, false) as Button
+	if send == null or not send.visible:
+		_fail("Elenme kartında 'Kodu gönder' yok")
+	world.queue_free()
+	NetworkManager.prepare_single_player_seed()
+	await get_tree().process_frame
+	print("Meydan Oku kontrolleri bitti.")

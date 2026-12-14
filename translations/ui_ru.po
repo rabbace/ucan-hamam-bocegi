@@ -2573,3 +2573,33 @@ msgstr "Ур. игрока — твой общий уровень, он один
 
 msgid "Oyuncu Sv. %d'de kendiliğinden açılır."
 msgstr "Открывается сам на ур. игрока %d."
+
+msgid "Bu parkurda %d puan yaptım, sen geçebilir misin? Parkur kodu: %s. %s oyununda Oyna > Arkadaşına Meydan Oku'ya kodu yaz. %s"
+msgstr "Я набрал %d очков на этой трассе, сможешь больше? Код трассы: %s. В %s открой Играть > Вызов другу и введи код. %s"
+
+msgid "Kod kopyalandı: %s"
+msgstr "Код скопирован: %s"
+
+msgid "Kodu gönder: arkadaşına meydan oku"
+msgstr "Отправить код: вызов другу"
+
+msgid "Arkadaşına Meydan Oku"
+msgstr "Вызов другу"
+
+msgid "Arkadaşının gönderdiği parkur kodunu yaz, aynı parkurda skorunu geç."
+msgstr "Введи код трассы от друга и побей его счёт на той же трассе."
+
+msgid "MEYDAN OKU"
+msgstr "ВЫЗОВ"
+
+msgid "Arkadaşın elenince 'Kodu gönder' ile sana bir parkur kodu yollar. Kodu yaz, aynı terlikler aynı yerden gelsin."
+msgstr "Когда друг вылетит, он пришлёт код трассы кнопкой «Отправить код». Введи его — те же тапки полетят с тех же мест."
+
+msgid "ör. 7K3M-QX9P"
+msgstr "напр. 7K3M-QX9P"
+
+msgid "Parkura gir"
+msgstr "На трассу"
+
+msgid "Bu kod tutmadı. Harfleri bir daha kontrol et."
+msgstr "Код не подошёл. Проверь буквы ещё раз."

@@ -2561,3 +2561,33 @@ msgstr "Оюнчу деңгээли — жалпы деңгээлиң, кайс�
 
 msgid "Oyuncu Sv. %d'de kendiliğinden açılır."
 msgstr "Оюнчу деңгээли %d болгондо өзү ачылат."
+
+msgid "Bu parkurda %d puan yaptım, sen geçebilir misin? Parkur kodu: %s. %s oyununda Oyna > Arkadaşına Meydan Oku'ya kodu yaz. %s"
+msgstr "Бул трассада %d упай алдым, ашып кете аласыңбы? Трасса коду: %s. %s оюнунда Ойноо > Досуңа чакырык бөлүмүнө кодду жаз. %s"
+
+msgid "Kod kopyalandı: %s"
+msgstr "Код көчүрүлдү: %s"
+
+msgid "Kodu gönder: arkadaşına meydan oku"
+msgstr "Кодду жөнөт: досуңа чакырык"
+
+msgid "Arkadaşına Meydan Oku"
+msgstr "Досуңа чакырык"
+
+msgid "Arkadaşının gönderdiği parkur kodunu yaz, aynı parkurda skorunu geç."
+msgstr "Досуң жөнөткөн трасса кодун жаз, ошол эле трассада анын упайынан ашып кет."
+
+msgid "MEYDAN OKU"
+msgstr "ЧАКЫРЫК"
+
+msgid "Arkadaşın elenince 'Kodu gönder' ile sana bir parkur kodu yollar. Kodu yaz, aynı terlikler aynı yerden gelsin."
+msgstr "Досуң учуп кеткенде «Кодду жөнөт» менен трасса кодун жиберет. Кодду жаз — ошол эле тапочкалар ошол эле жерден келет."
+
+msgid "ör. 7K3M-QX9P"
+msgstr "мис. 7K3M-QX9P"
+
+msgid "Parkura gir"
+msgstr "Трассага кир"
+
+msgid "Bu kod tutmadı. Harfleri bir daha kontrol et."
+msgstr "Бул код туура эмес. Тамгаларды кайра текшер."

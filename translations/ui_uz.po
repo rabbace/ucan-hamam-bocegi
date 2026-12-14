@@ -2561,3 +2561,33 @@ msgstr "O‘yinchi darajasi umumiy darajang, qaysi qo‘ng‘izni tanlasang ham 
 
 msgid "Oyuncu Sv. %d'de kendiliğinden açılır."
 msgstr "O‘yinchi darajasi %d bo‘lganda o‘zi ochiladi."
+
+msgid "Bu parkurda %d puan yaptım, sen geçebilir misin? Parkur kodu: %s. %s oyununda Oyna > Arkadaşına Meydan Oku'ya kodu yaz. %s"
+msgstr "Bu yo‘lda %d ochko oldim, o‘zib keta olasanmi? Yo‘l kodi: %s. %s o‘yinida O‘ynash > Do‘stingga bellash bo‘limiga kodni yoz. %s"
+
+msgid "Kod kopyalandı: %s"
+msgstr "Kod nusxalandi: %s"
+
+msgid "Kodu gönder: arkadaşına meydan oku"
+msgstr "Kodni yubor: do‘stingga bellash"
+
+msgid "Arkadaşına Meydan Oku"
+msgstr "Do‘stingga bellash"
+
+msgid "Arkadaşının gönderdiği parkur kodunu yaz, aynı parkurda skorunu geç."
+msgstr "Do‘sting yuborgan yo‘l kodini yoz va o‘sha yo‘lda uning ochkosidan o‘zib ket."
+
+msgid "MEYDAN OKU"
+msgstr "BELLASHUV"
+
+msgid "Arkadaşın elenince 'Kodu gönder' ile sana bir parkur kodu yollar. Kodu yaz, aynı terlikler aynı yerden gelsin."
+msgstr "Do‘sting chiqib ketganda 'Kodni yubor' bilan senga yo‘l kodini yuboradi. Kodni yoz, o‘sha shippaklar o‘sha joydan keladi."
+
+msgid "ör. 7K3M-QX9P"
+msgstr "masalan 7K3M-QX9P"
+
+msgid "Parkura gir"
+msgstr "Yo‘lga kir"
+
+msgid "Bu kod tutmadı. Harfleri bir daha kontrol et."
+msgstr "Bu kod to‘g‘ri kelmadi. Harflarni yana tekshir."
