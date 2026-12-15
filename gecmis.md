@@ -889,3 +889,8 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 - **CI:** `tools/ci_check.gd` `_v145_checks` (11 test grubu); hatalar "TEST HATASI" ile, iş akışı bunu görünce düşer. Önceden var olan 4 ERROR satırı (Ölüm Karesi ses eşlemesi, seviye ipucu eki, taslak durumu, davet metni) değişmedi, CI'yi düşürmüyor.
 - **Çeviri:** 73 yeni metin × 12 dil.
 - **Sürüm:** 1.4.5 (iOS short_version, Android Release version/name 1.4.5, version/code 14). Mağazaya yüklenmedi. CLAUDE.md depoda yok.
+
+## #92 — 1.4.5 test APK'sı düzeltmeleri: rozet ve Ölüm Karesi şeridi (2026-12-15)
+- Böcekler sayfası: "Böcek Sv." rozeti karakterin yüzüne ve ARANIYOR/SEÇİLİ damgasına biniyordu; kompakt kartta artık portre ile ad arasında kendi satırında (portre 96→88 px, kart boyu aynı). Geniş kartta sağ üstte kalıyor.
+- Ölüm Karesi alt şeridi: Logo.tscn'nin en küçük boyu (480x144) şeride ayrılan ~340 px'i eziyordu; logo yeni uzun mağaza adının ("…: Terlik Kaç") üstüne biniyordu. Şeritte en küçük boy sıfırlanıyor, boyut ağaca eklendikten sonra veriliyor, logo ile yazı arasında 16 px boşluk var.
+- ci_check: rozet portreye/damgaya binmez ve kartın içinde kalır; şeritte logo mağaza satırının solunda biter. İki test de eski kodda hata veriyor. Sürüm 1.4.5'te kaldı.

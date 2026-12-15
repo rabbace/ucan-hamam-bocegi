@@ -18,6 +18,8 @@ const NARRATION_FONT_SIZE: int = 36
 const BUBBLE_FONT_SIZE: int = 40
 const STRIP_FONT_SIZE: int = 44
 const LINK_FONT_SIZE: int = 30
+## Alt şeritte logo ile mağaza satırı arasındaki boşluk
+const STRIP_GAP: float = 16.0
 const PORTRAIT_SIDE: float = 330.0
 ## Ses efekti yazısının dikey konumu (2. kare yüksekliğine oran)
 const SFX_HIGH_Y: float = 0.36
@@ -440,9 +442,12 @@ func _add_strip(root: Node, r: Rect2, score_val: int) -> void:
 	var logo_w: float = r.size.x * 0.34
 	# Faz 13B: menü ve açılışla aynı logo (görsel yoksa kodla çizilen afiş)
 	var logo: GameLogo = GameLogo.create(false, false)
+	logo.name = "StripLogo"
+	# Logo sahnesinin en küçük boyu (480x144) şeride sığmaz; sıfırlanmazsa logo yazının üstüne taşar
+	logo.custom_minimum_size = Vector2.ZERO
+	root.add_child(logo)
 	logo.position = r.position
 	logo.size = Vector2(logo_w, r.size.y)
-	root.add_child(logo)
 	var score_lbl: Label = Label.new()
 	score_lbl.text = tr("%d kişiyi korkuttu") % score_val
 	score_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -455,8 +460,9 @@ func _add_strip(root: Node, r: Rect2, score_val: int) -> void:
 	var link: Label = Label.new()
 	link.text = Platform.store_line()
 	link.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	link.position = Vector2(r.position.x + logo_w, r.position.y + r.size.y * 0.55)
-	link.size = Vector2(r.size.x - logo_w, r.size.y * 0.4)
+	link.name = "StoreLink"
+	link.position = Vector2(r.position.x + logo_w + STRIP_GAP, r.position.y + r.size.y * 0.55)
+	link.size = Vector2(r.size.x - logo_w - STRIP_GAP, r.size.y * 0.4)
 	link.add_theme_font_override("font", AssetHelper.get_ui_font())
 	Platform.fit_label_font(link, AssetHelper.get_ui_font(), LINK_FONT_SIZE)
 	link.add_theme_color_override("font_color", GameConfig.COLOR_BROWN)

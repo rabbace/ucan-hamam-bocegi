@@ -2183,7 +2183,42 @@ func _level_label_checks() -> void:
 	var badge: Label = card.find_child("BugLevelBadge", true, false) as Label
 	if badge == null or not badge.visible or badge.text != tr("Böcek Sv. %d") % Monetization.bug_level("klasik"):
 		_fail("Karakter kartında Böcek Sv. rozeti yok")
+	# Rozet karakterin yüzüne ve ARANIYOR/SEÇİLİ damgasına binmemeli (Böcekler sayfası, 1.4.5 testi)
+	for sel: bool in [false, true]:
+		card.call("set_selected", sel)
+		for i: int in range(3):
+			await get_tree().process_frame
+		if badge == null:
+			break
+		var icon: Control = card.get("icon_rect") as Control
+		var stamp: Control = card.find_child("WantedStamp", true, false) as Control
+		var b_rect: Rect2 = badge.get_global_rect()
+		if badge.get_parent().name != "CompactVBox" or b_rect.position.y < icon.get_global_rect().end.y - 1.0:
+			_fail("Böcek Sv. rozeti karakter portresinin üstüne biniyor")
+		if stamp != null and stamp.visible and b_rect.intersects(stamp.get_global_rect().grow(4.0)):
+			_fail("Böcek Sv. rozeti ARANIYOR/SEÇİLİ damgasıyla çakışıyor")
+		if not Rect2(Vector2.ZERO, card.size).grow(1.0).encloses(Rect2(b_rect.position - card.global_position, b_rect.size)):
+			_fail("Böcek Sv. rozeti kartın dışına taşıyor")
 	holder.queue_free()
+	# Ölüm Karesi alt şeridi: logo mağaza satırının üstüne binmemeli (logo sahnesinin en küçük boyu 480 px)
+	var strip_root: Control = Control.new()
+	get_tree().root.add_child(strip_root)
+	var dcc: DeathComicCard = DeathComicCard.new()
+	strip_root.add_child(dcc)
+	dcc.call("_add_strip", strip_root, Rect2(40.0, 1220.0, 1000.0, 120.0), 56)
+	await get_tree().process_frame
+	var s_logo: Control = strip_root.find_child("StripLogo", true, false) as Control
+	var s_link: Label = strip_root.find_child("StoreLink", true, false) as Label
+	if s_logo == null or s_link == null:
+		_fail("Ölüm Karesi şeridi: logo ya da mağaza satırı bulunamadı")
+	else:
+		var font: Font = AssetHelper.get_ui_font()
+		var fs: int = s_link.get_theme_font_size("font_size")
+		var text_w: float = font.get_string_size(s_link.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		var text_left: float = s_link.position.x + s_link.size.x - text_w
+		if s_logo.get_rect().end.x > s_link.position.x or s_logo.get_rect().end.x > text_left:
+			_fail("Ölüm Karesi şeridinde logo mağaza satırının üstüne biniyor: logo %s, yazı solu %.0f" % [s_logo.get_rect(), text_left])
+	strip_root.queue_free()
 	print("Seviye etiketi kontrolleri bitti.")
 
 

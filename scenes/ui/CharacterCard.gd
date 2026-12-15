@@ -6,7 +6,7 @@ signal card_selected(char_id: String)
 
 ## Kompakt (menü şeridi) kart boyutu
 const COMPACT_SIZE: Vector2 = Vector2(150.0, 172.0)
-const COMPACT_ICON: Vector2 = Vector2(96.0, 96.0)
+const COMPACT_ICON: Vector2 = Vector2(88.0, 88.0)
 ## Dokunma ile kaydırmayı ayırmak için en fazla parmak kayması (px)
 const TAP_SLOP_PX: float = 18.0
 ## Lobi satırı (brief) yüksekliği ve ikonu
@@ -42,7 +42,7 @@ func _ready() -> void:
 ## her böcekte farklıdır; kilitli böcekte gösterilmez.
 func _refresh_bug_badge(show: bool) -> void:
 	_ensure_stamp()
-	var badge: Label = _stamp_layer.get_node_or_null("BugLevelBadge") as Label
+	var badge: Label = _bug_badge()
 	if badge == null:
 		badge = Label.new()
 		badge.name = "BugLevelBadge"
@@ -60,15 +60,37 @@ func _refresh_bug_badge(show: bool) -> void:
 	badge.text = tr("Böcek Sv. %d") % lv
 	badge.tooltip_text = Monetization.bug_mastery_text(char_id)
 	badge.visible = show
+	_place_bug_badge()
+
+
+func _bug_badge() -> Label:
+	var holder: Node = get_node_or_null("CompactVBox")
+	if holder != null and holder.get_node_or_null("BugLevelBadge") != null:
+		return holder.get_node("BugLevelBadge") as Label
+	return null if _stamp_layer == null else _stamp_layer.get_node_or_null("BugLevelBadge") as Label
+
+
+## Kompakt kartta (Böcekler sayfası) rozet portre ile ad arasında kendi satırındadır: karakterin
+## yüzünü ve ARANIYOR/SEÇİLİ damgasını kapatmaz. Geniş kartta sağ üst köşede durur.
+func _place_bug_badge() -> void:
+	var badge: Label = _bug_badge()
+	if badge == null:
+		return
+	var vbox: VBoxContainer = get_node_or_null("CompactVBox") as VBoxContainer
+	if _compact_mode and vbox != null:
+		if badge.get_parent() != vbox:
+			badge.reparent(vbox, false)
+		vbox.move_child(badge, icon_rect.get_index() + 1)
+		badge.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		badge.position = Vector2.ZERO
+		return
 	badge.reset_size()
-	badge.position = Vector2(maxf(size.x - badge.size.x - 6.0, 0.0), 30.0 if _compact_mode else 4.0)
+	badge.position = Vector2(maxf(size.x - badge.size.x - 6.0, 0.0), 4.0)
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_RESIZED:
-		var badge: Label = null if _stamp_layer == null else _stamp_layer.get_node_or_null("BugLevelBadge") as Label
-		if badge != null:
-			badge.position = Vector2(maxf(size.x - badge.size.x - 6.0, 0.0), 30.0 if _compact_mode else 4.0)
+	if what == NOTIFICATION_RESIZED and not _compact_mode:
+		_place_bug_badge()
 
 
 func _ensure_stamp() -> void:
@@ -122,6 +144,7 @@ func set_compact_wanted(enabled: bool) -> void:
 		name_label.custom_minimum_size = Vector2(0.0, 52.0)
 		hbox.visible = false
 		desc_label.visible = false
+		_place_bug_badge()
 	_apply_style()
 
 
