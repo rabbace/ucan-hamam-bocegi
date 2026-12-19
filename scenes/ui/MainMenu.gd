@@ -3121,6 +3121,19 @@ func _build_settings_account(body: VBoxContainer, settings_root: Control) -> voi
 		_add_setting_row(body, "Bizi değerlendir", Platform.pick("Google Play'de puan ver, mahalle büyüsün", "App Store'da puan ver, mahalle büyüsün"),
 			func() -> Array: return ["Puanla", true],
 			func() -> void: SupportHelper.open_store_page())
+	var other_visible: Array[Dictionary] = []
+	for entry: Dictionary in GameConfig.OTHER_APPS:
+		var has_target: bool = (not str(entry.get("ios_id", "")).is_empty()) if Platform.is_ios() else (not str(entry.get("android_pkg", "")).is_empty())
+		if has_target:
+			other_visible.append(entry)
+	if not other_visible.is_empty():
+		_section_label(body, "Diğer uygulamalarımız")
+		for entry: Dictionary in other_visible:
+			var pkg: String = str(entry.get("android_pkg", ""))
+			var iid: String = str(entry.get("ios_id", ""))
+			_add_setting_row(body, str(entry.get("title", "")), str(entry.get("subtitle", "")),
+				func() -> Array: return ["İncele", true],
+				func() -> void: Platform.open_other_app(pkg, iid))
 
 
 ## Sesli Sohbet ve Benim Lafım alt penceresi (Ayarlar'ın üstünde açılır).

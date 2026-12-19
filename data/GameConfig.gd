@@ -396,6 +396,23 @@ const FEEDBACK_SUBJECT: String = "Uçan Hamam Böceği geri bildirim"
 const GAME_VERSION_FALLBACK: String = "1.0"
 const STORE_MARKET_URL: String = "market://details?id=%s"
 const STORE_WEB_URL: String = "https://play.google.com/store/apps/details?id=%s"
+# --- Diğer uygulamalarımız (çapraz tanıtım, açılır reklam yok) ---
+## android_pkg / ios_id boş bırakılan platformda o satır gizlenir.
+const OTHER_APPS: Array[Dictionary] = [
+	{
+		"title": "Secde: Namaz Vakitleri & Rehber",
+		"subtitle": "Namaz vakitleri, kıble, Kur'an, namaz fidanı ve rehber",
+		"android_pkg": "app.secde.namaz",
+		"ios_id": "6843108430",
+	},
+	# Pawnhop mağazada yayına geçince açılacak:
+	# {
+	# 	"title": "Pawnhop",
+	# 	"subtitle": "Tek dokunuşla sonsuz platform piyon oyunu",
+	# 	"android_pkg": "com.rabbace.pawnhop",
+	# 	"ios_id": "6848793216",
+	# },
+]
 # --- iOS (IOS_GECIS.md) ---
 ## App Store Connect > Uygulama Bilgileri > Apple Kimliği (yalnız rakam). Boşken paylaşımda site, değerlendirmede hiçbir şey açılmaz.
 const IOS_APP_ID: String = "6844635156"

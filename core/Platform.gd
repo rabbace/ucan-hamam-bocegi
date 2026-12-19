@@ -68,6 +68,19 @@ static func open_store_page() -> bool:
 	return OS.shell_open(GameConfig.STORE_WEB_URL % pkg) == OK
 
 
+## Diğer uygulamalarımızdan birinin mağaza sayfasını açar (Android: Play, iOS: App Store).
+static func open_other_app(android_pkg: String, ios_id: String) -> bool:
+	if is_ios():
+		if ios_id.is_empty():
+			return false
+		return OS.shell_open(GameConfig.IOS_STORE_WEB_URL % ios_id) == OK
+	if android_pkg.is_empty():
+		return false
+	if is_android() and OS.shell_open(GameConfig.STORE_MARKET_URL % android_pkg) == OK:
+		return true
+	return OS.shell_open(GameConfig.STORE_WEB_URL % android_pkg) == OK
+
+
 ## Aynı anlamın Android ve iOS metni (ikisi de Türkçe kaynak; çeviri çağıran tarafta).
 static func pick(android_text: String, ios_text: String) -> String:
 	return ios_text if is_ios() else android_text
