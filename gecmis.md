@@ -894,3 +894,9 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 - Böcekler sayfası: "Böcek Sv." rozeti karakterin yüzüne ve ARANIYOR/SEÇİLİ damgasına biniyordu; kompakt kartta artık portre ile ad arasında kendi satırında (portre 96→88 px, kart boyu aynı). Geniş kartta sağ üstte kalıyor.
 - Ölüm Karesi alt şeridi: Logo.tscn'nin en küçük boyu (480x144) şeride ayrılan ~340 px'i eziyordu; logo yeni uzun mağaza adının ("…: Terlik Kaç") üstüne biniyordu. Şeritte en küçük boy sıfırlanıyor, boyut ağaca eklendikten sonra veriliyor, logo ile yazı arasında 16 px boşluk var.
 - ci_check: rozet portreye/damgaya binmez ve kartın içinde kalır; şeritte logo mağaza satırının solunda biter. İki test de eski kodda hata veriyor. Sürüm 1.4.5'te kaldı.
+
+## #93 — 1.4.5 mağaza yayınları ve 12 dil Play Store güncellemesi (2026-12-19, Antigravity notu)
+- **Google Play (`com.aykut.ucanhamambocegi`):** `1.4.5` (sürüm kodu `14`, imzalı `ucan_hamam_bocegi_1.4.5.aab`) resmi Google Play Developer API ile `production` kanalına yüklendi ve incelemeye gönderildi (`editId: 16057692824640843309`).
+- **Google Play 12 dil mağaza girişi:** `PLAY_STORE.md` (İngilizce) ve `store_listings/*.md` dosyaları kullanılarak 11 yeni dil (`en-US`, `de-DE`, `es-ES`, `es-419`, `pt-BR`, `ru-RU`, `ar`, `az-AZ`, `fa`, `kk`, `ky-KG`) Play API üzerinden `tr-TR` yanına eklenip incelemeye gönderildi (`editId: 05432395408487475566`). `tk` ve `uz` Play Console'un desteklediği mağaza dilleri arasında olmadığı için mağaza girişi olarak eklenemedi (oyun içi çeviri aktif).
+- **App Store (`6844635156`):** Codemagic `ios-appstore` Build `#6` (`561b698`, `1.4.5`, Build `10`) derlendi ve App Store Connect'te `iOS 1.4.5` olarak `Waiting for Review` durumuna gönderildi (Submission ID: `4c648a21-54b3-457e-a558-940062ae2bc0`, otomatik yayın açık).
+- Kod değişikliği yapılmadı; yalnız mağaza durumu ve Claude için devir notu kaydedildi.
