@@ -921,3 +921,4 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 - **Ekonomi sayacı:** Dolu dolapta parça→Kırıntı dönüşümü `add_kirinti` yolundan (gelir sayacı + `part_converted`).
 - **Çeviri:** 15 yeni arayüz + 3 veri metni × 12 dil. **CI:** `_v146_checks` ve güncellenmiş `_surprise_reveal_checks`.
 - **Sürüm:** 1.4.6 (Android kod 15, iOS short_version 1.4.6). Bildirim hatırlatması pilotu 1.4.7'ye kaldı (iki platformda yerel eklenti gerekiyor).
+- **Yayın (2026-12-21):** iOS 1.4.6 (Codemagic #7, build 11) App Store incelemesinde ("Waiting for Review", onay sonrası otomatik yayın). Android 1.4.6 (kod 15, `ucan_hamam_bocegi_1.4.6.aab`, sha256 abb6ea65…) üretim kanalına yüklendi, 12 dilde sürüm notuyla incelemeye gönderildi; aynı gönderimde Play ikonu iOS'taki yeni ikonla değiştirildi. Play'deki yapay zekâ etiketi beyanı boş bırakıldı (kullanıcı kararı bekliyor).
