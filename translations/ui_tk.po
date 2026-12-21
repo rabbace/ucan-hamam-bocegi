@@ -2794,3 +2794,33 @@ msgid "Yarın bir maçla %d Kırıntı alabilirsin."
 msgid_plural "Yarın bir maçla %d Kırıntı alabilirsin."
 msgstr[0] "Ertir bir oýun bilen %d owuntyk alyp bilersiň."
 msgstr[1] "Ertir bir oýun bilen %d owuntyk alyp bilersiň."
+
+msgid "%s sn bekleme · %s sn sürer"
+msgstr "%s sek garaşmak · %s sek dowam edýär"
+
+msgid "Süre %s → %s sn · Bekleme %s → %s sn"
+msgstr "Dowamlylyk %s → %s sek · Garaşma %s → %s sek"
+
+msgid "Etki: %s"
+msgstr "Täsiri: %s"
+
+msgid "Sonraki maçında bir kez denenecek."
+msgstr "Indiki oýnuňda bir gezek synap görersiň."
+
+msgid "Bir maç dene"
+msgstr "Bir oýun synap gör"
+
+msgid "Sonraki maçında bu kostümle uçacaksın."
+msgstr "Indiki oýunda şu kostýum bilen uçarsyň."
+
+msgid "KOSTÜMLERİN YETENEĞİ VAR"
+msgstr "KOSTÝUMLARYŇ UKYBY BAR"
+
+msgid "Kostümler artık yeteneğin süresini ve beklemesini değiştiriyor. Toplam güç aynı, oynayış farklı."
+msgstr "Kostýumlar indi ukybyň dowamlylygyny we garaşmasyny üýtgedýär. Güýç şol, oýun başga."
+
+msgid "Varsayılan renge dön"
+msgstr "Adaty reňke gaýt"
+
+msgid "Böyle kalsın"
+msgstr "Şeýle galsyn"

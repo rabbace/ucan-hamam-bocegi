@@ -158,13 +158,13 @@ const CHARACTERS: Dictionary = {
 	"plaza": {
 		"id": "plaza", "display_name": "Plaza Böceği", "price": 2500, "tagline": "Gömlek, kravat, yaka kartı",
 		"sprite_path": "res://assets/sprites/char_plaza.png", "front_path": "", "angry_path": "", "fallback_kind": "char_klasik",
-		"passive_text": "Pasif: Excel Gözü (Mıknatıs menzili +%30)", "ability_name": "Hücreyi Genişlet", "ability_text": "Önündeki ilk engelin aralığını %30 açar.",
+		"passive_text": "Pasif: Excel Gözü (Mıknatıs menzili +%30)", "ability_name": "Hücreyi Genişlet", "ability_text": "1 sn kalkan; çarptığı engel parçasını kırar.",
 		"cooldown": 14.0, "duration": 1.0, "hitbox_scale": 1.0, "gravity_mult": 1.0, "flap_mult": 1.0,
 		"ability_line": "Bunu Excel'e sığdırırız.", "taunt_line": "Toplantıya yetişmem lazım, çekil hıyar.",
 		"voice_pitch": 1.12, "tap_lines": ["Toplantıdayım, sonra dönerim.", "Bunu mail atar mısın?", "Cuma'ya yetiştiririz."], "poke_line": "Mesai saatindeyim, salak!", "flee_line": "Tamam, ben kaçtım!",
 		"skills": [
 			{"slot": "pasif", "id": "excel_gozu", "name": "Excel Gözü", "type_label": "PASİF", "desc": "Güçlendirmeleri daha uzaktan çeker (Mıknatıs +%30).", "cooldown": 0.0, "duration": 0.0, "line": ""},
-			{"slot": "aktif1", "id": "hucre_genislet", "name": "Hücreyi Genişlet", "type_label": "AKTİF", "desc": "Önündeki ilk engel çiftinin aralığını yerelde %30 genişletir.", "cooldown": 14.0, "duration": 1.0, "line": "Bunu Excel'e sığdırırız."},
+			{"slot": "aktif1", "id": "hucre_genislet", "name": "Hücreyi Genişlet", "type_label": "AKTİF", "desc": "1 sn hücre kalkanı; çarptığı engel parçasını kırar.", "cooldown": 14.0, "duration": 1.0, "line": "Bunu Excel'e sığdırırız."},
 			{"slot": "aktif2", "id": "kompakt_mod", "name": "Kompakt Mod", "type_label": "KÜÇÜLME", "desc": "%65 boyuta küçülür.", "cooldown": 12.0, "duration": 2.5, "scale": 0.65, "gravity_mult": 1.0, "line": "Toplantıya sığarım."},
 		],
 		"death_lines": ["Deadline kaçtı!", "Gahpe oğlu gahpe!"], "win_lines": ["Sunum harikaydı!", "Makara abi bunlar!"],
@@ -172,13 +172,13 @@ const CHARACTERS: Dictionary = {
 	"usta": {
 		"id": "usta", "display_name": "Sanayi Ustası", "price": 2500, "tagline": "Baret, yelek, usta eli",
 		"sprite_path": "res://assets/sprites/char_isci.png", "front_path": "", "angry_path": "", "fallback_kind": "char_duktur",
-		"passive_text": "Pasif: Usta Eli (2 Yedek Bacak taşır)", "ability_name": "Motor İnecek", "ability_text": "Önündeki ilk engeli anahtarla söker.",
+		"passive_text": "Pasif: Usta Eli (2 Yedek Bacak taşır)", "ability_name": "Motor İnecek", "ability_text": "1 sn anahtar kalkanı; çarptığı engeli söker.",
 		"cooldown": 14.0, "duration": 1.0, "hitbox_scale": 1.0, "gravity_mult": 1.0, "flap_mult": 1.0,
 		"ability_line": "Abi motor inecek.", "taunt_line": "Bu orijinal parça değil, dangalak.",
 		"voice_pitch": 1.02, "tap_lines": ["Abi motor inecek.", "Bir kahve koy, bakarız.", "Bu orijinal parça değil."], "poke_line": "Çırak mısın lan sen?", "flee_line": "Tamam, ben kaçtım!",
 		"skills": [
 			{"slot": "pasif", "id": "usta_eli", "name": "Usta Eli", "type_label": "PASİF", "desc": "Yedek Bacak sigortasından 2 tane taşıyabilir.", "cooldown": 0.0, "duration": 0.0, "line": ""},
-			{"slot": "aktif1", "id": "motor_inecek", "name": "Motor İnecek", "type_label": "AKTİF", "desc": "Önündeki ilk engeli İngiliz anahtarıyla söker.", "cooldown": 14.0, "duration": 1.0, "line": "Abi motor inecek."},
+			{"slot": "aktif1", "id": "motor_inecek", "name": "Motor İnecek", "type_label": "AKTİF", "desc": "1 sn anahtar kalkanı; çarptığı engel parçasını söker.", "cooldown": 14.0, "duration": 1.0, "line": "Abi motor inecek."},
 			{"slot": "aktif2", "id": "kaporta_alti", "name": "Kaportanın Altı", "type_label": "KÜÇÜLME", "desc": "%60 boyuta küçülür.", "cooldown": 13.0, "duration": 2.5, "scale": 0.6, "gravity_mult": 1.0, "line": "Altına bi bakayım."},
 		],
 		"death_lines": ["Conta yaktık!", "Aaaa duktur yok mu duktur!"], "win_lines": ["Sıfır hata!", "Makarayız abiiii!"],
@@ -186,13 +186,13 @@ const CHARACTERS: Dictionary = {
 	"emlakci": {
 		"id": "emlakci", "display_name": "Emlakçı Böcek", "price": 3000, "tagline": "Takım elbise, anahtar demeti",
 		"sprite_path": "res://assets/sprites/char_emlakci.png", "front_path": "", "angry_path": "", "fallback_kind": "char_klasik",
-		"passive_text": "Pasif: Komisyon (+%20 Kırıntı)", "ability_name": "Daireyi Gezdir", "ability_text": "En yakın aralığın ortasına ışınlanır.",
+		"passive_text": "Pasif: Komisyon (+%20 Kırıntı)", "ability_name": "Daireyi Gezdir", "ability_text": "Ekranın orta bandına kayar, kısa kalkan.",
 		"cooldown": 16.0, "duration": 0.3, "hitbox_scale": 1.0, "gravity_mult": 1.0, "flap_mult": 1.0,
 		"ability_line": "Bakın burası güney cephe.", "taunt_line": "Depozito iki kira, beğenmeyen siktirsin gitsin.",
 		"voice_pitch": 1.15, "tap_lines": ["Depozito iki kira.", "Metroya yürüme mesafesi.", "Lavabo altı, ferah daire."], "poke_line": "Komisyonsuz olmaz, hıyar!", "flee_line": "Tamam, ben kaçtım!",
 		"skills": [
 			{"slot": "pasif", "id": "komisyon", "name": "Komisyon", "type_label": "PASİF", "desc": "Maç sonu Kırıntı kazancı +%20 artar.", "cooldown": 0.0, "duration": 0.0, "line": ""},
-			{"slot": "aktif1", "id": "daireyi_gezdir", "name": "Daireyi Gezdir", "type_label": "AKTİF", "desc": "En yakın gap'in ortasına 0.3 sn ışınlanma efektiyle geçer.", "cooldown": 16.0, "duration": 0.3, "line": "Bakın burası güney cephe."},
+			{"slot": "aktif1", "id": "daireyi_gezdir", "name": "Daireyi Gezdir", "type_label": "AKTİF", "desc": "Ekranın orta bandına kayar; 0.3 sn kalkanla korunur.", "cooldown": 16.0, "duration": 0.3, "line": "Bakın burası güney cephe."},
 			{"slot": "aktif2", "id": "studyo_daire", "name": "Stüdyo Daire", "type_label": "KÜÇÜLME", "desc": "%55 boyuta küçülür.", "cooldown": 13.0, "duration": 2.5, "scale": 0.55, "gravity_mult": 1.0, "line": "1+0'a da sığarım."},
 		],
 		"death_lines": ["Kira arttı!", "Gahpe oğlu gahpe!"], "win_lines": ["Satıldı!", "Makara abi bunlar!"],
@@ -214,13 +214,13 @@ const CHARACTERS: Dictionary = {
 	"yurt": {
 		"id": "yurt", "display_name": "Yurt Böceği", "price": 3000, "tagline": "Pijama, kulaklık",
 		"sprite_path": "res://assets/sprites/char_yurt.png", "front_path": "", "angry_path": "", "fallback_kind": "char_halaybasi",
-		"passive_text": "Pasif: Alıştık (Sprey/Çorap işlemez)", "ability_name": "Oda Arkadaşı", "ability_text": "4 sn kalkan; ilk çarpışmayı üstlenir.",
+		"passive_text": "Pasif: Alıştık (Sprey/Çorap işlemez)", "ability_name": "Oda Arkadaşı", "ability_text": "4 sn kalkan; çarpmaları üstlenir.",
 		"cooldown": 16.0, "duration": 4.0, "hitbox_scale": 1.0, "gravity_mult": 1.0, "flap_mult": 1.0,
 		"ability_line": "Kanka sen al bunu.", "taunt_line": "Yoklamaya beni de yaz, hıyar.",
 		"voice_pitch": 1.18, "tap_lines": ["Yemekhane açık mı?", "Oda arkadaşım yine yok.", "Yoklamaya beni de yaz."], "poke_line": "Etüt saatindeyim lan!", "flee_line": "Tamam, ben kaçtım!",
 		"skills": [
 			{"slot": "pasif", "id": "alistik", "name": "Alıştık", "type_label": "PASİF", "desc": "Böcek ilacı bulutu ve Kirli Çorap ona etki etmez.", "cooldown": 0.0, "duration": 0.0, "line": ""},
-			{"slot": "aktif1", "id": "oda_arkadasi", "name": "Oda Arkadaşı", "type_label": "AKTİF", "desc": "4 sn yanında minik böcek uçar; ilk ölümcül çarpışmayı üstlenir.", "cooldown": 16.0, "duration": 4.0, "line": "Kanka sen al bunu."},
+			{"slot": "aktif1", "id": "oda_arkadasi", "name": "Oda Arkadaşı", "type_label": "AKTİF", "desc": "4 sn oda arkadaşı kalkanı; süre boyunca çarpmaları üstlenir.", "cooldown": 16.0, "duration": 4.0, "line": "Kanka sen al bunu."},
 			{"slot": "aktif2", "id": "ranzaya_saklan", "name": "Ranzaya Saklan", "type_label": "KÜÇÜLME", "desc": "%60 boyuta küçülür.", "cooldown": 13.0, "duration": 2.5, "scale": 0.6, "gravity_mult": 1.0, "line": "Yoklama mı var?"},
 		],
 		"death_lines": ["Yemekhane kapanmış!", "Gahpe oğlu gahpe!"], "win_lines": ["İzin kağıdı onaylandı!", "Makara abi bunlar!"],
@@ -242,13 +242,13 @@ const CHARACTERS: Dictionary = {
 	"taraftar": {
 		"id": "taraftar", "display_name": "Taraftar Böcek", "price": 3000, "tagline": "Forma, atkı (sadece renkler)",
 		"sprite_path": "res://assets/sprites/char_taraftar.png", "front_path": "", "angry_path": "", "fallback_kind": "char_halaybasi",
-		"passive_text": "Pasif: Tribün (Elenen rakipte -3 sn CD)", "ability_name": "Frikik", "ability_text": "1.2 sn ileri şutlanır, ilk engeli deler.",
+		"passive_text": "Pasif: Tribün (Elenen rakipte -3 sn CD)", "ability_name": "Frikik", "ability_text": "1.2 sn top kalkanı; çarptığı engeli deler.",
 		"cooldown": 15.0, "duration": 1.2, "hitbox_scale": 1.0, "gravity_mult": 1.0, "flap_mult": 1.0,
 		"ability_line": "Doksana!", "taunt_line": "Bu sene bizim sene, ezik!",
 		"voice_pitch": 1.16, "tap_lines": ["Bu sene bizim sene!", "Hakem kör mü lan?!", "Doksana takarım!"], "poke_line": "Sarı kart mı o, şerefsiz?!", "flee_line": "Tamam, ben kaçtım!",
 		"skills": [
 			{"slot": "pasif", "id": "tribun", "name": "Tribün", "type_label": "PASİF", "desc": "Her elenen rakip için bekleme süreleri 3 sn kısalır.", "cooldown": 0.0, "duration": 0.0, "line": ""},
-			{"slot": "aktif1", "id": "frikik", "name": "Frikik", "type_label": "AKTİF", "desc": "1.2 sn top gibi ileri şutlanır, ilk engeli delip geçer.", "cooldown": 15.0, "duration": 1.2, "line": "Doksana!"},
+			{"slot": "aktif1", "id": "frikik", "name": "Frikik", "type_label": "AKTİF", "desc": "1.2 sn top kalkanı; çarptığı engeli delip geçer.", "cooldown": 15.0, "duration": 1.2, "line": "Doksana!"},
 			{"slot": "aktif2", "id": "baraj", "name": "Baraj", "type_label": "KÜÇÜLME", "desc": "%60 boyuta küçülür.", "cooldown": 13.0, "duration": 2.5, "scale": 0.6, "gravity_mult": 1.0, "line": "Barajı kurdum."},
 		],
 		"death_lines": ["Ofsayt var!", "Gahpe oğlu gahpe!"], "win_lines": ["Şampiyon!", "Makara abi bunlar!"],
@@ -262,7 +262,7 @@ const CHARACTERS: Dictionary = {
 		"voice_pitch": 1.24, "tap_lines": ["Abi bu otobüs Taksim'e gider mi?", "Akbilim bitmiş ya...", "Bana mı baktın abi?"], "poke_line": "Dürtme, koltuktan düşecem!", "flee_line": "Tamam, ben kaçtım!",
 		"skills": [
 			{"slot": "pasif", "id": "saskin_bakis", "name": "Şaşkın Bakış", "type_label": "PASİF", "desc": "Hitbox %10 küçük, masum bakışlarla sıyrılır.", "cooldown": 0.0, "duration": 0.0, "line": ""},
-			{"slot": "aktif1", "id": "otobus_kacirdim", "name": "Otobüsü Kaçırdım!", "type_label": "AKTİF", "desc": "1.8 sn şaşkınlık kalkanı açar.", "cooldown": 13.0, "duration": 1.8, "line": "Abi durak burası mı?!"},
+			{"slot": "aktif1", "id": "otobus_kacirdim", "name": "Otobüsü Kaçırdım!", "type_label": "AKTİF", "desc": "1.8 sn şaşkınlık kalkanı; çarptığı engeli savurur.", "cooldown": 13.0, "duration": 1.8, "line": "Abi durak burası mı?!"},
 			{"slot": "aktif2", "id": "koltuk_arasi", "name": "Koltuk Arası", "type_label": "KÜÇÜLME", "desc": "%60 boyuta küçülür.", "cooldown": 12.0, "duration": 2.5, "scale": 0.6, "gravity_mult": 1.0, "line": "Ben şuraya sıkışırım."},
 		],
 		"death_lines": ["İnecek var!", "Aaaa duktur yok mu duktur!"], "win_lines": ["Koltuk buldum!", "Makara abi bunlar!"],
@@ -270,7 +270,7 @@ const CHARACTERS: Dictionary = {
 	"deli": {
 		"id": "deli", "display_name": "Deli Böcek", "price": 2500, "tagline": "Beyaz önlük, sıfır fren",
 		"sprite_path": "res://assets/sprites/char_deli.png", "front_path": "", "angry_path": "", "fallback_kind": "char_klasik",
-		"passive_text": "Pasif: Deli Cesareti (Kanat %8 keskin)", "ability_name": "Tımarhane Firarı", "ability_text": "2 sn deli kalkanı; önündeki engeli parçalar.",
+		"passive_text": "Pasif: Deli Cesareti (Kanat %8 keskin)", "ability_name": "Tımarhane Firarı", "ability_text": "2 sn deli kalkanı; çarptığı engeli parçalar.",
 		"cooldown": 13.0, "duration": 2.0, "hitbox_scale": 0.95, "gravity_mult": 1.0, "flap_mult": 1.08,
 		"ability_line": "Benim raporum var!", "taunt_line": "Gömleği arkadan bağlamışlar, şerefsizler.",
 		"voice_pitch": 1.28, "tap_lines": ["Benim raporum var!", "Terlikler uçuyor mu?", "Doktor bey kapıyı aç!"], "poke_line": "Bana iğne yapma lan!", "flee_line": "Tamam, ben kaçtım!",
@@ -345,6 +345,55 @@ static func get_skill(char_id: String, slot_name: String) -> Dictionary:
 		if str(d.get("slot", "")) == slot_name:
 			return d
 	return {}
+
+
+## 1.4.7 Pazar kostümü takası: [süre çarpanı, bekleme çarpanı]. Yalnız Aktif 1'in süresi ve
+## beklemesi değişir; fizik katsayıları, çarpışma alanı, puan ve Kırıntı değişmez.
+## Uzun/seyrek ×1.2 (Duktur, Yurt ×1.25), kısa/sık ×0.8 (Dayı ×0.75). Açık kalma payı (S/B)
+## aynı kalır. Ustalık kostümleri (diğer yuva) 1.4.8'e kadar varsayılan yetenekle oynar.
+const SKIN_ACTIVE1_MULT: Dictionary = {
+	"klasik_kostum_2": [1.2, 1.2], "diva_kostum_1": [0.8, 0.8], "duktur_kostum_1": [1.25, 1.25],
+	"halaybasi_kostum_1": [0.8, 0.8], "plaza_kostum_1": [0.8, 0.8], "usta_kostum_1": [1.2, 1.2],
+	"emlakci_kostum_2": [0.8, 0.8], "siber_kostum_1": [1.2, 1.2], "yurt_kostum_1": [1.25, 1.25],
+	"dayi_kostum_1": [0.75, 0.75], "taraftar_kostum_1": [1.2, 1.2], "saftirik_kostum_1": [0.8, 0.8],
+	"deli_kostum_1": [1.2, 1.2],
+}
+
+
+## Kostümün bu böcekte etkisi var mı?
+static func skin_has_effect(char_id: String, skin_key: String) -> bool:
+	return skin_key.begins_with(char_id + "_kostum_") and SKIN_ACTIVE1_MULT.has(skin_key)
+
+
+## Aktif 1'in kostüm uygulanmış kopyası (paylaşılan sözlük değişmez).
+static func get_active1(char_id: String, skin_key: String = "") -> Dictionary:
+	var d: Dictionary = get_skill(char_id, "aktif1").duplicate()
+	if d.is_empty() or not skin_has_effect(char_id, skin_key):
+		return d
+	var m: Array = SKIN_ACTIVE1_MULT[skin_key] as Array
+	d["duration"] = snappedf(float(d.get("duration", 1.0)) * float(m[0]), 0.01)
+	d["cooldown"] = snappedf(float(d.get("cooldown", 10.0)) * float(m[1]), 0.01)
+	return d
+
+
+## Sayıyı en fazla iki ondalıkla yazar (Türkçede virgül).
+static func fmt_sec(v: float) -> String:
+	var t: String = ("%.2f" % v).rstrip("0").rstrip(".")
+	if TranslationServer.get_locale().begins_with("tr"):
+		t = t.replace(".", ",")
+	return t
+
+
+## Pazar satırı için "Süre 2,5 → 2 sn · Bekleme 12 → 9,6 sn" (bekleme Siber çarpanıyla).
+static func skin_effect_text(char_id: String, skin_key: String) -> String:
+	if not skin_has_effect(char_id, skin_key):
+		return ""
+	var base: Dictionary = get_skill(char_id, "aktif1")
+	var mod: Dictionary = get_active1(char_id, skin_key)
+	var cm: float = 0.85 if char_id == "siber" else 1.0
+	return TranslationServer.translate("Süre %s → %s sn · Bekleme %s → %s sn") % [
+		fmt_sec(float(base.get("duration", 0.0))), fmt_sec(float(mod.get("duration", 0.0))),
+		fmt_sec(float(base.get("cooldown", 0.0)) * cm), fmt_sec(float(mod.get("cooldown", 0.0)) * cm)]
 
 
 static func get_voice_pitch(char_id: String) -> float:

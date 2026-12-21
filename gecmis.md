@@ -922,3 +922,14 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 - **Çeviri:** 15 yeni arayüz + 3 veri metni × 12 dil. **CI:** `_v146_checks` ve güncellenmiş `_surprise_reveal_checks`.
 - **Sürüm:** 1.4.6 (Android kod 15, iOS short_version 1.4.6). Bildirim hatırlatması pilotu 1.4.7'ye kaldı (iki platformda yerel eklenti gerekiyor).
 - **Yayın (2026-12-21):** iOS 1.4.6 (Codemagic #7, build 11) App Store incelemesinde ("Waiting for Review", onay sonrası otomatik yayın). Android 1.4.6 (kod 15, `ucan_hamam_bocegi_1.4.6.aab`, sha256 abb6ea65…) üretim kanalına yüklendi, 12 dilde sürüm notuyla incelemeye gönderildi; aynı gönderimde Play ikonu iOS'taki yeni ikonla değiştirildi. Play'deki yapay zekâ etiketi beyanı boş bırakıldı (kullanıcı kararı bekliyor).
+
+## #96 — 1.4.7: Kostüm yetenekleri 1. adım + dürüst yetenek açıklamaları (2026-12-21, Claude + ChatGPT 6.3 Astra P4)
+
+- **Yetenek açıklamaları gerçek davranışa uyduruldu:** 1.4.6 kodunda Plaza, Usta, Emlakçı, Taraftar, Saftirik ve Deli'nin Aktif 1'i süreli kalkan (çarptığı parçayı kırar); açıklamalar "%30 aralık açar", "ilk engeli söker", "aralığın ortasına ışınlanır", "ileri şutlanır" diyordu. Yurt'taki "ilk çarpışmayı üstlenir" de süreli kalkanla uyuşmuyordu. Davranış değişmedi, metinler düzeldi (12 dil).
+- **13 Pazar kostümü takası:** `CharacterData.SKIN_ACTIVE1_MULT` + `get_active1(char, skin)`. Yalnız Aktif 1'in süresi ve beklemesi aynı oranla değişir (uzun/seyrek ×1.2, Duktur/Yurt ×1.25; kısa/sık ×0.8, Dayı ×0.75), açık kalma payı aynı. Fizik, çarpışma alanı, puan, Kırıntı, Aktif 2 ve pasifler değişmez. Player'daki 4 okuma noktası kostümlü değeri kullanır; Wi‑Fi'de rakibin kostümü zaten senkronlu olduğundan süre iki tarafta aynı. Plaza Mercan bu adımda geçit genişletme değil kısa/sık kalkan (geometri işi 1.4.8).
+- **Ustalık kostümleri** (diğer yuva) 1.4.8'e kadar varsayılan yetenekle oynar.
+- **Pazar satırı:** "Etki: Süre 2,5 → 2 sn · Bekleme 12 → 9,6 sn". Yetenekler ekranı takılı kostümün değerlerini ve iki ondalığı gösterir (eskiden bekleme tam sayıya kesiliyordu).
+- **Kostüm denemesi:** Kalıcı açık böceğin kilitli her kostümü bir maç ücretsiz (reklamsız). "Bir maç dene" → sonraki maçta giyilir, hak maç başında tüketilir (`begin_match_skin`), maç sonunda kalıcı olmaz; "Vazgeç" ile iptal; başka kostüm giyilince bekleyen deneme silinir.
+- **Eski sahipler:** Takılı etkili kostümü olan oyuncuya ilk açılışta bir kez "KOSTÜMLERİN YETENEĞİ VAR" penceresi (etkiler + "Böyle kalsın" / "Varsayılan renge dön"). Yarım koşu teklifi varsa önce o.
+- **CI `_v147_checks`:** açık kalma payı %3'ten fazla artmaz, değişim ±%25, süre/bekleme dışı alan değişmez, her böcekte tam bir etkili kostüm, varsayılan = temel, başka böceğin kostümü etkisiz, paylaşılan sözlük bozulmaz, yanlış vaat kelimeleri yok, deneme akışı.
+- **Sürüm:** 1.4.7 (Android kod 16, iOS short_version 1.4.7).

@@ -2368,3 +2368,36 @@ msgstr "+4 000 крошек"
 
 msgid "+10.000 Kırıntı"
 msgstr "+10 000 крошек"
+
+msgid "1 sn kalkan; çarptığı engel parçasını kırar."
+msgstr "Щит на 1 с; ломает задетую часть препятствия."
+
+msgid "1 sn hücre kalkanı; çarptığı engel parçasını kırar."
+msgstr "Щит-ячейка на 1 с; ломает задетую часть препятствия."
+
+msgid "1 sn anahtar kalkanı; çarptığı engeli söker."
+msgstr "Щит-ключ на 1 с; разбирает задетое препятствие."
+
+msgid "1 sn anahtar kalkanı; çarptığı engel parçasını söker."
+msgstr "Щит-ключ на 1 с; разбирает задетую часть препятствия."
+
+msgid "Ekranın orta bandına kayar, kısa kalkan."
+msgstr "Смещается в среднюю полосу экрана, короткий щит."
+
+msgid "Ekranın orta bandına kayar; 0.3 sn kalkanla korunur."
+msgstr "Смещается в среднюю полосу экрана; защищён щитом на 0,3 с."
+
+msgid "4 sn kalkan; çarpmaları üstlenir."
+msgstr "Щит на 4 с; принимает удары на себя."
+
+msgid "4 sn oda arkadaşı kalkanı; süre boyunca çarpmaları üstlenir."
+msgstr "Щит соседа по комнате на 4 с; всё это время принимает удары."
+
+msgid "1.2 sn top kalkanı; çarptığı engeli deler."
+msgstr "Щит-мяч на 1,2 с; пробивает задетое препятствие."
+
+msgid "1.2 sn top kalkanı; çarptığı engeli delip geçer."
+msgstr "Щит-мяч на 1,2 с; пробивает задетое препятствие насквозь."
+
+msgid "2 sn deli kalkanı; çarptığı engeli parçalar."
+msgstr "Безумный щит на 2 с; разбивает задетое препятствие."

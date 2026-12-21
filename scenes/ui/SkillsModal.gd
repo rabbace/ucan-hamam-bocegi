@@ -298,6 +298,9 @@ func _refresh_page() -> void:
 	var skills: Array = cdata.get("skills", []) as Array
 	for sk_v: Variant in skills:
 		var sk: Dictionary = sk_v as Dictionary
+		if str(sk.get("slot", "")) == "aktif1":
+			# 1.4.7: takılı kostümün süre/bekleme takası burada da görünsün
+			sk = CharacterData.get_active1(cid, Monetization.equipped_skin(cid))
 		_rows_box.add_child(_build_skill_row(sk, tex, font))
 
 	# Faz 10.2: İMZA ÖDÜLÜ satırı
@@ -403,7 +406,7 @@ func _build_skill_row(sk: Dictionary, bug_tex: Texture2D, font: Font) -> PanelCo
 
 	var cd_val: float = float(sk.get("cooldown", 0.0))
 	var dur_val: float = float(sk.get("duration", 0.0))
-	var meta_txt: String = tr("Hep açık") if slot_name == "pasif" else (tr("%d sn bekleme · %.1f sn sürer") % [int(cd_val), dur_val])
+	var meta_txt: String = tr("Hep açık") if slot_name == "pasif" else (tr("%s sn bekleme · %s sn sürer") % [CharacterData.fmt_sec(cd_val), CharacterData.fmt_sec(dur_val)])
 	var key_txt: String = tr("kendiliğinden") if slot_name == "pasif" else (tr("dokun ya da E") if slot_name == "aktif1" else tr("dokun ya da Q"))
 	var meta_lbl: Label = Label.new()
 	meta_lbl.text = "%s · %s" % [meta_txt, key_txt]

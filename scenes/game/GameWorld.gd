@@ -314,6 +314,8 @@ func _start_new_run() -> void:
 	var valid_char: String = Monetization.begin_match_character(NetworkManager.selected_char_id)
 	if not NetworkManager.is_multiplayer_match and valid_char != NetworkManager.selected_char_id:
 		NetworkManager.save_selected_char(valid_char)
+	# 1.4.7: bekleyen kostüm denemesi bu maçta giyilir, hak şimdi tüketilir.
+	Monetization.begin_match_skin(valid_char)
 	_spawn_players()
 	_load_previous_run(world_seed)
 	_apply_match_modifiers()

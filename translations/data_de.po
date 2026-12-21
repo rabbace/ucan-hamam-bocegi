@@ -2368,3 +2368,36 @@ msgstr "+4.000 Krümel"
 
 msgid "+10.000 Kırıntı"
 msgstr "+10.000 Krümel"
+
+msgid "1 sn kalkan; çarptığı engel parçasını kırar."
+msgstr "1 s Schild; zerbricht das getroffene Hindernisteil."
+
+msgid "1 sn hücre kalkanı; çarptığı engel parçasını kırar."
+msgstr "1 s Zellenschild; zerbricht das getroffene Hindernisteil."
+
+msgid "1 sn anahtar kalkanı; çarptığı engeli söker."
+msgstr "1 s Schraubenschlüssel-Schild; baut das getroffene Hindernis ab."
+
+msgid "1 sn anahtar kalkanı; çarptığı engel parçasını söker."
+msgstr "1 s Schraubenschlüssel-Schild; baut das getroffene Hindernisteil ab."
+
+msgid "Ekranın orta bandına kayar, kısa kalkan."
+msgstr "Gleitet in die Bildschirmmitte, kurzer Schild."
+
+msgid "Ekranın orta bandına kayar; 0.3 sn kalkanla korunur."
+msgstr "Gleitet in die Bildschirmmitte; 0,3 s Schild schützt."
+
+msgid "4 sn kalkan; çarpmaları üstlenir."
+msgstr "4 s Schild; fängt die Treffer ab."
+
+msgid "4 sn oda arkadaşı kalkanı; süre boyunca çarpmaları üstlenir."
+msgstr "4 s Mitbewohner-Schild; fängt die ganze Zeit Treffer ab."
+
+msgid "1.2 sn top kalkanı; çarptığı engeli deler."
+msgstr "1,2 s Ballschild; durchbricht das getroffene Hindernis."
+
+msgid "1.2 sn top kalkanı; çarptığı engeli delip geçer."
+msgstr "1,2 s Ballschild; bricht durch das getroffene Hindernis."
+
+msgid "2 sn deli kalkanı; çarptığı engeli parçalar."
+msgstr "2 s verrückter Schild; zertrümmert das getroffene Hindernis."

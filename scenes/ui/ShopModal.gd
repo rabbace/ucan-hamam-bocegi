@@ -444,10 +444,16 @@ func _build_skin_rows() -> void:
 			var sk_key: String = "%s_kostum_%d" % [cid, sk_idx]
 			var info: Dictionary = CharacterData.skin_info(sk_key)
 			var owned: bool = Monetization.unlocked_skins.has(sk_key)
-			var worn: bool = Monetization.equipped_skin(cid) == sk_key
+			var worn: bool = str(Monetization.selected_skins.get(cid, "")) == sk_key and owned
+			var pending: bool = Monetization.skin_trial_for(cid) == sk_key
+			var sub: String = tr("Kostüm: böceğin rengi değişir, herkes görür") if char_owned else tr("Önce bu böceği aç")
+			var eff: String = CharacterData.skin_effect_text(cid, sk_key)
+			if not eff.is_empty():
+				sub = tr("Etki: %s") % eff
+			if pending:
+				sub += "\n" + tr("Sonraki maçında bir kez denenecek.")
 			var parts: Dictionary = _make_row(COLOR_ROW if owned else COLOR_ROW_LOCKED, tex,
-				"%s · %s" % [tr(str(cdata["display_name"])), tr(str(info.get("name", "")))],
-				tr("Kostüm: böceğin rengi değişir, herkes görür") if char_owned else tr("Önce bu böceği aç"))
+				"%s · %s" % [tr(str(cdata["display_name"])), tr(str(info.get("name", "")))], sub)
 			_apply_row_skin(parts, sk_key)
 			var box: HBoxContainer = parts["buttons"] as HBoxContainer
 			if owned:
@@ -463,6 +469,21 @@ func _build_skin_rows() -> void:
 				var lb: Button = _add_row_button(box, "Böcekler", GameConfig.COLOR_DUST_BLUE)
 				lb.pressed.connect(_open_tab.bind("bocekler"))
 			else:
+				if pending:
+					var cb: Button = _add_row_button(box, "Vazgeç", GameConfig.COLOR_DUST_BLUE)
+					cb.pressed.connect(func() -> void:
+						Monetization.cancel_skin_trial(cid)
+						NetworkManager.send_my_skin()
+						_refresh_list()
+					)
+				elif Monetization.can_trial_skin(sk_key):
+					var tb: Button = _add_row_button(box, "Bir maç dene", GameConfig.COLOR_SAGE)
+					tb.pressed.connect(func() -> void:
+						if Monetization.grant_skin_trial(sk_key):
+							NetworkManager.send_my_skin()
+							_show_status("Sonraki maçında bu kostümle uçacaksın.")
+						_refresh_list()
+					)
 				_add_buy_button(box, GameConfig.SKIN_COST, func() -> void:
 					if Monetization.unlock_skin_with_kirinti(sk_key):
 						Monetization.set_equipped_skin(cid, sk_key)

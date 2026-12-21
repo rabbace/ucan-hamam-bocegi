@@ -2368,3 +2368,36 @@ msgstr "+4 000 күкүм"
 
 msgid "+10.000 Kırıntı"
 msgstr "+10 000 күкүм"
+
+msgid "1 sn kalkan; çarptığı engel parçasını kırar."
+msgstr "1 сек калкан; урунган тоскоол бөлүгүн сындырат."
+
+msgid "1 sn hücre kalkanı; çarptığı engel parçasını kırar."
+msgstr "1 сек уяча калканы; урунган тоскоол бөлүгүн сындырат."
+
+msgid "1 sn anahtar kalkanı; çarptığı engeli söker."
+msgstr "1 сек ачкыч калканы; урунган тоскоолду бузат."
+
+msgid "1 sn anahtar kalkanı; çarptığı engel parçasını söker."
+msgstr "1 сек ачкыч калканы; урунган тоскоол бөлүгүн бузат."
+
+msgid "Ekranın orta bandına kayar, kısa kalkan."
+msgstr "Экрандын ортоңку тилкесине жылат, кыска калкан."
+
+msgid "Ekranın orta bandına kayar; 0.3 sn kalkanla korunur."
+msgstr "Экрандын ортоңку тилкесине жылат; 0,3 сек калкан коргойт."
+
+msgid "4 sn kalkan; çarpmaları üstlenir."
+msgstr "4 сек калкан; соккуларды өзүнө алат."
+
+msgid "4 sn oda arkadaşı kalkanı; süre boyunca çarpmaları üstlenir."
+msgstr "4 сек бөлмөлөш калканы; бүт убакыт соккуларды өзүнө алат."
+
+msgid "1.2 sn top kalkanı; çarptığı engeli deler."
+msgstr "1,2 сек топ калканы; урунган тоскоолду тешип өтөт."
+
+msgid "1.2 sn top kalkanı; çarptığı engeli delip geçer."
+msgstr "1,2 сек топ калканы; урунган тоскоолду тешип өтөт."
+
+msgid "2 sn deli kalkanı; çarptığı engeli parçalar."
+msgstr "2 сек жинди калкан; урунган тоскоолду талкалайт."

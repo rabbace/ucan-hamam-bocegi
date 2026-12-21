@@ -2795,3 +2795,33 @@ msgid "Yarın bir maçla %d Kırıntı alabilirsin."
 msgid_plural "Yarın bir maçla %d Kırıntı alabilirsin."
 msgstr[0] "One match tomorrow gets you %d Crumb."
 msgstr[1] "One match tomorrow gets you %d Crumbs."
+
+msgid "%s sn bekleme · %s sn sürer"
+msgstr "%s s cooldown · lasts %s s"
+
+msgid "Süre %s → %s sn · Bekleme %s → %s sn"
+msgstr "Duration %s → %s s · Cooldown %s → %s s"
+
+msgid "Etki: %s"
+msgstr "Effect: %s"
+
+msgid "Sonraki maçında bir kez denenecek."
+msgstr "You'll try it once in your next match."
+
+msgid "Bir maç dene"
+msgstr "Try for a match"
+
+msgid "Sonraki maçında bu kostümle uçacaksın."
+msgstr "You'll fly in this costume next match."
+
+msgid "KOSTÜMLERİN YETENEĞİ VAR"
+msgstr "COSTUMES HAVE ABILITIES NOW"
+
+msgid "Kostümler artık yeteneğin süresini ve beklemesini değiştiriyor. Toplam güç aynı, oynayış farklı."
+msgstr "Costumes now change your ability's duration and cooldown. Same total power, different play."
+
+msgid "Varsayılan renge dön"
+msgstr "Back to default colour"
+
+msgid "Böyle kalsın"
+msgstr "Keep it"
