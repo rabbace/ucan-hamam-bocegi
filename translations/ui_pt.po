@@ -2840,3 +2840,9 @@ msgstr "Voltar à cor padrão"
 
 msgid "Böyle kalsın"
 msgstr "Deixar assim"
+
+msgid "Kostümler artık yeteneğin süresini ve beklemesini değiştiriyor: kimi uzun ama seyrek, kimi kısa ama sık."
+msgstr "As fantasias agora mudam a duração e a recarga da habilidade: algumas mais longas e raras, outras mais curtas e frequentes."
+
+msgid "Kostümle: %s"
+msgstr "Com fantasia: %s"

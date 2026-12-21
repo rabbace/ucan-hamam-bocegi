@@ -2656,7 +2656,7 @@ func _v147_checks() -> void:
 		# Açık kalma payı (süre/bekleme) %3'ten fazla artmaz; değişim ±%25 içinde
 		if md / mc > bd / bc * 1.03:
 			_fail("Kostüm yeteneği güçlendiriyor: " + k)
-		if absf(md / bd - 1.0) > 0.26 or absf(mc / bc - 1.0) > 0.26 or is_equal_approx(md, bd):
+		if absf(md / bd - 1.0) > 0.2501 or absf(mc / bc - 1.0) > 0.2501 or is_equal_approx(md, bd):
 			_fail("Kostüm takası sınır dışı ya da etkisiz: " + k)
 		for key: Variant in base.keys():
 			if str(key) != "duration" and str(key) != "cooldown" and base[key] != mod[key]:
@@ -2710,6 +2710,16 @@ func _v147_checks() -> void:
 	Monetization.set_equipped_skin("klasik", "")
 	if not Monetization.skin_trial_pending.is_empty():
 		_fail("Kostüm değişince bekleyen deneme kalmadı sanılıyor")
+	# Devam kaydı: alınmamış ve denenmemiş kostüm geri gelmez
+	Monetization.skin_trials_used.clear()
+	Monetization.unlocked_skins.erase("diva_kostum_1")
+	if Monetization.resume_skin_ok("diva", "diva_kostum_1") or Monetization.resume_skin_ok("diva", "klasik_kostum_1"):
+		_fail("Devam kaydı kostümü izinsiz geri getiriyor")
+	Monetization.end_match_character()
+	# Bot maçında oyuncunun kostümü maça taşınır
+	var nm_src: String = FileAccess.get_file_as_string("res://autoload/NetworkManager.gd")
+	if not nm_src.contains('"skin": Monetization.equipped_skin(selected_char_id)'):
+		_fail("Bot maçı kostümü aktarmıyor")
 	Monetization.unlocked_chars = s_chars
 	Monetization.unlocked_skins = s_skins
 	Monetization.selected_skins = s_sel

@@ -2892,3 +2892,9 @@ msgstr "العودة إلى اللون الأصلي"
 
 msgid "Böyle kalsın"
 msgstr "اتركه هكذا"
+
+msgid "Kostümler artık yeteneğin süresini ve beklemesini değiştiriyor: kimi uzun ama seyrek, kimi kısa ama sık."
+msgstr "الأزياء تغيّر الآن مدة القدرة وزمن انتظارها: بعضها أطول لكن أندر، وبعضها أقصر لكن أكثر تكرارًا."
+
+msgid "Kostümle: %s"
+msgstr "مع الزي: %s"

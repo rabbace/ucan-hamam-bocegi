@@ -2825,3 +2825,9 @@ msgstr "Back to default colour"
 
 msgid "Böyle kalsın"
 msgstr "Keep it"
+
+msgid "Kostümler artık yeteneğin süresini ve beklemesini değiştiriyor: kimi uzun ama seyrek, kimi kısa ama sık."
+msgstr "Costumes now change your ability's duration and cooldown: some longer but rarer, some shorter but more often."
+
+msgid "Kostümle: %s"
+msgstr "With costume: %s"

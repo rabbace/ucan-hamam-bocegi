@@ -2840,3 +2840,9 @@ msgstr "برگشت به رنگ پیش‌فرض"
 
 msgid "Böyle kalsın"
 msgstr "همین بماند"
+
+msgid "Kostümler artık yeteneğin süresini ve beklemesini değiştiriyor: kimi uzun ama seyrek, kimi kısa ama sık."
+msgstr "لباس‌ها حالا مدت و زمان انتظار توانایی را عوض می‌کنند: بعضی طولانی‌تر ولی کم‌تکرارتر، بعضی کوتاه‌تر ولی پرتکرارتر."
+
+msgid "Kostümle: %s"
+msgstr "با لباس: %s"

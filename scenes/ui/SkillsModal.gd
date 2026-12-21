@@ -300,7 +300,11 @@ func _refresh_page() -> void:
 		var sk: Dictionary = sk_v as Dictionary
 		if str(sk.get("slot", "")) == "aktif1":
 			# 1.4.7: takılı kostümün süre/bekleme takası burada da görünsün
-			sk = CharacterData.get_active1(cid, Monetization.equipped_skin(cid))
+			var esk: String = Monetization.equipped_skin(cid)
+			sk = CharacterData.get_active1(cid, esk)
+			sk["cooldown"] = CharacterData.active1_cooldown_solo(cid, esk)
+			if CharacterData.skin_has_effect(cid, esk):
+				sk["desc"] = tr(str(sk.get("desc", ""))) + "\n" + tr("Kostümle: %s") % CharacterData.skin_effect_text(cid, esk)
 		_rows_box.add_child(_build_skill_row(sk, tex, font))
 
 	# Faz 10.2: İMZA ÖDÜLÜ satırı

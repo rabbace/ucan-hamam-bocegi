@@ -2824,3 +2824,9 @@ msgstr "Әдепкі түске қайту"
 
 msgid "Böyle kalsın"
 msgstr "Осылай қалсын"
+
+msgid "Kostümler artık yeteneğin süresini ve beklemesini değiştiriyor: kimi uzun ama seyrek, kimi kısa ama sık."
+msgstr "Костюмдар енді қабілеттің ұзақтығы мен күтуін өзгертеді: біреулері ұзақ, бірақ сирек, біреулері қысқа, бірақ жиі."
+
+msgid "Kostümle: %s"
+msgstr "Костюммен: %s"

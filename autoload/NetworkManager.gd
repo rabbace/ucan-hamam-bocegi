@@ -464,6 +464,9 @@ func request_char_change(char_id: String) -> void:
 
 ## Kostüm (yalnız renk, oynanışa etkisi yok): oyuncu kendi seçimini bildirir, herkese eşitlenir.
 func send_my_skin() -> void:
+	if is_offline_bots and players.has(1):
+		(players[1] as Dictionary)["skin"] = Monetization.equipped_skin(selected_char_id)
+		return
 	if multiplayer.multiplayer_peer != null and is_multiplayer_match:
 		request_skin.rpc_id(1, Monetization.equipped_skin(selected_char_id))
 
@@ -1767,6 +1770,7 @@ func start_offline_bot_match(bot_count: int, skill: String, start_now: bool = tr
 		"total_points": 0,
 		"crown": 0,
 		"title": Monetization.album_title_id(),
+		"skin": Monetization.equipped_skin(selected_char_id),
 	}
 	for _i: int in range(clampi(bot_count, 1, GameConfig.BOT_MAX)):
 		add_bot(room_bot_skill)

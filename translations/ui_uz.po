@@ -2824,3 +2824,9 @@ msgstr "Asl rangga qaytish"
 
 msgid "Böyle kalsın"
 msgstr "Shunday qolsin"
+
+msgid "Kostümler artık yeteneğin süresini ve beklemesini değiştiriyor: kimi uzun ama seyrek, kimi kısa ama sık."
+msgstr "Kostyumlar endi qobiliyat davomiyligi va kutishini o‘zgartiradi: ba’zilari uzun, lekin kam, ba’zilari qisqa, lekin tez-tez."
+
+msgid "Kostümle: %s"
+msgstr "Kostyum bilan: %s"

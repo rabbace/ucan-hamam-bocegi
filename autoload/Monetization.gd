@@ -254,6 +254,18 @@ func grant_skin_trial(skin_key: String) -> bool:
 	return true
 
 
+## Devam kaydındaki kostüm geri yüklenebilir mi? (Alınmış ya da daha önce denenmiş olmalı.)
+func resume_skin_ok(cid: String, skin_key: String) -> bool:
+	if skin_key.is_empty() or not skin_key.begins_with(cid + "_kostum_") or CharacterData.skin_info(skin_key).is_empty():
+		return false
+	if unlocked_skins.has(skin_key):
+		return true
+	if skin_trials_used.has(skin_key):
+		_match_trial_skin = skin_key
+		return true
+	return false
+
+
 func cancel_skin_trial(cid: String) -> void:
 	if skin_trial_pending.erase(cid):
 		save_data()

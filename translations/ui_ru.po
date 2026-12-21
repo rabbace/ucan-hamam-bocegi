@@ -2837,3 +2837,9 @@ msgstr "Вернуть обычный цвет"
 
 msgid "Böyle kalsın"
 msgstr "Оставить так"
+
+msgid "Kostümler artık yeteneğin süresini ve beklemesini değiştiriyor: kimi uzun ama seyrek, kimi kısa ama sık."
+msgstr "Костюмы теперь меняют длительность и перезарядку способности: одни дольше, но реже, другие короче, но чаще."
+
+msgid "Kostümle: %s"
+msgstr "В костюме: %s"

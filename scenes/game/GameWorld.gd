@@ -317,6 +317,11 @@ func _start_new_run() -> void:
 	# 1.4.7: bekleyen kostüm denemesi bu maçta giyilir, hak şimdi tüketilir.
 	Monetization.begin_match_skin(valid_char)
 	_spawn_players()
+	# Devam edilen koşu aynı maçtır: kayıttaki kostüm (alınmış ya da o koşuda denenmiş) geri gelir
+	if not _resume.is_empty() and local_player != null and not NetworkManager.is_multiplayer_match:
+		var rs: String = str(_resume.get("skin", ""))
+		if Monetization.resume_skin_ok(valid_char, rs):
+			local_player.apply_skin(rs)
 	_load_previous_run(world_seed)
 	_apply_match_modifiers()
 
@@ -1419,6 +1424,8 @@ func _on_results_ready(results: Array) -> void:
 		"level": current_level if _local_survive_sec < 0.0 else 0,
 	})
 	Monetization.consume_trial()
+	# 1.4.7: deneme kostümü bitti; rövanşta eski deneme rengi kalmasın
+	NetworkManager.call_deferred("send_my_skin")
 	# Geçiş reklamı yalnızca bot maçlarında (ağ maçında rövanş oylaması bozulmasın)
 	if NetworkManager.is_offline_bots:
 		Monetization.record_match_end_and_check_interstitial()
@@ -1977,6 +1984,7 @@ func resume_state() -> Dictionary:
 		"pairs": passed_pairs,
 		"level": current_level,
 		"char": local_player.char_id if local_player != null else NetworkManager.selected_char_id,
+		"skin": local_player.skin_key if local_player != null else "",
 		"bg": NetworkManager.selected_bg_id,
 		"difficulty": match_difficulty,
 		"kaos": NetworkManager.kaos_rule,

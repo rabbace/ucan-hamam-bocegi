@@ -376,6 +376,16 @@ static func get_active1(char_id: String, skin_key: String = "") -> Dictionary:
 	return d
 
 
+## Tekli maçtaki gerçek bekleme (Player._cooldown_mult ile aynı: Siber ×0.85, böcek seviyesi).
+static func active1_cooldown_solo(char_id: String, skin_key: String = "") -> float:
+	var cd: float = float(get_active1(char_id, skin_key).get("cooldown", 10.0))
+	if char_id == "siber":
+		cd *= 0.85
+	if Monetization.bug_mastery_active():
+		cd *= Monetization.bug_cooldown_mult(char_id)
+	return cd
+
+
 ## Sayıyı en fazla iki ondalıkla yazar (Türkçede virgül).
 static func fmt_sec(v: float) -> String:
 	var t: String = ("%.2f" % v).rstrip("0").rstrip(".")

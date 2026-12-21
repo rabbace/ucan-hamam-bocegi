@@ -2840,3 +2840,9 @@ msgstr "Volver al color original"
 
 msgid "Böyle kalsın"
 msgstr "Dejarlo así"
+
+msgid "Kostümler artık yeteneğin süresini ve beklemesini değiştiriyor: kimi uzun ama seyrek, kimi kısa ama sık."
+msgstr "Los disfraces ahora cambian la duración y la recarga de la habilidad: unos más largos pero menos frecuentes, otros más cortos pero más seguidos."
+
+msgid "Kostümle: %s"
+msgstr "Con disfraz: %s"

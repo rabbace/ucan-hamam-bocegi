@@ -1896,7 +1896,7 @@ func _open_skin_effect_notice() -> void:
 	var m: Dictionary = ComicUiHelper.build_modal(self, "KOSTÜMLERİN YETENEĞİ VAR", GameConfig.COLOR_CREAM, 0.0, false)
 	var root: Control = m["root"] as Control
 	root.name = "ModalSkinEffect"
-	var lines: Array[String] = [tr("Kostümler artık yeteneğin süresini ve beklemesini değiştiriyor. Toplam güç aynı, oynayış farklı.")]
+	var lines: Array[String] = [tr("Kostümler artık yeteneğin süresini ve beklemesini değiştiriyor: kimi uzun ama seyrek, kimi kısa ama sık.")]
 	for k: String in keys:
 		var cid: String = k.rsplit("_kostum_", true, 1)[0]
 		var cname: String = tr(str(CharacterData.get_character(cid).get("display_name", "")))

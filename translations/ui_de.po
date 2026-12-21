@@ -2840,3 +2840,9 @@ msgstr "Zur Standardfarbe"
 
 msgid "Böyle kalsın"
 msgstr "So lassen"
+
+msgid "Kostümler artık yeteneğin süresini ve beklemesini değiştiriyor: kimi uzun ama seyrek, kimi kısa ama sık."
+msgstr "Kostüme ändern jetzt Dauer und Abklingzeit der Fähigkeit: manche länger, aber seltener, manche kürzer, aber öfter."
+
+msgid "Kostümle: %s"
+msgstr "Mit Kostüm: %s"

@@ -2824,3 +2824,9 @@ msgstr "Adaty reňke gaýt"
 
 msgid "Böyle kalsın"
 msgstr "Şeýle galsyn"
+
+msgid "Kostümler artık yeteneğin süresini ve beklemesini değiştiriyor: kimi uzun ama seyrek, kimi kısa ama sık."
+msgstr "Kostýumlar indi ukybyň dowamlylygyny we garaşmasyny üýtgedýär: käbiri uzyn, emma seýrek, käbiri gysga, emma ýygy."
+
+msgid "Kostümle: %s"
+msgstr "Kostýum bilen: %s"
