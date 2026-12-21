@@ -2359,3 +2359,12 @@ msgstr "¡No, tía, no me voy a casar!"
 
 msgid "Kaçış yok teyzeden!"
 msgstr "¡No hay escapatoria de la tía!"
+
+msgid "+1.500 Kırıntı"
+msgstr "+1.500 Migajas"
+
+msgid "+4.000 Kırıntı"
+msgstr "+4.000 Migajas"
+
+msgid "+10.000 Kırıntı"
+msgstr "+10.000 Migajas"

@@ -2359,3 +2359,12 @@ msgstr "Жоқ апай, үйленбеймін!"
 
 msgid "Kaçış yok teyzeden!"
 msgstr "Апайдан қашып құтыла алмайсың!"
+
+msgid "+1.500 Kırıntı"
+msgstr "+1 500 үгінді"
+
+msgid "+4.000 Kırıntı"
+msgstr "+4 000 үгінді"
+
+msgid "+10.000 Kırıntı"
+msgstr "+10 000 үгінді"

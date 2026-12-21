@@ -2762,3 +2762,48 @@ msgstr "Счёт с соперниками"
 
 msgid "Arkadaşlarınla aynı Wi-Fi'de oynadıkça kime kaç kez üstün geldiğin burada birikir."
 msgstr "Играя с друзьями в одной Wi-Fi-сети, здесь копится твой счёт против каждого."
+
+msgid "Ödülleri al ve kutuyu aç"
+msgstr "Забрать награды и открыть коробку"
+
+msgid "Görevlerden: %s"
+msgstr "За задания: %s"
+
+msgid "Kutudan: %s"
+msgstr "Из коробки: %s"
+
+msgid "Bugün bir maç bitir, serin korunsun."
+msgstr "Заверши сегодня один матч — серия сохранится."
+
+msgid "7 günde bir, kaçırdığın 1 gün korunur."
+msgstr "Раз в 7 дней один пропущенный день прощается."
+
+msgid "Git"
+msgstr "Перейти"
+
+msgid "Yarın bir maçla %d günlük seriye ulaşırsın!"
+msgstr "Один матч завтра — и серия %d дней!"
+
+msgid "Yarın bir maçla son kostüm parçanı alabilirsin!"
+msgstr "Один матч завтра — и последняя часть костюма твоя!"
+
+msgid "Yarın bir maçla kostüm parçası kazanırsın."
+msgstr "Один матч завтра — и часть костюма твоя."
+
+msgid "Bu tur %s madalyayı %d Kırıntıyla kaçırdın"
+msgstr "В этот раз до медали «%s» не хватило %d крошек"
+
+msgid "Yeni rekora %d puan kaldı"
+msgstr "До нового рекорда: %d очк."
+
+msgid "%d puan. Terlik beni burada yakaladı. Sıra sende!"
+msgstr "%d очк. Тапок настиг меня тут. Твой ход!"
+
+msgid "%s → Meydan Oku → Kodu yaz"
+msgstr "%s → Вызов другу → Введи код"
+
+msgid "Yarın bir maçla %d Kırıntı alabilirsin."
+msgid_plural "Yarın bir maçla %d Kırıntı alabilirsin."
+msgstr[0] "Один матч завтра — и %d крошка твоя."
+msgstr[1] "Один матч завтра — и %d крошки твои."
+msgstr[2] "Один матч завтра — и %d крошек твои."

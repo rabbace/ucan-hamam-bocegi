@@ -2766,3 +2766,47 @@ msgstr "کارنامه‌ی رقیبان"
 
 msgid "Arkadaşlarınla aynı Wi-Fi'de oynadıkça kime kaç kez üstün geldiğin burada birikir."
 msgstr "هر چه با دوستانت روی همان وای‌فای بازی کنی، برد و باختت با هر کدام اینجا جمع می‌شود."
+
+msgid "Ödülleri al ve kutuyu aç"
+msgstr "جایزه‌ها را بگیر و جعبه را باز کن"
+
+msgid "Görevlerden: %s"
+msgstr "از مأموریت‌ها: %s"
+
+msgid "Kutudan: %s"
+msgstr "از جعبه: %s"
+
+msgid "Bugün bir maç bitir, serin korunsun."
+msgstr "امروز یک بازی را تمام کن تا رکورد پیاپی‌ات حفظ شود."
+
+msgid "7 günde bir, kaçırdığın 1 gün korunur."
+msgstr "هر ۷ روز یک بار، یک روزِ ازدست‌رفته بخشیده می‌شود."
+
+msgid "Git"
+msgstr "برو"
+
+msgid "Yarın bir maçla %d günlük seriye ulaşırsın!"
+msgstr "فردا با یک بازی به %d روز پیاپی می‌رسی!"
+
+msgid "Yarın bir maçla son kostüm parçanı alabilirsin!"
+msgstr "فردا با یک بازی آخرین تکه لباست را می‌گیری!"
+
+msgid "Yarın bir maçla kostüm parçası kazanırsın."
+msgstr "فردا با یک بازی یک تکه لباس می‌گیری."
+
+msgid "Bu tur %s madalyayı %d Kırıntıyla kaçırdın"
+msgstr "این دور مدال %s را با %d خرده‌نان از دست دادی"
+
+msgid "Yeni rekora %d puan kaldı"
+msgstr "%d امتیاز تا رکورد تازه"
+
+msgid "%d puan. Terlik beni burada yakaladı. Sıra sende!"
+msgstr "%d امتیاز. دمپایی اینجا گیرم انداخت. نوبت توست!"
+
+msgid "%s → Meydan Oku → Kodu yaz"
+msgstr "%s ← دوستت را به چالش بکش ← کد را بنویس"
+
+msgid "Yarın bir maçla %d Kırıntı alabilirsin."
+msgid_plural "Yarın bir maçla %d Kırıntı alabilirsin."
+msgstr[0] "فردا با یک بازی %d خرده‌نان می‌گیری."
+msgstr[1] "فردا با یک بازی %d خرده‌نان می‌گیری."

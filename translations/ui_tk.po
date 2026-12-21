@@ -2750,3 +2750,47 @@ msgstr "Garşydaş hasaby"
 
 msgid "Arkadaşlarınla aynı Wi-Fi'de oynadıkça kime kaç kez üstün geldiğin burada birikir."
 msgstr "Dostlaryň bilen bir Wi-Fi-da oýnadygyňça kime näçe gezek ýeňendigiň şu ýerde jemlenýär."
+
+msgid "Ödülleri al ve kutuyu aç"
+msgstr "Baýraklary al we gutyny aç"
+
+msgid "Görevlerden: %s"
+msgstr "Tabşyryklardan: %s"
+
+msgid "Kutudan: %s"
+msgstr "Gutudan: %s"
+
+msgid "Bugün bir maç bitir, serin korunsun."
+msgstr "Şu gün bir oýny tamamla, yzygiderligiň saklansyn."
+
+msgid "7 günde bir, kaçırdığın 1 gün korunur."
+msgstr "7 günde bir gezek, sypdyran 1 günüň bagyşlanýar."
+
+msgid "Git"
+msgstr "Git"
+
+msgid "Yarın bir maçla %d günlük seriye ulaşırsın!"
+msgstr "Ertir bir oýun bilen %d günlük yzygiderlige ýetersiň!"
+
+msgid "Yarın bir maçla son kostüm parçanı alabilirsin!"
+msgstr "Ertir bir oýun bilen soňky kostýum bölegiňi alyp bilersiň!"
+
+msgid "Yarın bir maçla kostüm parçası kazanırsın."
+msgstr "Ertir bir oýun bilen kostýum bölegini gazanarsyň."
+
+msgid "Bu tur %s madalyayı %d Kırıntıyla kaçırdın"
+msgstr "Bu gezek %s medaly %d owuntyk bilen sypdyrdyň"
+
+msgid "Yeni rekora %d puan kaldı"
+msgstr "Täze rekorda %d utuk galdy"
+
+msgid "%d puan. Terlik beni burada yakaladı. Sıra sende!"
+msgstr "%d utuk. Şypbyk meni şu ýerde tutdy. Nobat sende!"
+
+msgid "%s → Meydan Oku → Kodu yaz"
+msgstr "%s → Dostuňa bäsleş → Kody ýaz"
+
+msgid "Yarın bir maçla %d Kırıntı alabilirsin."
+msgid_plural "Yarın bir maçla %d Kırıntı alabilirsin."
+msgstr[0] "Ertir bir oýun bilen %d owuntyk alyp bilersiň."
+msgstr[1] "Ertir bir oýun bilen %d owuntyk alyp bilersiň."

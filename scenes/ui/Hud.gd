@@ -44,6 +44,8 @@ var _death_card_btn: Button = null
 ## 1.4.5 Meydan Oku: elenme kartındaki "Kodu gönder"
 var _challenge_btn: Button = null
 var _challenge_code: String = ""
+## 1.4.6: elenme kartındaki tek "kıl payı" satırı (madalya önceliklidir; GameWorld verir)
+var _near_miss_line: String = ""
 var _challenge_score: int = 0
 var _death_card_busy: bool = false
 # Faz 11.4: maç içi görev bildirimi
@@ -500,8 +502,17 @@ func show_death_panel(final_score: int, char_id: String = "klasik", death_cause:
 		_record_label.add_theme_color_override("font_color", GameConfig.COLOR_INK)
 	else:
 		_record_label.text = tr("Rekor%s: %d") % [_difficulty_tag(), best]
-		_record_label.add_theme_stylebox_override("normal", _pill_style(Color(0.48, 0.36, 0.29, 0.12), Color(0.0, 0.0, 0.0, 0.0)))
-		_record_label.add_theme_color_override("font_color", GameConfig.COLOR_BROWN)
+		# 1.4.6 kıl payı: madalya satırı yoksa rekora 1–3 puan kaldıysa söyle (eşitlikte 1 puan)
+		var near: String = _near_miss_line
+		var to_beat: int = best - final_score + 1
+		if near.is_empty() and final_score > 0 and to_beat >= 1 and to_beat <= GameConfig.NEAR_MISS_RECORD_MAX:
+			near = tr("Yeni rekora %d puan kaldı") % to_beat
+		var has_near: bool = not near.is_empty()
+		if has_near:
+			_record_label.text += "\n" + near
+		_record_label.add_theme_stylebox_override("normal", _pill_style(GameConfig.COLOR_GOLD if has_near else Color(0.48, 0.36, 0.29, 0.12), GameConfig.COLOR_INK if has_near else Color(0.0, 0.0, 0.0, 0.0)))
+		_record_label.add_theme_color_override("font_color", GameConfig.COLOR_INK if has_near else GameConfig.COLOR_BROWN)
+	_near_miss_line = ""
 
 	# Kırıntı satırı (0 -> N sayarak)
 	_kirinti_label.visible = earned_kirinti >= 0
@@ -2993,6 +3004,11 @@ func _pulse_button(btn: Button) -> void:
 	_pulse_tween.tween_property(btn, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_SINE)
 
 
+## 1.4.6: Günün Mutfağı madalya kıl payı (ölüm paneli açılmadan önce GameWorld çağırır).
+func set_near_miss_line(text: String) -> void:
+	_near_miss_line = text
+
+
 ## 1.4.5: bu koşunun parkur kodu (elenme kartında "Kodu gönder" ile paylaşılır).
 func set_challenge_code(code: String, final_score: int) -> void:
 	_challenge_code = code
@@ -3003,7 +3019,9 @@ func set_challenge_code(code: String, final_score: int) -> void:
 
 ## Meydan okuma mesajı: skor, kod, mağaza adı ve bağlantı.
 func challenge_share_text() -> String:
-	return tr("Bu parkurda %d puan yaptım, sen geçebilir misin? Parkur kodu: %s. %s oyununda Oyna > Arkadaşına Meydan Oku'ya kodu yaz. %s") % [_challenge_score, _challenge_code, L10n.store_title(Platform.is_ios()), Platform.share_url()]
+	# 1.4.6: kod ilk satırda (görsel iletilip açıklama düşse de okunsun), altında iki mağaza adresi
+	return "%s · %s\n%s\n%s" % [_challenge_code, tr("%d puan. Terlik beni burada yakaladı. Sıra sende!") % _challenge_score,
+		tr("%s → Meydan Oku → Kodu yaz") % L10n.store_title(Platform.is_ios()), Platform.both_store_lines()]
 
 
 func _send_challenge_code() -> void:

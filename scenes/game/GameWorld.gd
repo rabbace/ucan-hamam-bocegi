@@ -923,6 +923,12 @@ func _finish_single_death(cause: String) -> void:
 		var medal: int = Monetization.daily_medal_for(earned)
 		if Monetization.record_daily_medal(Time.get_date_string_from_system(), medal):
 			hud.push_event_feed(tr("Günün Mutfağı: %s madalya!") % tr(Monetization.DAILY_MEDAL_NAMES[medal - 1]))
+		# 1.4.6 kıl payı: bugünün sıradaki madalyasını 1–5 Kırıntıyla kaçırdıysa elenme kartında söyle
+		var have: int = Monetization.daily_medal(Time.get_date_string_from_system())
+		if have < Monetization.DAILY_MEDAL_KIRINTI.size():
+			var gap: int = Monetization.DAILY_MEDAL_KIRINTI[have] - earned
+			if gap >= 1 and gap <= GameConfig.NEAR_MISS_MEDAL_MAX:
+				hud.set_near_miss_line(tr("Bu tur %s madalyayı %d Kırıntıyla kaçırdın") % [tr(Monetization.DAILY_MEDAL_NAMES[have]), gap])
 	LocalStats.note_solo_match(score)
 	Monetization.quest_match_end({
 		"char": NetworkManager.selected_char_id,
@@ -933,7 +939,9 @@ func _finish_single_death(cause: String) -> void:
 	Monetization.consume_trial()
 	Monetization.record_match_end_and_check_interstitial()
 	var suffix: String = GameConfig.EVENT_GUEST_DEATH_SUFFIX if events_dir.is_guest_active() else ""
-	hud.set_challenge_code(challenge_code(), score)
+	# Kod yalnız tohum + zorluk + ısınmayı taşır: Boss deseni, Kaos kuralı ve Günün Mutfağı
+	# aynı parkuru üretmez, bu koşularda "aynı parkur" sözü verilmez.
+	hud.set_challenge_code(challenge_code() if challenge_code_valid() else "", score)
 	await get_tree().create_timer(GameConfig.DEATH_PANEL_DELAY).timeout
 	hud.show_death_panel(score, NetworkManager.selected_char_id, cause, earned, suffix)
 
@@ -2054,6 +2062,12 @@ func _apply_resume(d: Dictionary) -> void:
 		local_player.position.y = safe_y
 	_resume_protect = true
 
+
+
+## Bu koşu, kodla birebir yeniden üretilebilir mi? (normal Tek Başına; Boss/Kaos/Günün değil)
+func challenge_code_valid() -> bool:
+	return not NetworkManager.is_multiplayer_match and not NetworkManager.is_daily_match \
+		and NetworkManager.boss_week.is_empty() and str(NetworkManager.kaos_rule).is_empty()
 
 
 ## 1.4.5 Meydan Oku: bu parkurun paylaşılabilir kodu (tohum + zorluk + ısınma).

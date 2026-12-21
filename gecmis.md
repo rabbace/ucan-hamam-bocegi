@@ -905,3 +905,19 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 - **Çapraz tanıtım ("Diğer uygulamalarımız"):** `data/GameConfig.gd` (`OTHER_APPS`), `core/Platform.gd` (`open_other_app`) ve `scenes/ui/MainMenu.gd` (`Ayarlar → Hesap ve Destek`) içine açılır reklamsız "Diğer uygulamalarımız" bölümü eklendi: `Secde: Namaz Vakitleri & Rehber` (`app.secde.namaz` / iOS `6843108430`). `Pawnhop` (`com.rabbace.pawnhop` / `6848793216`) mağazada yayına geçince yorum kaldırılarak açılacak.
 - **Play Store 77 yerelleştirilmiş görsel:** 11 uluslararası dilde (`en-US`, `de-DE`, `es-ES`, `es-419`, `pt-BR`, `ru-RU`, `az-AZ`, `kk`, `ky-KG`, `ar`, `fa`) her biri `1` öne çıkan grafik + `6` ekran görüntüsü olmak üzere `77` görsel Play Developer API ile yüklendi (`editId: 00926982753906925487`).
 - Sürüm `1.4.5`'te bırakıldı (aktif `1.4.5` incelemeleri bozulmasın diye; sonraki güncellemede derlenecek).
+
+## #95 — 1.4.6: Güven düzeltmeleri + bağlılık paketi (2026-12-21, Claude + ChatGPT 6.3 Astra tasarım/pazarlama incelemesi)
+- **Günün Sürprizi "boş çıkıyor" şikâyeti:** Ödül yazısı ana sayfadaki etikete gidiyordu, Görevler sekmesinde görünmüyordu. Artık her sekmede `_show_reward_modal` penceresi; Günlük Ödül de aynı pencereyi kullanır.
+- **Tek dokunuşla ödül + kutu:** Kutu artık 3 ödül tek tek alınınca değil, 3 görev bitince açılabilir. "Ödülleri al ve kutuyu aç" kalan görev ödüllerini ve kutuyu birlikte verir (`Monetization.claim_all_and_surprise`), sonuç "Görevlerden … / Kutudan …". Kutu o gün ilk hazır olduğunda bir kez kıpırdar.
+- **Ücretsiz seri koruması:** Reklamlar kapalıyken "Seriyi Kurtar" hiç çıkmıyordu. 7 günde bir, tek boş gün sonrası bitirilen ilk maç seriyi sürdürür (`streak_shield_available`, `save_day` kaydını kullanır; kaçan güne ödül/XP yazılmaz).
+- **Kıl payı satırı:** Elenme kartında rekora 1–3 puan kaldıysa "Yeni rekora N puan kaldı"; Günün Mutfağı'nda sıradaki madalyayı 1–5 Kırıntıyla kaçırdıysa madalya satırı (öncelikli).
+- **Yarının sözü / koruma bilgisi:** Ana sayfada günde en fazla bir kez, bilgi tonunda tek satır (`tomorrow_promise`: 7/30/100 eşiği, son parça, parça, dolu dolapta Kırıntı; yanlış söz yok).
+- **Görev "Git":** Bitmemiş görevde "Devam ediyor" yerine "Git" (Günün Mutfağı / Böcekler / Arkadaşlar / mod seçimi; karakter sessizce değişmez).
+- **Pencere sırası:** Yarım kalan koşu teklifi önce; vazgeçilirse ardından seviye/seri kutlaması.
+- **Mağaza kuralı:** Özel "Oyunu sevdin mi?" kartı (memnunsa mağazaya, değilse e-postaya) kaldırıldı (Apple 5.6.1 / Google). Puan yalnız Ayarlar'daki bağlantıyla.
+- **Kapalı kapılar:** `STORE_SALES_ENABLED=false` (Paketler sekmesi ve "kese al" yönlendirmesi gizli), "Çevrimiçi · Yakında" kartı ve "yakında" metinleri kaldırıldı; Arkadaşlar sekmesi Meydan Oku + Wi-Fi + botlar. Paket metnindeki "3 kostüm eder" yanlışı silindi.
+- **Kod paylaşımı:** Boss/Kaos/Günün Mutfağı/çok oyunculu koşuda kod verilmez (aynı parkuru üretmiyordu). Davet metni kod ilk satırda + Android ve iPhone bağlantısı; Meydan Oku kutusuna mesajın tamamı yapıştırılırsa kod ayıklanır (`ChallengeCode.extract`).
+- **Kostüm satın alma:** Yalnız kalıcı açık böceğe (`can_buy_skin`); kilitli/deneme böceğinde "Böcekler" düğmesi.
+- **Ekonomi sayacı:** Dolu dolapta parça→Kırıntı dönüşümü `add_kirinti` yolundan (gelir sayacı + `part_converted`).
+- **Çeviri:** 15 yeni arayüz + 3 veri metni × 12 dil. **CI:** `_v146_checks` ve güncellenmiş `_surprise_reveal_checks`.
+- **Sürüm:** 1.4.6 (Android kod 15, iOS short_version 1.4.6). Bildirim hatırlatması pilotu 1.4.7'ye kaldı (iki platformda yerel eklenti gerekiyor).

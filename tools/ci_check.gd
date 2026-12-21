@@ -1323,9 +1323,15 @@ func _faz13b_checks() -> void:
 	if play_sheet == null:
 		push_error("Mod seçim kartı açılmadı")
 	else:
-		for m: String in ["Mode_solo", "Mode_daily", "Mode_bots", "Mode_lan", "Mode_online"]:
+		var want_modes: Array[String] = ["Mode_solo", "Mode_daily", "Mode_bots", "Mode_lan"]
+		if GameConfig.ONLINE_ENABLED:
+			want_modes.append("Mode_online")
+		for m: String in want_modes:
 			if play_sheet.find_child(m, true, false) == null:
 				push_error("Mod eksik: " + m)
+		# 1.4.6: kapalı özellik için "Yakında" kartı gösterilmez
+		if not GameConfig.ONLINE_ENABLED and play_sheet.find_child("Mode_online", true, false) != null:
+			_fail("Çevrimiçi kapalıyken 'Yakında' kartı görünüyor")
 		play_sheet.queue_free()
 		await get_tree().process_frame
 	# Profil kartı ve dişli menüsü: aynı bağlantılar
@@ -2004,6 +2010,8 @@ func _v145_checks() -> void:
 	_daily_medal_checks()
 	await _boss_checks()
 	_rival_checks()
+	await _surprise_reveal_checks()
+	_v146_checks()
 	print("1.4.5 kontrolleri bitti.")
 
 
@@ -2491,3 +2499,140 @@ func _rival_checks() -> void:
 	if Monetization.rival_key("7K3MQX9P", "x") != "7K3MQX9P":
 		_fail("Rakip anahtarı Böcek Kimliğini kullanmıyor")
 	print("Rakip karnesi kontrolleri bitti.")
+
+
+## Günün Sürprizi Görevler sekmesinde açılınca ne kazanıldığı pencerede görünmeli
+## (eskiden yazı ana sayfadaki etikete gidiyordu, kutu "boş çıktı" sanılıyordu).
+## 1.4.6: üç görev bitmiş ama ödüller alınmamışken tek dokunuş hem görev ödüllerini hem kutuyu verir.
+func _surprise_reveal_checks() -> void:
+	Monetization.get_daily_quests()
+	var saved_tasks: Array[Dictionary] = []
+	for t: Dictionary in Monetization.quest_tasks:
+		saved_tasks.append(t.duplicate())
+	var saved_claimed: bool = Monetization.quest_surprise_claimed
+	var saved_k: int = Monetization.kirinti
+	var saved_parts: int = Monetization.costume_parts
+	var expect_q: int = 0
+	for i: int in range(Monetization.quest_tasks.size()):
+		var t: Dictionary = Monetization.quest_tasks[i]
+		t["progress"] = int(t["n"])
+		# ilki alınmış, diğerleri alınmamış
+		t["claimed"] = i == 0
+		if i > 0:
+			expect_q += int(t["reward"])
+	Monetization.quest_surprise_claimed = false
+	if not Monetization.all_quests_done() or Monetization.unclaimed_quest_total() != expect_q:
+		_fail("Görev bitiş/alınmamış toplamı hatalı")
+	var menu: Control = (load(GameConfig.MENU_SCENE_PATH) as PackedScene).instantiate() as Control
+	menu.set("tour_persist", false)
+	get_tree().root.add_child(menu)
+	for i: int in range(6):
+		await get_tree().process_frame
+	menu.call("_switch_tab", "quests")
+	await get_tree().process_frame
+	var open_b: Button = null
+	for n: Node in menu.find_children("SurpriseOpen", "Button", true, false):
+		if (n as Button).is_visible_in_tree():
+			open_b = n as Button
+	if open_b == null or open_b.disabled or open_b.text != "Ödülleri al ve kutuyu aç":
+		_fail("Görevler sekmesinde 'Ödülleri al ve kutuyu aç' düğmesi yok")
+	else:
+		var before: int = Monetization.kirinti
+		open_b.pressed.emit()
+		await get_tree().process_frame
+		var modal: Node = menu.find_child("ModalReward", true, false)
+		var lbl: Label = null if modal == null else modal.find_child("RewardText", true, false) as Label
+		if lbl == null or lbl.text.strip_edges().is_empty():
+			_fail("Günün Sürprizi açılınca ödül penceresi görünmüyor ya da boş")
+		if not Monetization.quest_surprise_claimed:
+			_fail("Günün Sürprizi açıldı olarak işaretlenmedi")
+		for t: Dictionary in Monetization.quest_tasks:
+			if not bool(t["claimed"]):
+				_fail("Tek dokunuşta görev ödülü alınmadı")
+		if Monetization.kirinti - before < expect_q:
+			_fail("Tek dokunuşta görev Kırıntısı eksik")
+		# İkinci dokunuş hiçbir şey vermez
+		if not Monetization.claim_all_and_surprise().is_empty():
+			_fail("Kutu iki kez açılabildi")
+	menu.queue_free()
+	await get_tree().process_frame
+	Monetization.quest_tasks = saved_tasks
+	Monetization.quest_surprise_claimed = saved_claimed
+	Monetization.kirinti = saved_k
+	Monetization.costume_parts = saved_parts
+
+
+## 1.4.6: seri koruması, yarın sözü, kostüm satın alma kontrolü, kod ayıklama, kasa ve puan kartı.
+func _v146_checks() -> void:
+	# Özel "Oyunu sevdin mi?" kartı yok (mağaza kuralları)
+	var mm_src: String = FileAccess.get_file_as_string("res://scenes/ui/MainMenu.gd")
+	if mm_src.contains("ModalRatePrompt") or mm_src.contains("Pek değil, yazayım"):
+		_fail("Özel puan kartı hâlâ menüde")
+	# Satış kapalıyken kasa yok
+	if not GameConfig.STORE_SALES_ENABLED and Monetization.is_store_available() and not Monetization.uses_fake_store():
+		_fail("Satış kapalıyken kasa açık görünüyor")
+	for pk: Array in GameConfig.STORE_PACKS:
+		if str(pk[2]).contains("kostüm eder"):
+			_fail("Paket açıklamasında yanlış kostüm karşılığı")
+	# Kostüm yalnız kalıcı açık böceğe
+	var saved_chars: Array[String] = Monetization.unlocked_chars.duplicate()
+	var saved_trial: String = Monetization.trial_char
+	Monetization.unlocked_chars.erase("deli")
+	Monetization.trial_char = "deli"
+	if Monetization.can_buy_skin("deli_kostum_1"):
+		_fail("Deneme böceğine kostüm satılabiliyor")
+	if not Monetization.can_buy_skin("klasik_kostum_1"):
+		_fail("Açık böceğe kostüm satılamıyor")
+	if Monetization.can_buy_skin("klasik_kostum_9") or Monetization.can_buy_skin("yok"):
+		_fail("Geçersiz kostüm anahtarı kabul edildi")
+	Monetization.unlocked_chars = saved_chars
+	Monetization.trial_char = saved_trial
+	# Kod ayıklama: uzun mesajdan tek geçerli kod
+	var code: String = ChallengeCode.encode(123456, "normal", false)
+	var msg: String = "%s · 38 puan. Sıra sende!\nUçan Hamam Böceği → Meydan Oku\nAndroid: https://play.google.com/x" % code
+	if ChallengeCode.extract(msg) != code:
+		_fail("Mesajdan kod ayıklanamadı")
+	if not ChallengeCode.extract("ABCD-EFGH merhaba").is_empty() and ChallengeCode.decode("ABCD-EFGH").is_empty():
+		_fail("Geçersiz kod ayıklandı")
+	# Seri koruması: tek boş gün affedilir, 7 gün içinde ikinci kez değil
+	Monetization._ensure_streak()
+	var sv: Array = [Monetization.streak_count, Monetization.streak_last_play, Monetization.streak_save_day, Monetization.streak_best, Monetization.streak_reward_date]
+	var today_n: int = GameConfig.date_to_day_number(Time.get_date_string_from_system())
+	var two_ago: String = Time.get_datetime_string_from_unix_time((today_n - 2) * 86400).substr(0, 10)
+	Monetization.streak_count = 6
+	Monetization.streak_last_play = two_ago
+	Monetization.streak_save_day = today_n - 30
+	if not Monetization.streak_shield_available() or Monetization.get_streak() != 6:
+		_fail("Ücretsiz seri koruması hazır görünmüyor")
+	Monetization.record_streak_play()
+	if Monetization.streak_count != 7 or Monetization.streak_save_day != today_n:
+		_fail("Seri koruması seriyi sürdürmedi")
+	Monetization.streak_last_play = two_ago
+	Monetization.streak_save_day = today_n - 6
+	if Monetization.streak_shield_available():
+		_fail("Seri koruması 7 günden önce tekrar verildi")
+	Monetization.streak_last_play = Time.get_datetime_string_from_unix_time((today_n - 3) * 86400).substr(0, 10)
+	Monetization.streak_save_day = today_n - 30
+	if Monetization.streak_shield_available():
+		_fail("İki boş günde seri korundu")
+	# Yarın sözü: 2/3 parça + yarın 7. gün → son parça; 1/3 → yalnız parça
+	var saved_parts: int = Monetization.costume_parts
+	Monetization.streak_last_play = Time.get_date_string_from_system()
+	# 13 gün oynandı: yarın 14. gün = takvimin 7. hücresi (parça), 7/30/100 eşiği değil
+	Monetization.streak_count = 13
+	Monetization.costume_parts = GameConfig.COSTUME_PARTS_PER_SKIN - 1
+	var p_last: String = Monetization.tomorrow_promise()
+	Monetization.costume_parts = 0
+	var p_one: String = Monetization.tomorrow_promise()
+	if not Monetization._next_locked_skin().is_empty() and (p_last == p_one or p_last.is_empty() or p_one.is_empty()):
+		_fail("Yarın sözü parça sayısına göre değişmiyor")
+	Monetization.streak_count = 3
+	if not Monetization.tomorrow_promise().is_empty() and GameConfig.STREAK_REWARDS[3] > 0 and not GameConfig.STREAK_MILESTONES.has(4):
+		_fail("Kırıntı gününde gereksiz yarın sözü")
+	Monetization.costume_parts = saved_parts
+	Monetization.streak_count = int(sv[0])
+	Monetization.streak_last_play = str(sv[1])
+	Monetization.streak_save_day = int(sv[2])
+	Monetization.streak_best = int(sv[3])
+	Monetization.streak_reward_date = str(sv[4])
+	print("1.4.6 kontrolleri bitti.")

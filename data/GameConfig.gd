@@ -379,10 +379,16 @@ const PRODUCT_IDS: Array[String] = ["kirinti_kesesi_kucuk", "kirinti_kesesi_orta
 ## Tekrar alınabilen (tüketilen) ürünler ve verdikleri Kırıntı
 const CONSUMABLE_KIRINTI: Dictionary = {"kirinti_kesesi_kucuk": 1500, "kirinti_kesesi_orta": 4000, "kirinti_kesesi_buyuk": 10000}
 ## Pazar'daki paket satırları: kimlik, başlık, alt yazı
+## 1.4.6 kıl payı satırı: rekora en fazla bu kadar puan kala / madalyaya bu kadar Kırıntı kala
+const NEAR_MISS_RECORD_MAX: int = 3
+const NEAR_MISS_MEDAL_MAX: int = 5
+## Gerçek parayla satış (Kırıntı keseleri, Reklamsız). Ödeme/vergi kurulumu bitene kadar false:
+## Pazar'da Paketler sekmesi gizlenir, "kese al" yönlendirmesi yapılmaz.
+const STORE_SALES_ENABLED: bool = false
 const STORE_PACKS: Array[Array] = [
-	["kirinti_kesesi_kucuk", "Küçük Kırıntı Kesesi", "+1.500 Kırıntı · 3 kostüm eder"],
-	["kirinti_kesesi_orta", "Orta Kırıntı Kesesi", "+4.000 Kırıntı · bir böcek ve fazlası"],
-	["kirinti_kesesi_buyuk", "Büyük Kırıntı Kesesi", "+10.000 Kırıntı · en avantajlısı"],
+	["kirinti_kesesi_kucuk", "Küçük Kırıntı Kesesi", "+1.500 Kırıntı"],
+	["kirinti_kesesi_orta", "Orta Kırıntı Kesesi", "+4.000 Kırıntı"],
+	["kirinti_kesesi_buyuk", "Büyük Kırıntı Kesesi", "+10.000 Kırıntı"],
 	["reklamsiz", "Reklamsız", "Maç arası reklamlar kalkar (ödüllü reklamlar isteğe bağlı kalır)"],
 ]
 const STORE_RECONNECT_SEC: float = 20.0

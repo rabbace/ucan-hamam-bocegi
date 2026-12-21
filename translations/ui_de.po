@@ -2766,3 +2766,47 @@ msgstr "Gegnerbilanz"
 
 msgid "Arkadaşlarınla aynı Wi-Fi'de oynadıkça kime kaç kez üstün geldiğin burada birikir."
 msgstr "Wenn du mit Freunden im selben WLAN spielst, sammelt sich hier, wie oft du gegen wen gewonnen hast."
+
+msgid "Ödülleri al ve kutuyu aç"
+msgstr "Belohnungen holen & Box öffnen"
+
+msgid "Görevlerden: %s"
+msgstr "Aus Aufgaben: %s"
+
+msgid "Kutudan: %s"
+msgstr "Aus der Box: %s"
+
+msgid "Bugün bir maç bitir, serin korunsun."
+msgstr "Beende heute ein Spiel, dann bleibt deine Serie."
+
+msgid "7 günde bir, kaçırdığın 1 gün korunur."
+msgstr "Alle 7 Tage wird ein verpasster Tag verziehen."
+
+msgid "Git"
+msgstr "Los"
+
+msgid "Yarın bir maçla %d günlük seriye ulaşırsın!"
+msgstr "Ein Spiel morgen und du hast eine %d-Tage-Serie!"
+
+msgid "Yarın bir maçla son kostüm parçanı alabilirsin!"
+msgstr "Ein Spiel morgen bringt dir das letzte Kostümteil!"
+
+msgid "Yarın bir maçla kostüm parçası kazanırsın."
+msgstr "Ein Spiel morgen bringt dir ein Kostümteil."
+
+msgid "Bu tur %s madalyayı %d Kırıntıyla kaçırdın"
+msgstr "Diese Runde: %s um %d Krümel verpasst"
+
+msgid "Yeni rekora %d puan kaldı"
+msgstr "Noch %d Punkte bis zum Rekord"
+
+msgid "%d puan. Terlik beni burada yakaladı. Sıra sende!"
+msgstr "%d Punkte. Hier hat mich der Hausschuh erwischt. Du bist dran!"
+
+msgid "%s → Meydan Oku → Kodu yaz"
+msgstr "%s → Freund herausfordern → Code eingeben"
+
+msgid "Yarın bir maçla %d Kırıntı alabilirsin."
+msgid_plural "Yarın bir maçla %d Kırıntı alabilirsin."
+msgstr[0] "Ein Spiel morgen bringt dir %d Krümel."
+msgstr[1] "Ein Spiel morgen bringt dir %d Krümel."

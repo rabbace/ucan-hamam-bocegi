@@ -3114,3 +3114,12 @@ msgstr "No auntie, I'm not getting married!"
 
 msgid "Kaçış yok teyzeden!"
 msgstr "There's no escaping auntie!"
+
+msgid "+1.500 Kırıntı"
+msgstr "+1,500 Crumbs"
+
+msgid "+4.000 Kırıntı"
+msgstr "+4,000 Crumbs"
+
+msgid "+10.000 Kırıntı"
+msgstr "+10,000 Crumbs"

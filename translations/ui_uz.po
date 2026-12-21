@@ -2750,3 +2750,47 @@ msgstr "Raqiblar hisobi"
 
 msgid "Arkadaşlarınla aynı Wi-Fi'de oynadıkça kime kaç kez üstün geldiğin burada birikir."
 msgstr "Do‘stlaring bilan bir Wi-Fi’da o‘ynaganing sari kimni necha marta yutganing shu yerda yig‘iladi."
+
+msgid "Ödülleri al ve kutuyu aç"
+msgstr "Mukofotlarni ol va qutini och"
+
+msgid "Görevlerden: %s"
+msgstr "Vazifalardan: %s"
+
+msgid "Kutudan: %s"
+msgstr "Qutidan: %s"
+
+msgid "Bugün bir maç bitir, serin korunsun."
+msgstr "Bugun bitta o‘yinni tugat, seriyang saqlanadi."
+
+msgid "7 günde bir, kaçırdığın 1 gün korunur."
+msgstr "Har 7 kunda bir marta o‘tkazib yuborilgan 1 kun kechiriladi."
+
+msgid "Git"
+msgstr "O‘tish"
+
+msgid "Yarın bir maçla %d günlük seriye ulaşırsın!"
+msgstr "Ertaga bitta o‘yin bilan %d kunlik seriyaga yetasan!"
+
+msgid "Yarın bir maçla son kostüm parçanı alabilirsin!"
+msgstr "Ertaga bitta o‘yin bilan oxirgi kostyum boʻlagingni olasan!"
+
+msgid "Yarın bir maçla kostüm parçası kazanırsın."
+msgstr "Ertaga bitta o‘yin bilan kostyum boʻlagini yutasan."
+
+msgid "Bu tur %s madalyayı %d Kırıntıyla kaçırdın"
+msgstr "Bu safar %s medalni %d ushoq bilan boy berding"
+
+msgid "Yeni rekora %d puan kaldı"
+msgstr "Yangi rekordga %d ochko qoldi"
+
+msgid "%d puan. Terlik beni burada yakaladı. Sıra sende!"
+msgstr "%d ochko. Shippak meni shu yerda tutdi. Navbat senda!"
+
+msgid "%s → Meydan Oku → Kodu yaz"
+msgstr "%s → Do‘stingga bellash → Kodni yoz"
+
+msgid "Yarın bir maçla %d Kırıntı alabilirsin."
+msgid_plural "Yarın bir maçla %d Kırıntı alabilirsin."
+msgstr[0] "Ertaga bitta o‘yin bilan %d ushoq olasan."
+msgstr[1] "Ertaga bitta o‘yin bilan %d ushoq olasan."

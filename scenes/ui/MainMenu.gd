@@ -8,6 +8,8 @@ extends Control
 
 const CARD_SCENE: PackedScene = preload("res://scenes/ui/CharacterCard.tscn")
 
+## Menü açıldıktan sonra ana sayfa bilgi satırının beklemesi (pencere sırası oturduktan sonra)
+const HOME_HINT_DELAY_SEC: float = 1.2
 const TAB_ORDER: Array[String] = ["shop", "bugs", "home", "quests", "friends"]
 const PLAY_GREEN: Color = Color("#7DCB5F")
 ## Yön A: ana menü ölçüleri ve renkleri
@@ -581,8 +583,11 @@ func _ready() -> void:
 	if get_tree().root.has_meta("reopen_settings"):
 		get_tree().root.remove_meta("reopen_settings")
 		call_deferred("_open_settings_modal")
-	else:
-		get_tree().create_timer(GameConfig.RATE_PROMPT_DELAY_SEC).timeout.connect(_maybe_show_rate_prompt)
+	# 1.4.6: Özel "Oyunu sevdin mi?" kartı kaldırıldı (Apple 5.6.1 / Google: memnuniyete göre
+	# mağazaya ya da e-postaya ayıran puan istemi yasak). Puan yalnız Ayarlar'daki bağlantıyla verilir.
+	SupportHelper.clear_record_pending()
+	if not get_tree().root.has_meta("reopen_settings"):
+		get_tree().create_timer(HOME_HINT_DELAY_SEC).timeout.connect(_maybe_show_home_hint)
 
 
 # ---------------------------------------------------------------------------
@@ -1491,7 +1496,8 @@ func _build_bugs_page(page: Control) -> void:
 	body.add_child(skills_btn)
 
 
-## Çevrimiçi kapalıyken Arkadaşlar sekmesi: kısa ve sıcak bir "yakında" notu.
+## Çevrimiçi kapalıyken Arkadaşlar sekmesi: "yakında" yerine bugün çalışan arkadaş yolları
+## (Meydan Oku kodu, aynı Wi-Fi, botlar).
 func _build_online_soon_page(page: Control) -> void:
 	var body: VBoxContainer = _page_shell(page, "ARKADAŞLAR")
 	(page.get_node("PageRoot") as Control).name = "FriendsPage"
@@ -1499,18 +1505,22 @@ func _build_online_soon_page(page: Control) -> void:
 	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	body.add_child(icon)
 	var title: Label = Label.new()
-	title.text = GameConfig.ONLINE_SOON_TITLE
+	title.text = "Arkadaşına Meydan Oku"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	ComicUiHelper.style_label(title, GameConfig.FS_H2, GameConfig.COLOR_INK, true)
 	body.add_child(title)
-	_hint_label(body, GameConfig.ONLINE_SOON_TEXT if Platform.lan_available() else GameConfig.ONLINE_SOON_TEXT_NO_LAN)
-	var bots_btn: Button = _modal_button("Botlarla Oyna", GameConfig.COLOR_GREEN_GO, 60.0, GameConfig.FS_BUTTON)
-	bots_btn.pressed.connect(_open_bots_modal)
-	body.add_child(bots_btn)
+	_hint_label(body, "Arkadaşının gönderdiği parkur kodunu yaz, aynı parkurda skorunu geç.")
+	var ch_btn: Button = _modal_button("Arkadaşına Meydan Oku", GameConfig.COLOR_GOLD, 64.0, GameConfig.FS_BUTTON)
+	ch_btn.name = "FriendsChallenge"
+	ch_btn.pressed.connect(_open_challenge_modal)
+	body.add_child(ch_btn)
 	var lan_btn: Button = _modal_button("Aynı Wi-Fi'de Oyna", GameConfig.COLOR_SAGE, 60.0, GameConfig.FS_BUTTON)
 	lan_btn.pressed.connect(_open_lan_sheet)
 	lan_btn.visible = Platform.lan_available()
 	body.add_child(lan_btn)
+	var bots_btn: Button = _modal_button("Botlarla Oyna", GameConfig.COLOR_GREEN_GO, 60.0, GameConfig.FS_BUTTON)
+	bots_btn.pressed.connect(_open_bots_modal)
+	body.add_child(bots_btn)
 
 
 func _build_quests_page(page: Control) -> void:
@@ -1686,6 +1696,7 @@ func _refresh_quest_badge() -> void:
 func _show_notice(text: String) -> void:
 	if notice_label == null:
 		return
+	notice_label.add_theme_color_override("font_color", GameConfig.COLOR_WARN_RED)
 	notice_label.text = text
 	notice_label.visible = not text.is_empty()
 
@@ -1815,7 +1826,7 @@ func _open_quests_modal() -> void:
 func _refresh_identity() -> void:
 	if not GameConfig.ONLINE_ENABLED:
 		if _profile_id != null:
-			_profile_id.text = "Çevrimiçi mod yakında"
+			_profile_id.text = ""
 		return
 	var has_id: bool = Mahalle.has_account()
 	if _profile_id != null:
@@ -1855,10 +1866,12 @@ func _start_first_run_flow(link_pending: bool) -> void:
 		add_child(tm)
 		tm.start()
 	else:
-		_check_streak_celebration()
-		# 1.4.5: yarım kalan tek oyunculu koşu varsa sor
+		# 1.4.6 pencere sırası: önce yarım kalan koşu (oyuncu vazgeçerse ardından kutlamalar),
+		# yoksa seviye/seri kutlaması. Aynı anda iki pencere açılmaz; bekleyen kutlama kaybolmaz.
 		if RunResume.has_saved():
 			call_deferred("_open_resume_prompt")
+		else:
+			_check_streak_celebration()
 
 
 # ---------------------------------------------------------------------------
@@ -1887,7 +1900,9 @@ func _open_resume_prompt() -> void:
 		_on_resume_pressed()
 	)
 	(m["footer"] as VBoxContainer).add_child(go)
-	_add_close_button(m, "Vazgeç (koşu silinir)", func() -> void: RunResume.clear())
+	_add_close_button(m, "Vazgeç (koşu silinir)", func() -> void:
+		RunResume.clear()
+		call_deferred("_check_streak_celebration"))
 
 
 ## Kayıtlı koşuyu aynı tohum, böcek, mekân ve zorlukla açar; GameWorld kalınan saniyeye atlar.
@@ -2322,20 +2337,13 @@ func _open_mode_sheet() -> void:
 		kaos_card.modulate.a = 0.72
 	body.add_child(kaos_card)
 	body.add_child(_mode_card(root, "bots", "Botlarla Oyna", "İnternet yoksa mahallenin botlarıyla yarış.", last == "bots", _open_bots_modal))
+	# 1.4.6: "Yakında" kartları kaldırıldı; oyuncuya kapalı kapı gösterilmez.
 	if Platform.lan_available():
 		body.add_child(_mode_card(root, "lan", "Arkadaşlarla (Aynı Wi-Fi)", "Aynı modemdeyseniz biri oda kursun.", last == "lan", _open_lan_sheet))
-	else:
-		var lan_soon: PanelContainer = _mode_card(root, "lan", "Arkadaşlarla · Yakında", "Aynı Wi-Fi'de oynama iPhone'a yakında geliyor.", false, func() -> void: _show_notice("Aynı Wi-Fi'de oynama iPhone'a yakında geliyor."))
-		lan_soon.modulate.a = 0.7
-		body.add_child(lan_soon)
-	var online: PanelContainer = null
 	if GameConfig.ONLINE_ENABLED:
-		online = _mode_card(root, "online", "Çevrimiçi", "Uzaktaki kankayla kodla buluş ya da rastgele sataş.", last == "online", _open_online_modal)
+		var online: PanelContainer = _mode_card(root, "online", "Çevrimiçi", "Uzaktaki kankayla kodla buluş ya da rastgele sataş.", last == "online", _open_online_modal)
 		online.modulate.a = 1.0 if Mahalle.reachable else 0.75
-	else:
-		online = _mode_card(root, "online", "Çevrimiçi · Yakında", "Uzaktaki kankalarla oynamak için mutfağı hazırlıyoruz.", false, func() -> void: _show_notice(GameConfig.ONLINE_SOON_TITLE))
-		online.modulate.a = 0.7
-	body.add_child(online)
+		body.add_child(online)
 
 
 ## Tek Başına zorluk seçici: Kolay · Normal · Zor (seçim kaydedilir, Günün Mutfağı'nı etkilemez).
@@ -2562,11 +2570,17 @@ func _open_challenge_modal() -> void:
 	var le: LineEdit = LineEdit.new()
 	le.name = "ChallengeCodeInput"
 	le.placeholder_text = "ör. 7K3M-QX9P"
-	le.max_length = 12
 	le.custom_minimum_size = Vector2(0.0, 72.0)
 	le.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	le.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_DEFAULT
 	_style_line_edit(le)
+	# 1.4.6: Davet mesajının tamamı yapıştırılırsa içindeki kod ayıklanır
+	le.text_changed.connect(func(t: String) -> void:
+		if t.length() > 9:
+			var found: String = ChallengeCode.extract(t)
+			le.text = found if not found.is_empty() else t.substr(0, 12)
+			le.caret_column = le.text.length()
+	)
 	body.add_child(le)
 	var err: Label = _hint_label(body, "")
 	err.name = "ChallengeError"
@@ -2649,6 +2663,73 @@ func _add_close_button(m: Dictionary, text: String = "Kapat", on_close: Callable
 	)
 	(m["footer"] as VBoxContainer).add_child(close_btn)
 	return close_btn
+
+
+## 1.4.6: Ana sayfada günde en fazla bir kez, uyarı değil bilgi tonunda kısa satır:
+## seri koruması hazırsa onu, bugün oynandıysa yarının somut ödülünü söyler. Pencere açıksa susar.
+func _maybe_show_home_hint() -> void:
+	if not is_inside_tree() or notice_label == null or _tab != "home":
+		return
+	for c: Node in get_children():
+		if c is Control and (c as Control).visible and (c.name.begins_with("Modal") or c is ShopModal or c is SkillsModal or c is GuideModal):
+			return
+	var text: String = ""
+	var key: String = ""
+	if Monetization.streak_shield_available():
+		text = tr("Bugün bir maç bitir, serin korunsun.")
+		key = "shield"
+	else:
+		text = Monetization.tomorrow_promise()
+		key = "tomorrow"
+	if text.is_empty():
+		return
+	var stamp: String = Time.get_date_string_from_system() + ":" + key
+	if str(_menu_cfg_get("home_hint_day", "")) == stamp:
+		return
+	_menu_cfg_set("home_hint_day", stamp)
+	notice_label.add_theme_color_override("font_color", GameConfig.COLOR_DARK_TEXT)
+	notice_label.text = text
+	notice_label.visible = true
+
+
+## "Görevlerden +40 Kırıntı · Kutudan +150 Kırıntı" (görev ödülü alınmışsa yalnız kutu).
+func _surprise_result_text(got: Dictionary) -> String:
+	var box_txt: String = str((got.get("surprise", {}) as Dictionary).get("text", ""))
+	var q: int = int(got.get("quests", 0))
+	if q <= 0:
+		return box_txt
+	return tr("Görevlerden: %s") % GameConfig.crumbs_text("+%d Kırıntı", q) + "\n" + tr("Kutudan: %s") % box_txt
+
+
+## Kutu bugün ilk kez açılabilir olduğunda bir kez kıpırdar (her açılışta değil; ≤600 ms).
+func _wiggle_surprise_once(box: Control) -> void:
+	var day: String = Monetization.quest_date
+	if str(_menu_cfg_get("surprise_wiggle_day", "")) == day:
+		return
+	_menu_cfg_set("surprise_wiggle_day", day)
+	var tw: Tween = box.create_tween()
+	tw.tween_interval(0.35)
+	tw.tween_callback(func() -> void: box.pivot_offset = box.size * 0.5)
+	for ang: float in [0.035, -0.035, 0.02, 0.0]:
+		tw.tween_property(box, "rotation", ang, 0.12)
+
+
+## Ödül açıldığında hangi sekmede olunursa olsun görünen küçük pencere (ne kazanıldığı büyük yazar).
+func _show_reward_modal(title_text: String, reward_text: String) -> void:
+	var old: Node = find_child("ModalReward", true, false)
+	if old != null:
+		ComicUiHelper.close_modal(old as Control)
+	var m: Dictionary = ComicUiHelper.build_modal(self, title_text, GameConfig.COLOR_CREAM, 0.0, true)
+	var root: Control = m["root"] as Control
+	root.name = "ModalReward"
+	var lbl: Label = Label.new()
+	lbl.name = "RewardText"
+	lbl.text = reward_text
+	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	ComicUiHelper.style_label(lbl, GameConfig.FS_H2, GameConfig.COLOR_INK, true)
+	(m["body"] as VBoxContainer).add_child(lbl)
+	_add_close_button(m, "Tamam")
 
 
 ## Faz 11.1: "Botlarla Oyna" ayarı: 1–4 bot ve seviye, internetsiz başlar.
@@ -3184,47 +3265,6 @@ func _send_feedback() -> void:
 		_show_notice(tr("E-posta uygulaması açılamadı. Adres: ") + GameConfig.FEEDBACK_EMAIL)
 
 
-## Rekor kırılan maçtan sonra ana menüde bir kez (en fazla RATE_PROMPT_MAX_SHOWS) "Oyunu sevdin mi?"
-func _maybe_show_rate_prompt() -> void:
-	if not is_inside_tree():
-		return
-	for c: Node in get_children():
-		if c is Control and (c as Control).visible and (c.name.begins_with("Modal") or c is ShopModal or c is SkillsModal or c is GuideModal):
-			return
-	if not SupportHelper.should_show_rate_prompt(Monetization.total_matches):
-		SupportHelper.clear_record_pending()
-		return
-	SupportHelper.mark_rate_prompt_shown(Monetization.total_matches)
-	_open_rate_prompt()
-
-
-func _open_rate_prompt() -> void:
-	var m: Dictionary = ComicUiHelper.build_modal(self, "OYUNU SEVDİN Mİ?", GameConfig.COLOR_CREAM, 0.0, true)
-	var root: Control = m["root"] as Control
-	root.name = "ModalRatePrompt"
-	var body: VBoxContainer = m["body"] as VBoxContainer
-	_hint_label(body, Platform.pick("Rekor kırdın, mahalle seni konuşuyor! Hoşuna gittiyse Play'de bir puan bırakır mısın? Beğenmediysen derdini bize yaz.",
-		"Rekor kırdın, mahalle seni konuşuyor! Hoşuna gittiyse App Store'da bir puan bırakır mısın? Beğenmediysen derdini bize yaz."))
-	var footer: VBoxContainer = m["footer"] as VBoxContainer
-	var yes_btn: Button = _modal_button("Evet, puanlayayım", GameConfig.COLOR_GREEN_GO)
-	yes_btn.pressed.connect(func() -> void:
-		SupportHelper.mark_rate_done()
-		SupportHelper.open_store_page()
-		ComicUiHelper.close_modal(root)
-	)
-	footer.add_child(yes_btn)
-	var no_btn: Button = _modal_button("Pek değil, yazayım", GameConfig.COLOR_PEACH)
-	no_btn.pressed.connect(func() -> void:
-		SupportHelper.mark_rate_done()
-		_send_feedback()
-		ComicUiHelper.close_modal(root)
-	)
-	footer.add_child(no_btn)
-	var later_btn: Button = _modal_button("Sonra", Color("#E6DACB"))
-	later_btn.pressed.connect(func() -> void: ComicUiHelper.close_modal(root))
-	footer.add_child(later_btn)
-
-
 func _build_theme_grid(parent: Control) -> void:
 	var grid: GridContainer = GridContainer.new()
 	grid.columns = 4
@@ -3472,11 +3512,11 @@ func _build_streak_card() -> PanelContainer:
 		var claim: Button = _modal_button(tr("Bugünün ödülünü al: %s") % (GameConfig.crumbs_text("+%d Kırıntı", amt) if amt > 0 else tr("Kostüm parçası")), GameConfig.COLOR_GREEN_GO, 60.0, GameConfig.FS_BODY)
 		claim.pressed.connect(func() -> void:
 			var got: Dictionary = Monetization.claim_streak_reward()
-			if not got.is_empty():
-				_show_notice(str(got.get("text", "")))
 			_update_crumbs(true)
 			_refresh_quest_badge()
 			_refresh_streak_views()
+			if not got.is_empty():
+				_show_reward_modal("GÜNLÜK ÖDÜL", str(got.get("text", "")))
 		)
 		v.add_child(claim)
 	elif not played:
@@ -3487,7 +3527,16 @@ func _build_streak_card() -> PanelContainer:
 		ComicUiHelper.style_label(hint, GameConfig.FS_SMALL, GameConfig.COLOR_BROWN, false)
 		v.add_child(hint)
 
-	if Monetization.streak_at_risk():
+	if Monetization.streak_shield_available():
+		# 1.4.6: Ücretsiz koruma hazır; "tehlike" yerine ne yapacağını söyle
+		var shield: Label = Label.new()
+		shield.name = "StreakShieldHint"
+		shield.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		shield.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		shield.text = tr("Bugün bir maç bitir, serin korunsun.") + "\n" + tr("7 günde bir, kaçırdığın 1 gün korunur.")
+		ComicUiHelper.style_label(shield, GameConfig.FS_SMALL, GameConfig.COLOR_DARK_TEXT, true)
+		v.add_child(shield)
+	elif Monetization.streak_at_risk():
 		var risk: Label = Label.new()
 		risk.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		risk.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -3616,6 +3665,9 @@ func _build_quest_row(q: Dictionary) -> PanelContainer:
 	btn_col.add_child(btn)
 	_style_quest_button(btn, done, claimed)
 	btn.pressed.connect(func() -> void:
+		if not done and not claimed:
+			_quest_go(q)
+			return
 		var got: int = Monetization.claim_quest_reward(q_id)
 		if got <= 0:
 			return
@@ -3654,9 +3706,25 @@ func _style_quest_button(btn: Button, done: bool, claimed: bool) -> void:
 		btn.disabled = false
 		ComicUiHelper.style_bitten_button(btn, GameConfig.COLOR_GREEN_GO, font, GameConfig.FS_BUTTON)
 	else:
-		btn.text = "Devam ediyor"
-		btn.disabled = true
-		ComicUiHelper.style_bitten_button(btn, GameConfig.COLOR_CREAM, font, GameConfig.FS_SMALL)
+		# 1.4.6: bitmemiş görev "Git" ile ilgili ekrana götürür (görevi ilerletmez)
+		btn.text = "Git"
+		btn.disabled = false
+		ComicUiHelper.style_bitten_button(btn, GameConfig.COLOR_SAGE, font, GameConfig.FS_BUTTON)
+
+
+## Görevin yapılacağı yere götürür: Günün Mutfağı'na, böcek görevinde Böcekler sayfasına
+## (karakter sessizce değiştirilmez), çok oyunculu görevde Wi-Fi/bot seçimine, diğerlerinde mod seçimine.
+func _quest_go(q: Dictionary) -> void:
+	var def: Dictionary = GameConfig.get_daily_task_def(str(q["id"]))
+	var group: String = str(def.get("group", ""))
+	if str(def.get("event", "")) == "daily_kitchen":
+		_on_daily_pressed()
+	elif not str(q.get("char", "")).is_empty():
+		_switch_tab("bugs")
+	elif group == "mp":
+		_switch_tab("friends")
+	else:
+		_open_mode_sheet()
 
 
 ## Günün Sürprizi kutusu: olası içerikler yazılı, 3 görev bitince açılır.
@@ -3684,22 +3752,27 @@ func _build_surprise_box() -> PanelContainer:
 	ComicUiHelper.style_label(parts, GameConfig.FS_SMALL, GameConfig.COLOR_DARK_TEXT, false)
 	v.add_child(parts)
 	var open_b: Button = Button.new()
+	open_b.name = "SurpriseOpen"
 	open_b.custom_minimum_size = Vector2(0.0, 60.0)
 	if Monetization.quest_surprise_claimed:
 		open_b.text = "Bugünün sürprizi açıldı"
 		open_b.disabled = true
 		ComicUiHelper.style_bitten_button(open_b, GameConfig.COLOR_SAGE, AssetHelper.get_ui_font(), GameConfig.FS_SMALL)
-	elif Monetization.can_claim_surprise():
-		open_b.text = "Sürprizi Aç!"
+	elif Monetization.all_quests_done():
+		# 1.4.6: Üç görev bittiyse kalan ödüller ve kutu tek dokunuşla (ödülleri tek tek aramak yok)
+		open_b.text = "Ödülleri al ve kutuyu aç" if Monetization.unclaimed_quest_total() > 0 else "Sürprizi Aç!"
 		ComicUiHelper.style_bitten_button(open_b, GameConfig.COLOR_GREEN_GO, AssetHelper.get_title_font(), GameConfig.FS_BUTTON)
+		ComicUiHelper.fit_text(open_b, GameConfig.FS_BUTTON)
 		open_b.pressed.connect(func() -> void:
-			var got: Dictionary = Monetization.claim_surprise()
-			if not got.is_empty():
-				_show_notice(tr("Günün Sürprizi: %s") % str(got.get("text", "")))
+			open_b.disabled = true
+			var got: Dictionary = Monetization.claim_all_and_surprise()
 			_update_crumbs(true)
 			_refresh_quest_badge()
 			_open_quests_modal()
+			if not got.is_empty():
+				_show_reward_modal("Günün Sürprizi", _surprise_result_text(got))
 		)
+		_wiggle_surprise_once(box)
 	else:
 		open_b.text = "3 görevi bitir, kutu açılsın"
 		open_b.disabled = true

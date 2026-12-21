@@ -2359,3 +2359,12 @@ msgstr "لا يا خالتي، لن أتزوج!"
 
 msgid "Kaçış yok teyzeden!"
 msgstr "لا مفر من الخالة!"
+
+msgid "+1.500 Kırıntı"
+msgstr "+1 500 فتات"
+
+msgid "+4.000 Kırıntı"
+msgstr "+4 000 فتات"
+
+msgid "+10.000 Kırıntı"
+msgstr "+10 000 فتات"

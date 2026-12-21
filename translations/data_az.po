@@ -2359,3 +2359,12 @@ msgstr "Yox xala, evlənməyəcəyəm!"
 
 msgid "Kaçış yok teyzeden!"
 msgstr "Xaladan qaçış yoxdur!"
+
+msgid "+1.500 Kırıntı"
+msgstr "+1.500 Qırıntı"
+
+msgid "+4.000 Kırıntı"
+msgstr "+4.000 Qırıntı"
+
+msgid "+10.000 Kırıntı"
+msgstr "+10.000 Qırıntı"

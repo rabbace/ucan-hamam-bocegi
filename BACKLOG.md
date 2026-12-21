@@ -12,6 +12,21 @@ Yeni istekler buraya eklenir; yapılınca `gecmis.md`'ye taşınır.
 - ✅ (1.4.5: rozet portre ile ad arasında kendi satırında) Böcekler sayfasında (1.4.5 test APK'sı) kart üstündeki yazılar karakteri kapatıyor: mor "Böcek Sv. N" rozeti böceğin başının/yüzünün üstüne biniyor, "ARANIYOR"/"SEÇİLİ!" damgalarıyla üst üste yığılıyor (Klasik, Duktur, Halay Başı kartlarında belirgin). Rozeti karakterin dışına al (ör. kartın alt köşesi ya da isim satırının yanı), damgayla çakışmasın; CharacterCard.gd _stamp_layer / BugLevelBadge. Lobi ve diğer kart kullanımlarına da bak. (2026-12-14, kullanıcı isteği, ekran görüntüsüyle)
 - ✅ (1.4.5: logo en küçük boyu sıfırlandı + boşluk) Ölüm Karesi alt şeridinde logo "Google Play: Uçan Hamam Böceği: Terlik Kaç" yazısının üstüne biniyor (1.4.5 test APK'sı). Neden bulundu: Logo.tscn'de custom_minimum_size = 480x144; DeathComicCard._add_strip logoya genişliğin %34'ünü (~340 px) veriyor ama en küçük boy yüzünden logo 480 px çiziliyor. Çözüm: _add_strip'te logo.custom_minimum_size = Vector2.ZERO (+ logo ile yazı arasına küçük boşluk); ci_check'e logo sağ kenarı ≤ bağlantı yazısı sol kenarı testi. Hud paylaşım kartı 800 px verdiği için etkilenmiyor. (2026-12-14, kullanıcı isteği, ekran görüntüsüyle)
 
+## 1.4.7 (2026-12-21, Claude + ChatGPT tasarım/pazarlama kararı)
+- Kostüm sistemi: her böceğe 1 Pazar (Kırıntı/parça/seviye hediyesiyle, oyuncu seçer) + 1 Ustalık kostümü (o böcekle Böcek Sv. 6'da kazanılır, satılmaz); kazanılan kostüm lobide/elenme kartında/paylaşımda rozetle. Parça, hesap seviyesi ve Gümüş Albüm ödülü oyuncunun seçtiği Pazar kostümüne gider. Kayıt göçü (eski 26 anahtar korunur). Sv. 4'ten erken açma koşulları sonraki adım. [L]
+- Unvan seçimi ve görünürlüğü (lobi, elenme kartı, paylaşım). [M]
+- Böcek seçiminde bilgi bandı (Sv., zorluk bazlı rekor, sıradaki hedef); rakip kartında yerel seviyenin gösterilmemesi (E2). [M]
+- Seviye atlama kutlamasını güçlendir (çerçeve/ödül görünür). [M]
+- Sistem puan istemi: Play In-App Review + StoreKit, 3 maç günü + 15 maç sonrası sakin menü anı. [L]
+- Birleşik elenme kartı + "Arkadaşıma meydan oku" önizlemesi; share_card görevi "paylaşmaya hazırla" (E8). [L]
+- Görev çeşitliliği: son 2 günün görevleri tekrar gelmez, en az 2 solo görev, reklamsız 1 değişim. [M]
+- İsteğe bağlı akşam seri hatırlatması (yerel bildirim pilotu, Android + iOS eklenti). [L]
+
+## Pazarlama (2026-12-21)
+- Play ikonunu iOS'taki yeni ikonla değiştir (Play'de hâlâ eski; Antigravity API düzenlemesi taslağı ezdi).
+- İlk 3 mağaza görseli: "Bir dokunuş. Kıl payı!" / "Annem geldi. Küçül!" / "Aynı parkur. 38'i geçebilir misin?"; 22 sn Play videosu; haftalık WhatsApp Durumu.
+- "Diğer uygulamalarımız": iOS'ta Secde gizle (App Store'da yok), 4 metni 12 dile çevir, Secde adını Play'deki adla eşitle.
+
 ## Bağlılık (2026-12-12, Claude + ChatGPT + Gemini, 2. tur)
 - ✅ Dirilme skora bağlı: 1. = clamp(⌈skor×0,5⌉; 5; 40), 2. = clamp(⌈skor×0,8⌉; 20; 100), günde 1 ücretsiz (ChatGPT evet, Gemini "reklam gelirini keser" dedi; reklam henüz kapalı, sonra izlenir).
 1. ✅ (1.4.5) Arkadaşına Meydan Oku: paylaşılabilir parkur kodu (tohum), farklı cihaz ve zamanda aynı parkur; elenme kartında "kodu gönder". [M] (ChatGPT)

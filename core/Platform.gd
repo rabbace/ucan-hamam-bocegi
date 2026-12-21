@@ -54,6 +54,14 @@ static func share_url() -> String:
 	return GameConfig.STORE_SHARE_URL
 
 
+## 1.4.6: Davet metni için iki mağaza bağlantısı birlikte (Android gönderen iPhone'lu arkadaşa da ulaşsın).
+static func both_store_lines() -> String:
+	var lines: Array[String] = ["Android: " + GameConfig.STORE_SHARE_URL]
+	if not GameConfig.IOS_APP_ID.is_empty():
+		lines.append("iPhone: " + GameConfig.IOS_STORE_WEB_URL % GameConfig.IOS_APP_ID)
+	return "\n".join(lines)
+
+
 ## Mağazadaki oyun sayfasını açar (değerlendirme için). Açılamazsa false.
 static func open_store_page() -> bool:
 	if is_ios():

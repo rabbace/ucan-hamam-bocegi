@@ -2751,3 +2751,47 @@ msgstr "Rival record"
 
 msgid "Arkadaşlarınla aynı Wi-Fi'de oynadıkça kime kaç kez üstün geldiğin burada birikir."
 msgstr "As you play friends on the same Wi-Fi, your wins and losses against each of them pile up here."
+
+msgid "Ödülleri al ve kutuyu aç"
+msgstr "Claim rewards & open the box"
+
+msgid "Görevlerden: %s"
+msgstr "From quests: %s"
+
+msgid "Kutudan: %s"
+msgstr "From the box: %s"
+
+msgid "Bugün bir maç bitir, serin korunsun."
+msgstr "Finish one match today to keep your streak."
+
+msgid "7 günde bir, kaçırdığın 1 gün korunur."
+msgstr "Once every 7 days, one missed day is forgiven."
+
+msgid "Git"
+msgstr "Go"
+
+msgid "Yarın bir maçla %d günlük seriye ulaşırsın!"
+msgstr "One match tomorrow and you hit a %d-day streak!"
+
+msgid "Yarın bir maçla son kostüm parçanı alabilirsin!"
+msgstr "One match tomorrow gets you your last costume piece!"
+
+msgid "Yarın bir maçla kostüm parçası kazanırsın."
+msgstr "One match tomorrow earns you a costume piece."
+
+msgid "Bu tur %s madalyayı %d Kırıntıyla kaçırdın"
+msgstr "This run you missed %s by %d Crumbs"
+
+msgid "Yeni rekora %d puan kaldı"
+msgstr "%d points to a new record"
+
+msgid "%d puan. Terlik beni burada yakaladı. Sıra sende!"
+msgstr "%d points. The slipper got me here. Your turn!"
+
+msgid "%s → Meydan Oku → Kodu yaz"
+msgstr "%s → Challenge a Friend → Enter the code"
+
+msgid "Yarın bir maçla %d Kırıntı alabilirsin."
+msgid_plural "Yarın bir maçla %d Kırıntı alabilirsin."
+msgstr[0] "One match tomorrow gets you %d Crumb."
+msgstr[1] "One match tomorrow gets you %d Crumbs."

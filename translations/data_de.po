@@ -2359,3 +2359,12 @@ msgstr "Nein Tante, ich heirate nicht!"
 
 msgid "Kaçış yok teyzeden!"
 msgstr "Vor Tante gibt's kein Entkommen!"
+
+msgid "+1.500 Kırıntı"
+msgstr "+1.500 Krümel"
+
+msgid "+4.000 Kırıntı"
+msgstr "+4.000 Krümel"
+
+msgid "+10.000 Kırıntı"
+msgstr "+10.000 Krümel"

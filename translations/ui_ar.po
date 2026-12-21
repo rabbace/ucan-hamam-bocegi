@@ -2814,3 +2814,51 @@ msgstr "سجل المنافسين"
 
 msgid "Arkadaşlarınla aynı Wi-Fi'de oynadıkça kime kaç kez üstün geldiğin burada birikir."
 msgstr "كلما لعبت مع أصدقائك على نفس الواي فاي، يتجمع هنا سجل فوزك وخسارتك أمام كل منهم."
+
+msgid "Ödülleri al ve kutuyu aç"
+msgstr "اجمع المكافآت وافتح الصندوق"
+
+msgid "Görevlerden: %s"
+msgstr "من المهام: %s"
+
+msgid "Kutudan: %s"
+msgstr "من الصندوق: %s"
+
+msgid "Bugün bir maç bitir, serin korunsun."
+msgstr "أنهِ مباراة واحدة اليوم ليبقى تتابعك."
+
+msgid "7 günde bir, kaçırdığın 1 gün korunur."
+msgstr "مرة كل 7 أيام، يُغفر يوم واحد فائت."
+
+msgid "Git"
+msgstr "اذهب"
+
+msgid "Yarın bir maçla %d günlük seriye ulaşırsın!"
+msgstr "مباراة واحدة غدًا وتصل إلى تتابع %d يومًا!"
+
+msgid "Yarın bir maçla son kostüm parçanı alabilirsin!"
+msgstr "مباراة واحدة غدًا تمنحك آخر قطعة زي!"
+
+msgid "Yarın bir maçla kostüm parçası kazanırsın."
+msgstr "مباراة واحدة غدًا تمنحك قطعة زي."
+
+msgid "Bu tur %s madalyayı %d Kırıntıyla kaçırdın"
+msgstr "فاتتك ميدالية %s هذه المرة بفارق %d فتات"
+
+msgid "Yeni rekora %d puan kaldı"
+msgstr "تبقّى %d نقاط لرقم قياسي جديد"
+
+msgid "%d puan. Terlik beni burada yakaladı. Sıra sende!"
+msgstr "%d نقطة. أمسكني الشبشب هنا. دورك!"
+
+msgid "%s → Meydan Oku → Kodu yaz"
+msgstr "%s ← تحدَّ صديقًا ← اكتب الرمز"
+
+msgid "Yarın bir maçla %d Kırıntı alabilirsin."
+msgid_plural "Yarın bir maçla %d Kırıntı alabilirsin."
+msgstr[0] "مباراة واحدة غدًا تمنحك %d فتات."
+msgstr[1] "مباراة واحدة غدًا تمنحك %d فتات."
+msgstr[2] "مباراة واحدة غدًا تمنحك %d فتات."
+msgstr[3] "مباراة واحدة غدًا تمنحك %d فتات."
+msgstr[4] "مباراة واحدة غدًا تمنحك %d فتات."
+msgstr[5] "مباراة واحدة غدًا تمنحك %d فتات."

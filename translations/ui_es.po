@@ -2766,3 +2766,47 @@ msgstr "Historial de rivales"
 
 msgid "Arkadaşlarınla aynı Wi-Fi'de oynadıkça kime kaç kez üstün geldiğin burada birikir."
 msgstr "Al jugar con amigos en el mismo Wi-Fi, aquí se acumulan tus victorias y derrotas contra cada uno."
+
+msgid "Ödülleri al ve kutuyu aç"
+msgstr "Reclama premios y abre la caja"
+
+msgid "Görevlerden: %s"
+msgstr "De misiones: %s"
+
+msgid "Kutudan: %s"
+msgstr "De la caja: %s"
+
+msgid "Bugün bir maç bitir, serin korunsun."
+msgstr "Termina una partida hoy y tu racha se mantiene."
+
+msgid "7 günde bir, kaçırdığın 1 gün korunur."
+msgstr "Una vez cada 7 días, se perdona un día perdido."
+
+msgid "Git"
+msgstr "Ir"
+
+msgid "Yarın bir maçla %d günlük seriye ulaşırsın!"
+msgstr "¡Una partida mañana y llegas a una racha de %d días!"
+
+msgid "Yarın bir maçla son kostüm parçanı alabilirsin!"
+msgstr "¡Una partida mañana y consigues tu última pieza de disfraz!"
+
+msgid "Yarın bir maçla kostüm parçası kazanırsın."
+msgstr "Una partida mañana te da una pieza de disfraz."
+
+msgid "Bu tur %s madalyayı %d Kırıntıyla kaçırdın"
+msgstr "Esta vez te faltó el %s por %d Migajas"
+
+msgid "Yeni rekora %d puan kaldı"
+msgstr "A %d puntos de un nuevo récord"
+
+msgid "%d puan. Terlik beni burada yakaladı. Sıra sende!"
+msgstr "%d puntos. La zapatilla me pilló aquí. ¡Te toca!"
+
+msgid "%s → Meydan Oku → Kodu yaz"
+msgstr "%s → Reta a un amigo → Escribe el código"
+
+msgid "Yarın bir maçla %d Kırıntı alabilirsin."
+msgid_plural "Yarın bir maçla %d Kırıntı alabilirsin."
+msgstr[0] "Una partida mañana te da %d Migaja."
+msgstr[1] "Una partida mañana te da %d Migajas."

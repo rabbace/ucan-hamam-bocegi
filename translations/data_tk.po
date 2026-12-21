@@ -2359,3 +2359,12 @@ msgstr "Ýok daýza, öýlenmerin!"
 
 msgid "Kaçış yok teyzeden!"
 msgstr "Daýzadan gaçyp bolmaz!"
+
+msgid "+1.500 Kırıntı"
+msgstr "+1.500 Owuntyk"
+
+msgid "+4.000 Kırıntı"
+msgstr "+4.000 Owuntyk"
+
+msgid "+10.000 Kırıntı"
+msgstr "+10.000 Owuntyk"

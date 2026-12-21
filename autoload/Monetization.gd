@@ -248,11 +248,22 @@ func set_equipped_skin(cid: String, skin_key: String) -> void:
 func unlock_skin_with_kirinti(skin_key: String) -> bool:
 	if unlocked_skins.has(skin_key):
 		return true
+	# Kostüm yalnız kalıcı olarak açılmış böceğe alınır (deneme böceği ya da kilitli böcek olmaz).
+	if not can_buy_skin(skin_key):
+		return false
 	if not spend_kirinti(GameConfig.SKIN_COST):
 		return false
 	unlocked_skins.append(skin_key)
 	save_data()
 	return true
+
+
+## Kostümün sahibi böcek kalıcı olarak açık mı ve anahtar geçerli mi?
+func can_buy_skin(skin_key: String) -> bool:
+	var parts: PackedStringArray = skin_key.rsplit("_kostum_", true, 1)
+	if parts.size() != 2 or CharacterData.skin_info(skin_key).is_empty():
+		return false
+	return unlocked_chars.has(parts[0])
 
 
 ## Sahte servisler yalnızca geliştirme sürümünde ve gerçek eklenti YOKKEN çalışır (masaüstü editör).
@@ -281,6 +292,9 @@ func is_rewarded_ad_available() -> bool:
 
 ## Mağaza (uygulama içi satın alma) bu platformda kullanılabilir mi?
 func is_store_available() -> bool:
+	# Satış ürün kararıyla kapalıyken (vergi/ödeme kurulumu yok) kasa hiçbir platformda görünmez.
+	if not GameConfig.STORE_SALES_ENABLED:
+		return uses_fake_store()
 	return StoreService.plugin_present() or uses_fake_store()
 
 
@@ -593,6 +607,44 @@ func claim_quest_reward(q_id: String) -> int:
 	return 0
 
 
+## 1.4.6: Üç görev de bittiyse (ödülleri alınmış olsun ya da olmasın) kutu açılabilir duruma gelir.
+func all_quests_done() -> bool:
+	_ensure_daily_quests()
+	if quest_tasks.is_empty():
+		return false
+	for t: Dictionary in quest_tasks:
+		if int(t.get("progress", 0)) < int(t["n"]):
+			return false
+	return true
+
+
+## Alınmamış görev ödüllerinin toplamı (bitmiş görevler).
+func unclaimed_quest_total() -> int:
+	_ensure_daily_quests()
+	var sum: int = 0
+	for t: Dictionary in quest_tasks:
+		if not bool(t.get("claimed", false)) and int(t.get("progress", 0)) >= int(t["n"]):
+			sum += int(t["reward"])
+	return sum
+
+
+## 1.4.6 tek dokunuş: kalan görev ödüllerini al, ardından Günün Sürprizi'ni aç.
+## Dönüş: {quests: int (görevlerden Kırıntı), surprise: {kind, amount, text}} ya da boş sözlük.
+## Gün değiştiyse ya da görevler bitmediyse hiçbir şey vermez.
+func claim_all_and_surprise() -> Dictionary:
+	_ensure_daily_quests()
+	if quest_surprise_claimed or not all_quests_done():
+		return {}
+	var q_sum: int = 0
+	for t: Dictionary in quest_tasks.duplicate():
+		if not bool(t.get("claimed", false)):
+			q_sum += claim_quest_reward(str(t["id"]))
+	var got: Dictionary = claim_surprise()
+	if got.is_empty():
+		return {}
+	return {"quests": q_sum, "surprise": got}
+
+
 ## Günde 1 kez, ödüllü reklam varsa, bitmemiş bir görev değiştirilebilir.
 func can_reroll_quest(q_id: String) -> bool:
 	_ensure_daily_quests()
@@ -691,8 +743,9 @@ func grant_costume_parts(amount: int) -> String:
 	if _next_locked_skin().is_empty() and costume_parts > 0:
 		var k: int = costume_parts * GameConfig.COSTUME_PART_KIRINTI
 		costume_parts = 0
-		kirinti += k
-		kirinti_changed.emit(kirinti)
+		# 1.4.6: normal gelir yolu (bakiye + kaynak sayacı birlikte; ayrıca dönüşüm sayacı)
+		add_kirinti(k)
+		LocalStats.bump("part_converted", 1)
 		msgs = [GameConfig.crumbs_text("Dolap dolu: +%d Kırıntı", k)]
 	save_data()
 	return ", ".join(msgs)
@@ -749,6 +802,11 @@ func record_streak_play() -> void:
 	var gap: int = _streak_gap_days()
 	if gap == 1 or streak_last_play.is_empty():
 		streak_count += 1
+	elif streak_shield_available():
+		# 1.4.6 ücretsiz seri koruması: tek boş gün affedilir, hak bugün harcanır.
+		# Kaçan güne ödül/XP/oyun günü yazılmaz; yalnız bugün sayılır.
+		streak_save_day = GameConfig.date_to_day_number(today)
+		streak_count += 1
 	else:
 		streak_count = 1
 		# Yeni seri: 7/30/100 kutlamaları yeniden kazanılabilir
@@ -765,7 +823,7 @@ func record_streak_play() -> void:
 func get_streak() -> int:
 	_ensure_streak()
 	var gap: int = _streak_gap_days()
-	if gap > GameConfig.STREAK_SAVE_MAX_GAP_DAYS or (gap == GameConfig.STREAK_SAVE_MAX_GAP_DAYS and not can_save_streak()):
+	if gap > GameConfig.STREAK_SAVE_MAX_GAP_DAYS or (gap == GameConfig.STREAK_SAVE_MAX_GAP_DAYS and not can_save_streak() and not streak_shield_available()):
 		return 0
 	return streak_count
 
@@ -779,6 +837,15 @@ func played_today() -> bool:
 func streak_at_risk() -> bool:
 	_ensure_streak()
 	return streak_count > 0 and _streak_gap_days() == GameConfig.STREAK_SAVE_MAX_GAP_DAYS
+
+
+## 1.4.6: Reklamsız seri koruması. Tek gün kaçtıysa ve son korumadan bu yana en az 7 gün geçtiyse,
+## bugün bitirilen ilk maç seriyi sürdürür. Reklamlı kurtarmayla aynı bekleme kaydını (save_day) kullanır.
+func streak_shield_available() -> bool:
+	if not streak_at_risk():
+		return false
+	var today_n: int = GameConfig.date_to_day_number(_today_str())
+	return today_n - streak_save_day >= GameConfig.STREAK_SAVE_COOLDOWN_DAYS
 
 
 ## Seriyi Kurtar: tehlikedeyse, haftada 1 kez, ödüllü reklam varsa.
@@ -806,10 +873,29 @@ func streak_calendar_index() -> int:
 	_ensure_streak()
 	if played_today():
 		return (streak_count - 1) % GameConfig.STREAK_REWARDS.size()
-	# Tehlikedeki seri kurtarılmadıkça bir sonraki maç 1. günden başlar
-	if streak_at_risk():
+	# Tehlikedeki seri kurtarılmadıkça (koruma yoksa) bir sonraki maç 1. günden başlar
+	if streak_at_risk() and not streak_shield_available():
 		return 0
 	return get_streak() % GameConfig.STREAK_REWARDS.size()
+
+
+## 1.4.6 "yarının vaadi": bugün oynandıysa yarınki takvim ödülünü gerçek veriden anlatan tek cümle
+## (yanlış söz yok: parça sayısı, dolu dolap ve 7/30/100 eşikleri kontrol edilir). Söylenecek bir şey yoksa boş.
+func tomorrow_promise() -> String:
+	_ensure_streak()
+	if not played_today():
+		return ""
+	var next_count: int = streak_count + 1
+	if GameConfig.STREAK_MILESTONES.has(next_count):
+		return tr("Yarın bir maçla %d günlük seriye ulaşırsın!") % next_count
+	var next_idx: int = streak_count % GameConfig.STREAK_REWARDS.size()
+	if GameConfig.STREAK_REWARDS[next_idx] > 0:
+		return ""
+	if _next_locked_skin().is_empty():
+		return GameConfig.crumbs_text("Yarın bir maçla %d Kırıntı alabilirsin.", GameConfig.COSTUME_PART_KIRINTI)
+	if costume_parts + 1 >= GameConfig.COSTUME_PARTS_PER_SKIN:
+		return tr("Yarın bir maçla son kostüm parçanı alabilirsin!")
+	return tr("Yarın bir maçla kostüm parçası kazanırsın.")
 
 
 func can_claim_streak_reward() -> bool:
@@ -854,7 +940,7 @@ func pending_reward_count() -> int:
 			n += 1
 	if can_claim_streak_reward():
 		n += 1
-	if can_claim_surprise():
+	if all_quests_done() and not quest_surprise_claimed:
 		n += 1
 	return n
 

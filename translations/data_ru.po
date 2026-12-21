@@ -2359,3 +2359,12 @@ msgstr "Нет, тётя, я не женюсь!"
 
 msgid "Kaçış yok teyzeden!"
 msgstr "От тёти не убежишь!"
+
+msgid "+1.500 Kırıntı"
+msgstr "+1 500 крошек"
+
+msgid "+4.000 Kırıntı"
+msgstr "+4 000 крошек"
+
+msgid "+10.000 Kırıntı"
+msgstr "+10 000 крошек"

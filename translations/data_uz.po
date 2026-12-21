@@ -2359,3 +2359,12 @@ msgstr "Yoʻq xola, uylanmayman!"
 
 msgid "Kaçış yok teyzeden!"
 msgstr "Xoladan qochib boʻlmaydi!"
+
+msgid "+1.500 Kırıntı"
+msgstr "+1 500 Ushoq"
+
+msgid "+4.000 Kırıntı"
+msgstr "+4 000 Ushoq"
+
+msgid "+10.000 Kırıntı"
+msgstr "+10 000 Ushoq"

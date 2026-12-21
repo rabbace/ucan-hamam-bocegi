@@ -2359,3 +2359,12 @@ msgstr "نه خاله، ازدواج نمی‌کنم!"
 
 msgid "Kaçış yok teyzeden!"
 msgstr "از دست خاله راه فراری نیست!"
+
+msgid "+1.500 Kırıntı"
+msgstr "+1 500 خرده‌نان"
+
+msgid "+4.000 Kırıntı"
+msgstr "+4 000 خرده‌نان"
+
+msgid "+10.000 Kırıntı"
+msgstr "+10 000 خرده‌نان"

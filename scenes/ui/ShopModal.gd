@@ -124,7 +124,10 @@ func _build_ui() -> void:
 	tabs_h.add_theme_constant_override("separation", GameConfig.SP_XS)
 	root_v.add_child(tabs_h)
 
-	for t_pair: Array in [["bocekler", "Böcekler"], ["kostumler", "Kostümler"], ["paketler", "Paketler"]]:
+	var tab_list: Array = [["bocekler", "Böcekler"], ["kostumler", "Kostümler"]]
+	if Monetization.is_store_available():
+		tab_list.append(["paketler", "Paketler"])
+	for t_pair: Array in tab_list:
 		var t_id: String = str(t_pair[0])
 		var t_btn: Button = Button.new()
 		t_btn.text = str(t_pair[1])
@@ -455,6 +458,10 @@ func _build_skin_rows() -> void:
 					_show_status("Kostüm çıkarıldı." if worn else "Giydin, yakıştı valla!")
 					_refresh_list()
 				)
+			elif not Monetization.can_buy_skin(sk_key):
+				# Böcek kalıcı olarak açık değil: kostüm satılmaz, önce böcek
+				var lb: Button = _add_row_button(box, "Böcekler", GameConfig.COLOR_DUST_BLUE)
+				lb.pressed.connect(_open_tab.bind("bocekler"))
 			else:
 				_add_buy_button(box, GameConfig.SKIN_COST, func() -> void:
 					if Monetization.unlock_skin_with_kirinti(sk_key):

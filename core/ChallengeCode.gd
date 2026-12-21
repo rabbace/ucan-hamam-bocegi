@@ -23,6 +23,17 @@ static func encode(seed_val: int, difficulty: String = "normal", newcomer_warmup
 
 
 ## Çözer: {"seed", "difficulty", "newcomer"}; geçersizse {}.
+## 1.4.6: Yapıştırılan uzun mesajdan (WhatsApp vb.) geçerli tek kodu ayıklar. Yoksa boş.
+static func extract(text: String) -> String:
+	var re: RegEx = RegEx.new()
+	re.compile("(?i)\\b([A-Z0-9]{4})[- ]?([A-Z0-9]{4})\\b")
+	for m: RegExMatch in re.search_all(text):
+		var cand: String = (m.get_string(1) + "-" + m.get_string(2)).to_upper()
+		if not decode(cand).is_empty():
+			return cand
+	return ""
+
+
 static func decode(code: String) -> Dictionary:
 	var clean: String = code.to_upper().replace("-", "").replace(" ", "").replace("O", "0").replace("I", "1").replace("L", "1")
 	if clean.length() != 8:

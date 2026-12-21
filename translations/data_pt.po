@@ -2359,3 +2359,12 @@ msgstr "Não, tia, não vou casar!"
 
 msgid "Kaçış yok teyzeden!"
 msgstr "Não tem como fugir da tia!"
+
+msgid "+1.500 Kırıntı"
+msgstr "+1.500 Migalhas"
+
+msgid "+4.000 Kırıntı"
+msgstr "+4.000 Migalhas"
+
+msgid "+10.000 Kırıntı"
+msgstr "+10.000 Migalhas"
