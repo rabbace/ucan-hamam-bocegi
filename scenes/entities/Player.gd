@@ -587,7 +587,7 @@ func _process_remote(delta: float) -> void:
 
 
 func _update_ability_timers(delta: float) -> void:
-	var sk1: Dictionary = CharacterData.get_skill(char_id, "aktif1")
+	var sk1: Dictionary = CharacterData.get_active1(char_id, skin_key)
 	var total_cd1: float = float(sk1.get("cooldown", char_data.get("cooldown", 10.0))) * _cooldown_mult()
 	if _cooldown_remaining > 0.0:
 		_cooldown_remaining = maxf(_cooldown_remaining - delta, 0.0)
@@ -687,7 +687,7 @@ func _update_ability_timers(delta: float) -> void:
 
 
 func reduce_cooldowns(amount: float) -> void:
-	var sk1: Dictionary = CharacterData.get_skill(char_id, "aktif1")
+	var sk1: Dictionary = CharacterData.get_active1(char_id, skin_key)
 	var sk2: Dictionary = CharacterData.get_skill(char_id, "aktif2")
 	if _cooldown_remaining > 0.0:
 		_cooldown_remaining = maxf(_cooldown_remaining - amount, 0.0)
@@ -810,7 +810,7 @@ func _execute_ability(slot: int = 1) -> void:
 			AudioManager.play_character_voice(char_id, "kucul") # chars/<id>/kucul.ogg yoksa sessiz
 		return
 
-	var sk1: Dictionary = CharacterData.get_skill(char_id, "aktif1")
+	var sk1: Dictionary = CharacterData.get_active1(char_id, skin_key)
 	var total_cd: float = float(sk1.get("cooldown", char_data.get("cooldown", 10.0))) * _cooldown_mult()
 	var duration: float = float(sk1.get("duration", char_data.get("duration", 1.0)))
 	if _next_shield_bonus > 0.0:
@@ -1480,7 +1480,7 @@ func force_ability(slot: int) -> void:
 func _emit_cooldowns() -> void:
 	if not is_local_player:
 		return
-	var sk1: Dictionary = CharacterData.get_skill(char_id, "aktif1")
+	var sk1: Dictionary = CharacterData.get_active1(char_id, skin_key)
 	var sk2: Dictionary = CharacterData.get_skill(char_id, "aktif2")
 	ability_cooldown_changed.emit(_cooldown_remaining, float(sk1.get("cooldown", 10.0)))
 	ability2_cooldown_changed.emit(_cooldown2_remaining, float(sk2.get("cooldown", 12.0)))

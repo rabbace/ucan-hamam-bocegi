@@ -2368,3 +2368,36 @@ msgstr "+4 000 فتات"
 
 msgid "+10.000 Kırıntı"
 msgstr "+10 000 فتات"
+
+msgid "1 sn kalkan; çarptığı engel parçasını kırar."
+msgstr "درع لمدة 1 ث؛ يكسر جزء العائق الذي يصطدم به."
+
+msgid "1 sn hücre kalkanı; çarptığı engel parçasını kırar."
+msgstr "درع الخلية لمدة 1 ث؛ يكسر جزء العائق الذي يصطدم به."
+
+msgid "1 sn anahtar kalkanı; çarptığı engeli söker."
+msgstr "درع المفتاح لمدة 1 ث؛ يفكّ العائق الذي يصطدم به."
+
+msgid "1 sn anahtar kalkanı; çarptığı engel parçasını söker."
+msgstr "درع المفتاح لمدة 1 ث؛ يفكّ جزء العائق الذي يصطدم به."
+
+msgid "Ekranın orta bandına kayar, kısa kalkan."
+msgstr "ينزلق إلى منتصف الشاشة، درع قصير."
+
+msgid "Ekranın orta bandına kayar; 0.3 sn kalkanla korunur."
+msgstr "ينزلق إلى منتصف الشاشة؛ يحميه درع لمدة 0.3 ث."
+
+msgid "4 sn kalkan; çarpmaları üstlenir."
+msgstr "درع لمدة 4 ث؛ يتلقى الضربات عنك."
+
+msgid "4 sn oda arkadaşı kalkanı; süre boyunca çarpmaları üstlenir."
+msgstr "درع زميل الغرفة لمدة 4 ث؛ يتلقى الضربات طوال المدة."
+
+msgid "1.2 sn top kalkanı; çarptığı engeli deler."
+msgstr "درع الكرة لمدة 1.2 ث؛ يخترق العائق الذي يصطدم به."
+
+msgid "1.2 sn top kalkanı; çarptığı engeli delip geçer."
+msgstr "درع الكرة لمدة 1.2 ث؛ يخترق العائق الذي يصطدم به ويعبره."
+
+msgid "2 sn deli kalkanı; çarptığı engeli parçalar."
+msgstr "درع مجنون لمدة 2 ث؛ يحطّم العائق الذي يصطدم به."

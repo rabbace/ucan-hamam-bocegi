@@ -2794,3 +2794,39 @@ msgid "Yarın bir maçla %d Kırıntı alabilirsin."
 msgid_plural "Yarın bir maçla %d Kırıntı alabilirsin."
 msgstr[0] "Эртең бир оюн менен %d күкүм аласың."
 msgstr[1] "Эртең бир оюн менен %d күкүм аласың."
+
+msgid "%s sn bekleme · %s sn sürer"
+msgstr "%s сек күтүү · %s сек созулат"
+
+msgid "Süre %s → %s sn · Bekleme %s → %s sn"
+msgstr "Узактыгы %s → %s сек · Күтүү %s → %s сек"
+
+msgid "Etki: %s"
+msgstr "Таасири: %s"
+
+msgid "Sonraki maçında bir kez denenecek."
+msgstr "Кийинки оюнда бир жолу сынап көрөсүң."
+
+msgid "Bir maç dene"
+msgstr "Бир оюнга сына"
+
+msgid "Sonraki maçında bu kostümle uçacaksın."
+msgstr "Кийинки оюнда ушул костюм менен учасың."
+
+msgid "KOSTÜMLERİN YETENEĞİ VAR"
+msgstr "КОСТЮМДАРДЫН ЖӨНДӨМҮ БАР"
+
+msgid "Kostümler artık yeteneğin süresini ve beklemesini değiştiriyor. Toplam güç aynı, oynayış farklı."
+msgstr "Костюмдар эми жөндөмдүн узактыгын жана күтүүсүн өзгөртөт. Күч ошол эле, оюн башка."
+
+msgid "Varsayılan renge dön"
+msgstr "Демейки түскө кайтуу"
+
+msgid "Böyle kalsın"
+msgstr "Ушундай калсын"
+
+msgid "Kostümler artık yeteneğin süresini ve beklemesini değiştiriyor: kimi uzun ama seyrek, kimi kısa ama sık."
+msgstr "Костюмдар эми жөндөмдүн узактыгын жана күтүүсүн өзгөртөт: айрымдары узун, бирок сейрек, айрымдары кыска, бирок тез-тез."
+
+msgid "Kostümle: %s"
+msgstr "Костюм менен: %s"

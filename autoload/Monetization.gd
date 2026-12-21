@@ -12,6 +12,11 @@ var unlocked_chars: Array[String] = ["klasik", "diva", "duktur", "halaybasi"]
 var unlocked_skins: Array[String] = []
 var selected_skins: Dictionary = {} # char_id -> skin_id
 var trial_char: String = ""
+## 1.4.7 kostüm denemesi: böcek -> bir maçlık denenecek kostüm; denenmiş kostümler tekrar denenemez.
+var skin_trial_pending: Dictionary = {}
+var skin_trials_used: Array[String] = []
+## Kostüm etkileri bilgisi (eski sahiplere bir kez gösterilir)
+var skin_effect_notice_seen: bool = false
 var ad_free: bool = false
 var last_daily_date: String = ""
 var total_matches: int = 0
@@ -25,6 +30,8 @@ const SAVE_PASS: String = GameConfig.SAVE_PASS
 
 ## Bu maç için kullanılan deneme karakteri (hak maç başında tüketilir, maç bitene kadar geçerli).
 var _match_trial_char: String = ""
+## Bu maçta denenen kostüm (hak maç başında tüketilir).
+var _match_trial_skin: String = ""
 ## Görülen en ileri tarih: saat geri alınınca günlük ödül/görev yeniden verilmez.
 var max_seen_date: String = ""
 ## Verilmiş Google Play alım jetonları (aynı kese iki kez verilmesin)
@@ -101,6 +108,11 @@ func load_save() -> void:
 			unlocked_skins.append(str(s))
 	selected_skins = cfg.get_value("eco", "selected_skins", {}) as Dictionary
 	trial_char = str(cfg.get_value("eco", "trial_char", ""))
+	skin_trial_pending = cfg.get_value("eco", "skin_trial_pending", {}) as Dictionary
+	skin_trials_used.clear()
+	for t: Variant in (cfg.get_value("eco", "skin_trials_used", []) as Array):
+		skin_trials_used.append(str(t))
+	skin_effect_notice_seen = bool(cfg.get_value("eco", "skin_effect_notice_seen", false))
 	ad_free = bool(cfg.get_value("eco", "ad_free", false))
 	last_daily_date = str(cfg.get_value("eco", "last_daily_date", ""))
 	total_matches = int(cfg.get_value("eco", "total_matches", 0))
@@ -138,6 +150,9 @@ func save_data() -> void:
 	cfg.set_value("eco", "unlocked_skins", unlocked_skins)
 	cfg.set_value("eco", "selected_skins", selected_skins)
 	cfg.set_value("eco", "trial_char", trial_char)
+	cfg.set_value("eco", "skin_trial_pending", skin_trial_pending)
+	cfg.set_value("eco", "skin_trials_used", skin_trials_used)
+	cfg.set_value("eco", "skin_effect_notice_seen", skin_effect_notice_seen)
 	cfg.set_value("eco", "ad_free", ad_free)
 	cfg.set_value("eco", "last_daily_date", last_daily_date)
 	cfg.set_value("eco", "total_matches", total_matches)
@@ -208,6 +223,66 @@ func begin_match_character(char_id: String) -> String:
 ## Maç bittiğinde (ölüm/sonuç/menüye dönüş) deneme karakterinin geçici iznini kapatır.
 func end_match_character() -> void:
 	_match_trial_char = ""
+	_match_trial_skin = ""
+
+
+## Maç başında: bu böcek için bekleyen kostüm denemesi varsa hakkı tüketir, kostüm bu maç giyilir.
+func begin_match_skin(char_id: String) -> void:
+	_match_trial_skin = ""
+	var k: String = str(skin_trial_pending.get(char_id, ""))
+	if k.is_empty():
+		return
+	skin_trial_pending.erase(char_id)
+	if not unlocked_skins.has(k) and can_buy_skin(k) and k.begins_with(char_id + "_kostum_"):
+		_match_trial_skin = k
+		if not skin_trials_used.has(k):
+			skin_trials_used.append(k)
+	save_data()
+
+
+## Kilitli kostüm bir maç denenebilir mi? (Böcek kalıcı açık, kostüm alınmamış, daha önce denenmemiş.)
+func can_trial_skin(skin_key: String) -> bool:
+	return can_buy_skin(skin_key) and not unlocked_skins.has(skin_key) and not skin_trials_used.has(skin_key)
+
+
+func grant_skin_trial(skin_key: String) -> bool:
+	if not can_trial_skin(skin_key):
+		return false
+	var cid: String = skin_key.rsplit("_kostum_", true, 1)[0]
+	skin_trial_pending[cid] = skin_key
+	save_data()
+	return true
+
+
+## Devam kaydındaki kostüm geri yüklenebilir mi? (Alınmış ya da daha önce denenmiş olmalı.)
+func resume_skin_ok(cid: String, skin_key: String) -> bool:
+	if skin_key.is_empty() or not skin_key.begins_with(cid + "_kostum_") or CharacterData.skin_info(skin_key).is_empty():
+		return false
+	if unlocked_skins.has(skin_key):
+		return true
+	if skin_trials_used.has(skin_key):
+		_match_trial_skin = skin_key
+		return true
+	return false
+
+
+func cancel_skin_trial(cid: String) -> void:
+	if skin_trial_pending.erase(cid):
+		save_data()
+
+
+func skin_trial_for(cid: String) -> String:
+	return str(skin_trial_pending.get(cid, ""))
+
+
+## Takılı kostümlerden etkisi olan var mı? (1.4.7 bilgilendirmesi için)
+func equipped_effect_skins() -> Array[String]:
+	var out: Array[String] = []
+	for cid: Variant in selected_skins.keys():
+		var k: String = equipped_skin(str(cid))
+		if CharacterData.skin_has_effect(str(cid), k):
+			out.append(k)
+	return out
 
 
 func unlock_char_with_kirinti(char_id: String, price: int) -> bool:
@@ -233,11 +308,17 @@ func consume_trial() -> void:
 
 ## Böceğin giydiği kostüm ("" = varsayılan). Yalnız açılmış kostüm döner.
 func equipped_skin(cid: String) -> String:
+	if not _match_trial_skin.is_empty() and _match_trial_skin.begins_with(cid + "_kostum_"):
+		return _match_trial_skin
+	var pend: String = str(skin_trial_pending.get(cid, ""))
+	if not pend.is_empty():
+		return pend
 	var k: String = str(selected_skins.get(cid, ""))
 	return k if unlocked_skins.has(k) else ""
 
 
 func set_equipped_skin(cid: String, skin_key: String) -> void:
+	skin_trial_pending.erase(cid)
 	if skin_key.is_empty():
 		selected_skins.erase(cid)
 	elif unlocked_skins.has(skin_key):

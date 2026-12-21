@@ -2810,3 +2810,39 @@ msgid "Yarın bir maçla %d Kırıntı alabilirsin."
 msgid_plural "Yarın bir maçla %d Kırıntı alabilirsin."
 msgstr[0] "Ein Spiel morgen bringt dir %d Krümel."
 msgstr[1] "Ein Spiel morgen bringt dir %d Krümel."
+
+msgid "%s sn bekleme · %s sn sürer"
+msgstr "%s s Abklingzeit · hält %s s"
+
+msgid "Süre %s → %s sn · Bekleme %s → %s sn"
+msgstr "Dauer %s → %s s · Abklingzeit %s → %s s"
+
+msgid "Etki: %s"
+msgstr "Wirkung: %s"
+
+msgid "Sonraki maçında bir kez denenecek."
+msgstr "Du testest es einmal im nächsten Spiel."
+
+msgid "Bir maç dene"
+msgstr "Ein Spiel testen"
+
+msgid "Sonraki maçında bu kostümle uçacaksın."
+msgstr "Im nächsten Spiel fliegst du in diesem Kostüm."
+
+msgid "KOSTÜMLERİN YETENEĞİ VAR"
+msgstr "KOSTÜME HABEN JETZT FÄHIGKEITEN"
+
+msgid "Kostümler artık yeteneğin süresini ve beklemesini değiştiriyor. Toplam güç aynı, oynayış farklı."
+msgstr "Kostüme ändern jetzt Dauer und Abklingzeit der Fähigkeit. Gleiche Stärke, anderes Spiel."
+
+msgid "Varsayılan renge dön"
+msgstr "Zur Standardfarbe"
+
+msgid "Böyle kalsın"
+msgstr "So lassen"
+
+msgid "Kostümler artık yeteneğin süresini ve beklemesini değiştiriyor: kimi uzun ama seyrek, kimi kısa ama sık."
+msgstr "Kostüme ändern jetzt Dauer und Abklingzeit der Fähigkeit: manche länger, aber seltener, manche kürzer, aber öfter."
+
+msgid "Kostümle: %s"
+msgstr "Mit Kostüm: %s"

@@ -1870,8 +1870,59 @@ func _start_first_run_flow(link_pending: bool) -> void:
 		# yoksa seviye/seri kutlaması. Aynı anda iki pencere açılmaz; bekleyen kutlama kaybolmaz.
 		if RunResume.has_saved():
 			call_deferred("_open_resume_prompt")
+		elif _needs_skin_effect_notice():
+			call_deferred("_open_skin_effect_notice")
 		else:
 			_check_streak_celebration()
+
+
+# ---------------------------------------------------------------------------
+# 1.4.7: Kostüm etkileri. Eski sahibin takılı kostümü sessizce değişmesin: bir kez
+# etkisini gösterip "böyle kalsın" ya da "varsayılan renge dön" seçtiririz.
+# ---------------------------------------------------------------------------
+
+func _needs_skin_effect_notice() -> bool:
+	if Monetization.skin_effect_notice_seen:
+		return false
+	if Monetization.equipped_effect_skins().is_empty():
+		Monetization.skin_effect_notice_seen = true
+		Monetization.save_data()
+		return false
+	return true
+
+
+func _open_skin_effect_notice() -> void:
+	var keys: Array[String] = Monetization.equipped_effect_skins()
+	var m: Dictionary = ComicUiHelper.build_modal(self, "KOSTÜMLERİN YETENEĞİ VAR", GameConfig.COLOR_CREAM, 0.0, false)
+	var root: Control = m["root"] as Control
+	root.name = "ModalSkinEffect"
+	var lines: Array[String] = [tr("Kostümler artık yeteneğin süresini ve beklemesini değiştiriyor: kimi uzun ama seyrek, kimi kısa ama sık.")]
+	for k: String in keys:
+		var cid: String = k.rsplit("_kostum_", true, 1)[0]
+		var cname: String = tr(str(CharacterData.get_character(cid).get("display_name", "")))
+		lines.append("%s · %s\n%s" % [cname, tr(str(CharacterData.skin_info(k).get("name", ""))), CharacterData.skin_effect_text(cid, k)])
+	var lbl: Label = Label.new()
+	lbl.name = "SkinEffectText"
+	lbl.text = "\n\n".join(lines)
+	lbl.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	ComicUiHelper.style_label(lbl, GameConfig.FS_SMALL, GameConfig.COLOR_INK)
+	(m["body"] as VBoxContainer).add_child(lbl)
+	var done: Callable = func() -> void:
+		Monetization.skin_effect_notice_seen = true
+		Monetization.save_data()
+		call_deferred("_check_streak_celebration")
+	var reset_btn: Button = _modal_button("Varsayılan renge dön", GameConfig.COLOR_DUST_BLUE)
+	reset_btn.name = "SkinEffectReset"
+	reset_btn.pressed.connect(func() -> void:
+		for k2: String in Monetization.equipped_effect_skins():
+			Monetization.set_equipped_skin(k2.rsplit("_kostum_", true, 1)[0], "")
+		done.call()
+		ComicUiHelper.close_modal(root)
+	)
+	(m["footer"] as VBoxContainer).add_child(reset_btn)
+	_add_close_button(m, "Böyle kalsın", done).name = "SkinEffectKeep"
 
 
 # ---------------------------------------------------------------------------

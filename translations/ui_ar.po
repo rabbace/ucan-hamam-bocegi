@@ -2862,3 +2862,39 @@ msgstr[2] "مباراة واحدة غدًا تمنحك %d فتات."
 msgstr[3] "مباراة واحدة غدًا تمنحك %d فتات."
 msgstr[4] "مباراة واحدة غدًا تمنحك %d فتات."
 msgstr[5] "مباراة واحدة غدًا تمنحك %d فتات."
+
+msgid "%s sn bekleme · %s sn sürer"
+msgstr "انتظار %s ث · يدوم %s ث"
+
+msgid "Süre %s → %s sn · Bekleme %s → %s sn"
+msgstr "المدة %s ← %s ث · الانتظار %s ← %s ث"
+
+msgid "Etki: %s"
+msgstr "التأثير: %s"
+
+msgid "Sonraki maçında bir kez denenecek."
+msgstr "ستجربه مرة واحدة في مباراتك القادمة."
+
+msgid "Bir maç dene"
+msgstr "جرّب لمباراة"
+
+msgid "Sonraki maçında bu kostümle uçacaksın."
+msgstr "ستطير بهذا الزي في المباراة القادمة."
+
+msgid "KOSTÜMLERİN YETENEĞİ VAR"
+msgstr "للأزياء قدرات الآن"
+
+msgid "Kostümler artık yeteneğin süresini ve beklemesini değiştiriyor. Toplam güç aynı, oynayış farklı."
+msgstr "الأزياء تغيّر الآن مدة القدرة وزمن انتظارها. القوة نفسها، وأسلوب لعب مختلف."
+
+msgid "Varsayılan renge dön"
+msgstr "العودة إلى اللون الأصلي"
+
+msgid "Böyle kalsın"
+msgstr "اتركه هكذا"
+
+msgid "Kostümler artık yeteneğin süresini ve beklemesini değiştiriyor: kimi uzun ama seyrek, kimi kısa ama sık."
+msgstr "الأزياء تغيّر الآن مدة القدرة وزمن انتظارها: بعضها أطول لكن أندر، وبعضها أقصر لكن أكثر تكرارًا."
+
+msgid "Kostümle: %s"
+msgstr "مع الزي: %s"

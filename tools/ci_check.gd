@@ -2012,6 +2012,7 @@ func _v145_checks() -> void:
 	_rival_checks()
 	await _surprise_reveal_checks()
 	_v146_checks()
+	_v147_checks()
 	print("1.4.5 kontrolleri bitti.")
 
 
@@ -2636,3 +2637,93 @@ func _v146_checks() -> void:
 	Monetization.streak_best = int(sv[3])
 	Monetization.streak_reward_date = str(sv[4])
 	print("1.4.6 kontrolleri bitti.")
+
+
+# 1.4.7: kostüm takası sınırları, deneme hakkı, dürüst yetenek açıklamaları.
+func _v147_checks() -> void:
+	var per_char: Dictionary = {}
+	for k: String in CharacterData.SKIN_ACTIVE1_MULT.keys():
+		var cid: String = k.rsplit("_kostum_", true, 1)[0]
+		if CharacterData.skin_info(k).is_empty():
+			_fail("Etkili kostüm anahtarı geçersiz: " + k)
+		per_char[cid] = int(per_char.get(cid, 0)) + 1
+		var base: Dictionary = CharacterData.get_skill(cid, "aktif1")
+		var mod: Dictionary = CharacterData.get_active1(cid, k)
+		var bd: float = float(base["duration"])
+		var bc: float = float(base["cooldown"])
+		var md: float = float(mod["duration"])
+		var mc: float = float(mod["cooldown"])
+		# Açık kalma payı (süre/bekleme) %3'ten fazla artmaz; değişim ±%25 içinde
+		if md / mc > bd / bc * 1.03:
+			_fail("Kostüm yeteneği güçlendiriyor: " + k)
+		if absf(md / bd - 1.0) > 0.2501 or absf(mc / bc - 1.0) > 0.2501 or is_equal_approx(md, bd):
+			_fail("Kostüm takası sınır dışı ya da etkisiz: " + k)
+		for key: Variant in base.keys():
+			if str(key) != "duration" and str(key) != "cooldown" and base[key] != mod[key]:
+				_fail("Kostüm süre/bekleme dışında bir değeri değiştiriyor: " + k)
+		if CharacterData.skin_effect_text(cid, k).is_empty():
+			_fail("Kostüm etkisi Pazar'da yazmıyor: " + k)
+	for cid: String in CharacterData.ALL_ORDER:
+		if int(per_char.get(cid, 0)) != 1:
+			_fail("Her böceğin tam bir Pazar kostümü etkili olmalı: " + cid)
+		if CharacterData.get_active1(cid, "") != CharacterData.get_skill(cid, "aktif1"):
+			_fail("Varsayılan renk yeteneği değiştiriyor: " + cid)
+	if CharacterData.get_active1("diva", "klasik_kostum_2") != CharacterData.get_skill("diva", "aktif1"):
+		_fail("Başka böceğin kostümü etki veriyor")
+	if CharacterData.get_skill("diva", "aktif1")["duration"] != 2.5:
+		_fail("Paylaşılan yetenek sözlüğü değişti")
+	# Kalkan böceklerinin açıklaması gerçekte olmayan davranış vaat etmesin
+	for cid2: String in ["plaza", "usta", "emlakci", "taraftar", "yurt"]:
+		var d: String = str(CharacterData.get_skill(cid2, "aktif1")["desc"]) + " " + str(CharacterData.get_character(cid2)["ability_text"])
+		for bad: String in ["ışınlan", "%30", "şutlanır", "ilk engeli", "minik böcek", "ilk ölümcül", "ilk çarpışma"]:
+			if d.contains(bad):
+				_fail("Yetenek açıklaması gerçek davranışla uyuşmuyor: " + cid2)
+	# Deneme hakkı
+	var s_chars: Array[String] = Monetization.unlocked_chars.duplicate()
+	var s_skins: Array[String] = Monetization.unlocked_skins.duplicate()
+	var s_sel: Dictionary = Monetization.selected_skins.duplicate()
+	var s_pend: Dictionary = Monetization.skin_trial_pending.duplicate()
+	var s_used: Array[String] = Monetization.skin_trials_used.duplicate()
+	Monetization.unlocked_skins.erase("klasik_kostum_2")
+	Monetization.selected_skins.erase("klasik")
+	Monetization.skin_trials_used.clear()
+	Monetization.skin_trial_pending.clear()
+	if not Monetization.can_trial_skin("klasik_kostum_2"):
+		_fail("Kilitli kostüm denenemiyor")
+	Monetization.unlocked_chars.erase("deli")
+	if Monetization.can_trial_skin("deli_kostum_1"):
+		_fail("Kalıcı açık olmayan böceğin kostümü denenebiliyor")
+	Monetization.grant_skin_trial("klasik_kostum_2")
+	if Monetization.equipped_skin("klasik") != "klasik_kostum_2":
+		_fail("Denenecek kostüm lobide görünmüyor")
+	Monetization.begin_match_skin("klasik")
+	if Monetization.equipped_skin("klasik") != "klasik_kostum_2" or not Monetization.skin_trial_pending.is_empty():
+		_fail("Deneme maç başında başlamadı")
+	if Monetization.can_trial_skin("klasik_kostum_2"):
+		_fail("Kostüm ikinci kez denenebiliyor")
+	Monetization.end_match_character()
+	Monetization.begin_match_skin("klasik")
+	if Monetization.equipped_skin("klasik") != "":
+		_fail("Deneme kostümü maçtan sonra kalıcı oldu")
+	Monetization.skin_trials_used.clear()
+	Monetization.grant_skin_trial("klasik_kostum_2")
+	Monetization.set_equipped_skin("klasik", "")
+	if not Monetization.skin_trial_pending.is_empty():
+		_fail("Kostüm değişince bekleyen deneme kalmadı sanılıyor")
+	# Devam kaydı: alınmamış ve denenmemiş kostüm geri gelmez
+	Monetization.skin_trials_used.clear()
+	Monetization.unlocked_skins.erase("diva_kostum_1")
+	if Monetization.resume_skin_ok("diva", "diva_kostum_1") or Monetization.resume_skin_ok("diva", "klasik_kostum_1"):
+		_fail("Devam kaydı kostümü izinsiz geri getiriyor")
+	Monetization.end_match_character()
+	# Bot maçında oyuncunun kostümü maça taşınır
+	var nm_src: String = FileAccess.get_file_as_string("res://autoload/NetworkManager.gd")
+	if not nm_src.contains('"skin": Monetization.equipped_skin(selected_char_id)'):
+		_fail("Bot maçı kostümü aktarmıyor")
+	Monetization.unlocked_chars = s_chars
+	Monetization.unlocked_skins = s_skins
+	Monetization.selected_skins = s_sel
+	Monetization.skin_trial_pending = s_pend
+	Monetization.skin_trials_used = s_used
+	Monetization.end_match_character()
+	print("1.4.7 kontrolleri bitti.")

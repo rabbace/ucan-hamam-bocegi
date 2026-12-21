@@ -2810,3 +2810,39 @@ msgid "Yarın bir maçla %d Kırıntı alabilirsin."
 msgid_plural "Yarın bir maçla %d Kırıntı alabilirsin."
 msgstr[0] "Uma partida amanhã te dá %d Migalha."
 msgstr[1] "Uma partida amanhã te dá %d Migalhas."
+
+msgid "%s sn bekleme · %s sn sürer"
+msgstr "%s s de recarga · dura %s s"
+
+msgid "Süre %s → %s sn · Bekleme %s → %s sn"
+msgstr "Duração %s → %s s · Recarga %s → %s s"
+
+msgid "Etki: %s"
+msgstr "Efeito: %s"
+
+msgid "Sonraki maçında bir kez denenecek."
+msgstr "Você vai testar uma vez na próxima partida."
+
+msgid "Bir maç dene"
+msgstr "Testar uma partida"
+
+msgid "Sonraki maçında bu kostümle uçacaksın."
+msgstr "Você vai voar com esta fantasia na próxima partida."
+
+msgid "KOSTÜMLERİN YETENEĞİ VAR"
+msgstr "AS FANTASIAS TÊM HABILIDADE"
+
+msgid "Kostümler artık yeteneğin süresini ve beklemesini değiştiriyor. Toplam güç aynı, oynayış farklı."
+msgstr "As fantasias agora mudam a duração e a recarga da habilidade. Mesmo poder, outro estilo."
+
+msgid "Varsayılan renge dön"
+msgstr "Voltar à cor padrão"
+
+msgid "Böyle kalsın"
+msgstr "Deixar assim"
+
+msgid "Kostümler artık yeteneğin süresini ve beklemesini değiştiriyor: kimi uzun ama seyrek, kimi kısa ama sık."
+msgstr "As fantasias agora mudam a duração e a recarga da habilidade: algumas mais longas e raras, outras mais curtas e frequentes."
+
+msgid "Kostümle: %s"
+msgstr "Com fantasia: %s"

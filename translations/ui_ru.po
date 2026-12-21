@@ -2807,3 +2807,39 @@ msgid_plural "Yarın bir maçla %d Kırıntı alabilirsin."
 msgstr[0] "Один матч завтра — и %d крошка твоя."
 msgstr[1] "Один матч завтра — и %d крошки твои."
 msgstr[2] "Один матч завтра — и %d крошек твои."
+
+msgid "%s sn bekleme · %s sn sürer"
+msgstr "Перезарядка %s с · длится %s с"
+
+msgid "Süre %s → %s sn · Bekleme %s → %s sn"
+msgstr "Длительность %s → %s с · Перезарядка %s → %s с"
+
+msgid "Etki: %s"
+msgstr "Эффект: %s"
+
+msgid "Sonraki maçında bir kez denenecek."
+msgstr "Примеришь один раз в следующем матче."
+
+msgid "Bir maç dene"
+msgstr "Примерить на матч"
+
+msgid "Sonraki maçında bu kostümle uçacaksın."
+msgstr "В следующем матче полетишь в этом костюме."
+
+msgid "KOSTÜMLERİN YETENEĞİ VAR"
+msgstr "У КОСТЮМОВ ЕСТЬ СПОСОБНОСТИ"
+
+msgid "Kostümler artık yeteneğin süresini ve beklemesini değiştiriyor. Toplam güç aynı, oynayış farklı."
+msgstr "Костюмы теперь меняют длительность и перезарядку способности. Сила та же, стиль другой."
+
+msgid "Varsayılan renge dön"
+msgstr "Вернуть обычный цвет"
+
+msgid "Böyle kalsın"
+msgstr "Оставить так"
+
+msgid "Kostümler artık yeteneğin süresini ve beklemesini değiştiriyor: kimi uzun ama seyrek, kimi kısa ama sık."
+msgstr "Костюмы теперь меняют длительность и перезарядку способности: одни дольше, но реже, другие короче, но чаще."
+
+msgid "Kostümle: %s"
+msgstr "В костюме: %s"
