@@ -2843,3 +2843,165 @@ msgstr "Mastery costume: shows your skill, not for sale."
 
 msgid "Ustalık kostümü: bu böcekle Böcek Sv. 6 olunca senin (şimdi %d)."
 msgstr "Mastery costume: yours at Bug Lv. 6 with this bug (now %d)."
+
+msgid "Sıralama"
+msgstr "Ranking"
+
+msgid "SIRALAMA"
+msgstr "RANKING"
+
+msgid "Android ve iPhone aynı tabloda."
+msgstr "Android and iPhone share one table."
+
+msgid "Tek Başına · Normal · Yardımcı mod kapalı · İlk can"
+msgstr "Solo · Normal · Assist mode off · First life"
+
+msgid "Yardımcı mod açık: koşuların sıralamaya girmez. Ayarlar'dan kapatabilirsin."
+msgstr "Assist mode is on: your runs don't count for the ranking. You can turn it off in Settings."
+
+msgid "Normal Oyna"
+msgstr "Play Normal"
+
+msgid "Şimdilik Geç"
+msgstr "Not Now"
+
+msgid "Sıralama yükleniyor..."
+msgstr "Loading ranking..."
+
+msgid "Eski rekorun sende kalıyor. Sıralamaya herkes eşit başlıyor!"
+msgstr "Your old best stays with you. In the ranking, everyone starts equal!"
+
+msgid "Katılırsan hazır takma adın, böceğin ve en iyi puanın herkese görünür. Gerçek adın istenmez."
+msgstr "If you join, everyone can see your ready-made nickname, your bug and your best score. We never ask for your real name."
+
+msgid "Henüz puanın yok. Normal'de ilk koşunu yap!"
+msgstr "No score yet. Do your first run on Normal!"
+
+msgid "Yerin: %s · Puanın: %d"
+msgstr "Your place: %s · Score: %d"
+
+msgid "%d puanlık rekorun bağlantı gelince gönderilecek."
+msgstr "Your best of %d will be sent when you're back online."
+
+msgid "Adı değiştir"
+msgstr "Change name"
+
+msgid "Bu ad olsun"
+msgstr "Use this name"
+
+msgid "Sıralama yüklenemedi. İnternetini kontrol edip tekrar dene."
+msgstr "Couldn't load the ranking. Check your internet and try again."
+
+msgid "Mahalle henüz uyanmadı! İlk rekoru sen bırak."
+msgstr "The neighborhood isn't awake yet! Set the first record."
+
+msgid "Sıralamadan ayrıl"
+msgstr "Leave the ranking"
+
+msgid "SIRALAMADAN AYRIL"
+msgstr "LEAVE THE RANKING"
+
+msgid "TAKMA ADIN"
+msgstr "YOUR NICKNAME"
+
+msgid "Başka ad"
+msgstr "Another name"
+
+msgid "Takma adın ve puanın sıralamadan tamamen silinir. Cihazındaki rekorun ve ilerlemen kalır."
+msgstr "Your nickname and score are fully deleted from the ranking. The best score and progress on your device stay."
+
+msgid "Sil ve ayrıl"
+msgstr "Delete and leave"
+
+msgid "Silmek için internet gerekli. Bağlanıp tekrar dene."
+msgstr "You need internet to delete. Connect and try again."
+
+msgid "Sıralamaya gönderiliyor..."
+msgstr "Sending to the ranking..."
+
+msgid "Sıralamadaki yerin: %s"
+msgstr "Your ranking place: %s"
+
+msgid "(%d sıra yükseldin)"
+msgstr "(up %d)"
+
+msgid "Rekorun bağlantı gelince gönderilecek."
+msgstr "Your best will be sent when you're back online."
+
+msgid "Mega"
+msgstr "Mega"
+
+msgid "Süper"
+msgstr "Super"
+
+msgid "Ninja"
+msgstr "Ninja"
+
+msgid "Kaptan"
+msgstr "Captain"
+
+msgid "Profesör"
+msgstr "Professor"
+
+msgid "Doktor"
+msgstr "Doctor"
+
+msgid "Pilot"
+msgstr "Pilot"
+
+msgid "Şef"
+msgstr "Chef"
+
+msgid "Roket"
+msgstr "Rocket"
+
+msgid "Baron"
+msgstr "Baron"
+
+msgid "Efsane"
+msgstr "Legend"
+
+msgid "Kanat"
+msgstr "Wing"
+
+msgid "Anten"
+msgstr "Antenna"
+
+msgid "Terlik"
+msgstr "Slipper"
+
+msgid "Bıyık"
+msgstr "Moustache"
+
+msgid "Fırtına"
+msgstr "Storm"
+
+msgid "Şimşek"
+msgstr "Lightning"
+
+msgid "Simit"
+msgstr "Bagel"
+
+msgid "Ceviz"
+msgstr "Walnut"
+
+msgid "Limon"
+msgstr "Lemon"
+
+msgid "Turşu"
+msgstr "Pickle"
+
+msgid "Börek"
+msgstr "Pastry"
+
+msgid "Çaydanlık"
+msgstr "Teapot"
+
+msgid "Karpuz"
+msgstr "Watermelon"
+
+msgid "Bulut"
+msgstr "Cloud"
+
+msgid "Kiraz"
+msgstr "Cherry"

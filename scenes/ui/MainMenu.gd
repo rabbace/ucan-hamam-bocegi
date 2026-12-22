@@ -1273,9 +1273,17 @@ func _relayout() -> void:
 	# Sıralama (kupa): Ses'in karşısında, sol kolonun altında; Ses ile aynı boy
 	if _board_btn != null and _sound_btn != null and slots.size() >= 2:
 		_board_btn.size = _sound_btn.size
-		_board_btn.position = Vector2(slots[1].x + (tile.x - _board_btn.size.x) * 0.5, _sound_btn.position.y)
-		(_board_btn.get_node("Box/Icon") as Control).custom_minimum_size = Vector2(120.0 * k, 120.0 * k)
-		(_board_btn.get_node("Box/Label") as Label).add_theme_font_size_override("font_size", maxi(12, int(28.0 * k)))
+		# "Günlük Ödül" iki satır olup karosundan taşar; kupa onun altından başlar
+		var bb_y: float = minf(_sound_btn.position.y + 40.0 * k, minf(play.position.y, chip.position.y) - o.y - _board_btn.size.y - 8.0)
+		_board_btn.position = Vector2(slots[1].x + (tile.x - _board_btn.size.x) * 0.5, maxf(bb_y, slots[1].y + tile.y + 2.0))
+		(_board_btn.get_node("Box/Icon") as Control).custom_minimum_size = Vector2(112.0 * k, 112.0 * k)
+		var bl: Label = _board_btn.get_node("Box/Label") as Label
+		bl.autowrap_mode = TextServer.AUTOWRAP_OFF
+		var fs_b: float = 36.0 * k
+		var bw: float = bl.get_theme_font("font").get_string_size(tr(bl.text).to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, int(fs_b)).x + 14.0
+		if bw > _board_btn.size.x:
+			fs_b *= _board_btn.size.x / bw
+		bl.add_theme_font_size_override("font_size", maxi(12, int(fs_b)))
 	_mode_chip_label.add_theme_font_size_override("font_size", int(44.0 * k))
 	(_mode_chip.get_node("Box/Arrow") as Label).add_theme_font_size_override("font_size", int(40.0 * k))
 	notice_label.size = Vector2(vis.x - 2.0 * (tile.x + 80.0 * k), 0.0)
@@ -1789,6 +1797,8 @@ func _refresh_board_tile() -> void:
 	var has_rank: bool = Siralama.joined and Siralama.last_rank > 0
 	lbl.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED if has_rank else Node.AUTO_TRANSLATE_MODE_INHERIT
 	lbl.text = "#" + BoardRules.rank_text(Siralama.last_rank) if has_rank else "Sıralama"
+	if is_inside_tree() and not _layout_rects.is_empty():
+		_relayout.call_deferred()
 
 
 func _open_friends_screen() -> void:

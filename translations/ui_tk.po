@@ -2842,3 +2842,165 @@ msgstr "Ussatlyk kostýumy: ussatlygyňy görkezýär, satylmaýar."
 
 msgid "Ustalık kostümü: bu böcekle Böcek Sv. 6 olunca senin (şimdi %d)."
 msgstr "Ussatlyk kostýumy: bu mör-möjek bilen 6-njy derejä ýetseň, seniňki (häzir %d)."
+
+msgid "Sıralama"
+msgstr "Reýting"
+
+msgid "SIRALAMA"
+msgstr "REÝTING"
+
+msgid "Android ve iPhone aynı tabloda."
+msgstr "Android we iPhone bir tablisada."
+
+msgid "Tek Başına · Normal · Yardımcı mod kapalı · İlk can"
+msgstr "Ýeke · Adaty · Kömekçi tertip öçük · Ilkinji jan"
+
+msgid "Yardımcı mod açık: koşuların sıralamaya girmez. Ayarlar'dan kapatabilirsin."
+msgstr "Kömekçi tertip açyk: oýunlaryň reýtinge girmeýär. Sazlamalardan öçürip bilersiň."
+
+msgid "Normal Oyna"
+msgstr "Adaty oýna"
+
+msgid "Şimdilik Geç"
+msgstr "Häzir däl"
+
+msgid "Sıralama yükleniyor..."
+msgstr "Reýting ýüklenýär..."
+
+msgid "Eski rekorun sende kalıyor. Sıralamaya herkes eşit başlıyor!"
+msgstr "Köne rekordyň özüňde galýar. Reýtinge hemmeler deň başlaýar!"
+
+msgid "Katılırsan hazır takma adın, böceğin ve en iyi puanın herkese görünür. Gerçek adın istenmez."
+msgstr "Goşulsaň, taýýar lakamyň, tarakanyň we iň gowy utugyň hemmelere görünýär. Hakyky adyň soralmaýar."
+
+msgid "Henüz puanın yok. Normal'de ilk koşunu yap!"
+msgstr "Entek utugyň ýok. Adatyda ilkinji oýnuňy oýna!"
+
+msgid "Yerin: %s · Puanın: %d"
+msgstr "Ýeriň: %s · Utugyň: %d"
+
+msgid "%d puanlık rekorun bağlantı gelince gönderilecek."
+msgstr "%d utukly rekordyň birikme gelende iberiler."
+
+msgid "Adı değiştir"
+msgstr "Ady üýtget"
+
+msgid "Bu ad olsun"
+msgstr "Şu at bolsun"
+
+msgid "Sıralama yüklenemedi. İnternetini kontrol edip tekrar dene."
+msgstr "Reýting ýüklenmedi. Internetiňi barlap, täzeden synanyş."
+
+msgid "Mahalle henüz uyanmadı! İlk rekoru sen bırak."
+msgstr "Mähelle entek oýanmady! Ilkinji rekordy sen goý."
+
+msgid "Sıralamadan ayrıl"
+msgstr "Reýtingden çyk"
+
+msgid "SIRALAMADAN AYRIL"
+msgstr "REÝTINGDEN ÇYK"
+
+msgid "TAKMA ADIN"
+msgstr "LAKAMYŇ"
+
+msgid "Başka ad"
+msgstr "Başga at"
+
+msgid "Takma adın ve puanın sıralamadan tamamen silinir. Cihazındaki rekorun ve ilerlemen kalır."
+msgstr "Lakamyň we utugyň reýtingden doly pozulýar. Enjamyňdaky rekordyň we öňegidişligiň galýar."
+
+msgid "Sil ve ayrıl"
+msgstr "Poz we çyk"
+
+msgid "Silmek için internet gerekli. Bağlanıp tekrar dene."
+msgstr "Pozmak üçin internet gerek. Birigip, täzeden synanyş."
+
+msgid "Sıralamaya gönderiliyor..."
+msgstr "Reýtinge iberilýär..."
+
+msgid "Sıralamadaki yerin: %s"
+msgstr "Reýtingdäki ýeriň: %s"
+
+msgid "(%d sıra yükseldin)"
+msgstr "(%d orun galdyň)"
+
+msgid "Rekorun bağlantı gelince gönderilecek."
+msgstr "Rekordyň birikme gelende iberiler."
+
+msgid "Mega"
+msgstr "Mega"
+
+msgid "Süper"
+msgstr "Super"
+
+msgid "Ninja"
+msgstr "Nindzýa"
+
+msgid "Kaptan"
+msgstr "Kapitan"
+
+msgid "Profesör"
+msgstr "Professor"
+
+msgid "Doktor"
+msgstr "Doktor"
+
+msgid "Pilot"
+msgstr "Pilot"
+
+msgid "Şef"
+msgstr "Şef"
+
+msgid "Roket"
+msgstr "Raketa"
+
+msgid "Baron"
+msgstr "Baron"
+
+msgid "Efsane"
+msgstr "Rowaýat"
+
+msgid "Kanat"
+msgstr "Ganat"
+
+msgid "Anten"
+msgstr "Antenna"
+
+msgid "Terlik"
+msgstr "Şypbyk"
+
+msgid "Bıyık"
+msgstr "Murt"
+
+msgid "Fırtına"
+msgstr "Tupan"
+
+msgid "Şimşek"
+msgstr "Ýyldyrym"
+
+msgid "Simit"
+msgstr "Simit"
+
+msgid "Ceviz"
+msgstr "Hoz"
+
+msgid "Limon"
+msgstr "Limon"
+
+msgid "Turşu"
+msgstr "Duzlama"
+
+msgid "Börek"
+msgstr "Börek"
+
+msgid "Çaydanlık"
+msgstr "Çäýnek"
+
+msgid "Karpuz"
+msgstr "Garpyz"
+
+msgid "Bulut"
+msgstr "Bulut"
+
+msgid "Kiraz"
+msgstr "Ülje"

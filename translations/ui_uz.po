@@ -2842,3 +2842,165 @@ msgstr "Ustalik kostyumi: mahoratingni ko‘rsatadi, sotilmaydi."
 
 msgid "Ustalık kostümü: bu böcekle Böcek Sv. 6 olunca senin (şimdi %d)."
 msgstr "Ustalik kostyumi: shu hasharot bilan 6-darajaga yetsang, seniki (hozir %d)."
+
+msgid "Sıralama"
+msgstr "Reyting"
+
+msgid "SIRALAMA"
+msgstr "REYTING"
+
+msgid "Android ve iPhone aynı tabloda."
+msgstr "Android va iPhone bitta jadvalda."
+
+msgid "Tek Başına · Normal · Yardımcı mod kapalı · İlk can"
+msgstr "Yakka · Oddiy · Yordamchi rejim oʻchiq · Birinchi jon"
+
+msgid "Yardımcı mod açık: koşuların sıralamaya girmez. Ayarlar'dan kapatabilirsin."
+msgstr "Yordamchi rejim yoqilgan: oʻyinlaring reytingga kirmaydi. Sozlamalardan oʻchirishing mumkin."
+
+msgid "Normal Oyna"
+msgstr "Oddiyda oʻynash"
+
+msgid "Şimdilik Geç"
+msgstr "Hozir emas"
+
+msgid "Sıralama yükleniyor..."
+msgstr "Reyting yuklanmoqda..."
+
+msgid "Eski rekorun sende kalıyor. Sıralamaya herkes eşit başlıyor!"
+msgstr "Eski rekording oʻzingda qoladi. Reytingni hamma teng boshlaydi!"
+
+msgid "Katılırsan hazır takma adın, böceğin ve en iyi puanın herkese görünür. Gerçek adın istenmez."
+msgstr "Qoʻshilsang, tayyor taxallusing, suvaraging va eng yaxshi ochkong hammaga koʻrinadi. Haqiqiy isming soʻralmaydi."
+
+msgid "Henüz puanın yok. Normal'de ilk koşunu yap!"
+msgstr "Hali ochkong yoʻq. Oddiyda birinchi oʻyiningni oʻyna!"
+
+msgid "Yerin: %s · Puanın: %d"
+msgstr "Oʻrning: %s · Ochkong: %d"
+
+msgid "%d puanlık rekorun bağlantı gelince gönderilecek."
+msgstr "%d ochkolik rekording aloqa tiklanganda yuboriladi."
+
+msgid "Adı değiştir"
+msgstr "Ismni oʻzgartirish"
+
+msgid "Bu ad olsun"
+msgstr "Shu ism boʻlsin"
+
+msgid "Sıralama yüklenemedi. İnternetini kontrol edip tekrar dene."
+msgstr "Reyting yuklanmadi. Internetni tekshirib, qayta urinib koʻr."
+
+msgid "Mahalle henüz uyanmadı! İlk rekoru sen bırak."
+msgstr "Mahalla hali uygʻonmadi! Birinchi rekordni sen oʻrnat."
+
+msgid "Sıralamadan ayrıl"
+msgstr "Reytingdan chiqish"
+
+msgid "SIRALAMADAN AYRIL"
+msgstr "REYTINGDAN CHIQISH"
+
+msgid "TAKMA ADIN"
+msgstr "TAXALLUSING"
+
+msgid "Başka ad"
+msgstr "Boshqa ism"
+
+msgid "Takma adın ve puanın sıralamadan tamamen silinir. Cihazındaki rekorun ve ilerlemen kalır."
+msgstr "Taxallusing va ochkong reytingdan butunlay oʻchiriladi. Qurilmangdagi rekord va yutuqlaring qoladi."
+
+msgid "Sil ve ayrıl"
+msgstr "Oʻchirib chiqish"
+
+msgid "Silmek için internet gerekli. Bağlanıp tekrar dene."
+msgstr "Oʻchirish uchun internet kerak. Ulanib, qayta urinib koʻr."
+
+msgid "Sıralamaya gönderiliyor..."
+msgstr "Reytingga yuborilmoqda..."
+
+msgid "Sıralamadaki yerin: %s"
+msgstr "Reytingdagi oʻrning: %s"
+
+msgid "(%d sıra yükseldin)"
+msgstr "(%d oʻrin koʻtarilding)"
+
+msgid "Rekorun bağlantı gelince gönderilecek."
+msgstr "Rekording aloqa tiklanganda yuboriladi."
+
+msgid "Mega"
+msgstr "Mega"
+
+msgid "Süper"
+msgstr "Super"
+
+msgid "Ninja"
+msgstr "Nindzya"
+
+msgid "Kaptan"
+msgstr "Kapitan"
+
+msgid "Profesör"
+msgstr "Professor"
+
+msgid "Doktor"
+msgstr "Doktor"
+
+msgid "Pilot"
+msgstr "Pilot"
+
+msgid "Şef"
+msgstr "Shef"
+
+msgid "Roket"
+msgstr "Raketa"
+
+msgid "Baron"
+msgstr "Baron"
+
+msgid "Efsane"
+msgstr "Afsona"
+
+msgid "Kanat"
+msgstr "Qanot"
+
+msgid "Anten"
+msgstr "Antenna"
+
+msgid "Terlik"
+msgstr "Shippak"
+
+msgid "Bıyık"
+msgstr "Moʻylov"
+
+msgid "Fırtına"
+msgstr "Boʻron"
+
+msgid "Şimşek"
+msgstr "Chaqmoq"
+
+msgid "Simit"
+msgstr "Simit"
+
+msgid "Ceviz"
+msgstr "Yongʻoq"
+
+msgid "Limon"
+msgstr "Limon"
+
+msgid "Turşu"
+msgstr "Tuzlama"
+
+msgid "Börek"
+msgstr "Somsa"
+
+msgid "Çaydanlık"
+msgstr "Choynak"
+
+msgid "Karpuz"
+msgstr "Tarvuz"
+
+msgid "Bulut"
+msgstr "Bulut"
+
+msgid "Kiraz"
+msgstr "Gilos"

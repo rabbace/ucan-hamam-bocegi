@@ -316,6 +316,7 @@ func _start_new_run() -> void:
 	if not NetworkManager.is_multiplayer_match:
 		_goal = MicroGoals.for_seed(world_seed)
 	hud.set_death_card_data(null, "", "", 0, 0.0)
+	hud.clear_board_note()
 	Monetization.quest_match_begin()
 	# Kilitli karakterle oynanamaz; deneme hakkı maç BAŞINDA tüketilir.
 	var valid_char: String = Monetization.begin_match_character(NetworkManager.selected_char_id)

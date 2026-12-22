@@ -2842,3 +2842,165 @@ msgstr "Чеберчилик костюму: чеберчилигиңди көр
 
 msgid "Ustalık kostümü: bu böcekle Böcek Sv. 6 olunca senin (şimdi %d)."
 msgstr "Чеберчилик костюму: бул конуз менен 6-деңгээлге жетсең, сеники (азыр %d)."
+
+msgid "Sıralama"
+msgstr "Рейтинг"
+
+msgid "SIRALAMA"
+msgstr "РЕЙТИНГ"
+
+msgid "Android ve iPhone aynı tabloda."
+msgstr "Android менен iPhone бир таблицада."
+
+msgid "Tek Başına · Normal · Yardımcı mod kapalı · İlk can"
+msgstr "Жалгыз · Кадимки · Жардамчы режим өчүк · Биринчи өмүр"
+
+msgid "Yardımcı mod açık: koşuların sıralamaya girmez. Ayarlar'dan kapatabilirsin."
+msgstr "Жардамчы режим күйүк: оюндарың рейтингге кирбейт. Жөндөөлөрдөн өчүрсөң болот."
+
+msgid "Normal Oyna"
+msgstr "Кадимки ойноо"
+
+msgid "Şimdilik Geç"
+msgstr "Азыр эмес"
+
+msgid "Sıralama yükleniyor..."
+msgstr "Рейтинг жүктөлүүдө..."
+
+msgid "Eski rekorun sende kalıyor. Sıralamaya herkes eşit başlıyor!"
+msgstr "Эски рекордуң өзүңдө калат. Рейтингди баары тең баштайт!"
+
+msgid "Katılırsan hazır takma adın, böceğin ve en iyi puanın herkese görünür. Gerçek adın istenmez."
+msgstr "Кошулсаң, даяр ылакап атың, тараканың жана эң жакшы упайың баарына көрүнөт. Чыныгы атың суралбайт."
+
+msgid "Henüz puanın yok. Normal'de ilk koşunu yap!"
+msgstr "Азырынча упайың жок. Кадимкиде биринчи оюнуңду ойно!"
+
+msgid "Yerin: %s · Puanın: %d"
+msgstr "Ордуң: %s · Упайың: %d"
+
+msgid "%d puanlık rekorun bağlantı gelince gönderilecek."
+msgstr "%d упайлык рекордуң байланыш келгенде жөнөтүлөт."
+
+msgid "Adı değiştir"
+msgstr "Атты өзгөртүү"
+
+msgid "Bu ad olsun"
+msgstr "Ушул ат болсун"
+
+msgid "Sıralama yüklenemedi. İnternetini kontrol edip tekrar dene."
+msgstr "Рейтинг жүктөлгөн жок. Интернетиңди текшерип, кайра аракет кыл."
+
+msgid "Mahalle henüz uyanmadı! İlk rekoru sen bırak."
+msgstr "Маала али ойгоно элек! Биринчи рекордду сен кой."
+
+msgid "Sıralamadan ayrıl"
+msgstr "Рейтингден чыгуу"
+
+msgid "SIRALAMADAN AYRIL"
+msgstr "РЕЙТИНГДЕН ЧЫГУУ"
+
+msgid "TAKMA ADIN"
+msgstr "ЫЛАКАП АТЫҢ"
+
+msgid "Başka ad"
+msgstr "Башка ат"
+
+msgid "Takma adın ve puanın sıralamadan tamamen silinir. Cihazındaki rekorun ve ilerlemen kalır."
+msgstr "Ылакап атың менен упайың рейтингден толук өчүрүлөт. Түзмөгүңдөгү рекорд менен прогресс калат."
+
+msgid "Sil ve ayrıl"
+msgstr "Өчүрүп чыгуу"
+
+msgid "Silmek için internet gerekli. Bağlanıp tekrar dene."
+msgstr "Өчүрүү үчүн интернет керек. Туташып, кайра аракет кыл."
+
+msgid "Sıralamaya gönderiliyor..."
+msgstr "Рейтингге жөнөтүлүүдө..."
+
+msgid "Sıralamadaki yerin: %s"
+msgstr "Рейтингдеги ордуң: %s"
+
+msgid "(%d sıra yükseldin)"
+msgstr "(%d орун көтөрүлдүң)"
+
+msgid "Rekorun bağlantı gelince gönderilecek."
+msgstr "Рекордуң байланыш келгенде жөнөтүлөт."
+
+msgid "Mega"
+msgstr "Мега"
+
+msgid "Süper"
+msgstr "Супер"
+
+msgid "Ninja"
+msgstr "Ниндзя"
+
+msgid "Kaptan"
+msgstr "Капитан"
+
+msgid "Profesör"
+msgstr "Профессор"
+
+msgid "Doktor"
+msgstr "Доктор"
+
+msgid "Pilot"
+msgstr "Пилот"
+
+msgid "Şef"
+msgstr "Шеф"
+
+msgid "Roket"
+msgstr "Ракета"
+
+msgid "Baron"
+msgstr "Барон"
+
+msgid "Efsane"
+msgstr "Уламыш"
+
+msgid "Kanat"
+msgstr "Канат"
+
+msgid "Anten"
+msgstr "Антенна"
+
+msgid "Terlik"
+msgstr "Тапичке"
+
+msgid "Bıyık"
+msgstr "Мурут"
+
+msgid "Fırtına"
+msgstr "Бороон"
+
+msgid "Şimşek"
+msgstr "Чагылган"
+
+msgid "Simit"
+msgstr "Симит"
+
+msgid "Ceviz"
+msgstr "Жаңгак"
+
+msgid "Limon"
+msgstr "Лимон"
+
+msgid "Turşu"
+msgstr "Туздама"
+
+msgid "Börek"
+msgstr "Самса"
+
+msgid "Çaydanlık"
+msgstr "Чайнек"
+
+msgid "Karpuz"
+msgstr "Дарбыз"
+
+msgid "Bulut"
+msgstr "Булут"
+
+msgid "Kiraz"
+msgstr "Алча"

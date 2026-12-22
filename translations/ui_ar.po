@@ -2910,3 +2910,165 @@ msgstr "زي الإتقان: يُظهر مهارتك ولا يُباع."
 
 msgid "Ustalık kostümü: bu böcekle Böcek Sv. 6 olunca senin (şimdi %d)."
 msgstr "زي الإتقان: لك عند بلوغ المستوى 6 بهذه الحشرة (الآن %d)."
+
+msgid "Sıralama"
+msgstr "الترتيب"
+
+msgid "SIRALAMA"
+msgstr "الترتيب"
+
+msgid "Android ve iPhone aynı tabloda."
+msgstr "أندرويد وآيفون في جدول واحد."
+
+msgid "Tek Başına · Normal · Yardımcı mod kapalı · İlk can"
+msgstr "فردي · عادي · وضع المساعدة مغلق · المحاولة الأولى"
+
+msgid "Yardımcı mod açık: koşuların sıralamaya girmez. Ayarlar'dan kapatabilirsin."
+msgstr "وضع المساعدة مفعّل: جولاتك لا تُحتسب في الترتيب. يمكنك إيقافه من الإعدادات."
+
+msgid "Normal Oyna"
+msgstr "العب العادي"
+
+msgid "Şimdilik Geç"
+msgstr "ليس الآن"
+
+msgid "Sıralama yükleniyor..."
+msgstr "جارٍ تحميل الترتيب..."
+
+msgid "Eski rekorun sende kalıyor. Sıralamaya herkes eşit başlıyor!"
+msgstr "رقمك القديم يبقى لك. الجميع يبدأ الترتيب متساوين!"
+
+msgid "Katılırsan hazır takma adın, böceğin ve en iyi puanın herkese görünür. Gerçek adın istenmez."
+msgstr "إذا انضممت سيرى الجميع لقبك الجاهز وصرصورك وأفضل نقاطك. لا نطلب اسمك الحقيقي."
+
+msgid "Henüz puanın yok. Normal'de ilk koşunu yap!"
+msgstr "لا نقاط لك بعد. العب أول جولة على العادي!"
+
+msgid "Yerin: %s · Puanın: %d"
+msgstr "ترتيبك: %s · نقاطك: %d"
+
+msgid "%d puanlık rekorun bağlantı gelince gönderilecek."
+msgstr "سيُرسل رقمك %d عند عودة الاتصال."
+
+msgid "Adı değiştir"
+msgstr "غيّر الاسم"
+
+msgid "Bu ad olsun"
+msgstr "اختر هذا الاسم"
+
+msgid "Sıralama yüklenemedi. İnternetini kontrol edip tekrar dene."
+msgstr "تعذّر تحميل الترتيب. تحقق من الإنترنت وحاول مجددًا."
+
+msgid "Mahalle henüz uyanmadı! İlk rekoru sen bırak."
+msgstr "الحارة لم تستيقظ بعد! سجّل أول رقم."
+
+msgid "Sıralamadan ayrıl"
+msgstr "غادر الترتيب"
+
+msgid "SIRALAMADAN AYRIL"
+msgstr "غادر الترتيب"
+
+msgid "TAKMA ADIN"
+msgstr "لقبك"
+
+msgid "Başka ad"
+msgstr "اسم آخر"
+
+msgid "Takma adın ve puanın sıralamadan tamamen silinir. Cihazındaki rekorun ve ilerlemen kalır."
+msgstr "يُحذف لقبك ونقاطك من الترتيب نهائيًا. يبقى رقمك وتقدمك على جهازك."
+
+msgid "Sil ve ayrıl"
+msgstr "احذف وغادر"
+
+msgid "Silmek için internet gerekli. Bağlanıp tekrar dene."
+msgstr "الحذف يحتاج إلى الإنترنت. اتصل وحاول مجددًا."
+
+msgid "Sıralamaya gönderiliyor..."
+msgstr "جارٍ الإرسال إلى الترتيب..."
+
+msgid "Sıralamadaki yerin: %s"
+msgstr "مركزك في الترتيب: %s"
+
+msgid "(%d sıra yükseldin)"
+msgstr "(تقدمت %d)"
+
+msgid "Rekorun bağlantı gelince gönderilecek."
+msgstr "سيُرسل رقمك عند عودة الاتصال."
+
+msgid "Mega"
+msgstr "ميغا"
+
+msgid "Süper"
+msgstr "سوبر"
+
+msgid "Ninja"
+msgstr "نينجا"
+
+msgid "Kaptan"
+msgstr "كابتن"
+
+msgid "Profesör"
+msgstr "بروفيسور"
+
+msgid "Doktor"
+msgstr "دكتور"
+
+msgid "Pilot"
+msgstr "طيار"
+
+msgid "Şef"
+msgstr "شيف"
+
+msgid "Roket"
+msgstr "صاروخ"
+
+msgid "Baron"
+msgstr "بارون"
+
+msgid "Efsane"
+msgstr "أسطورة"
+
+msgid "Kanat"
+msgstr "جناح"
+
+msgid "Anten"
+msgstr "هوائي"
+
+msgid "Terlik"
+msgstr "شبشب"
+
+msgid "Bıyık"
+msgstr "شارب"
+
+msgid "Fırtına"
+msgstr "عاصفة"
+
+msgid "Şimşek"
+msgstr "برق"
+
+msgid "Simit"
+msgstr "سميط"
+
+msgid "Ceviz"
+msgstr "جوزة"
+
+msgid "Limon"
+msgstr "ليمونة"
+
+msgid "Turşu"
+msgstr "مخلل"
+
+msgid "Börek"
+msgstr "فطيرة"
+
+msgid "Çaydanlık"
+msgstr "إبريق"
+
+msgid "Karpuz"
+msgstr "بطيخة"
+
+msgid "Bulut"
+msgstr "غيمة"
+
+msgid "Kiraz"
+msgstr "كرزة"

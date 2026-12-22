@@ -2858,3 +2858,165 @@ msgstr "Disfraz de maestría: muestra tu nivel, no se vende."
 
 msgid "Ustalık kostümü: bu böcekle Böcek Sv. 6 olunca senin (şimdi %d)."
 msgstr "Disfraz de maestría: tuyo al llegar al nivel 6 con este bicho (ahora %d)."
+
+msgid "Sıralama"
+msgstr "Ranking"
+
+msgid "SIRALAMA"
+msgstr "RANKING"
+
+msgid "Android ve iPhone aynı tabloda."
+msgstr "Android y iPhone en la misma tabla."
+
+msgid "Tek Başına · Normal · Yardımcı mod kapalı · İlk can"
+msgstr "Solo · Normal · Modo asistido desactivado · Primera vida"
+
+msgid "Yardımcı mod açık: koşuların sıralamaya girmez. Ayarlar'dan kapatabilirsin."
+msgstr "El modo asistido está activado: tus partidas no cuentan para el ranking. Puedes desactivarlo en Ajustes."
+
+msgid "Normal Oyna"
+msgstr "Jugar en Normal"
+
+msgid "Şimdilik Geç"
+msgstr "Ahora no"
+
+msgid "Sıralama yükleniyor..."
+msgstr "Cargando ranking..."
+
+msgid "Eski rekorun sende kalıyor. Sıralamaya herkes eşit başlıyor!"
+msgstr "Tu récord anterior se queda contigo. ¡En el ranking todos empiezan igual!"
+
+msgid "Katılırsan hazır takma adın, böceğin ve en iyi puanın herkese görünür. Gerçek adın istenmez."
+msgstr "Si te unes, todos verán tu apodo ya creado, tu bicho y tu mejor puntuación. No pedimos tu nombre real."
+
+msgid "Henüz puanın yok. Normal'de ilk koşunu yap!"
+msgstr "Aún no tienes puntos. ¡Haz tu primera partida en Normal!"
+
+msgid "Yerin: %s · Puanın: %d"
+msgstr "Tu puesto: %s · Puntos: %d"
+
+msgid "%d puanlık rekorun bağlantı gelince gönderilecek."
+msgstr "Tu récord de %d se enviará cuando haya conexión."
+
+msgid "Adı değiştir"
+msgstr "Cambiar nombre"
+
+msgid "Bu ad olsun"
+msgstr "Usar este nombre"
+
+msgid "Sıralama yüklenemedi. İnternetini kontrol edip tekrar dene."
+msgstr "No se pudo cargar el ranking. Revisa tu internet e inténtalo de nuevo."
+
+msgid "Mahalle henüz uyanmadı! İlk rekoru sen bırak."
+msgstr "¡El barrio aún no despierta! Deja tú el primer récord."
+
+msgid "Sıralamadan ayrıl"
+msgstr "Salir del ranking"
+
+msgid "SIRALAMADAN AYRIL"
+msgstr "SALIR DEL RANKING"
+
+msgid "TAKMA ADIN"
+msgstr "TU APODO"
+
+msgid "Başka ad"
+msgstr "Otro nombre"
+
+msgid "Takma adın ve puanın sıralamadan tamamen silinir. Cihazındaki rekorun ve ilerlemen kalır."
+msgstr "Tu apodo y tu puntuación se borran por completo del ranking. Tu récord y tu progreso en el dispositivo se quedan."
+
+msgid "Sil ve ayrıl"
+msgstr "Borrar y salir"
+
+msgid "Silmek için internet gerekli. Bağlanıp tekrar dene."
+msgstr "Necesitas internet para borrar. Conéctate e inténtalo de nuevo."
+
+msgid "Sıralamaya gönderiliyor..."
+msgstr "Enviando al ranking..."
+
+msgid "Sıralamadaki yerin: %s"
+msgstr "Tu puesto en el ranking: %s"
+
+msgid "(%d sıra yükseldin)"
+msgstr "(subiste %d)"
+
+msgid "Rekorun bağlantı gelince gönderilecek."
+msgstr "Tu récord se enviará cuando haya conexión."
+
+msgid "Mega"
+msgstr "Mega"
+
+msgid "Süper"
+msgstr "Super"
+
+msgid "Ninja"
+msgstr "Ninja"
+
+msgid "Kaptan"
+msgstr "Capitán"
+
+msgid "Profesör"
+msgstr "Profesor"
+
+msgid "Doktor"
+msgstr "Doctor"
+
+msgid "Pilot"
+msgstr "Piloto"
+
+msgid "Şef"
+msgstr "Chef"
+
+msgid "Roket"
+msgstr "Cohete"
+
+msgid "Baron"
+msgstr "Barón"
+
+msgid "Efsane"
+msgstr "Leyenda"
+
+msgid "Kanat"
+msgstr "Ala"
+
+msgid "Anten"
+msgstr "Antena"
+
+msgid "Terlik"
+msgstr "Pantufla"
+
+msgid "Bıyık"
+msgstr "Bigote"
+
+msgid "Fırtına"
+msgstr "Tormenta"
+
+msgid "Şimşek"
+msgstr "Rayo"
+
+msgid "Simit"
+msgstr "Rosca"
+
+msgid "Ceviz"
+msgstr "Nuez"
+
+msgid "Limon"
+msgstr "Limón"
+
+msgid "Turşu"
+msgstr "Pepinillo"
+
+msgid "Börek"
+msgstr "Empanada"
+
+msgid "Çaydanlık"
+msgstr "Tetera"
+
+msgid "Karpuz"
+msgstr "Sandía"
+
+msgid "Bulut"
+msgstr "Nube"
+
+msgid "Kiraz"
+msgstr "Cereza"

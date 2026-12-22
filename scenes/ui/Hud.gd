@@ -1978,6 +1978,12 @@ func begin_board_note() -> void:
 		Siralama.submit_waiting.connect(_on_board_waiting)
 
 
+## Yeni koşu başlarken: önceki koşunun notu görünmesin.
+func clear_board_note() -> void:
+	_board_note = ""
+	_record_base = ""
+
+
 func _on_board_rank(_score: int, rank: int, old_rank: int) -> void:
 	_board_note = tr("Sıralamadaki yerin: %s") % BoardRules.rank_text(rank)
 	if old_rank > rank and old_rank <= BoardRules.RANK_COUNT_LIMIT:

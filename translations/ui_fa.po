@@ -2858,3 +2858,165 @@ msgstr "لباس استادی: مهارتت را نشان می‌دهد و فر�
 
 msgid "Ustalık kostümü: bu böcekle Böcek Sv. 6 olunca senin (şimdi %d)."
 msgstr "لباس استادی: با رسیدن این حشره به سطح ۶ مال توست (اکنون %d)."
+
+msgid "Sıralama"
+msgstr "رده‌بندی"
+
+msgid "SIRALAMA"
+msgstr "رده‌بندی"
+
+msgid "Android ve iPhone aynı tabloda."
+msgstr "اندروید و آیفون در یک جدول."
+
+msgid "Tek Başına · Normal · Yardımcı mod kapalı · İlk can"
+msgstr "تک‌نفره · معمولی · حالت کمکی خاموش · جان اول"
+
+msgid "Yardımcı mod açık: koşuların sıralamaya girmez. Ayarlar'dan kapatabilirsin."
+msgstr "حالت کمکی روشن است: دورهایت در رده‌بندی حساب نمی‌شود. از تنظیمات خاموشش کن."
+
+msgid "Normal Oyna"
+msgstr "بازی معمولی"
+
+msgid "Şimdilik Geç"
+msgstr "فعلاً نه"
+
+msgid "Sıralama yükleniyor..."
+msgstr "در حال بارگیری رده‌بندی..."
+
+msgid "Eski rekorun sende kalıyor. Sıralamaya herkes eşit başlıyor!"
+msgstr "رکورد قدیمی‌ات پیش خودت می‌ماند. در رده‌بندی همه برابر شروع می‌کنند!"
+
+msgid "Katılırsan hazır takma adın, böceğin ve en iyi puanın herkese görünür. Gerçek adın istenmez."
+msgstr "اگر وارد شوی، لقب آماده، سوسک و بهترین امتیازت را همه می‌بینند. نام واقعی‌ات را نمی‌خواهیم."
+
+msgid "Henüz puanın yok. Normal'de ilk koşunu yap!"
+msgstr "هنوز امتیازی نداری. اولین دورت را در معمولی بازی کن!"
+
+msgid "Yerin: %s · Puanın: %d"
+msgstr "جایگاهت: %s · امتیازت: %d"
+
+msgid "%d puanlık rekorun bağlantı gelince gönderilecek."
+msgstr "رکورد %d امتیازی‌ات با وصل شدن اینترنت فرستاده می‌شود."
+
+msgid "Adı değiştir"
+msgstr "تغییر نام"
+
+msgid "Bu ad olsun"
+msgstr "همین نام"
+
+msgid "Sıralama yüklenemedi. İnternetini kontrol edip tekrar dene."
+msgstr "رده‌بندی بارگیری نشد. اینترنتت را بررسی کن و دوباره امتحان کن."
+
+msgid "Mahalle henüz uyanmadı! İlk rekoru sen bırak."
+msgstr "محله هنوز بیدار نشده! اولین رکورد را تو بزن."
+
+msgid "Sıralamadan ayrıl"
+msgstr "خروج از رده‌بندی"
+
+msgid "SIRALAMADAN AYRIL"
+msgstr "خروج از رده‌بندی"
+
+msgid "TAKMA ADIN"
+msgstr "لقب تو"
+
+msgid "Başka ad"
+msgstr "نام دیگر"
+
+msgid "Takma adın ve puanın sıralamadan tamamen silinir. Cihazındaki rekorun ve ilerlemen kalır."
+msgstr "لقب و امتیازت کاملاً از رده‌بندی پاک می‌شود. رکورد و پیشرفتت در دستگاهت می‌ماند."
+
+msgid "Sil ve ayrıl"
+msgstr "پاک کن و خارج شو"
+
+msgid "Silmek için internet gerekli. Bağlanıp tekrar dene."
+msgstr "برای پاک کردن اینترنت لازم است. وصل شو و دوباره امتحان کن."
+
+msgid "Sıralamaya gönderiliyor..."
+msgstr "در حال فرستادن به رده‌بندی..."
+
+msgid "Sıralamadaki yerin: %s"
+msgstr "جایگاهت در رده‌بندی: %s"
+
+msgid "(%d sıra yükseldin)"
+msgstr "(%d پله بالا رفتی)"
+
+msgid "Rekorun bağlantı gelince gönderilecek."
+msgstr "رکوردت با وصل شدن اینترنت فرستاده می‌شود."
+
+msgid "Mega"
+msgstr "مگا"
+
+msgid "Süper"
+msgstr "سوپر"
+
+msgid "Ninja"
+msgstr "نینجا"
+
+msgid "Kaptan"
+msgstr "کاپیتان"
+
+msgid "Profesör"
+msgstr "پروفسور"
+
+msgid "Doktor"
+msgstr "دکتر"
+
+msgid "Pilot"
+msgstr "خلبان"
+
+msgid "Şef"
+msgstr "سرآشپز"
+
+msgid "Roket"
+msgstr "موشک"
+
+msgid "Baron"
+msgstr "بارون"
+
+msgid "Efsane"
+msgstr "افسانه"
+
+msgid "Kanat"
+msgstr "بال"
+
+msgid "Anten"
+msgstr "شاخک"
+
+msgid "Terlik"
+msgstr "دمپایی"
+
+msgid "Bıyık"
+msgstr "سبیل"
+
+msgid "Fırtına"
+msgstr "طوفان"
+
+msgid "Şimşek"
+msgstr "آذرخش"
+
+msgid "Simit"
+msgstr "سیمیت"
+
+msgid "Ceviz"
+msgstr "گردو"
+
+msgid "Limon"
+msgstr "لیمو"
+
+msgid "Turşu"
+msgstr "ترشی"
+
+msgid "Börek"
+msgstr "بورک"
+
+msgid "Çaydanlık"
+msgstr "قوری"
+
+msgid "Karpuz"
+msgstr "هندوانه"
+
+msgid "Bulut"
+msgstr "ابر"
+
+msgid "Kiraz"
+msgstr "گیلاس"

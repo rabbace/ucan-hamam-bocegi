@@ -12,7 +12,7 @@ const NAME_TITLES: Array[String] = [
 ]
 const NAME_NOUNS: Array[String] = [
 	"Kanat", "Anten", "Terlik", "Kırıntı", "Bıyık", "Fırtına", "Şimşek", "Simit",
-	"Zeytin", "Ceviz", "Limon", "Turşu", "Börek", "Çaydanlık", "Karpuz", "Bulut",
+	"Kiraz", "Ceviz", "Limon", "Turşu", "Börek", "Çaydanlık", "Karpuz", "Bulut",
 ]
 const NAME_NUM_MIN: int = 100
 const NAME_NUM_MAX: int = 999

@@ -2858,3 +2858,165 @@ msgstr "Meisterkostüm: zeigt dein Können, unverkäuflich."
 
 msgid "Ustalık kostümü: bu böcekle Böcek Sv. 6 olunca senin (şimdi %d)."
 msgstr "Meisterkostüm: gehört dir ab Käfer-Lv. 6 mit diesem Käfer (jetzt %d)."
+
+msgid "Sıralama"
+msgstr "Rangliste"
+
+msgid "SIRALAMA"
+msgstr "RANGLISTE"
+
+msgid "Android ve iPhone aynı tabloda."
+msgstr "Android und iPhone in einer Tabelle."
+
+msgid "Tek Başına · Normal · Yardımcı mod kapalı · İlk can"
+msgstr "Solo · Normal · Hilfsmodus aus · Erstes Leben"
+
+msgid "Yardımcı mod açık: koşuların sıralamaya girmez. Ayarlar'dan kapatabilirsin."
+msgstr "Hilfsmodus ist an: Deine Läufe zählen nicht für die Rangliste. In den Einstellungen kannst du ihn ausschalten."
+
+msgid "Normal Oyna"
+msgstr "Normal spielen"
+
+msgid "Şimdilik Geç"
+msgstr "Jetzt nicht"
+
+msgid "Sıralama yükleniyor..."
+msgstr "Rangliste wird geladen..."
+
+msgid "Eski rekorun sende kalıyor. Sıralamaya herkes eşit başlıyor!"
+msgstr "Dein alter Rekord bleibt dir. In der Rangliste starten alle gleich!"
+
+msgid "Katılırsan hazır takma adın, böceğin ve en iyi puanın herkese görünür. Gerçek adın istenmez."
+msgstr "Wenn du beitrittst, sehen alle deinen fertigen Spitznamen, deinen Käfer und deine beste Punktzahl. Nach deinem echten Namen fragen wir nicht."
+
+msgid "Henüz puanın yok. Normal'de ilk koşunu yap!"
+msgstr "Noch keine Punkte. Mach deinen ersten Lauf auf Normal!"
+
+msgid "Yerin: %s · Puanın: %d"
+msgstr "Dein Platz: %s · Punkte: %d"
+
+msgid "%d puanlık rekorun bağlantı gelince gönderilecek."
+msgstr "Dein Rekord von %d wird gesendet, sobald du online bist."
+
+msgid "Adı değiştir"
+msgstr "Namen ändern"
+
+msgid "Bu ad olsun"
+msgstr "Diesen Namen nehmen"
+
+msgid "Sıralama yüklenemedi. İnternetini kontrol edip tekrar dene."
+msgstr "Rangliste konnte nicht geladen werden. Prüfe dein Internet und versuch es nochmal."
+
+msgid "Mahalle henüz uyanmadı! İlk rekoru sen bırak."
+msgstr "Die Nachbarschaft schläft noch! Stell den ersten Rekord auf."
+
+msgid "Sıralamadan ayrıl"
+msgstr "Rangliste verlassen"
+
+msgid "SIRALAMADAN AYRIL"
+msgstr "RANGLISTE VERLASSEN"
+
+msgid "TAKMA ADIN"
+msgstr "DEIN SPITZNAME"
+
+msgid "Başka ad"
+msgstr "Anderer Name"
+
+msgid "Takma adın ve puanın sıralamadan tamamen silinir. Cihazındaki rekorun ve ilerlemen kalır."
+msgstr "Dein Spitzname und deine Punkte werden vollständig aus der Rangliste gelöscht. Rekord und Fortschritt auf deinem Gerät bleiben."
+
+msgid "Sil ve ayrıl"
+msgstr "Löschen und verlassen"
+
+msgid "Silmek için internet gerekli. Bağlanıp tekrar dene."
+msgstr "Zum Löschen brauchst du Internet. Verbinde dich und versuch es nochmal."
+
+msgid "Sıralamaya gönderiliyor..."
+msgstr "Wird an die Rangliste gesendet..."
+
+msgid "Sıralamadaki yerin: %s"
+msgstr "Dein Platz in der Rangliste: %s"
+
+msgid "(%d sıra yükseldin)"
+msgstr "(%d nach oben)"
+
+msgid "Rekorun bağlantı gelince gönderilecek."
+msgstr "Dein Rekord wird gesendet, sobald du online bist."
+
+msgid "Mega"
+msgstr "Mega"
+
+msgid "Süper"
+msgstr "Super"
+
+msgid "Ninja"
+msgstr "Ninja"
+
+msgid "Kaptan"
+msgstr "Kapitän"
+
+msgid "Profesör"
+msgstr "Professor"
+
+msgid "Doktor"
+msgstr "Doktor"
+
+msgid "Pilot"
+msgstr "Pilot"
+
+msgid "Şef"
+msgstr "Chefkoch"
+
+msgid "Roket"
+msgstr "Rakete"
+
+msgid "Baron"
+msgstr "Baron"
+
+msgid "Efsane"
+msgstr "Legende"
+
+msgid "Kanat"
+msgstr "Flügel"
+
+msgid "Anten"
+msgstr "Antenne"
+
+msgid "Terlik"
+msgstr "Pantoffel"
+
+msgid "Bıyık"
+msgstr "Schnurrbart"
+
+msgid "Fırtına"
+msgstr "Sturm"
+
+msgid "Şimşek"
+msgstr "Blitz"
+
+msgid "Simit"
+msgstr "Sesamring"
+
+msgid "Ceviz"
+msgstr "Walnuss"
+
+msgid "Limon"
+msgstr "Zitrone"
+
+msgid "Turşu"
+msgstr "Gürkchen"
+
+msgid "Börek"
+msgstr "Pastete"
+
+msgid "Çaydanlık"
+msgstr "Teekanne"
+
+msgid "Karpuz"
+msgstr "Melone"
+
+msgid "Bulut"
+msgstr "Wolke"
+
+msgid "Kiraz"
+msgstr "Kirsche"

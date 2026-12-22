@@ -2842,3 +2842,165 @@ msgstr "Ustalıq kostyumu: ustalığını göstərir, satılmır."
 
 msgid "Ustalık kostümü: bu böcekle Böcek Sv. 6 olunca senin (şimdi %d)."
 msgstr "Ustalıq kostyumu: bu böcəklə Səv. 6 olanda sənindir (indi %d)."
+
+msgid "Sıralama"
+msgstr "Sıralama"
+
+msgid "SIRALAMA"
+msgstr "SIRALAMA"
+
+msgid "Android ve iPhone aynı tabloda."
+msgstr "Android və iPhone eyni cədvəldə."
+
+msgid "Tek Başına · Normal · Yardımcı mod kapalı · İlk can"
+msgstr "Tək · Normal · Köməkçi rejim bağlı · İlk can"
+
+msgid "Yardımcı mod açık: koşuların sıralamaya girmez. Ayarlar'dan kapatabilirsin."
+msgstr "Köməkçi rejim açıqdır: oyunların sıralamaya düşmür. Ayarlar'dan bağlaya bilərsən."
+
+msgid "Normal Oyna"
+msgstr "Normal Oyna"
+
+msgid "Şimdilik Geç"
+msgstr "Hələlik Keç"
+
+msgid "Sıralama yükleniyor..."
+msgstr "Sıralama yüklənir..."
+
+msgid "Eski rekorun sende kalıyor. Sıralamaya herkes eşit başlıyor!"
+msgstr "Köhnə rekordun səndə qalır. Sıralamaya hamı bərabər başlayır!"
+
+msgid "Katılırsan hazır takma adın, böceğin ve en iyi puanın herkese görünür. Gerçek adın istenmez."
+msgstr "Qoşulsan, hazır ləqəbin, böcəyin və ən yaxşı xalın hamıya görünür. Əsl adın istənmir."
+
+msgid "Henüz puanın yok. Normal'de ilk koşunu yap!"
+msgstr "Hələ xalın yoxdur. Normal'da ilk oyununu oyna!"
+
+msgid "Yerin: %s · Puanın: %d"
+msgstr "Yerin: %s · Xalın: %d"
+
+msgid "%d puanlık rekorun bağlantı gelince gönderilecek."
+msgstr "%d xallıq rekordun bağlantı gələndə göndəriləcək."
+
+msgid "Adı değiştir"
+msgstr "Adı dəyiş"
+
+msgid "Bu ad olsun"
+msgstr "Bu ad olsun"
+
+msgid "Sıralama yüklenemedi. İnternetini kontrol edip tekrar dene."
+msgstr "Sıralama yüklənmədi. İnternetini yoxlayıb yenə sına."
+
+msgid "Mahalle henüz uyanmadı! İlk rekoru sen bırak."
+msgstr "Məhəllə hələ oyanmayıb! İlk rekordu sən qoy."
+
+msgid "Sıralamadan ayrıl"
+msgstr "Sıralamadan çıx"
+
+msgid "SIRALAMADAN AYRIL"
+msgstr "SIRALAMADAN ÇIX"
+
+msgid "TAKMA ADIN"
+msgstr "LƏQƏBİN"
+
+msgid "Başka ad"
+msgstr "Başqa ad"
+
+msgid "Takma adın ve puanın sıralamadan tamamen silinir. Cihazındaki rekorun ve ilerlemen kalır."
+msgstr "Ləqəbin və xalın sıralamadan tamamilə silinir. Cihazındakı rekordun və irəliləyişin qalır."
+
+msgid "Sil ve ayrıl"
+msgstr "Sil və çıx"
+
+msgid "Silmek için internet gerekli. Bağlanıp tekrar dene."
+msgstr "Silmək üçün internet lazımdır. Qoşulub yenə sına."
+
+msgid "Sıralamaya gönderiliyor..."
+msgstr "Sıralamaya göndərilir..."
+
+msgid "Sıralamadaki yerin: %s"
+msgstr "Sıralamadakı yerin: %s"
+
+msgid "(%d sıra yükseldin)"
+msgstr "(%d sıra yüksəldin)"
+
+msgid "Rekorun bağlantı gelince gönderilecek."
+msgstr "Rekordun bağlantı gələndə göndəriləcək."
+
+msgid "Mega"
+msgstr "Meqa"
+
+msgid "Süper"
+msgstr "Super"
+
+msgid "Ninja"
+msgstr "Nindzya"
+
+msgid "Kaptan"
+msgstr "Kapitan"
+
+msgid "Profesör"
+msgstr "Professor"
+
+msgid "Doktor"
+msgstr "Doktor"
+
+msgid "Pilot"
+msgstr "Pilot"
+
+msgid "Şef"
+msgstr "Şef"
+
+msgid "Roket"
+msgstr "Raket"
+
+msgid "Baron"
+msgstr "Baron"
+
+msgid "Efsane"
+msgstr "Əfsanə"
+
+msgid "Kanat"
+msgstr "Qanad"
+
+msgid "Anten"
+msgstr "Antena"
+
+msgid "Terlik"
+msgstr "Başmaq"
+
+msgid "Bıyık"
+msgstr "Bığ"
+
+msgid "Fırtına"
+msgstr "Fırtına"
+
+msgid "Şimşek"
+msgstr "Şimşək"
+
+msgid "Simit"
+msgstr "Simit"
+
+msgid "Ceviz"
+msgstr "Qoz"
+
+msgid "Limon"
+msgstr "Limon"
+
+msgid "Turşu"
+msgstr "Turşu"
+
+msgid "Börek"
+msgstr "Börək"
+
+msgid "Çaydanlık"
+msgstr "Çaydan"
+
+msgid "Karpuz"
+msgstr "Qarpız"
+
+msgid "Bulut"
+msgstr "Bulud"
+
+msgid "Kiraz"
+msgstr "Gilas"
