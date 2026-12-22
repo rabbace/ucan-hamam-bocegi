@@ -314,7 +314,7 @@ const DISCOVERY_PROBE_INTERVAL: float = 2.0
 ## 1.4.9 ortak sıralama. Anahtar gizli değildir (uygulamanın içinde gider); korumayı server/firestore.rules yapar.
 ## Boşsa sıralama hiçbir yerde görünmez.
 const FIREBASE_PROJECT: String = "ucan-hamam-bocegi"
-const FIREBASE_API_KEY: String = ""
+const FIREBASE_API_KEY: String = "AIzaSyD9EFPL61ST2qpNLW7oQd7Mumk4WrISjVE"
 ## iOS'ta Wi-Fi oyunu kapalıyken (Platform.lan_available false)
 const ONLINE_SOON_TEXT_NO_LAN: String = "Uzaktaki kankalarla oynamak için mutfağı hazırlıyoruz. Şimdilik botlarla oynayabilirsin."
 const SAVE_PATH: String = "user://save.cfg"

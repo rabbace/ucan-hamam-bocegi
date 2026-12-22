@@ -1,0 +1,27 @@
+name: Sıralama canlı deneme
+
+# Gerçek Firebase'de bir kayıt açar, okur ve siler. Yalnız bu dosyalar değişince ya da elle çalışır.
+on:
+  push:
+    paths:
+      - "tools/siralama_canli.gd"
+      - ".github/workflows/siralama-canli.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Godot
+        run: |
+          curl -sSL -o g.zip "https://github.com/godotengine/godot/releases/download/4.7.1-stable/Godot_v4.7.1-stable_linux.x86_64.zip"
+          unzip -q g.zip -d ~/godot && mv ~/godot/Godot_v4.7.1-stable_linux.x86_64 ~/godot/godot
+      - name: İçe aktar
+        run: ~/godot/godot --headless --path . --import > import.log 2>&1 || true
+      - name: Canlı deneme
+        run: ~/godot/godot --headless --path . res://tools/SiralamaCanli.tscn
