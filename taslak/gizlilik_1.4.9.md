@@ -5,7 +5,7 @@ Oyunu oynamak için hesap açman gerekmez. İstersen ortak sıralamaya katılabi
 
 ## Yeni bölüm: Ortak sıralama (isteğe bağlı)
 - "Katıl"a bastığında Google Firebase senin için rastgele, anonim bir kimlik oluşturur. Ad, e-posta, telefon istenmez.
-- Sunucuda şunlar saklanır: anonim kimlik, oyunun ürettiği takma ad, en iyi puanın, geçtiğin engel sayısı, koşu süresi, kullandığın böcek, oyun sürümü ve kayıt zamanı.
+- Sunucuda şunlar saklanır: anonim kimlik, oyunun ürettiği takma ad, en iyi puanın, geçtiğin engel sayısı, koşu süresi, kullandığın böcek ve kayıt zamanı.
 - Takma adın ve puanın diğer oyunculara görünür.
 - Firebase, güvenlik için bağlantı sırasında IP adresini işleyebilir.
 - Amaç yalnızca sıralamayı göstermek ve hileyi azaltmaktır; reklam için kullanılmaz.
