@@ -7,21 +7,6 @@ extends Node
 var _errors: int = 0
 
 
-## Faz 12: gönderilen mesajları yakalayan Mahalle katmanı (ağsız birim testi)
-class CiHub extends MahalleHub:
-	var sent: Array = []
-
-	func _send(_c: Dictionary, payload: Dictionary) -> void:
-		sent.append(payload)
-
-	## Son istek yanıtı (anlık bildirimler atlanır)
-	func last() -> Dictionary:
-		for i: int in range(sent.size() - 1, -1, -1):
-			if str((sent[i] as Dictionary).get("op", "")) == "res":
-				return sent[i] as Dictionary
-		return {}
-
-
 func _ready() -> void:
 	_check_dir("res://")
 	print("Script derleme kontrolü bitti. Hata sayısı: %d" % _errors)
@@ -283,28 +268,22 @@ func _feature_checks(world: Node) -> void:
 	await _faz11b_checks(world)
 	await _faz11c_checks(world)
 	await _faz11d_checks(world)
-	await _faz12_checks()
-	await _faz12cd_checks()
 	await _faz13a_checks()
 	await _faz13b_checks()
 	_online_flag_checks()
 	_difficulty_checks()
 
 
-## Çevrimiçi kapalıyken: davet görevi hiç çıkmaz, Mahalle bağlantı açmaz.
+## Çevrimiçi yok: davet görevi hiç çıkmaz, sunucu/kimlik kodu geri gelmez.
 func _online_flag_checks() -> void:
-	if GameConfig.ONLINE_ENABLED:
-		return
 	for d_i: int in range(60):
 		var day: String = "2026-%02d-%02d" % [1 + d_i / 28, 1 + d_i % 28]
 		for t: Dictionary in GameConfig.pick_daily_tasks(day):
 			if str(t["id"]) == "davet":
 				push_error("Çevrimiçi kapalıyken davet görevi çıktı: " + day)
-	var mh: Node = get_node_or_null("/root/Mahalle")
-	if mh != null:
-		mh.call("activate")
-		if int(mh.get("link_state")) != 0:
-			push_error("Çevrimiçi kapalıyken Mahalle bağlantı açmaya çalıştı")
+	for gone: String in ["res://autoload/Mahalle.gd", "res://scenes/ui/FriendsUi.gd", "res://server/Matchmaker.gd", "res://net/RoomTicket.gd"]:
+		if FileAccess.file_exists(gone):
+			_fail("Kullanılmayan çevrimiçi kod geri gelmiş: " + gone)
 	print("Çevrimiçi kapalı kontrolleri bitti.")
 
 
@@ -791,345 +770,6 @@ func _ci_synth_wav(src_rate: int, pre_sec: float, tone_sec: float, post_sec: flo
 	return w
 
 
-## Faz 12A-B: kimlik biçimi, güvenli saklama, yedek budama, arkadaşlık sınırları, hız sınırları, kurtarma.
-func _faz12_checks() -> void:
-	if GameConfig.normalize_account_id("#7k3m-qx9p") != "7K3MQX9P":
-		push_error("Kimlik normalleştirme (küçük harf, #, tire) hatalı")
-	if GameConfig.normalize_account_id("https://x.io/arkadas.html?k=7K3MQX9P&a=1") != "7K3MQX9P":
-		push_error("Bağlantıdan kimlik çıkarılamadı")
-	if GameConfig.normalize_account_id("ucanbocek://arkadas/7K3MQX9P") != "7K3MQX9P":
-		push_error("Uygulama bağlantısından kimlik çıkarılamadı")
-	if not GameConfig.normalize_account_id("7K3M-QX9").is_empty() or not GameConfig.normalize_account_id("OOOO0000").is_empty():
-		push_error("Geçersiz kimlik kabul edildi")
-	if GameConfig.format_account_id("7K3MQX9P") != "#7K3M-QX9P":
-		push_error("Kimlik biçimi hatalı")
-	if GameConfig.normalize_recovery_code("abcd-efgh-jkmn-pqrs") != "ABCDEFGHJKMNPQRS":
-		push_error("Kurtarma kodu normalleştirme hatalı")
-	if not UserStore.secure_equals("abc", "abc") or UserStore.secure_equals("abc", "abd") or UserStore.secure_equals("", ""):
-		push_error("Sabit zamanlı karşılaştırma hatalı")
-
-	# Güvenli yazım ve yedek budama (geçici klasör)
-	var tmp_dir: String = ProjectSettings.globalize_path("user://ci_mahalle_tmp")
-	DirAccess.make_dir_recursive_absolute(tmp_dir)
-	for i: int in range(9):
-		var bf: FileAccess = FileAccess.open(tmp_dir.path_join("users_2020010%d.json" % (i + 1)), FileAccess.WRITE)
-		bf.store_string("{}")
-		bf.close()
-	var store: UserStore = UserStore.new(tmp_dir)
-	store.load_all()
-	var made: Dictionary = store.create_user("Deneme", "klasik")
-	var token: String = str(made.get("token", ""))
-	if token.length() != GameConfig.ACCOUNT_TOKEN_BYTES * 2 or str(made.get("id", "")).length() != GameConfig.ACCOUNT_ID_LEN:
-		push_error("Kimlik/anahtar üretimi hatalı")
-	if not store.flush() or FileAccess.file_exists(store.users_path() + ".tmp"):
-		push_error("users.json güvenli yazımı başarısız")
-	if FileAccess.get_file_as_string(store.users_path()).contains(token):
-		push_error("Gizli anahtar düz metin saklanmış")
-	if not store.daily_backup() or store.list_backups().size() != GameConfig.MM_USERS_BACKUP_KEEP:
-		push_error("Günlük yedek / son 7 budaması hatalı: %d" % store.list_backups().size())
-	var reload: UserStore = UserStore.new(tmp_dir)
-	reload.load_all()
-	if not reload.check_token(str(made["id"]), token) or reload.check_token(str(made["id"]), token + "x"):
-		push_error("Yeniden yüklenen kayıtta anahtar doğrulaması hatalı")
-	var da: DirAccess = DirAccess.open(tmp_dir)
-	for f: String in da.get_files():
-		DirAccess.remove_absolute(tmp_dir.path_join(f))
-	DirAccess.remove_absolute(tmp_dir)
-
-	# Mahalle katmanı (bellekte, ağsız)
-	var mem: UserStore = UserStore.new(tmp_dir)
-	var hub: CiHub = CiHub.new(mem, {})
-	var cl: Array[Dictionary] = []
-	for i: int in range(3):
-		var c: Dictionary = {"peer": StreamPeerTCP.new(), "ip": "10.0.0.%d" % i, "local": false, "session": false}
-		hub.handle_hello(c, {"op": "hello", "version": GameConfig.NET_VERSION, "name": "Ci%d" % i})
-		cl.append(c)
-	var a_id: String = str(cl[0].get("uid", ""))
-	var b_id: String = str(cl[1].get("uid", ""))
-	var c_id: String = str(cl[2].get("uid", ""))
-	if a_id.is_empty() or b_id.is_empty() or c_id.is_empty() or not bool(cl[0]["session"]):
-		push_error("hello ile kimlik/oturum oluşmadı")
-		return
-	var a_token: String = str((hub.sent[0] as Dictionary).get("token", ""))
-	# Ret sonrası 24 saat
-	hub.handle_session_message(cl[1], {"op": "friend_request", "rid": 1, "id": c_id})
-	hub.handle_session_message(cl[2], {"op": "friend_respond", "rid": 2, "id": b_id, "accept": false})
-	hub.handle_session_message(cl[1], {"op": "friend_request", "rid": 3, "id": c_id})
-	if bool(hub.last().get("ok", true)) or not str(hub.last().get("reason", "")).contains("24 saat"):
-		push_error("Reddedilene 24 saat kuralı çalışmadı: %s" % str(hub.last()))
-	(mem.get_user(b_id)["rejected_by"] as Dictionary)[c_id] = int(Time.get_unix_time_from_system()) - GameConfig.FRIEND_REJECT_COOLDOWN_SEC - 1
-	hub.handle_session_message(cl[1], {"op": "friend_request", "rid": 4, "id": c_id})
-	if not bool(hub.last().get("ok", false)):
-		push_error("24 saat sonra istek gönderilemedi: %s" % str(hub.last()))
-	hub.handle_session_message(cl[2], {"op": "friend_respond", "rid": 5, "id": b_id, "accept": true})
-	if not (mem.get_user(b_id)["friends"] as Array).has(c_id) or not (mem.get_user(c_id)["friends"] as Array).has(b_id):
-		push_error("Arkadaşlık karşılıklı değil")
-	# Günde 30 istek
-	var extra: Array[String] = []
-	for i: int in range(GameConfig.FRIEND_REQUESTS_PER_DAY + 1):
-		extra.append(str(mem.create_user("Ek%d" % i, "klasik")["id"]))
-	var ok_n: int = 0
-	for i: int in range(extra.size()):
-		hub.handle_session_message(cl[0], {"op": "friend_request", "rid": 10 + i, "id": extra[i]})
-		if bool(hub.last().get("ok", false)):
-			ok_n += 1
-	if ok_n != GameConfig.FRIEND_REQUESTS_PER_DAY or not str(hub.last().get("reason", "")).contains("Bugünlük"):
-		push_error("Günlük istek sınırı hatalı: %d" % ok_n)
-	# 100 arkadaş sınırı
-	var full: Array = []
-	for i: int in range(GameConfig.FRIENDS_MAX):
-		full.append("X%07d" % i)
-	mem.get_user(c_id)["friends"] = full
-	mem.get_user(c_id)["req_count"] = 0
-	hub.handle_session_message(cl[2], {"op": "friend_request", "rid": 60, "id": a_id})
-	if bool(hub.last().get("ok", true)) or not str(hub.last().get("reason", "")).contains("dolu"):
-		push_error("100 arkadaş sınırı çalışmadı: %s" % str(hub.last()))
-	# Kimlik başına en fazla 2 bağlantı: üçüncüsü gelince en eskisi kapanır
-	var extra_sessions: Array[Dictionary] = []
-	for i: int in range(2):
-		var c2: Dictionary = {"peer": StreamPeerTCP.new(), "ip": "10.0.1.%d" % i, "local": false, "session": false}
-		hub.handle_hello(c2, {"op": "hello", "version": GameConfig.NET_VERSION, "id": a_id, "token": a_token})
-		extra_sessions.append(c2)
-	if not bool(cl[0].get("close", false)) or (hub.sessions.get(a_id, []) as Array).size() != GameConfig.MM_SESSIONS_PER_ID:
-		push_error("Kimlik başına bağlantı sınırı çalışmadı")
-	# Kurtarma: yanlış kodla kaba kuvvet kimlik başına sınırlı, doğru kod da sınırdan sonra reddedilir
-	var a_live: Dictionary = extra_sessions[1]
-	hub.handle_session_message(a_live, {"op": "recovery_new", "rid": 70})
-	var code: String = str(hub.last().get("code", ""))
-	if code.length() != GameConfig.RECOVERY_CODE_LEN:
-		push_error("Kurtarma kodu üretilemedi")
-	var restored_ok: bool = false
-	for i: int in range(GameConfig.MM_RECOVER_PER_HOUR_PER_ID + 1):
-		var rc: Dictionary = {"peer": StreamPeerTCP.new(), "ip": "10.0.2.%d" % i, "local": false, "session": false}
-		var use_code: String = code if i == GameConfig.MM_RECOVER_PER_HOUR_PER_ID else "AAAAAAAAAAAAAAAA"
-		if hub.handle_hello(rc, {"op": "hello", "version": GameConfig.NET_VERSION, "id": a_id, "recovery": use_code}):
-			restored_ok = true
-	if restored_ok:
-		push_error("Kurtarma denemesi sınırı aşıldığı hâlde geri yükleme kabul edildi")
-	hub._rate_log.erase(a_id + "|recover")
-	var good: Dictionary = {"peer": StreamPeerTCP.new(), "ip": "10.0.3.1", "local": false, "session": false}
-	if not hub.handle_hello(good, {"op": "hello", "version": GameConfig.NET_VERSION, "id": a_id, "recovery": code}):
-		push_error("Doğru kurtarma koduyla geri yüklenemedi")
-	if mem.check_token(a_id, a_token) or not bool(a_live.get("close", false)):
-		push_error("Geri yüklemeden sonra eski anahtar geçerli kaldı")
-	# Dakikada 60 mesaj: aşan kimliğin bağlantısı kapanır ve 5 dk bekletilir
-	var kept: bool = true
-	for i: int in range(GameConfig.MM_SESSION_MSG_PER_MIN + 1):
-		kept = hub.handle_session_message(cl[1], {"op": "ping"})
-	if kept or not hub._banned_until.has(b_id):
-		push_error("Mesaj hız sınırı çalışmadı")
-	# Arayüz: Arkadaşlar, profil kartı ve Hesabım pencereleri kurulabiliyor mu
-	var holder: Control = Control.new()
-	get_tree().root.add_child(holder)
-	var fm: Control = FriendsUi.open_friends(holder)
-	var pm: Control = FriendsUi.open_profile(holder, "7K3MQX9P", "Deneme", "diva")
-	var am: Control = FriendsUi.open_account(holder)
-	var adm: Control = FriendsUi.open_add_friend(holder, "7K3MQX9P")
-	for i: int in range(5):
-		await get_tree().process_frame
-	if fm == null or pm == null or am == null or adm == null:
-		push_error("Faz 12 pencereleri kurulamadı")
-	if fm != null and fm.find_child("Tab_2", true, false) == null:
-		push_error("Arkadaşlar ekranında 3 sekme yok")
-	holder.queue_free()
-	print("Faz 12A-B kontrolleri bitti.")
-
-
-## Faz 12C-D: giriş bileti, oda gizliliği, davet, otomatik katılma, engelleme, moderasyon, hesap silme, HTTP ucu.
-func _faz12cd_checks() -> void:
-	var now: int = int(Time.get_unix_time_from_system())
-	var key: PackedByteArray = Crypto.new().generate_random_bytes(32)
-	# Giriş bileti: geçerli / başka oda / süresi geçmiş / sahte imza / başka anahtar / boş
-	var t: String = RoomTicket.issue(key, "7K3MQX9P", "KTRB", false, now)
-	if str(RoomTicket.verify(key, t, "KTRB", now).get("uid", "")) != "7K3MQX9P":
-		push_error("Geçerli bilet doğrulanmadı")
-	if not RoomTicket.verify(key, t, "ABCD", now).has("error"):
-		push_error("Başka odanın bileti kabul edildi")
-	if not RoomTicket.verify(key, t, "KTRB", now + GameConfig.TICKET_TTL_SEC + 1).has("error"):
-		push_error("Süresi geçmiş bilet kabul edildi")
-	var forged: String = t.substr(0, t.rfind(".") + 1) + "0".repeat(64)
-	if not RoomTicket.verify(key, forged, "KTRB", now).has("error"):
-		push_error("Sahte imzalı bilet kabul edildi")
-	var body_swap: String = Marshalls.utf8_to_base64(JSON.stringify({"u": "AAAAAAAA", "c": "KTRB", "e": now + 30, "n": "x", "m": 0})) + t.substr(t.rfind("."))
-	if not RoomTicket.verify(key, body_swap, "KTRB", now).has("error"):
-		push_error("İçeriği değiştirilmiş bilet kabul edildi")
-	if not RoomTicket.verify(Crypto.new().generate_random_bytes(32), t, "KTRB", now).has("error") or not RoomTicket.verify(key, "", "KTRB", now).has("error"):
-		push_error("Başka anahtarla / biletsiz doğrulama geçti")
-	# Oda sunucusu tarafı: tek kullanımlık
-	var old_key: PackedByteArray = NetworkManager.room_ticket_key
-	var old_code: String = NetworkManager.room_code
-	NetworkManager.room_ticket_key = key
-	NetworkManager.room_code = "KTRB"
-	var t2: String = RoomTicket.issue(key, "7K3MQX9P", "KTRB", true, now)
-	var first: Dictionary = NetworkManager.verify_join_ticket(t2)
-	if first.has("error") or not bool(first.get("masked", false)) or not NetworkManager.verify_join_ticket(t2).has("error"):
-		push_error("Bilet tek kullanımlık değil ya da ad gizleme bayrağı taşınmadı")
-	NetworkManager.room_ticket_key = old_key
-	NetworkManager.room_code = old_code
-	NetworkManager._used_ticket_nonces.clear()
-
-	# Mahalle katmanı: 4 kullanıcı (A oda sahibi, B arkadaşı, C yabancı, D sonra engelleyen)
-	var tmp_dir: String = ProjectSettings.globalize_path("user://ci_mahalle_cd")
-	DirAccess.make_dir_recursive_absolute(tmp_dir)
-	var mem: UserStore = UserStore.new(tmp_dir)
-	var rooms: Dictionary = {}
-	var hub: CiHub = CiHub.new(mem, rooms)
-	hub.ticket_key = key
-	hub.report_path = tmp_dir.path_join("reports.log")
-	var cl: Array[Dictionary] = []
-	for i: int in range(4):
-		var c: Dictionary = {"peer": StreamPeerTCP.new(), "ip": "10.1.0.%d" % i, "local": false, "session": false}
-		hub.handle_hello(c, {"op": "hello", "version": GameConfig.NET_VERSION, "name": "Cd%d" % i})
-		cl.append(c)
-	var a: String = str(cl[0]["uid"])
-	var b: String = str(cl[1]["uid"])
-	var c_id: String = str(cl[2]["uid"])
-	var d: String = str(cl[3]["uid"])
-	hub.handle_session_message(cl[0], {"op": "friend_request", "rid": 1, "id": b})
-	hub.handle_session_message(cl[1], {"op": "friend_respond", "rid": 2, "id": a, "accept": true})
-	hub.handle_session_message(cl[0], {"op": "friend_request", "rid": 3, "id": d})
-	hub.handle_session_message(cl[3], {"op": "friend_respond", "rid": 4, "id": a, "accept": true})
-	var room: Dictionary = {"code": "KTRB", "public": false, "privacy": GameConfig.ROOM_PRIVACY_FRIENDS, "owner_uid": a,
-		"allow": {}, "players": 1, "in_match": false, "uids": [a], "reservations": []}
-	rooms[7801] = room
-	# Gizlilik: arkadaşlarım / davetliler / kodla açık
-	if not hub.entry_denied(room, b).is_empty() or hub.entry_denied(room, c_id).is_empty():
-		push_error("'Sadece arkadaşlarım' izni hatalı")
-	hub.handle_session_message(cl[2], {"op": "room_join_code", "rid": 5, "code": "ktrb"})
-	if bool(hub.last().get("ok", true)) or not bool(hub.last().get("denied", false)):
-		push_error("İzinsiz kişi kodla 'Sadece arkadaşlarım' odasına girdi: %s" % str(hub.last()))
-	room["privacy"] = GameConfig.ROOM_PRIVACY_INVITE
-	if hub.entry_denied(room, b).is_empty():
-		push_error("'Sadece davetliler' odasına davetsiz arkadaş girebildi")
-	# Davet: yalnızca oda sahibi (davetliler), arkadaşa; anlık bildirim ve izin listesi
-	hub.handle_session_message(cl[0], {"op": "invite", "rid": 6, "id": c_id})
-	if bool(hub.last().get("ok", true)):
-		push_error("Arkadaş olmayana davet gönderildi")
-	hub.sent.clear()
-	hub.handle_session_message(cl[0], {"op": "invite", "rid": 7, "id": b})
-	var pushed: bool = false
-	for m_v: Variant in hub.sent:
-		if str((m_v as Dictionary).get("op", "")) == "invite" and str((((m_v as Dictionary).get("invite", {}) as Dictionary).get("from", {}) as Dictionary).get("id", "")) == a:
-			pushed = true
-	if not bool(hub.last().get("ok", false)) or not pushed or not hub.entry_denied(room, b).is_empty():
-		push_error("Davet gönderilemedi / bildirim gitmedi / izin verilmedi: %s" % str(hub.last()))
-	hub.handle_session_message(cl[1], {"op": "invites", "rid": 8})
-	if (hub.last().get("invites", []) as Array).size() != 1:
-		push_error("Bekleyen davet listesi hatalı")
-	hub.handle_session_message(cl[1], {"op": "invite_accept", "rid": 9, "from": a})
-	var tk: String = str(hub.last().get("ticket", ""))
-	if not bool(hub.last().get("ok", false)) or str(RoomTicket.verify(key, tk, "KTRB", now).get("uid", "")) != b:
-		push_error("Davet kabulünde bilet alınamadı: %s" % str(hub.last()))
-	# Maç sürerken arkadaşının odasına katılma ve "maç bitince otomatik katıl"
-	room["privacy"] = GameConfig.ROOM_PRIVACY_FRIENDS
-	room["in_match"] = true
-	hub.handle_session_message(cl[3], {"op": "join_friend", "rid": 10, "id": a})
-	if bool(hub.last().get("ok", true)) or not bool(hub.last().get("in_match", false)):
-		push_error("Maçtaki arkadaşa katılma 'maç sürüyor' demedi")
-	hub.handle_session_message(cl[3], {"op": "join_friend", "rid": 11, "id": a, "wait": true})
-	if not bool(hub.last().get("waiting", false)):
-		push_error("Otomatik katılma kaydı açılmadı")
-	room["in_match"] = false
-	hub.sent.clear()
-	hub.on_room_match_end(7801)
-	var auto_ok: bool = false
-	for m_v: Variant in hub.sent:
-		if str((m_v as Dictionary).get("op", "")) == "auto_join" and not str((m_v as Dictionary).get("ticket", "")).is_empty():
-			auto_ok = true
-	if not auto_ok:
-		push_error("Maç bitince otomatik katılma bileti gitmedi")
-	# Engelleme: istek, davet, aynı oda (kodla açık dahil) ve Hızlı Oyun
-	room["privacy"] = GameConfig.ROOM_PRIVACY_CODE
-	if not hub.entry_denied(room, c_id).is_empty():
-		push_error("'Kodla açık' odasına girilemedi")
-	hub.handle_session_message(cl[3], {"op": "block", "rid": 12, "id": a})
-	if (mem.get_user(a)["friends"] as Array).has(d) or hub.entry_denied(room, d).is_empty():
-		push_error("Engelleme arkadaşlığı silmedi ya da odaya girişi engellemedi")
-	hub.handle_session_message(cl[0], {"op": "friend_request", "rid": 13, "id": d})
-	if bool(hub.last().get("ok", true)):
-		push_error("Engellenen kişi istek gönderebildi")
-	hub.handle_session_message(cl[0], {"op": "invite", "rid": 14, "id": d})
-	if bool(hub.last().get("ok", true)):
-		push_error("Engellenen kişiye davet gidebildi")
-	var quick: Dictionary = {"code": "QQQQ", "public": true, "players": 1, "in_match": false, "uids": [a], "reservations": [], "allow": {}}
-	if hub.entry_denied(quick, d).is_empty() or not hub.entry_denied(quick, c_id).is_empty():
-		push_error("Hızlı Oyun engelleme ayrımı hatalı")
-	hub.handle_session_message(cl[3], {"op": "get_profile", "rid": 15, "id": a})
-	if not bool(hub.last().get("blocked", false)):
-		push_error("Profil kartında engel durumu yok")
-	# Moderasyon: gizli ad başkalarına "Böcek #XXXX"
-	hub.hidden_names[c_id] = true
-	if hub.display_name(c_id) != GameConfig.masked_name(c_id) or not bool(RoomTicket.verify(key, hub._grant_payload(c_id, 7801)["ticket"], "KTRB", now)["masked"]):
-		push_error("Moderasyonla ad gizleme çalışmadı")
-	# Bildir: reports.log'a satır
-	hub.handle_session_message(cl[1], {"op": "report", "rid": 16, "id": c_id, "reason": 2})
-	if not bool(hub.last().get("ok", false)) or not FileAccess.get_file_as_string(hub.report_path).contains("sebep=Hile"):
-		push_error("Profil bildirimi yazılmadı")
-	# Hesap silme: kimliği yazarak onay; tüm izler silinir, kimlik bir daha verilmez
-	hub.handle_session_message(cl[1], {"op": "recovery_new", "rid": 17})
-	var b_code: String = str(hub.last().get("code", ""))
-	hub.handle_session_message(cl[0], {"op": "delete_account", "rid": 18, "confirm": b})
-	if bool(hub.last().get("ok", true)):
-		push_error("Başkasının kimliğiyle hesap silme onayı kabul edildi")
-	hub.handle_session_message(cl[0], {"op": "invite", "rid": 19, "id": b})
-	hub.handle_session_message(cl[0], {"op": "delete_account", "rid": 20, "confirm": GameConfig.format_account_id(a).to_lower()})
-	var clean: bool = not mem.has_user(a) and mem.deleted_ids.has(a) and bool(cl[0].get("close", false))
-	for u_v: Variant in mem.users.values():
-		var u: Dictionary = u_v as Dictionary
-		for f: String in ["friends", "requests_in", "requests_out", "blocked"]:
-			if (u[f] as Array).has(a):
-				clean = false
-		if (u["rejected_by"] as Dictionary).has(a):
-			clean = false
-	if not clean or hub._live_invites(b).size() != 0 or FileAccess.get_file_as_string(mem.users_path()).contains(a):
-		push_error("Hesap silme izleri temizlemedi")
-	var reload: UserStore = UserStore.new(tmp_dir)
-	reload.load_all()
-	if reload.has_user(a) or not reload.deleted_ids.has(a):
-		push_error("Silinmiş kimlik listesi kalıcı değil")
-	# Web ucu: kimlik + kurtarma kodu
-	if bool(hub.delete_with_recovery(b, "AAAAAAAAAAAAAAAA", "10.9.9.9")["ok"]) or not bool(hub.delete_with_recovery(GameConfig.format_account_id(b), b_code, "10.9.9.9")["ok"]) or mem.has_user(b):
-		push_error("Web hesap silme ucu hatalı")
-	# HTTP ayrıştırma: yalnızca POST /hesap-sil, boyut sınırı
-	var req_ok: String = "POST /hesap-sil HTTP/1.1\r\nHost: x\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: 38\r\n\r\nid=%237K3M-QX9P&recovery=ABCD+EFGH%2D1"
-	var pr: Dictionary = DeleteHttp.parse_request(req_ok.to_utf8_buffer())
-	if str((pr.get("form", {}) as Dictionary).get("id", "")) != "#7K3M-QX9P" or str((pr.get("form", {}) as Dictionary).get("recovery", "")) != "ABCD EFGH-1":
-		push_error("HTTP form ayrıştırma hatalı: %s" % str(pr))
-	if int(DeleteHttp.parse_request("GET /hesap-sil HTTP/1.1\r\n\r\n".to_utf8_buffer()).get("status", 0)) != 405 \
-			or int(DeleteHttp.parse_request("POST /x HTTP/1.1\r\nContent-Length: 0\r\n\r\n".to_utf8_buffer()).get("status", 0)) != 404 \
-			or int(DeleteHttp.parse_request("POST /hesap-sil HTTP/1.1\r\nContent-Length: 99999\r\n\r\n".to_utf8_buffer()).get("status", 0)) != 413:
-		push_error("HTTP yöntem/yol/boyut kontrolü hatalı")
-	if DeleteHttp.build_response(200, "<b>").get_string_from_utf8().contains("<b>") or DeleteHttp.build_response(200, "x").get_string_from_utf8().contains("Access-Control"):
-		push_error("HTTP yanıtı kaçışsız ya da CORS başlıklı")
-	var da: DirAccess = DirAccess.open(tmp_dir)
-	for f: String in da.get_files():
-		DirAccess.remove_absolute(tmp_dir.path_join(f))
-	DirAccess.remove_absolute(tmp_dir)
-	# Arayüz: davet penceresi, arkadaş davet listesi, engelle, bildir, hesap silme onayı
-	var holder: Control = Control.new()
-	get_tree().root.add_child(holder)
-	var pop: Control = Mahalle.show_invite_popup({"from": {"id": "7K3MQX9P", "name": "Ayşe", "char": "diva"}, "code": "KTRB", "n": 2, "max": 5, "exp": now + 600})
-	var wins: Array = [
-		pop,
-		FriendsUi.open_invite_friends(holder),
-		FriendsUi.open_block_confirm(holder, "7K3MQX9P", "Ayşe"),
-		FriendsUi.open_report_profile(holder, "7K3MQX9P", "Ayşe"),
-		FriendsUi.open_delete_account(holder),
-		FriendsUi.open_offline_share(holder, "Ayşe"),
-	]
-	for i: int in range(5):
-		await get_tree().process_frame
-	for w_v: Variant in wins:
-		if w_v == null or not is_instance_valid(w_v):
-			push_error("Faz 12C-D penceresi kurulamadı")
-	if pop != null and (pop.find_child("InviteText", true, false) as Label).text != "Ayşe seni mutfağa çağırıyor! (Oda: KTRB, 2/5)":
-		push_error("Davet penceresi metni hatalı")
-	if is_instance_valid(pop):
-		pop.queue_free()
-	holder.queue_free()
-	print("Faz 12C-D kontrolleri bitti.")
-
-
 ## Faz 13A: sesli sohbet paketi, titreşim tamponu, kip/eşik, istemci kapısı, ducking, pencereler.
 ## Eklenti yokken her şey sessizce kapalı olmalı.
 func _faz13a_checks() -> void:
@@ -1327,13 +967,11 @@ func _faz13b_checks() -> void:
 		push_error("Mod seçim kartı açılmadı")
 	else:
 		var want_modes: Array[String] = ["Mode_solo", "Mode_daily", "Mode_bots", "Mode_lan"]
-		if GameConfig.ONLINE_ENABLED:
-			want_modes.append("Mode_online")
 		for m: String in want_modes:
 			if play_sheet.find_child(m, true, false) == null:
 				push_error("Mod eksik: " + m)
 		# 1.4.6: kapalı özellik için "Yakında" kartı gösterilmez
-		if not GameConfig.ONLINE_ENABLED and play_sheet.find_child("Mode_online", true, false) != null:
+		if play_sheet.find_child("Mode_online", true, false) != null:
 			_fail("Çevrimiçi kapalıyken 'Yakında' kartı görünüyor")
 		play_sheet.queue_free()
 		await get_tree().process_frame
@@ -1346,13 +984,11 @@ func _faz13b_checks() -> void:
 			push_error("Pencere açılmadı: " + opener)
 			continue
 		var want_links: Array[String] = ["Link_settings", "Link_album", "Link_guide", "Link_credits"]
-		if GameConfig.ONLINE_ENABLED:
-			want_links.append("Link_account")
 		for l: String in want_links:
 			if sheet.find_child(l, true, false) == null:
 				push_error("%s içinde bağlantı yok: %s" % [opener, l])
-		if opener == "_open_profile_sheet" and (sheet.find_child("NameInput", true, false) == null or sheet.find_child("IdRow", true, false) == null):
-			push_error("Profil kartında ad/kimlik yok")
+		if opener == "_open_profile_sheet" and sheet.find_child("NameInput", true, false) == null:
+			push_error("Profil kartında ad yok")
 		sheet.queue_free()
 		await get_tree().process_frame
 	# Ayarlar: yeni anahtarlar

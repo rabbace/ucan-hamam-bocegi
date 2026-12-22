@@ -311,19 +311,10 @@ const DISCOVERY_PORT: int = 7778
 ## iOS yayın (broadcast) gönderip alamaz (Apple multicast izni); sorgu ile odalar yine bulunur.
 const DISCOVERY_PROBE_PORT: int = 7779
 const DISCOVERY_PROBE_INTERVAL: float = 2.0
-const MATCHMAKER_PORT: int = 7700
-const ROOM_PORT_MIN: int = 7801
-const ROOM_PORT_MAX: int = 7850
-const DEFAULT_SERVER_HOST: String = "127.0.0.1"
-## Çevrimiçi özellikler (Hızlı Oyun, Özel Oda, Böcek Kimliği, Arkadaşlar, Hesabım). Sunucu alınana kadar kapalı;
-## açmak için true yap, DEFAULT_SERVER_HOST'u sunucu adresine çevir ve TLS'yi kur (server/SUNUCU_KURULUM.md).
-const ONLINE_ENABLED: bool = false
 ## 1.4.9 ortak sıralama. Anahtar gizli değildir (uygulamanın içinde gider); korumayı server/firestore.rules yapar.
 ## Boşsa sıralama hiçbir yerde görünmez.
 const FIREBASE_PROJECT: String = "ucan-hamam-bocegi"
 const FIREBASE_API_KEY: String = ""
-const ONLINE_SOON_TITLE: String = "Çevrimiçi mod yakında!"
-const ONLINE_SOON_TEXT: String = "Uzaktaki kankalarla oynamak için mutfağı hazırlıyoruz. Şimdilik botlarla ya da aynı Wi-Fi'deki arkadaşlarınla oynayabilirsin."
 ## iOS'ta Wi-Fi oyunu kapalıyken (Platform.lan_available false)
 const ONLINE_SOON_TEXT_NO_LAN: String = "Uzaktaki kankalarla oynamak için mutfağı hazırlıyoruz. Şimdilik botlarla oynayabilirsin."
 const SAVE_PATH: String = "user://save.cfg"
@@ -1175,22 +1166,9 @@ const NET_QUICK_CHAT_CHAR_INDEX: int = 99
 const NET_CAUSE_MAX_LENGTH: int = 32
 
 # Eşleştirici (Matchmaker) sınırları
-const MM_LOCAL_HOST: String = "127.0.0.1"
-## Kimliksiz (kısa ömürlü) bağlantı üst sınırı; Mahalle oturumları ayrı sayılır (MM_MAX_SESSIONS)
-const MM_MAX_CONNECTIONS: int = 128
-const MM_MAX_CONNECTIONS_PER_IP: int = 4
-const MM_IDLE_TIMEOUT_SEC: float = 5.0
-const MM_READ_BUFFER_MAX: int = 4096
-const MM_RATE_WINDOW_SEC: float = 60.0
-const MM_ROOM_SPAWN_PER_MIN_PER_IP: int = 2
-const MM_JOIN_CODE_PER_MIN_PER_IP: int = 10
-const MM_MAX_ROOMS: int = 10
-const MM_ROOM_STALE_SEC: float = 10.0
-const MM_ROOM_BOOT_GRACE_SEC: float = 15.0
 
 # Oda sunucusu (RoomServer) zamanlamaları
 const ROOM_STATUS_INTERVAL_SEC: float = 2.0
-const ROOM_EMPTY_SHUTDOWN_SEC: float = 60.0
 const ROOM_QUICK_START_SEC: float = 15.0
 const ROOM_MM_RECONNECT_MIN_SEC: float = 1.0
 const ROOM_MM_RECONNECT_MAX_SEC: float = 16.0
@@ -1479,7 +1457,7 @@ static func pick_daily_tasks(date_str: String, count: int = DAILY_TASK_COUNT, ex
 			continue
 		var grp: String = str(d.get("group", ""))
 		# Çevrimiçi kapalıyken yapılamayan görev (arkadaş daveti) çıkmasın
-		if not ONLINE_ENABLED and ev == "invite":
+		if ev == "invite":
 			continue
 		if grp == "mp" and mp_n >= DAILY_TASK_MAX_MP:
 			continue
@@ -1858,85 +1836,11 @@ const ACCOUNT_PATH: String = "user://hesap.cfg"
 const ACCOUNT_SAVE_PASS: String = "ucan-hamam-bocegi-hesap-v1"
 ## Kimlik: 8 karakter, karışmayan harf/rakam (O, 0, I, 1 yok)
 const ACCOUNT_ID_CHARS: String = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
-const ACCOUNT_ID_LEN: int = 8
-const ACCOUNT_TOKEN_BYTES: int = 32
 const RECOVERY_CODE_LEN: int = 16
-## Mahalle bağlantısı (istemci)
-const MAHALLE_PING_SEC: float = 20.0
-const MAHALLE_CONNECT_TIMEOUT_SEC: float = 6.0
-const MAHALLE_RECONNECT_MIN_SEC: float = 2.0
-const MAHALLE_RECONNECT_MAX_SEC: float = 60.0
-const MAHALLE_BACKGROUND_CLOSE_SEC: float = 30.0
-const MAHALLE_REQUEST_TIMEOUT_SEC: float = 10.0
-const MAHALLE_SYNC_CHECK_SEC: float = 0.5
-const MAHALLE_PROFILE_CHECK_SEC: float = 2.0
-const MAHALLE_LIST_MIN_INTERVAL_SEC: float = 2.0
-const MAHALLE_NOTICE_SEC: float = 10.0
-const MAHALLE_OFFLINE_QUEUE_MAX: int = 10
-const MAHALLE_READ_MAX: int = 262144
-## Arkadaşlık sınırları
-const FRIENDS_MAX: int = 100
-const FRIEND_REQUESTS_PER_DAY: int = 30
-const FRIEND_REJECT_COOLDOWN_SEC: int = 86400
 const RECENT_PLAYERS_MAX: int = 20
 const PROFILE_STAT_MAX: int = 1000000
-## Eşleştirici: kimliği doğrulanmış kalıcı oturumlar (kısa bağlantı kurallarından ayrı)
-const MM_SESSION_IDLE_SEC: float = 60.0
-const MM_SESSION_MSG_PER_MIN: int = 60
-const MM_SESSION_BAN_SEC: float = 300.0
-const MM_MAX_SESSIONS: int = 2000
-const MM_MAX_SESSIONS_PER_IP: int = 16
-const MM_SESSIONS_PER_ID: int = 2
-## Kaba kuvvete karşı: kimlik oluşturma / geri yükleme / kurtarma kodu üretme sınırları (saatlik)
-const MM_HOUR_SEC: float = 3600.0
-const MM_REGISTER_PER_HOUR_PER_IP: int = 10
-const MM_RECOVER_PER_HOUR_PER_IP: int = 10
-const MM_RECOVER_PER_HOUR_PER_ID: int = 5
-const MM_RECOVERY_NEW_PER_HOUR: int = 5
-const MM_AUTH_FAIL_PER_HOUR_PER_IP: int = 30
-## users.json: değişiklik en geç bu sürede diske; günlük yedek sayısı
-const MM_USERS_FILE: String = "users.json"
-const MM_USERS_FLUSH_SEC: float = 5.0
-const MM_USERS_BACKUP_KEEP: int = 7
-## Durum adları (sunucu ve istemci ortak)
-const PRESENCE_ONLINE: String = "online"
-const PRESENCE_ROOM: String = "room"
-const PRESENCE_MATCH: String = "match"
-const PRESENCE_OFFLINE: String = "offline"
-const PRESENCE_COLORS: Dictionary = {
-	"online": Color("#5DBB4C"),
-	"room": Color("#E8B930"),
-	"match": Color("#E8853A"),
-	"offline": Color("#A39C94"),
-}
 ## Paylaşım metni ve bağlantı
 const SHARE_TEXT_FRIEND: String = "Uçan Hamam Böceği'nde arkadaş olalım! Kimliğim: {kimlik} {link}"
-const FRIEND_LINK_SCHEME: String = "ucanbocek://arkadas/"
-
-
-## "7K3MQX9P" -> "#7K3M-QX9P"
-static func format_account_id(raw_id: String) -> String:
-	if raw_id.length() != ACCOUNT_ID_LEN:
-		return ""
-	return "#%s-%s" % [raw_id.substr(0, 4), raw_id.substr(4, 4)]
-
-
-## Girilen kimliği temizler: bağlantıdan da çıkarır, # ve tire isteğe bağlı, küçük harf kabul. Geçersizse "".
-static func normalize_account_id(raw: String) -> String:
-	var txt: String = raw.strip_edges()
-	var k_pos: int = txt.find("k=")
-	if k_pos != -1:
-		txt = txt.substr(k_pos + 2)
-	var a_pos: int = txt.find("arkadas/")
-	if a_pos != -1:
-		txt = txt.substr(a_pos + 8)
-	var out: String = ""
-	for ch: String in txt.to_upper().substr(0, 32):
-		if ACCOUNT_ID_CHARS.contains(ch):
-			out += ch
-		elif ch == "&" or ch == "?" or ch == "/":
-			break
-	return out if out.length() == ACCOUNT_ID_LEN else ""
 
 
 ## Kurtarma kodunu temizler (tire/boşluk serbest). Geçersizse "".
@@ -1989,47 +1893,20 @@ const ROOM_PRIVACY_HINTS: Dictionary = {
 	"friends": "Oda sahibinin arkadaşları ve davet edilenler girebilir.",
 	"invite": "Yalnızca oda sahibinin davet ettiği kişiler girebilir.",
 }
-## Davet: geçerlilik, ekrandaki pencere süresi, kişi başına bekleyen davet ve dakikalık gönderim sınırı
-const INVITE_TTL_SEC: int = 600
-const INVITE_POPUP_SEC: float = 30.0
 const INVITES_PENDING_MAX: int = 10
 const INVITES_PER_MIN: int = 10
 ## "Maç bitince otomatik katıl" bekleyişinin en uzun süresi
 const AUTO_JOIN_WAIT_SEC: int = 900
-## Giriş bileti: HMAC-SHA256, 60 sn; imza anahtarı oda süreçlerine ortam değişkeniyle verilir
-const TICKET_TTL_SEC: int = 60
-const TICKET_KEY_ENV: String = "UCAN_BOCEK_TICKET_KEY"
-const TICKET_MAX_LEN: int = 512
-## Moderasyon: elle işaretlenen kimliklerin adı gizlenir ("Böcek #7K3M")
-const MODERATION_FILE: String = "moderation.json"
-const MODERATION_RELOAD_SEC: float = 60.0
 ## Profil kartından bildirim sebepleri (Mahalle; oda içi bildirim REPORT_REASONS'ı kullanır)
 const PROFILE_REPORT_REASONS: Array[String] = ["Uygunsuz isim", "Taciz", "Hile", "Diğer"]
 const PROFILE_REPORTS_PER_HOUR: int = 10
 const BLOCKED_MAX: int = 200
 ## Hesap silme: silinmiş kimlikler listesi (bir daha verilmez) ve web silme ucu
 const DELETED_IDS_FILE: String = "deleted_ids.json"
-const MM_HTTP_PORT: int = 7701
-const MM_HTTP_MAX_CLIENTS: int = 16
-const MM_HTTP_MAX_HEADER: int = 4096
-const MM_HTTP_MAX_BODY: int = 1024
-const MM_HTTP_TIMEOUT_SEC: float = 5.0
-const MM_HTTP_PER_HOUR_PER_IP: int = 10
-const MM_DELETE_PER_HOUR_PER_ID: int = 5
 ## Destek e-postası (yayından önce doldur)
 const SUPPORT_EMAIL: String = "aykutdiren2@gmail.com"
 ## Bağlantı güvenliği: yayında true olmalı (eşleştirici bağlantısı TLS). Yerel testte "--tls" argümanıyla da açılır.
 const USE_TLS: bool = false
-const TLS_CERT_ARG: String = "--tls-cert="
-const TLS_KEY_ARG: String = "--tls-key="
-## Yalnızca debug derlemede: yerel test sertifikasına güven ("--tls-trust=<pem>") ve ad eşleştirme ("--tls-cn=")
-const TLS_TRUST_ARG: String = "--tls-trust="
-const TLS_CN_ARG: String = "--tls-cn="
-
-
-## TLS açık mı (sabit ya da yerel test argümanı)?
-static func tls_enabled() -> bool:
-	return USE_TLS or OS.get_cmdline_user_args().has("--tls")
 
 
 ## Komut satırındaki "--ad=değer" argümanı (yoksa boş).
@@ -2038,11 +1915,6 @@ static func cmdline_value(prefix: String) -> String:
 		if a.begins_with(prefix):
 			return a.substr(prefix.length())
 	return ""
-
-
-## Gizlenmiş ad: "Böcek #7K3M"
-static func masked_name(uid: String) -> String:
-	return "Böcek #%s" % uid.substr(0, 4)
 
 
 static func room_privacy_valid(p: String) -> bool:

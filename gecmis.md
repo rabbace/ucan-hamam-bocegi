@@ -956,3 +956,11 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 - **CI:** `_v148_checks`. **Sürüm:** 1.4.8 (Android kod 17). Yayın aşağıda.
 - **Yayın (2026-12-22):** Android 1.4.8 (kod 17, `ucan_hamam_bocegi_1.4.8.aab`, 120.692.446 bayt, sha256 36ba9963…) ayrı `hamam_bocegi_148` worktree'den derlendi, 11 dilde sürüm notuyla üretim incelemesine gönderildi. iOS 1.4.8 Codemagic #9 (commit 368d266) App Store Connect'te işlendi; build 13 olarak 2026-12-22 12:29'da App Store incelemesine gönderildi ("Waiting for Review", otomatik yayın açık). iOS 1.4.7 onaylandı ve yayında. Codemagic'teki "post-processing failed" yalnız harici TestFlight iletişim bilgisi eksikliğinden.
 - **Firebase (1.4.9 sıralaması için):** Proje `ucan-hamam-bocegi`, ücretsiz Spark planı; Firestore (default) eur3, üretim kuralları (dışarıya kapalı); Anonim giriş açık, otomatik temizlik kapalı; Analytics ve Gemini kapalı. Oyuna henüz bağlı değil. İlk sürüm kapsamı (ChatGPT P7): anonim kimlik + filtreli takma ad, tek Normal rekor tablosu (ilk 50 + kendi sıran), ilk ölüm skoru + sunucu tutarlılık kuralları, çevrimdışı skoru sonra tek sefer gönderme.
+
+## #99 — 1.4.9 (test dalı): Ortak sıralama ve kullanılmayan kodun silinmesi (2026-12-22)
+
+- **Sıralama:** Android + iPhone tek tablo (Firebase, SDK yok, yalnız HTTPS). `core/BoardRules.gd` (kurallar, takma ad), `autoload/Siralama.gd` (ağ, bekleyen skor), `scenes/ui/LeaderboardModal.gd`, menüde kupa karosu, elenme notu. Yalnız Tek Başına Normal, ilk ölüm skoru. "Katıl" denmeden veri gitmez; "Ayrıl" sunucudaki kaydı siler.
+- **Kapalı:** `GameConfig.FIREBASE_API_KEY` boşken özellik hiç görünmez. Açmak için: Firebase'e uygulama kaydı + `server/firestore.rules` yayını (kullanıcı onayı).
+- **Test:** `.github/workflows/siralama-testi.yml` öykünücüde 32 kontrol; `_v149_checks`.
+- **Silinenler:** Mahalle, FriendsUi, eşleştirici/oda sunucusu, giriş bileti, hesap silme ucu, 78 ayar (~6000 satır). Aynı Wi-Fi ve botlar duruyor; RPC listesi ve NET_VERSION 10 değişmedi, 1.4.8 ile aynı odada oynanabilir (cihazda denenmedi).
+- **Gizlilik:** Taslak `taslak/gizlilik_1.4.9.md`; yayımlanan sayfa değişmedi, sıralama açılmadan önce güncellenmeli.

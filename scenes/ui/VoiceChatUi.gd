@@ -368,23 +368,20 @@ static func open_peer_modal(parent: Node, pid: int) -> Control:
 	name_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	ComicUiHelper.style_label(name_lbl, GameConfig.FS_H2, GameConfig.COLOR_INK, true)
 	body.add_child(name_lbl)
-	if NetworkManager.is_peer_blocked(pid):
-		body.add_child(_hint("Bu kişiyi engelledin: sesi hiç çalınmaz.", GameConfig.FS_SMALL, GameConfig.COLOR_WARN_RED))
-	else:
-		_row(body, "Sustur", "Bu oturum boyunca sesi, lafları ve özel sesleri çalmaz.",
-			func() -> Array:
-				var muted: bool = NetworkManager.is_peer_muted(pid)
-				return ["Susturuldu" if muted else "Açık", not muted],
-			func() -> void: NetworkManager.toggle_mute_peer(pid)
-		)
-		var vol_lbl: Label = _hint(L10n.t("Bu kişinin sesi: %%%d") % int(roundf(NetworkManager.get_voice_peer_volume(pid) * 100.0)), GameConfig.FS_SMALL, GameConfig.COLOR_DARK_TEXT)
-		body.add_child(vol_lbl)
-		var sl: HSlider = _slider(0.0, 1.0, 0.05, NetworkManager.get_voice_peer_volume(pid), func(v: float) -> void:
-			NetworkManager.set_voice_peer_volume(pid, v)
-			vol_lbl.text = L10n.t("Bu kişinin sesi: %%%d") % int(roundf(v * 100.0))
-		)
-		sl.name = "PeerVolumeSlider"
-		body.add_child(sl)
+	_row(body, "Sustur", "Bu oturum boyunca sesi, lafları ve özel sesleri çalmaz.",
+		func() -> Array:
+			var muted: bool = NetworkManager.is_peer_muted(pid)
+			return ["Susturuldu" if muted else "Açık", not muted],
+		func() -> void: NetworkManager.toggle_mute_peer(pid)
+	)
+	var vol_lbl: Label = _hint(L10n.t("Bu kişinin sesi: %%%d") % int(roundf(NetworkManager.get_voice_peer_volume(pid) * 100.0)), GameConfig.FS_SMALL, GameConfig.COLOR_DARK_TEXT)
+	body.add_child(vol_lbl)
+	var sl: HSlider = _slider(0.0, 1.0, 0.05, NetworkManager.get_voice_peer_volume(pid), func(v: float) -> void:
+		NetworkManager.set_voice_peer_volume(pid, v)
+		vol_lbl.text = L10n.t("Bu kişinin sesi: %%%d") % int(roundf(v * 100.0))
+	)
+	sl.name = "PeerVolumeSlider"
+	body.add_child(sl)
 	var close_btn: Button = Button.new()
 	close_btn.text = "Kapat"
 	close_btn.custom_minimum_size = Vector2(0.0, 60.0)

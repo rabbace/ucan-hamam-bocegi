@@ -76,9 +76,6 @@ const QUEST_BTN_W: float = 176.0
 const QUEST_CLAIMED_ALPHA: float = 0.6
 const STREAK_CARD_ICON: float = 64.0
 const STREAK_PARTY_ICON: float = 180.0
-const ID_BTN_W: float = 108.0
-const ID_BTN_H: float = 48.0
-const OFFLINE_ALPHA: float = 0.5
 const THEME_THUMB_H: float = 172.0
 ## OYNA penceresindeki yatay mekan şeridi
 const THEME_STRIP_ITEM: Vector2 = Vector2(128.0, 124.0)
@@ -140,9 +137,6 @@ var _cards: Dictionary = {}
 var name_input: LineEdit = null
 var notice_label: Label = null
 ## Faz 12.1: Böcek Kimliği (profil kartında ve profil penceresinde)
-var _id_label: Label = null
-var _id_copy_btn: Button = null
-var _id_share_btn: Button = null
 
 # Yerel ağ odaları penceresi (açıkken dolu)
 var _join_modal: Control = null
@@ -543,10 +537,6 @@ func _ready() -> void:
 	Monetization.xp_changed.connect(func(_l: int, _a: int, _b: int) -> void: _refresh_level_pill())
 	# Kaos kuralı yalnızca o maç(lar) için; menüye dönünce kapanır
 	NetworkManager.kaos_rule = ""
-	Mahalle.status_changed.connect(_refresh_identity)
-	Mahalle.identity_changed.connect(_refresh_identity)
-	Mahalle.friends_changed.connect(_refresh_identity)
-	Mahalle.invites_changed.connect(_refresh_identity)
 
 	if not NetworkManager.pending_notice.is_empty():
 		_show_notice(NetworkManager.pending_notice)
@@ -556,14 +546,12 @@ func _ready() -> void:
 	_update_crumbs(false)
 	_refresh_quest_badge()
 	_refresh_streak_pill()
-	_refresh_identity()
 	_refresh_play_sub()
 
 	get_viewport().size_changed.connect(_relayout)
 	_relayout()
 
 	# İlk açılış: önce tanıtım turu, bitince seri kutlaması (rehber turun son adımından açılır)
-	var link_pending: bool = GameConfig.ONLINE_ENABLED and not Mahalle.pending_link_id.is_empty()
 	if AudioManager.needs_language_choice() and tour_auto_allowed():
 		# Intro atlandıysa dil burada sorulur; dil değişirse menü yeniden kurulur, tur ondan sonra
 		var before: String = L10n.current()
@@ -571,15 +559,10 @@ func _ready() -> void:
 			if lang != before:
 				get_tree().reload_current_scene()
 			else:
-				_start_first_run_flow(link_pending)
+				_start_first_run_flow()
 		)
 	else:
-		_start_first_run_flow(link_pending)
-	# Faz 12.3: paylaşım bağlantısıyla açıldıysa "İstek gönderilsin mi?"
-	if GameConfig.ONLINE_ENABLED and not Mahalle.pending_link_id.is_empty():
-		var link_id: String = Mahalle.pending_link_id
-		Mahalle.pending_link_id = ""
-		FriendsUi.open_link_confirm(self, link_id)
+		_start_first_run_flow()
 	# Yazı boyutu değişince sahne yeniden kurulur; ayarlar penceresi yeniden açılır
 	if get_tree().root.has_meta("reopen_settings"):
 		get_tree().root.remove_meta("reopen_settings")
@@ -1456,11 +1439,7 @@ func _build_page(t: String) -> void:
 			_build_quests_page(page)
 		"friends":
 			_commit_name()
-			if GameConfig.ONLINE_ENABLED:
-				var froot: Control = FriendsUi.open_friends(page)
-				froot.name = "FriendsPage"
-			else:
-				_build_online_soon_page(page)
+			_build_online_soon_page(page)
 	_fit_page_content(page)
 
 
@@ -1656,7 +1635,6 @@ func _refresh_profile() -> void:
 		(_home_avatar as Avatar).set_char(NetworkManager.selected_char_id)
 	if _kitchen != null:
 		_kitchen.set_actor(NetworkManager.selected_char_id)
-	_refresh_identity()
 
 
 func _format_thousands(n: int) -> String:
@@ -1855,26 +1833,6 @@ func _open_quests_modal() -> void:
 		_switch_tab("quests")
 
 
-## Profil kartı, Böcek Kimliği satırı, Arkadaşlar rozeti ve internet yokken gri görünüm.
-func _refresh_identity() -> void:
-	if not GameConfig.ONLINE_ENABLED:
-		if _profile_id != null:
-			_profile_id.text = ""
-		return
-	var has_id: bool = Mahalle.has_account()
-	if _profile_id != null:
-		_profile_id.text = Mahalle.formatted_id() if has_id else "Kimlik çevrimiçi ilk girişte"
-	if _id_label != null and is_instance_valid(_id_label):
-		_id_label.text = tr("Böcek Kimliğin: %s") % Mahalle.formatted_id() if has_id else tr("Böcek Kimliğin çevrimiçi ilk girişte verilir")
-		_id_copy_btn.visible = has_id
-		_id_share_btn.visible = has_id
-	if _friends_nav != null:
-		# Rozet: gelen istekler + bekleyen davetler
-		var n_in: int = Mahalle.requests_in.size() + Mahalle.live_invites().size()
-		ComicUiHelper.set_badge_dot(_friends_nav.get_node("Box/Icon") as Control, n_in > 0, n_in)
-		_friends_nav.modulate = Color(1.0, 1.0, 1.0, 1.0 if Mahalle.reachable else OFFLINE_ALPHA)
-
-
 func _open_album() -> void:
 	AlbumModal.open(self)
 
@@ -1887,8 +1845,8 @@ func _open_guide() -> void:
 
 
 ## İlk açılış: önce tanıtım turu, bitince seri kutlaması (rehber turun son adımından açılır).
-func _start_first_run_flow(link_pending: bool) -> void:
-	if not AudioManager.has_seen_tip(GameConfig.TOUR_MENU_KEY) and not link_pending and tour_auto_allowed():
+func _start_first_run_flow() -> void:
+	if not AudioManager.has_seen_tip(GameConfig.TOUR_MENU_KEY) and tour_auto_allowed():
 		var tm: Timer = Timer.new()
 		tm.one_shot = true
 		tm.wait_time = GameConfig.TOUR_START_DELAY_SEC
@@ -2163,41 +2121,6 @@ func _open_profile_sheet() -> void:
 	name_input.text_changed.connect(_on_name_changed)
 	hv.add_child(name_input)
 
-	var id_row: HBoxContainer = HBoxContainer.new()
-	id_row.name = "IdRow"
-	id_row.add_theme_constant_override("separation", GameConfig.SP_XS)
-	body.add_child(id_row)
-	_id_label = Label.new()
-	_id_label.name = "IdLabel"
-	_id_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_id_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_id_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	ComicUiHelper.style_label(_id_label, GameConfig.FS_TINY, GameConfig.COLOR_BROWN, false)
-	id_row.add_child(_id_label)
-	_id_copy_btn = Button.new()
-	_id_copy_btn.name = "IdCopy"
-	_id_copy_btn.text = "Kopyala"
-	_id_copy_btn.custom_minimum_size = Vector2(ID_BTN_W, ID_BTN_H)
-	ComicUiHelper.style_bitten_button(_id_copy_btn, GameConfig.COLOR_SAGE, font, GameConfig.FS_TINY, 131)
-	_id_copy_btn.pressed.connect(func() -> void:
-		DisplayServer.clipboard_set(Mahalle.formatted_id())
-		_show_notice(tr("Kimliğin panoda: %s") % Mahalle.formatted_id())
-	)
-	id_row.add_child(_id_copy_btn)
-	_id_share_btn = Button.new()
-	_id_share_btn.name = "IdShare"
-	_id_share_btn.text = "Paylaş"
-	_id_share_btn.custom_minimum_size = Vector2(ID_BTN_W, ID_BTN_H)
-	ComicUiHelper.style_bitten_button(_id_share_btn, GameConfig.COLOR_BTN_SECONDARY, font, GameConfig.FS_TINY, 132)
-	_id_share_btn.pressed.connect(func() -> void:
-		var msg: String = FriendsUi.share_identity()
-		if not msg.is_empty():
-			_show_notice(msg)
-	)
-	id_row.add_child(_id_share_btn)
-	id_row.visible = GameConfig.ONLINE_ENABLED
-	_refresh_identity()
-
 	_build_stats_card(body)
 	_build_rival_card(body)
 	_build_menu_links(body, root)
@@ -2320,8 +2243,6 @@ func _build_menu_links(body: VBoxContainer, root: Control) -> void:
 		["guide", "guide", "Nasıl Oynanır", _open_guide],
 		["credits", "credits", "Emeği Geçenler", _open_credits],
 	]
-	if GameConfig.ONLINE_ENABLED:
-		items.append(["account", "account", "Hesabım", func() -> void: FriendsUi.open_account(self)])
 	for it: Array in items:
 		var b: Button = _make_icon_button(str(it[1]), str(it[2]), GameConfig.FS_SMALL, false, 34.0)
 		b.name = "Link_%s" % str(it[0])
@@ -2424,10 +2345,6 @@ func _open_mode_sheet() -> void:
 	# 1.4.6: "Yakında" kartları kaldırıldı; oyuncuya kapalı kapı gösterilmez.
 	if Platform.lan_available():
 		body.add_child(_mode_card(root, "lan", "Arkadaşlarla (Aynı Wi-Fi)", "Aynı modemdeyseniz biri oda kursun.", last == "lan", _open_lan_sheet))
-	if GameConfig.ONLINE_ENABLED:
-		var online: PanelContainer = _mode_card(root, "online", "Çevrimiçi", "Uzaktaki kankayla kodla buluş ya da rastgele sataş.", last == "online", _open_online_modal)
-		online.modulate.a = 1.0 if Mahalle.reachable else 0.75
-		body.add_child(online)
 
 
 ## Tek Başına zorluk seçici: Kolay · Normal · Zor (seçim kaydedilir, Günün Mutfağı'nı etkilemez).
@@ -2565,8 +2482,6 @@ func _start_last_mode() -> void:
 			NetworkManager.start_offline_bot_match(cnt, sk)
 		"lan":
 			_open_lan_sheet()
-		"online":
-			_open_online_modal()
 		_:
 			_on_solo_pressed()
 
@@ -3010,107 +2925,6 @@ func _on_connection_failed(reason: String) -> void:
 	_show_notice(reason)
 
 
-func _open_online_modal() -> void:
-	if not GameConfig.ONLINE_ENABLED:
-		_show_notice(GameConfig.ONLINE_SOON_TITLE)
-		return
-	_commit_name()
-	_remember_mode("online")
-	# Faz 12.1: ilk çevrimiçi girişte Böcek Kimliği alınır
-	Mahalle.activate()
-	var m: Dictionary = ComicUiHelper.build_modal(self, "ÇEVRİMİÇİ OYUN")
-	var body: VBoxContainer = m["body"] as VBoxContainer
-
-	var status_lbl: Label = Label.new()
-	status_lbl.text = tr("Sunucu: %s") % NetworkManager.server_host
-	status_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	status_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	ComicUiHelper.style_label(status_lbl, GameConfig.FS_SMALL, GameConfig.COLOR_BROWN, false)
-	body.add_child(status_lbl)
-
-	# Faz 12.4: odalar Mahalle oturumundan açılır; eşleştirici giriş bileti verir
-	var quick_btn: Button = _modal_button("Hızlı Oyun", GameConfig.COLOR_GREEN_GO, 72.0)
-	quick_btn.pressed.connect(func() -> void:
-		status_lbl.text = "Sunucuya bağlanılıyor..."
-		Mahalle.quick_play(_room_result_cb(status_lbl))
-	)
-	body.add_child(quick_btn)
-
-	_section_label(body, "Özel oda: kim girebilir?")
-	var priv_state: Dictionary = {"p": GameConfig.ROOM_PRIVACY_DEFAULT}
-	var priv_hint: Label = Label.new()
-	priv_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	ComicUiHelper.style_label(priv_hint, GameConfig.FS_TINY, GameConfig.COLOR_BROWN, false)
-	var priv_row: Control = FriendsUi.build_privacy_selector(priv_state, priv_hint, func(_p: String) -> void: pass)
-	body.add_child(priv_row)
-	body.add_child(priv_hint)
-	var priv_btn: Button = _modal_button("Özel Oda Kur", GameConfig.COLOR_GOLD, 64.0)
-	priv_btn.name = "CreatePrivateButton"
-	priv_btn.pressed.connect(func() -> void:
-		status_lbl.text = "Oda kuruluyor..."
-		Mahalle.create_room(str(priv_state["p"]), _room_result_cb(status_lbl))
-	)
-	body.add_child(priv_btn)
-
-	_section_label(body, "Kodla katıl")
-	var code_h: HBoxContainer = HBoxContainer.new()
-	code_h.add_theme_constant_override("separation", GameConfig.SP_S)
-	body.add_child(code_h)
-	var code_in: LineEdit = LineEdit.new()
-	code_in.placeholder_text = "Oda kodu (ör. KTRB)"
-	code_in.max_length = 4
-	code_in.custom_minimum_size = Vector2(0.0, 60.0)
-	code_in.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_style_line_edit(code_in)
-	code_h.add_child(code_in)
-	var code_btn: Button = _modal_button("Katıl", GameConfig.COLOR_BTN_SECONDARY, 60.0, GameConfig.FS_BODY)
-	code_btn.custom_minimum_size.x = 140.0
-	code_btn.pressed.connect(func() -> void:
-		status_lbl.text = "Oda aranıyor..."
-		Mahalle.join_code(code_in.text.strip_edges().to_upper(), _room_result_cb(status_lbl))
-	)
-	code_h.add_child(code_btn)
-
-	_section_label(body, "Sunucu adresi")
-	var host_h: HBoxContainer = HBoxContainer.new()
-	host_h.add_theme_constant_override("separation", GameConfig.SP_S)
-	body.add_child(host_h)
-	var host_in: LineEdit = LineEdit.new()
-	host_in.text = NetworkManager.server_host
-	host_in.placeholder_text = "IP veya alan adı"
-	host_in.custom_minimum_size = Vector2(0.0, 60.0)
-	host_in.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_style_line_edit(host_in)
-	host_h.add_child(host_in)
-	var save_btn: Button = _modal_button("Kaydet", GameConfig.COLOR_SAGE, 60.0, GameConfig.FS_BODY)
-	save_btn.custom_minimum_size.x = 140.0
-	var save_host: Callable = func() -> void:
-		var new_h: String = host_in.text.strip_edges()
-		if new_h.is_empty():
-			status_lbl.text = "Adres boş kalmasın, bir şey yaz."
-			return
-		NetworkManager.save_server_host(new_h)
-		status_lbl.text = tr("Kaydedildi. Sunucu: %s") % NetworkManager.server_host
-	save_btn.pressed.connect(save_host)
-	host_in.text_submitted.connect(func(_t: String) -> void:
-		save_host.call()
-	)
-	host_h.add_child(save_btn)
-
-	_add_close_button(m)
-
-
-## Oda isteği yanıtı: başarılıysa Mahalle bileti alıp bağlanır (bağlanınca Lobi'ye geçilir), değilse sebep yazılır.
-func _room_result_cb(status_lbl: Label) -> Callable:
-	return func(res: Dictionary) -> void:
-		if not is_instance_valid(status_lbl):
-			return
-		if bool(res.get("ok", false)):
-			status_lbl.text = tr("Odaya giriliyor (%s)...") % str(res.get("code", ""))
-		else:
-			status_lbl.text = str(res.get("reason", "Bağlantı reddedildi."))
-
-
 # ---------------------------------------------------------------------------
 # Ayarlar
 # ---------------------------------------------------------------------------
@@ -3265,11 +3079,6 @@ func _build_settings_play(body: VBoxContainer) -> void:
 
 ## Hesap ve Destek: kimlik, reklam gizliliği, tanıtım turu, geri bildirim, değerlendirme.
 func _build_settings_account(body: VBoxContainer, settings_root: Control) -> void:
-	# Faz 12.1: kimlik, kurtarma kodu, geri yükleme
-	if GameConfig.ONLINE_ENABLED:
-		_add_setting_row(body, tr("Böcek Kimliği"), Mahalle.formatted_id() + tr(" · Kurtarma Kodu, Kimliğimi Geri Yükle") if Mahalle.has_account() else tr("Kurtarma Kodu, Kimliğimi Geri Yükle"),
-			func() -> Array: return ["Aç", true],
-			func() -> void: FriendsUi.open_account(self))
 	# AB/İngiltere: reklam onayı sonradan değiştirilebilmeli (UMP)
 	if Monetization.privacy_options_required():
 		_add_setting_row(body, "Reklam gizlilik seçenekleri", "Kişiselleştirilmiş reklam onayını değiştir",
@@ -3317,7 +3126,7 @@ func _open_voice_settings_modal() -> void:
 		_add_setting_row(body, tr("Kendi sesini kaydet"), tr("Laf atma, sataşma ve zafer için 2 sn'lik sesin (%d / 3 dolu)") % filled,
 			func() -> Array: return ["Aç", true],
 			func() -> void: VoiceRecorderModal.open(self))
-		_add_setting_row(body, "Arkadaşların özel seslerini çal", "Yalnızca Özel Oda ve LAN'da. Hızlı Oyun'da hiç çalmaz." if GameConfig.ONLINE_ENABLED else "Aynı Wi-Fi'deki odalarda arkadaşlarının kaydettiği sesler çalar.",
+		_add_setting_row(body, "Arkadaşların özel seslerini çal", "Aynı Wi-Fi'deki odalarda arkadaşlarının kaydettiği sesler çalar.",
 			func() -> Array: return _on_off(AudioManager.friend_voices_enabled),
 			func() -> void: AudioManager.set_friend_voices_enabled(not AudioManager.friend_voices_enabled))
 	# Faz 13A: sesli sohbet (TwoVoip eklentisi yoksa bölüm gizli)

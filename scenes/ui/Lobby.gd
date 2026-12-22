@@ -56,9 +56,6 @@ var _bot_skill_btn: Button = null
 # Faz 11.7: oda sahibine "Özel sesler: Açık/Kapalı"
 var _voice_btn: Button = null
 # Faz 12.4: oda gizliliği (oda sahibi değiştirir) ve "Arkadaş Davet Et"
-var _privacy_box: VBoxContainer = null
-var _privacy_state: Dictionary = {"p": GameConfig.ROOM_PRIVACY_DEFAULT}
-var _friend_invite_btn: Button = null
 # Faz 13A: sesli sohbet düğümü, lobi kutusu ve konuşanın kartı (hafif parlama)
 var _vc: VoiceChat = null
 var _vc_box: VBoxContainer = null
@@ -92,7 +89,6 @@ func _ready() -> void:
 	_build_bot_row()
 	_build_series_row()
 	_build_voice_row()
-	_build_privacy_row()
 	if not NetworkManager.is_offline_bots:
 		_build_voice_chat_box()
 	_build_char_buttons()
@@ -305,10 +301,6 @@ func _refresh_players() -> void:
 		var crown_n: int = int(pdata.get("crown", 0))
 		if crown_n > 0:
 			extra = (tr("TAÇ x%d") % crown_n) + " · " + extra
-		# Faz 12.1: gerçek oyuncunun Böcek Kimliği (botlarda yok)
-		var p_uid: String = str(pdata.get("uid", ""))
-		if not p_uid.is_empty():
-			extra += " · %s" % GameConfig.format_account_id(p_uid)
 		var c_id: String = str(pdata["char_id"])
 		card.setup(c_id, extra, true)
 		card.set_skin(str(pdata.get("skin", "")))
@@ -320,12 +312,7 @@ func _refresh_players() -> void:
 			players_box.add_child(PlayerSafetyUi.build_actions_row(self, pid))
 		var cap_pid: int = pid
 		var cap_cid: String = c_id
-		var cap_name: String = str(pdata["name"])
 		card.card_selected.connect(func(_cid: String) -> void:
-			# Faz 12.3: diğer oyuncunun kartı profil kartını açar (altında "Arkadaş Ekle")
-			if cap_pid != local_uid and not p_uid.is_empty():
-				FriendsUi.open_profile(self, p_uid, cap_name, cap_cid)
-				return
 			_open_skills(cap_cid, cap_pid == local_uid)
 		)
 
@@ -335,7 +322,6 @@ func _refresh_players() -> void:
 	start_button.visible = is_host and not (NetworkManager.is_dedicated_mode and NetworkManager.is_public_room)
 	_refresh_bot_row(is_host)
 	_refresh_voice_row(is_host)
-	_refresh_privacy_row(is_host)
 	if _vc_box != null:
 		(_vc_box.get_meta("refresh") as Callable).call()
 	var min_players: int = 1 if GameConfig.DEBUG else 2
@@ -361,46 +347,6 @@ func _refresh_voice_row(is_host: bool) -> void:
 	var on: bool = NetworkManager.room_voices_enabled
 	_voice_btn.text = tr("Özel sesler: %s") % (tr("Açık") if on else tr("Kapalı"))
 	ComicUiHelper.style_bitten_button(_voice_btn, GameConfig.COLOR_GREEN_GO if on else Color("#E6DACB"), AssetHelper.get_ui_font(), GameConfig.FS_SMALL, 333)
-
-
-## Faz 12.4: Özel Oda gizliliği (yalnızca oda sahibi) ve "Arkadaş Davet Et" (sahip; gizlilik "Sadece davetliler"
-## değilse odadaki herkes).
-func _refresh_privacy_row(is_host: bool) -> void:
-	if _privacy_box == null:
-		return
-	var private_online: bool = NetworkManager.is_dedicated_mode and not NetworkManager.is_public_room
-	_privacy_box.visible = private_online and is_host and not NetworkManager.in_match
-	if _privacy_box.visible and str(_privacy_state["p"]) != NetworkManager.room_privacy:
-		_privacy_state["p"] = NetworkManager.room_privacy
-		(_privacy_state["refresh"] as Callable).call()
-	_friend_invite_btn.visible = private_online and Mahalle.has_account() \
-		and (is_host or NetworkManager.room_privacy != GameConfig.ROOM_PRIVACY_INVITE)
-
-
-func _build_privacy_row() -> void:
-	var action_box: Node = start_button.get_parent()
-	_privacy_box = VBoxContainer.new()
-	_privacy_box.name = "PrivacyBox"
-	_privacy_box.add_theme_constant_override("separation", 2)
-	var hint: Label = Label.new()
-	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	ComicUiHelper.style_label(hint, GameConfig.FS_TINY, GameConfig.COLOR_BROWN, false)
-	_privacy_state["p"] = NetworkManager.room_privacy
-	var row: Control = FriendsUi.build_privacy_selector(_privacy_state, hint, func(p: String) -> void:
-		NetworkManager.request_room_privacy.rpc_id(1, p)
-	)
-	_privacy_box.add_child(row)
-	_privacy_box.add_child(hint)
-	action_box.add_child(_privacy_box)
-	action_box.move_child(_privacy_box, start_button.get_index())
-	_friend_invite_btn = Button.new()
-	_friend_invite_btn.name = "FriendInviteButton"
-	_friend_invite_btn.text = "Arkadaş Davet Et"
-	_friend_invite_btn.custom_minimum_size = Vector2(0.0, SECONDARY_BTN_HEIGHT)
-	ComicUiHelper.style_bitten_button(_friend_invite_btn, GameConfig.COLOR_GREEN_GO, AssetHelper.get_ui_font(), GameConfig.FS_BODY, 334)
-	_friend_invite_btn.pressed.connect(func() -> void: FriendsUi.open_invite_friends(self))
-	action_box.add_child(_friend_invite_btn)
-	action_box.move_child(_friend_invite_btn, start_button.get_index())
 
 
 ## Faz 13A: sesli sohbet (eklenti yoksa kutu hiç görünmez; Hızlı Oyun'da da gizli).

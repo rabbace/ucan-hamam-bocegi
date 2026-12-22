@@ -33,7 +33,6 @@ Boot="*res://autoload/Boot.gd"
 NetworkManager="*res://autoload/NetworkManager.gd"
 AudioManager="*res://autoload/AudioManager.gd"
 Monetization="*res://autoload/Monetization.gd"
-Mahalle="*res://autoload/Mahalle.gd"
 Siralama="*res://autoload/Siralama.gd"
 KeyboardAvoider="*res://ui/KeyboardAvoider.gd"
 

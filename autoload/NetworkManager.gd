@@ -56,7 +56,6 @@ var is_dedicated_mode: bool = false
 var in_match: bool = false
 var players: Dictionary = {} # peer_id -> {name, char_id, is_alive, score, wins}
 var pending_notice: String = ""
-var server_host: String = GameConfig.DEFAULT_SERVER_HOST
 var room_code: String = ""
 var room_owner_id: int = 1
 var is_public_room: bool = false
@@ -139,10 +138,6 @@ var _voices_sent: bool = false
 var _reports_sent: Dictionary = {} # hedef pid -> true
 var _reports_flushed: bool = false
 var _server_report_counts: Dictionary = {} # peer_id -> int
-# Faz 12.4: giriş bileti (istemci: eşleştiriciden alınan; sunucu: imza anahtarı ve kullanılmış biletler)
-var _join_ticket: String = ""
-var room_ticket_key: PackedByteArray = PackedByteArray()
-var _used_ticket_nonces: Dictionary = {} # nonce -> bitiş unix sn
 # Faz 13A: sesli sohbet (oda anahtarları, yerel kip, oturumluk susturma/ses seviyesi, sayaçlar)
 var room_voice_chat_enabled: bool = true
 var room_bug_voice_forced: bool = false
@@ -217,16 +212,6 @@ func load_local_settings() -> void:
 	local_player_name = saved_name.substr(0, GameConfig.MAX_NAME_LENGTH)
 	selected_char_id = str(cfg.get_value("player", "char_id", "klasik"))
 	selected_bg_id = str(cfg.get_value("player", "bg_id", "mutfak"))
-	server_host = str(cfg.get_value("online", "server_host", GameConfig.DEFAULT_SERVER_HOST))
-
-
-func save_server_host(new_host: String) -> void:
-	var clean: String = new_host.strip_edges()
-	server_host = clean if not clean.is_empty() else GameConfig.DEFAULT_SERVER_HOST
-	var cfg: ConfigFile = ConfigFile.new()
-	cfg.load(GameConfig.SETTINGS_PATH)
-	cfg.set_value("online", "server_host", server_host)
-	SafeSave.save(cfg, GameConfig.SETTINGS_PATH)
 
 
 func is_dedicated_server() -> bool:
@@ -334,48 +319,10 @@ func host_game() -> bool:
 		"total_points": 0,
 		"crown": 0,
 		"title": Monetization.album_title_id(),
-		"uid": Mahalle.account_id,
 	}
 	_discovery.start_broadcast(host_name, players.size(), false)
 	_cache_own_voices_as_host()
 	players_updated.emit()
-	return true
-
-
-## 8.9: Ayrılmış oda sunucusu başlatır (peer 1 sunucudur, oyuncu değildir).
-func start_dedicated_room(port: int, code: String, p_is_public: bool, privacy: String = GameConfig.ROOM_PRIVACY_DEFAULT) -> bool:
-	leave_game()
-	var peer: MultiplayerPeer = _transport.create_host(port, GameConfig.NET_MAX_CLIENTS + 1)
-	if peer == null:
-		return false
-	multiplayer.multiplayer_peer = peer
-	is_multiplayer_match = true
-	is_dedicated_mode = true
-	in_match = false
-	room_code = code
-	is_public_room = p_is_public
-	room_privacy = privacy if GameConfig.room_privacy_valid(privacy) else GameConfig.ROOM_PRIVACY_DEFAULT
-	room_owner_id = 0
-	players.clear()
-	return true
-
-
-## 8.9: Çevrimiçi eşleştirici tarafından verilen odaya bağlanır. Faz 12.4: ticket = eşleştiricinin giriş bileti.
-func join_online_room(port: int, code: String, p_is_public: bool, ticket: String = "") -> bool:
-	leave_game()
-	_join_ticket = ticket
-	var peer: MultiplayerPeer = _transport.create_client(server_host, port)
-	if peer == null:
-		connection_failed.emit("Sunucuya ulaşılamadı. İnternetini kontrol et.")
-		return false
-	multiplayer.multiplayer_peer = peer
-	is_multiplayer_match = true
-	is_dedicated_mode = true
-	in_match = false
-	room_code = code
-	is_public_room = p_is_public
-	_connect_timer = get_tree().create_timer(GameConfig.NET_CONNECT_TIMEOUT_SEC)
-	_connect_timer.timeout.connect(_on_connect_timeout)
 	return true
 
 
@@ -449,7 +396,6 @@ func leave_game() -> void:
 	room_owner_id = 1
 	is_public_room = false
 	room_privacy = GameConfig.ROOM_PRIVACY_DEFAULT
-	_used_ticket_nonces.clear()
 	in_match = false
 	quick_play_countdown = -1.0
 
@@ -634,15 +580,11 @@ func _on_connect_timeout() -> void:
 func _on_connected_to_server() -> void:
 	_connect_timer = null
 	_apply_peer_timeout(1)
-	# Faz 12.4: ilk mesaj giriş biletiyle (ayrılmış odada kimlik buradan gelir); LAN'da bilet yok
-	register_player.rpc_id(1, local_player_name, selected_char_id, GameConfig.NET_VERSION, _join_ticket)
-	_join_ticket = ""
+	# Son alan eski çevrimiçi bilet; 1.4.8 ile aynı odada oynanabilsin diye mesaj biçimi korunur
+	register_player.rpc_id(1, local_player_name, selected_char_id, GameConfig.NET_VERSION, "")
 	var prof: Vector2 = get_local_profile()
 	report_profile.rpc_id(1, int(roundf(prof.x * 10.0)), int(prof.y))
 	report_title.rpc_id(1, Monetization.album_title_id())
-	# LAN: sunucu yok, kimlik yalnızca gösterim ve "Arkadaş Ekle" içindir
-	if not is_dedicated_mode and not Mahalle.account_id.is_empty():
-		report_user_id.rpc_id(1, Mahalle.account_id)
 	connection_succeeded.emit()
 
 
@@ -723,7 +665,7 @@ func _on_peer_disconnected(peer_id: int) -> void:
 
 
 @rpc("any_peer", "call_remote", "reliable")
-func register_player(p_name: String, p_char_id: String, p_version: int, p_ticket: String) -> void:
+func register_player(p_name: String, p_char_id: String, p_version: int, _p_ticket: String) -> void:
 	if not multiplayer.is_server():
 		return
 	var sender_id: int = multiplayer.get_remote_sender_id()
@@ -735,21 +677,6 @@ func register_player(p_name: String, p_char_id: String, p_version: int, p_ticket
 	if p_version != GameConfig.NET_VERSION:
 		_reject_peer(sender_id, "Sürüm uyuşmazlığı! Oyunu güncelleyin.")
 		return
-	# Faz 12.4: ayrılmış odada giriş bileti zorunlu (imza, oda kodu, 60 sn, tek kullanım); kimlik biletten gelir
-	var ticket_uid: String = ""
-	var ticket_masked: bool = false
-	if is_dedicated_mode:
-		var tk: Dictionary = verify_join_ticket(p_ticket)
-		if tk.has("error"):
-			print("[Oda] Geçersiz giriş bileti (%s), bağlantı kesiliyor." % str(tk["error"]))
-			_reject_peer(sender_id, "Giriş bileti geçersiz. Odaya yeniden katıl.")
-			return
-		ticket_uid = str(tk["uid"])
-		ticket_masked = bool(tk["masked"])
-		for k: Variant in players.keys():
-			if str((players[k] as Dictionary).get("uid", "")) == ticket_uid:
-				_reject_peer(sender_id, "Bu kimlik zaten odada.")
-				return
 	if in_match:
 		_reject_peer(sender_id, "Maç devam ediyor, daha sonra katılın.")
 		return
@@ -762,9 +689,6 @@ func register_player(p_name: String, p_char_id: String, p_version: int, p_ticket
 		players.erase(bots_now[bots_now.size() - 1])
 
 	var clean_name: String = sanitize_player_name(p_name)
-	# Faz 12.5: moderasyonla işaretli kimliğin adı "Böcek #7K3M" görünür
-	if ticket_masked:
-		clean_name = GameConfig.masked_name(ticket_uid)
 	var valid_char: String = p_char_id if CharacterData.CHARACTERS.has(p_char_id) else "klasik"
 
 	players[sender_id] = {
@@ -777,8 +701,6 @@ func register_player(p_name: String, p_char_id: String, p_version: int, p_ticket
 		"total_points": 0,
 		"crown": 0,
 	}
-	if not ticket_uid.is_empty():
-		players[sender_id]["uid"] = ticket_uid
 	if is_dedicated_mode and room_owner_id == 0:
 		room_owner_id = sender_id
 	if not is_dedicated_mode:
@@ -801,22 +723,6 @@ func sync_room_meta(owner_id: int, code: String, p_is_public: bool, privacy: Str
 	players_updated.emit()
 
 
-## Faz 12.4: giriş biletini doğrular (imza, oda kodu, süre) ve tek kullanımlık yapar.
-func verify_join_ticket(ticket: String) -> Dictionary:
-	var now: int = int(Time.get_unix_time_from_system())
-	var res: Dictionary = RoomTicket.verify(room_ticket_key, ticket, room_code, now)
-	if res.has("error"):
-		return res
-	for n_v: Variant in _used_ticket_nonces.keys():
-		if int(_used_ticket_nonces[n_v]) < now:
-			_used_ticket_nonces.erase(n_v)
-	var nonce: String = str(res["nonce"])
-	if nonce.is_empty() or _used_ticket_nonces.has(nonce):
-		return {"error": "tekrar"}
-	_used_ticket_nonces[nonce] = int(res["exp"])
-	return res
-
-
 ## Faz 12.4: oda sahibi gizliliği değiştirir (yalnızca Özel Oda, maç dışında).
 @rpc("any_peer", "call_local", "reliable")
 func request_room_privacy(privacy: String) -> void:
@@ -828,11 +734,6 @@ func request_room_privacy(privacy: String) -> void:
 	room_privacy = privacy
 	sync_room_meta.rpc(room_owner_id, room_code, is_public_room, room_privacy)
 	room_privacy_changed.emit()
-
-
-## Oda sahibinin Böcek Kimliği (eşleştiriciye durum mesajında gider).
-func room_owner_uid() -> String:
-	return str((players.get(room_owner_id, {}) as Dictionary).get("uid", ""))
 
 
 @rpc("authority", "call_remote", "reliable")
@@ -1810,19 +1711,9 @@ func report_title(title_id: String) -> void:
 ## Faz 12.2: LAN odasında oyuncunun Böcek Kimliği (sunucu yok, doğrulanamaz: yalnızca gösterim ve "Arkadaş Ekle").
 ## Ayrılmış odada kimlik yalnızca giriş biletinden gelir; bu RPC orada yok sayılır.
 @rpc("any_peer", "call_remote", "reliable")
-func report_user_id(uid: String) -> void:
-	var sender_id: int = _sender_id()
-	if not _rpc_guard(sender_id, false) or not players.has(sender_id) or is_dedicated_mode:
-		return
-	var clean: String = GameConfig.normalize_account_id(uid)
-	if clean.is_empty() or str(players[sender_id].get("uid", "")) == clean:
-		return
-	# Aynı kimlik odada ikinci kez görünmesin
-	for k: Variant in players.keys():
-		if int(k) != sender_id and str((players[k] as Dictionary).get("uid", "")) == clean:
-			return
-	players[sender_id]["uid"] = clean
-	sync_players.rpc(players)
+func report_user_id(_uid: String) -> void:
+	# 1.4.9: çevrimiçi kimlik kaldırıldı; mesaj yalnız 1.4.8 ile aynı odada oynanabilsin diye duruyor
+	pass
 
 
 ## Odadaki gerçek oyuncuların kimlikleri (eşleştiriciye durum mesajında gider).
@@ -2389,15 +2280,9 @@ func peer_voice_mode(pid: int) -> int:
 	return int((players.get(pid, {}) as Dictionary).get("vc", GameConfig.VOICE_MODE_OFF))
 
 
-## Faz 12D: engellenen kişi (Böcek Kimliği engel listende) sesli sohbette otomatik susturulur.
-func is_peer_blocked(pid: int) -> bool:
-	var uid: String = str((players.get(pid, {}) as Dictionary).get("uid", ""))
-	return not uid.is_empty() and Mahalle.is_blocked(uid)
-
-
-## Bu kişinin sesi çalınabilir mi (susturulmamış, engellenmemiş, "Herkesi sustur" kapalı)?
+## Bu kişinin sesi çalınabilir mi (susturulmamış, "Herkesi sustur" kapalı)?
 func voice_peer_audible(pid: int) -> bool:
-	return not voice_mute_all and not is_peer_muted(pid) and not is_peer_blocked(pid)
+	return not voice_mute_all and not is_peer_muted(pid)
 
 
 func get_voice_peer_volume(pid: int) -> float:

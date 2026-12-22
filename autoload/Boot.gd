@@ -1,18 +1,12 @@
 extends Node
 
-## 8.9: Başlatma yöneticisi — komut satırından sunucu veya normal oyun modunu seçer.
+## Başlatma: kayıt göçü, düğme hissi ve açılış sayacı.
 
 
 func _ready() -> void:
-	var args: PackedStringArray = OS.get_cmdline_user_args()
 	# 1.4.5: kayıt dosyaları güncel sürüme (diğer autoload'lar okumadan önce; ilerleme silinmez)
-	if not args.has("--matchmaker") and not args.has("--room"):
-		SaveMigration.run_startup()
-	if args.has("--matchmaker"):
-		call_deferred("_switch_to", "res://server/Matchmaker.tscn")
-	elif args.has("--room"):
-		call_deferred("_switch_to", "res://server/RoomServer.tscn")
-	elif DisplayServer.get_name() != "headless":
+	SaveMigration.run_startup()
+	if DisplayServer.get_name() != "headless":
 		# Faz 13B: her butona basma hissi (ölçek + tık + titreşim)
 		get_tree().node_added.connect(_on_node_added)
 		LocalStats.note_open()
@@ -21,10 +15,6 @@ func _ready() -> void:
 func _on_node_added(node: Node) -> void:
 	if node is BaseButton:
 		UiFeel.attach(node as BaseButton)
-
-
-func _switch_to(scene_path: String) -> void:
-	get_tree().change_scene_to_file(scene_path)
 
 
 ## Masaüstünde (Steam) F11 veya Alt+Enter ile tam ekran / pencere geçişi.
