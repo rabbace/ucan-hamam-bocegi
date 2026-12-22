@@ -182,6 +182,9 @@ var _death_dim: ColorRect = null
 var _death_host: MarginContainer = null
 var _winner_host: MarginContainer = null
 var _record_label: Label = null
+## 1.4.9: rekor satırının altındaki sıralama notu (sunucu yanıtı panelden önce ya da sonra gelebilir)
+var _record_base: String = ""
+var _board_note: String = ""
 var _kirinti_label: Label = null
 var _quest_label: Label = null
 var _quest_bar: ProgressBar = null
@@ -515,6 +518,8 @@ func show_death_panel(final_score: int, char_id: String = "klasik", death_cause:
 		_record_label.add_theme_stylebox_override("normal", _pill_style(GameConfig.COLOR_GOLD if has_near else Color(0.48, 0.36, 0.29, 0.12), GameConfig.COLOR_INK if has_near else Color(0.0, 0.0, 0.0, 0.0)))
 		_record_label.add_theme_color_override("font_color", GameConfig.COLOR_INK if has_near else GameConfig.COLOR_BROWN)
 	_near_miss_line = ""
+	_record_base = _record_label.text
+	_apply_board_note()
 
 	# Kırıntı satırı (0 -> N sayarak)
 	_kirinti_label.visible = earned_kirinti >= 0
@@ -1963,6 +1968,32 @@ func _difficulty_tag() -> String:
 	if match_difficulty == GameConfig.DIFFICULTY_NORMAL:
 		return ""
 	return " (%s)" % tr(str(GameConfig.get_difficulty(match_difficulty)["name"]))
+
+
+## Yeni sıralama rekoru gönderilirken çağrılır; satır yeri baştan ayrılır, yanıt gelince yazı değişir.
+func begin_board_note() -> void:
+	_board_note = tr("Sıralamaya gönderiliyor...")
+	if not Siralama.rank_confirmed.is_connected(_on_board_rank):
+		Siralama.rank_confirmed.connect(_on_board_rank)
+		Siralama.submit_waiting.connect(_on_board_waiting)
+
+
+func _on_board_rank(_score: int, rank: int, old_rank: int) -> void:
+	_board_note = tr("Sıralamadaki yerin: %s") % BoardRules.rank_text(rank)
+	if old_rank > rank and old_rank <= BoardRules.RANK_COUNT_LIMIT:
+		_board_note += "  " + tr("(%d sıra yükseldin)") % (old_rank - rank)
+	_apply_board_note()
+
+
+func _on_board_waiting(_score: int) -> void:
+	_board_note = tr("Rekorun bağlantı gelince gönderilecek.")
+	_apply_board_note()
+
+
+func _apply_board_note() -> void:
+	if _record_label == null or _record_base.is_empty():
+		return
+	_record_label.text = _record_base if _board_note.is_empty() else _record_base + "\n" + _board_note
 
 
 func _load_best_score() -> int:

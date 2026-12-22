@@ -2018,6 +2018,7 @@ func _v145_checks() -> void:
 	_v147_checks()
 	_safe_save_checks()
 	_v148_checks()
+	_v149_checks()
 	print("1.4.5 kontrolleri bitti.")
 
 
@@ -2812,3 +2813,76 @@ func _v148_checks() -> void:
 		if GameConfig.bg_mirror_texture(GameConfig.get_bg_theme(bg)) == null:
 			_fail("Ters arka plan yok: " + bg)
 	print("1.4.8 arayüz kontrolleri bitti.")
+
+
+## 1.4.9: ortak sıralama kuralları, takma ad, kayıt ve pencere (ağsız).
+func _v149_checks() -> void:
+	var ok_run: Dictionary = {"difficulty": "normal", "warmup": GameConfig.WARMUP_PAIR_COUNT, "score": 30, "pairs": 20, "seconds": 40.0, "char": "klasik"}
+	if not BoardRules.ineligible_reason(ok_run).is_empty():
+		_fail("Sıralama: normal koşu sayılmadı")
+	for bad: Dictionary in [{"multiplayer": true}, {"bots": true}, {"difficulty": "kolay"}, {"difficulty": "zor"}, {"difficulty": "kaos_ay"},
+			{"daily": true}, {"boss": "x"}, {"kaos": "ay"}, {"challenge": true}, {"assist": true}, {"resumed": true}, {"revives": 1},
+			{"warmup": GameConfig.NEWCOMER_WARMUP_PAIRS}]:
+		var r: Dictionary = ok_run.duplicate()
+		r.merge(bad, true)
+		if BoardRules.ineligible_reason(r).is_empty():
+			_fail("Sıralama: sayılmaması gereken koşu sayıldı: " + str(bad))
+	# Gerçek parkurun hız profili sınırın içinde kalmalı (her çift 8 puan bile olsa)
+	var tl: ObstacleTimeline = ObstacleTimeline.new()
+	tl.difficulty = GameConfig.DIFFICULTY_NORMAL
+	tl.generate(4242, false)
+	for sec: int in range(4, 400, 3):
+		var dist: float = tl.distance_at(float(sec))
+		var pairs: int = int(maxf(dist - GameConfig.FIRST_OBSTACLE_DIST, 0.0) / GameConfig.OBSTACLE_SPACING) + (1 if dist > GameConfig.FIRST_OBSTACLE_DIST else 0)
+		if pairs > 0 and (not BoardRules.plausible(pairs * BoardRules.MAX_POINTS_PER_PAIR, pairs, sec) or not BoardRules.plausible(pairs, pairs, sec)):
+			_fail("Sıralama: gerçek koşu sınırı aşıyor (%d sn, %d çift)" % [sec, pairs])
+			break
+	if BoardRules.plausible(161, 20, 40) or BoardRules.plausible(100, 100, 20) or BoardRules.plausible(5, 10, 60):
+		_fail("Sıralama: imkânsız puan kabul edildi")
+	# Sunucu kuralları oyundakiyle aynı sayıları kullanmalı
+	if FileAccess.file_exists("res://server/firestore.rules"):
+		var rules: String = FileAccess.get_file_as_string("res://server/firestore.rules")
+		for needle: String in ["d.p <= %d" % BoardRules.MAX_PAIRS, "d.t <= %d" % BoardRules.MAX_SECONDS, "d.s <= d.p * %d" % BoardRules.MAX_POINTS_PER_PAIR,
+				"d.p * 100 <= d.t * %d + %d" % [BoardRules.PAIRS_PER_100_SEC, BoardRules.PAIRS_SLACK * 100],
+				"request.query.limit <= %d" % BoardRules.RANK_COUNT_LIMIT, "d.n >= %d && d.n <= %d" % [BoardRules.NAME_NUM_MIN, BoardRules.NAME_NUM_MAX]]:
+			if not rules.contains(needle):
+				_fail("Sıralama: sunucu kuralı oyundan farklı: " + needle)
+	for cid: String in CharacterData.ALL_ORDER:
+		if RegEx.create_from_string("^[a-z0-9_]{1,24}$").search(cid) == null:
+			_fail("Sıralama: böcek kimliği sunucu biçimine uymuyor: " + cid)
+	# Takma ad: her ad geçerli, bilinmeyen kelime çökmez
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = 7
+	for i: int in range(200):
+		if not BoardRules.name_ids_ok(BoardRules.random_name_ids(rng)):
+			_fail("Sıralama: geçersiz takma ad")
+	if BoardRules.display_name(Vector3i(60, 100, 321)).is_empty():
+		_fail("Sıralama: bilinmeyen takma ad boş")
+	# Eşit puan aynı sırayı alır, önce ulaşan üstte
+	var rk: Array[Dictionary] = [{"uid": "a", "score": 5, "at": "2"}, {"uid": "b", "score": 9, "at": "1"}, {"uid": "c", "score": 5, "at": "1"}, {"uid": "d", "score": 1, "at": "1"}]
+	rk = BoardRules.ranked(rk)
+	if str(rk[1]["uid"]) != "c" or int(rk[1]["rank"]) != 2 or int(rk[2]["rank"]) != 2 or int(rk[3]["rank"]) != 4:
+		_fail("Sıralama: sıra numaraları yanlış")
+	if not BoardRules.parse_doc({"fields": {"s": 3}}).is_empty() or not BoardRules.parse_doc(null).is_empty():
+		_fail("Sıralama: bozuk kayıt ayıklanmadı")
+	# Yerel kayıt: katılmadan saklanır, düşük puan ezmez, cihaz rekoruna dokunmaz
+	var keep: Dictionary = {"j": Siralama.joined, "b": Siralama.best, "s": Siralama.sent, "e": Siralama._emu}
+	Siralama._emu = "127.0.0.9"
+	Siralama.joined = false
+	Siralama.best = {}
+	Siralama.sent = {}
+	if Siralama.note_run(ok_run) != "yeni" or int(Siralama.best.get("s", 0)) != 30 or Siralama.has_pending():
+		_fail("Sıralama: ilk koşu saklanmadı ya da katılmadan gönderilecek göründü")
+	var low: Dictionary = ok_run.duplicate()
+	low["score"] = 25
+	if not Siralama.note_run(low).is_empty() or int(Siralama.best["s"]) != 30:
+		_fail("Sıralama: düşük puan en iyiyi ezdi")
+	Siralama.best = {}
+	Siralama._load()
+	if int(Siralama.best.get("s", 0)) != 30:
+		_fail("Sıralama: kayıt geri okunmadı")
+	Siralama.joined = bool(keep["j"])
+	Siralama.best = keep["b"] as Dictionary
+	Siralama.sent = keep["s"] as Dictionary
+	Siralama._save()
+	Siralama._emu = str(keep["e"])

@@ -318,6 +318,10 @@ const DEFAULT_SERVER_HOST: String = "127.0.0.1"
 ## Çevrimiçi özellikler (Hızlı Oyun, Özel Oda, Böcek Kimliği, Arkadaşlar, Hesabım). Sunucu alınana kadar kapalı;
 ## açmak için true yap, DEFAULT_SERVER_HOST'u sunucu adresine çevir ve TLS'yi kur (server/SUNUCU_KURULUM.md).
 const ONLINE_ENABLED: bool = false
+## 1.4.9 ortak sıralama. Anahtar gizli değildir (uygulamanın içinde gider); korumayı server/firestore.rules yapar.
+## Boşsa sıralama hiçbir yerde görünmez.
+const FIREBASE_PROJECT: String = "ucan-hamam-bocegi"
+const FIREBASE_API_KEY: String = ""
 const ONLINE_SOON_TITLE: String = "Çevrimiçi mod yakında!"
 const ONLINE_SOON_TEXT: String = "Uzaktaki kankalarla oynamak için mutfağı hazırlıyoruz. Şimdilik botlarla ya da aynı Wi-Fi'deki arkadaşlarınla oynayabilirsin."
 ## iOS'ta Wi-Fi oyunu kapalıyken (Platform.lan_available false)

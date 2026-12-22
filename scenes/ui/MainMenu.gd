@@ -107,6 +107,7 @@ var _friends_nav: Button = null
 var _gear_btn: Button = null
 var _side_tiles: Array[Button] = []
 ## Ana ekranda Ayarlar'ın altındaki hızlı ses aç/kapa
+var _board_btn: Button = null
 var _sound_btn: Button = null
 var _mode_chip: Button = null
 var _mode_chip_label: Label = null
@@ -976,6 +977,11 @@ func _build_home_page(page: Control) -> void:
 	)
 	page.add_child(_sound_btn)
 	_refresh_sound_button()
+	if Siralama.enabled():
+		_board_btn = _make_side_tile("BoardButton", "trophy", "Sıralama", _open_leaderboard)
+		page.add_child(_board_btn)
+		_refresh_board_tile()
+		Siralama.changed.connect(_refresh_board_tile)
 
 	notice_label = Label.new()
 	notice_label.name = "NoticeLabel"
@@ -1264,6 +1270,12 @@ func _relayout() -> void:
 		_sound_btn.position = Vector2(sb_x, maxf(sb_y, slots[3].y + tile.y + 2.0))
 		(_sound_btn.get_node("Box/Icon") as Control).custom_minimum_size = Vector2(120.0 * k, 120.0 * k)
 		(_sound_btn.get_node("Box/Label") as Label).add_theme_font_size_override("font_size", maxi(12, int(30.0 * k)))
+	# Sıralama (kupa): Ses'in karşısında, sol kolonun altında; Ses ile aynı boy
+	if _board_btn != null and _sound_btn != null and slots.size() >= 2:
+		_board_btn.size = _sound_btn.size
+		_board_btn.position = Vector2(slots[1].x + (tile.x - _board_btn.size.x) * 0.5, _sound_btn.position.y)
+		(_board_btn.get_node("Box/Icon") as Control).custom_minimum_size = Vector2(120.0 * k, 120.0 * k)
+		(_board_btn.get_node("Box/Label") as Label).add_theme_font_size_override("font_size", maxi(12, int(28.0 * k)))
 	_mode_chip_label.add_theme_font_size_override("font_size", int(44.0 * k))
 	(_mode_chip.get_node("Box/Arrow") as Label).add_theme_font_size_override("font_size", int(40.0 * k))
 	notice_label.size = Vector2(vis.x - 2.0 * (tile.x + 80.0 * k), 0.0)
@@ -1761,6 +1773,24 @@ func _open_skills() -> void:
 
 
 ## Faz 12.3: Arkadaşlar sekmesi (ilk girişte kimlik alınır)
+## 1.4.9: ortak sıralama penceresi.
+func _open_leaderboard() -> void:
+	LeaderboardModal.open(self, func() -> void:
+		AudioManager.set_difficulty(GameConfig.DIFFICULTY_NORMAL)
+		_on_solo_pressed()
+	)
+
+
+## Katılan oyuncunun karosunda kendi sırası görünür.
+func _refresh_board_tile() -> void:
+	if _board_btn == null or not is_instance_valid(_board_btn):
+		return
+	var lbl: Label = _board_btn.get_node("Box/Label") as Label
+	var has_rank: bool = Siralama.joined and Siralama.last_rank > 0
+	lbl.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED if has_rank else Node.AUTO_TRANSLATE_MODE_INHERIT
+	lbl.text = "#" + BoardRules.rank_text(Siralama.last_rank) if has_rank else "Sıralama"
+
+
 func _open_friends_screen() -> void:
 	_switch_tab("friends")
 

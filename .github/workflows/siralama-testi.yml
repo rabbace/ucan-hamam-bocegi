@@ -1,0 +1,38 @@
+name: Sıralama testi (öykünücü)
+
+# Ortak sıralamayı Firebase öykünücüsünde oyunun kendi koduyla dener. Gerçek veritabanına dokunmaz.
+on:
+  push:
+    paths:
+      - "server/firestore.rules"
+      - "server/firebase.json"
+      - "autoload/Siralama.gd"
+      - "core/BoardRules.gd"
+      - "tools/siralama_emu.gd"
+      - ".github/workflows/siralama-testi.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: "21"}
+      - uses: actions/setup-node@v5
+        with: {node-version: 24}
+      - name: Godot
+        run: |
+          curl -sSL -o g.zip "https://github.com/godotengine/godot/releases/download/4.7.1-stable/Godot_v4.7.1-stable_linux.x86_64.zip"
+          unzip -q g.zip -d ~/godot && mv ~/godot/Godot_v4.7.1-stable_linux.x86_64 ~/godot/godot
+      - name: İçe aktar
+        run: ~/godot/godot --headless --path . --import > import.log 2>&1 || true
+      - name: Öykünücüde uçtan uca
+        run: |
+          cd server
+          npx -y firebase-tools@14 emulators:exec --project ucan-hamam-bocegi --only auth,firestore \
+            "$HOME/godot/godot --headless --path .. res://tools/SiralamaEmu.tscn -- --siralama-emu=127.0.0.1"

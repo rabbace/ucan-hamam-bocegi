@@ -1,0 +1,52 @@
+rules_version = '2';
+
+// Uçan Hamam Böceği ortak sıralama (1.4.9). Sınırlar core/BoardRules.gd ile AYNI tutulur.
+// skorlar/{uid}: s puan, p geçilen çift, t saniye, a/b/n takma ad numaraları, c böcek, z sunucu zamanı.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+
+    function shapeOk(d) {
+      return d.keys().hasOnly(['s', 'p', 't', 'a', 'b', 'n', 'c', 'z'])
+        && d.keys().hasAll(['s', 'p', 't', 'a', 'b', 'n', 'c', 'z'])
+        && d.s is int && d.p is int && d.t is int
+        && d.a is int && d.b is int && d.n is int
+        && d.a >= 0 && d.a < 64 && d.b >= 0 && d.b < 128 && d.n >= 100 && d.n <= 999
+        && d.c is string && d.c.matches('^[a-z0-9_]{1,24}$')
+        && d.z == request.time;
+    }
+
+    // Puan, geçilen çift ve süreyle tutarlı mı?
+    function scoreOk(d) {
+      return d.p >= 1 && d.p <= 5000 && d.t >= 1 && d.t <= 7200
+        && d.s >= d.p && d.s <= d.p * 8
+        && d.p * 100 <= d.t * 125 + 300;
+    }
+
+    function sameRun(d, o) { return d.s == o.s && d.p == o.p && d.t == o.t; }
+
+    match /skorlar/{uid} {
+      // Tabloya bakmak kimlik istemez (katılmayan oyuncu için kimlik açılmaz; kayıtta kişisel veri yok)
+      allow get: if true;
+      // İlk 50 listesi ve "kaç kişi önümde" sayımı (en çok 1000)
+      allow list: if request.query.limit <= 1000;
+
+      allow create: if signedIn() && request.auth.uid == uid
+        && shapeOk(request.resource.data) && scoreOk(request.resource.data);
+
+      // Puan yalnız yükselir; aynı puanda yalnız ad değişebilir. İki yazma arası en az 5 saniye.
+      allow update: if signedIn() && request.auth.uid == uid
+        && shapeOk(request.resource.data) && scoreOk(request.resource.data)
+        && request.time > resource.data.z + duration.value(5, 's')
+        && (request.resource.data.s > resource.data.s
+            || sameRun(request.resource.data, resource.data));
+
+      allow delete: if signedIn() && request.auth.uid == uid;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

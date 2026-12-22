@@ -21,6 +21,8 @@ static var _quick_restart: bool = false
 ## Faz 14: maç başındaki kişisel rekor (tek başına); geçilince bir kez kutlanır
 var _run_best: int = 0
 var _record_flash_done: bool = false
+## Koşunun başında ya da sonunda yardımcı mod açıksa puan ortak sıralamaya girmez
+var _assist_seen: bool = false
 var ad_revives_used: int = 0
 var match_active: bool = false
 var match_ended: bool = false
@@ -260,6 +262,7 @@ func _start_new_run() -> void:
 		timeline.warmup_pairs = GameConfig.WARMUP_PAIR_COUNT
 	timeline.generate(world_seed, NetworkManager.is_multiplayer_match)
 	_record_flash_done = NetworkManager.is_multiplayer_match
+	_assist_seen = AudioManager.assist_mode
 	_run_best = 0 if NetworkManager.is_multiplayer_match else hud._load_best_score()
 	if events_dir != null:
 		events_dir.reset()
@@ -833,6 +836,7 @@ func _on_local_player_died(cause: String) -> void:
 		_death_recorder.capture_death()
 		hud.set_death_card_data(_death_recorder, cause, local_player.char_id if local_player != null else NetworkManager.selected_char_id, score, match_time)
 	_shake_remaining = GameConfig.DEATH_SHAKE_DURATION
+	_note_board_run()
 	AudioManager.play_death_music(true)
 	hud.play_bw_death_effect()
 	hud.show_first_time_tip("tip_death", "İlk kez elendin! İstersen tekrar dene ya da arkadaşlarını izle.")
@@ -848,6 +852,30 @@ func _on_local_player_died(cause: String) -> void:
 			if await _ask_and_revive():
 				return
 		_finish_single_death(cause)
+
+
+## 1.4.9: ortak sıralamaya yalnız ilk can puanı gider; dirilme bu puanı değiştirmez.
+func _note_board_run() -> void:
+	_assist_seen = _assist_seen or AudioManager.assist_mode
+	var res: String = Siralama.note_run({
+		"multiplayer": NetworkManager.is_multiplayer_match,
+		"bots": NetworkManager.is_offline_bots,
+		"difficulty": match_difficulty,
+		"daily": NetworkManager.is_daily_match,
+		"boss": NetworkManager.boss_week,
+		"kaos": NetworkManager.kaos_rule,
+		"challenge": not NetworkManager.challenge.is_empty(),
+		"assist": _assist_seen,
+		"resumed": not _resume.is_empty(),
+		"revives": revives_used,
+		"warmup": timeline.warmup_pairs,
+		"score": score,
+		"pairs": passed_pairs,
+		"seconds": match_time,
+		"char": local_player.char_id if local_player != null else NetworkManager.selected_char_id,
+	})
+	if res == "yeni" and Siralama.joined:
+		hud.begin_board_note()
 
 
 ## Dirilme teklif edilebilir mi: tek başına (Günün Mutfağı değil), hak kaldı, skor yeterli ve ödeme yolu var.
