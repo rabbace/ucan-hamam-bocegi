@@ -1966,7 +1966,7 @@ func _save_best_score(val: int) -> void:
 	var cfg: ConfigFile = ConfigFile.new()
 	cfg.load(GameConfig.SETTINGS_PATH)
 	cfg.set_value("records", _best_score_key(), val)
-	cfg.save(GameConfig.SETTINGS_PATH)
+	SafeSave.save(cfg, GameConfig.SETTINGS_PATH)
 
 
 # ---------------------------------------------------------------------------

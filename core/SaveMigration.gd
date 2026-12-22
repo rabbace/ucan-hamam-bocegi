@@ -123,7 +123,7 @@ static func run_save_file(path: String, pass_phrase: String) -> int:
 	var before: int = version_of(cfg)
 	if migrate_save(cfg):
 		_backup(path, before)
-		cfg.save_encrypted_pass(path, pass_phrase)
+		SafeSave.save(cfg, path, pass_phrase)
 	return before
 
 
@@ -136,12 +136,17 @@ static func run_plain_file(path: String) -> int:
 	var before: int = version_of(cfg)
 	if migrate_settings(cfg):
 		_backup(path, before)
-		cfg.save(path)
+		SafeSave.save(cfg, path)
 	return before
 
 
 ## Açılışta (Boot) bir kez: tüm kalıcı dosyalar güncel sürüme.
 static func run_startup() -> void:
+	# 1.4.8: önce yarım/bozuk dosya yedekten döner, sağlam dosyanın yedeği yenilenir
+	SafeSave.protect(GameConfig.SAVE_PATH, GameConfig.SAVE_PASS)
+	SafeSave.protect(GameConfig.SETTINGS_PATH)
+	SafeSave.protect(LocalStats.PATH)
+	SafeSave.protect(GameConfig.ACCOUNT_PATH, GameConfig.ACCOUNT_SAVE_PASS)
 	run_save_file(GameConfig.SAVE_PATH, GameConfig.SAVE_PASS)
 	run_plain_file(GameConfig.SETTINGS_PATH)
 	run_plain_file(LocalStats.PATH)

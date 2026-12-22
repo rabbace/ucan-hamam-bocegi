@@ -2318,7 +2318,7 @@ static func _menu_cfg_set(key: String, value: Variant) -> void:
 	var cfg: ConfigFile = ConfigFile.new()
 	cfg.load(GameConfig.SETTINGS_PATH)
 	cfg.set_value(MENU_CFG_SECTION, key, value)
-	cfg.save(GameConfig.SETTINGS_PATH)
+	SafeSave.save(cfg, GameConfig.SETTINGS_PATH)
 
 
 static func last_mode() -> String:

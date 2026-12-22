@@ -70,16 +70,18 @@ func _load_cfg() -> ConfigFile:
 		return cfg
 	var plain: ConfigFile = ConfigFile.new()
 	if plain.load(GameConfig.SAVE_PATH) == OK:
-		plain.save_encrypted_pass(GameConfig.SAVE_PATH, SAVE_PASS)
+		SafeSave.save(plain, GameConfig.SAVE_PATH, SAVE_PASS)
 		return plain
-	# Okunamayan kayıt üzerine yazılmadan önce kenara alınır (ilerleme kaybolmasın)
+	# Oyun açıkken bozulduysa yedekten dön; o da yoksa dosya kenara alınır (üzerine yazılmadan önce)
+	if SafeSave.protect(GameConfig.SAVE_PATH, SAVE_PASS) == "geri_yuklendi" and cfg.load_encrypted_pass(GameConfig.SAVE_PATH, SAVE_PASS) == OK:
+		return cfg
 	SaveMigration.backup_unreadable(GameConfig.SAVE_PATH)
 	return ConfigFile.new()
 
 
 func _save_cfg(cfg: ConfigFile) -> void:
 	cfg.set_value(SaveMigration.META, "version", SaveMigration.CURRENT)
-	cfg.save_encrypted_pass(GameConfig.SAVE_PATH, SAVE_PASS)
+	SafeSave.save(cfg, GameConfig.SAVE_PATH, SAVE_PASS)
 
 
 static func _today_str() -> String:

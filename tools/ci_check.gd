@@ -2013,6 +2013,7 @@ func _v145_checks() -> void:
 	await _surprise_reveal_checks()
 	_v146_checks()
 	_v147_checks()
+	_safe_save_checks()
 	print("1.4.5 kontrolleri bitti.")
 
 
@@ -2727,3 +2728,45 @@ func _v147_checks() -> void:
 	Monetization.skin_trials_used = s_used
 	Monetization.end_match_character()
 	print("1.4.7 kontrolleri bitti.")
+
+
+# 1.4.8: kayıt yarım yazılsa, boşalsa ya da silinse bile ilerleme yedekten döner.
+func _safe_save_checks() -> void:
+	var path: String = "user://ci_guvenli.cfg"
+	var pw: String = GameConfig.SAVE_PASS
+	for suf: String in ["", SafeSave.NEW_EXT, SafeSave.BACKUP_EXT]:
+		if FileAccess.file_exists(path + suf):
+			DirAccess.remove_absolute(path + suf)
+	if SafeSave.protect(path, pw) != "yok":
+		_fail("Yeni oyuncu 'yok' sayılmadı")
+	var cfg: ConfigFile = ConfigFile.new()
+	cfg.set_value("eco", "kirinti", 4321)
+	SafeSave.save(cfg, path, pw)
+	if FileAccess.file_exists(path + SafeSave.NEW_EXT):
+		_fail("Geçici kayıt dosyası kaldı")
+	if SafeSave.protect(path, pw) != "saglam" or not FileAccess.file_exists(path + SafeSave.BACKUP_EXT):
+		_fail("Sağlam kaydın yedeği alınmadı")
+	var full: PackedByteArray = FileAccess.get_file_as_bytes(path)
+	for kind: String in ["kesik", "bos", "silinmis"]:
+		if kind == "silinmis":
+			DirAccess.remove_absolute(path)
+		else:
+			var f: FileAccess = FileAccess.open(path, FileAccess.WRITE)
+			if kind == "kesik":
+				f.store_buffer(full.slice(0, full.size() / 2))
+			f.close()
+		if SafeSave.protect(path, pw) != "geri_yuklendi":
+			_fail("Kayıt yedekten dönmedi: " + kind)
+		var r: ConfigFile = ConfigFile.new()
+		if r.load_encrypted_pass(path, pw) != OK or int(r.get_value("eco", "kirinti", 0)) != 4321:
+			_fail("Yedekten dönen kayıt yanlış: " + kind)
+	var d: DirAccess = DirAccess.open("user://")
+	for fn: String in d.get_files():
+		if fn.begins_with("ci_guvenli"):
+			d.remove(fn)
+	# İlerleme yazan hiçbir yer doğrudan (yarım kalabilen) yazmaya dönmesin
+	for src: String in ["res://autoload/Monetization.gd", "res://autoload/AudioManager.gd", "res://autoload/NetworkManager.gd", "res://core/LocalStats.gd", "res://core/SupportHelper.gd", "res://scenes/ui/Hud.gd", "res://scenes/ui/MainMenu.gd"]:
+		var code: String = FileAccess.get_file_as_string(src)
+		if code.contains("cfg.save(GameConfig.SETTINGS_PATH)") or code.contains("cfg.save_encrypted_pass(") or code.contains("cfg.save(PATH)"):
+			_fail("Güvensiz kayıt yazımı: " + src)
+	print("1.4.8 kayıt güvenliği kontrolleri bitti.")
