@@ -277,7 +277,7 @@ func _build() -> void:
 	ComicUiHelper.style_label(_count_lbl, GameConfig.FS_TINY, GameConfig.COLOR_BROWN, true)
 	_btn_row.add_child(_count_lbl)
 
-	_skip_btn = _make_button("CoachSkip", skip_text, GameConfig.COLOR_PEACH, font, 801)
+	_skip_btn = _make_button("CoachSkip", skip_text, GameConfig.COLOR_BTN_CLOSE, font, 801)
 	_skip_btn.pressed.connect(func() -> void: finish(false))
 	_btn_row.add_child(_skip_btn)
 

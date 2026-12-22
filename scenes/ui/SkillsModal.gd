@@ -116,7 +116,7 @@ func _build_ui() -> void:
 	prev_btn.text = "<"
 	prev_btn.custom_minimum_size = Vector2(ARROW_SIZE, ARROW_SIZE)
 	prev_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	ComicUiHelper.style_bitten_button(prev_btn, GameConfig.COLOR_PEACH, font, GameConfig.FS_BUTTON, 401)
+	ComicUiHelper.style_bitten_button(prev_btn, GameConfig.COLOR_BTN_CLOSE, font, GameConfig.FS_BUTTON, 401)
 	prev_btn.pressed.connect(func() -> void:
 		_step_char(-1)
 	)
@@ -156,7 +156,7 @@ func _build_ui() -> void:
 	next_btn.text = ">"
 	next_btn.custom_minimum_size = Vector2(ARROW_SIZE, ARROW_SIZE)
 	next_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	ComicUiHelper.style_bitten_button(next_btn, GameConfig.COLOR_PEACH, font, GameConfig.FS_BUTTON, 402)
+	ComicUiHelper.style_bitten_button(next_btn, GameConfig.COLOR_BTN_CLOSE, font, GameConfig.FS_BUTTON, 402)
 	next_btn.pressed.connect(func() -> void:
 		_step_char(1)
 	)
@@ -188,7 +188,7 @@ func _build_ui() -> void:
 	close_btn.text = "Kapat"
 	close_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	close_btn.custom_minimum_size = Vector2(0.0, FOOTER_BTN_HEIGHT)
-	ComicUiHelper.style_bitten_button(close_btn, GameConfig.COLOR_PEACH, font, GameConfig.FS_BUTTON, 404)
+	ComicUiHelper.style_bitten_button(close_btn, GameConfig.COLOR_BTN_CLOSE, font, GameConfig.FS_BUTTON, 404)
 	close_btn.pressed.connect(func() -> void:
 		closed.emit()
 		queue_free()
@@ -363,7 +363,9 @@ func _build_skill_row(sk: Dictionary, bug_tex: Texture2D, font: Font) -> PanelCo
 	h.add_child(icon_box)
 
 	var ic_lbl: Label = Label.new()
-	ic_lbl.text = "P" if slot_name == "pasif" else ("E" if slot_name == "aktif1" else "Q")
+	# 1.4.8: tuş harfleri yalnız klavyeli cihazda; telefonda sıra numarası
+	var keys: bool = OS.has_feature("pc") and not Platform.is_ios()
+	ic_lbl.text = ("P" if slot_name == "pasif" else ("E" if slot_name == "aktif1" else "Q")) if keys else ("1" if slot_name == "pasif" else ("2" if slot_name == "aktif1" else "3"))
 	ic_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	ic_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	ComicUiHelper.style_label(ic_lbl, GameConfig.FS_BUTTON, GameConfig.COLOR_DARK_TEXT, true)
@@ -413,7 +415,7 @@ func _build_skill_row(sk: Dictionary, bug_tex: Texture2D, font: Font) -> PanelCo
 	var meta_txt: String = tr("Hep açık") if slot_name == "pasif" else (tr("%s sn bekleme · %s sn sürer") % [CharacterData.fmt_sec(cd_val), CharacterData.fmt_sec(dur_val)])
 	var key_txt: String = tr("kendiliğinden") if slot_name == "pasif" else (tr("dokun ya da E") if slot_name == "aktif1" else tr("dokun ya da Q"))
 	var meta_lbl: Label = Label.new()
-	meta_lbl.text = "%s · %s" % [meta_txt, key_txt]
+	meta_lbl.text = "%s · %s" % [meta_txt, key_txt] if keys or slot_name == "pasif" else meta_txt
 	meta_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	ComicUiHelper.style_label(meta_lbl, GameConfig.FS_TINY, COLOR_META)
 	mid_v.add_child(meta_lbl)

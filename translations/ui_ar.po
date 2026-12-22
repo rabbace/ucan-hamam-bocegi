@@ -2898,3 +2898,15 @@ msgstr "الأزياء تغيّر الآن مدة القدرة وزمن انتظ
 
 msgid "Kostümle: %s"
 msgstr "مع الزي: %s"
+
+msgid "Dokunduğun böcek uçar. Kilitliye dokunursan Pazar açılır."
+msgstr "المس حشرة لتطير بها. وإن كانت مقفلة يُفتح السوق."
+
+msgid "Ustalık kostümü dolapta!"
+msgstr "حصلت على زي الإتقان!"
+
+msgid "Ustalık kostümü: ustalığını gösterir, satılmaz."
+msgstr "زي الإتقان: يُظهر مهارتك ولا يُباع."
+
+msgid "Ustalık kostümü: bu böcekle Böcek Sv. 6 olunca senin (şimdi %d)."
+msgstr "زي الإتقان: لك عند بلوغ المستوى 6 بهذه الحشرة (الآن %d)."

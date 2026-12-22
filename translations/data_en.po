@@ -406,7 +406,7 @@ msgid "Ekmek"
 msgstr "Bread"
 
 #: data/GameConfig.gd:791
-msgid "5 sn boyunca hitbox ayrıca %15 küçülür ve yakın kaçış puanı ikiye katlanır."
+msgid "5 sn boyunca çarpma alanı ayrıca %15 küçülür ve yakın kaçış puanı ikiye katlanır."
 msgstr "For 5 s your hitbox shrinks another 15% and close-call points are doubled."
 
 #: data/GameConfig.gd:791
@@ -1366,7 +1366,7 @@ msgid "Mutfağın eskisi"
 msgstr "Kitchen old-timer"
 
 #: data/CharacterData.gd:18
-msgid "Pasif: Çevik Kanatlar (Hitbox %20 küçük)"
+msgid "Pasif: Çevik Kanatlar (Çarpma alanı %20 küçük)"
 msgstr "Passive: Nimble Wings (20% smaller hitbox)"
 
 #: data/CharacterData.gd:19
@@ -1414,7 +1414,7 @@ msgid "PASİF"
 msgstr "PASSIVE"
 
 #: data/CharacterData.gd:33
-msgid "Hitbox %20 küçük, kanat çırpması biraz daha keskin."
+msgid "Çarpma alanı %20 küçük, kanat çırpması biraz daha keskin."
 msgstr "20% smaller hitbox and a slightly snappier flap."
 
 #: data/CharacterData.gd:34
@@ -2270,7 +2270,7 @@ msgid "İki dişli, şaşkın otobüs yolcusu"
 msgstr "Two teeth, lost bus passenger"
 
 #: data/CharacterData.gd:259
-msgid "Pasif: Şaşkın Bakış (Hitbox %10 küçük)"
+msgid "Pasif: Şaşkın Bakış (Çarpma alanı %10 küçük)"
 msgstr "Passive: Puzzled Look (10% smaller hitbox)"
 
 #: data/CharacterData.gd:259
@@ -2310,7 +2310,7 @@ msgid "Şaşkın Bakış"
 msgstr "Puzzled Look"
 
 #: data/CharacterData.gd:264
-msgid "Hitbox %10 küçük, masum bakışlarla sıyrılır."
+msgid "Çarpma alanı %10 küçük, masum bakışlarla sıyrılır."
 msgstr "10% smaller hitbox; gets away with an innocent look."
 
 #: data/CharacterData.gd:265

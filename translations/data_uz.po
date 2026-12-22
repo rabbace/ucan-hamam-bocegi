@@ -305,7 +305,7 @@ msgstr "Qotgan non"
 msgid "Ekmek"
 msgstr "Non"
 
-msgid "5 sn boyunca hitbox ayrıca %15 küçülür ve yakın kaçış puanı ikiye katlanır."
+msgid "5 sn boyunca çarpma alanı ayrıca %15 küçülür ve yakın kaçış puanı ikiye katlanır."
 msgstr "5 son davomida hitbox yana %15 kichrayadi va yaqin qochish balli ikki baravar oshadi."
 
 msgid "Eski dost, eski ekmek."
@@ -1025,7 +1025,7 @@ msgstr "Klassik Suvarak"
 msgid "Mutfağın eskisi"
 msgstr "Oshxonaning qadrdon eskisi"
 
-msgid "Pasif: Çevik Kanatlar (Hitbox %20 küçük)"
+msgid "Pasif: Çevik Kanatlar (Çarpma alanı %20 küçük)"
 msgstr "Passiv: Chaqqon qanotlar (Hitbox %20 kichik)"
 
 msgid "Ani Fren"
@@ -1061,7 +1061,7 @@ msgstr "Chaqqon qanotlar"
 msgid "PASİF"
 msgstr "PASSIV"
 
-msgid "Hitbox %20 küçük, kanat çırpması biraz daha keskin."
+msgid "Çarpma alanı %20 küçük, kanat çırpması biraz daha keskin."
 msgstr "Hitbox %20 kichik, qanot qoqishi biroz keskinroq."
 
 msgid "AKTİF"
@@ -1703,7 +1703,7 @@ msgstr "Lapashang Suvarak"
 msgid "İki dişli, şaşkın otobüs yolcusu"
 msgstr "Ikki tishli, gangib qolgan avtobus yoʻlovchisi"
 
-msgid "Pasif: Şaşkın Bakış (Hitbox %10 küçük)"
+msgid "Pasif: Şaşkın Bakış (Çarpma alanı %10 küçük)"
 msgstr "Passiv: Hayron nigoh (Hitbox %10 kichik)"
 
 msgid "Otobüsü Kaçırdım!"
@@ -1733,7 +1733,7 @@ msgstr "Turtma, oʻrindiqdan yiqilaman!"
 msgid "Şaşkın Bakış"
 msgstr "Hayron nigoh"
 
-msgid "Hitbox %10 küçük, masum bakışlarla sıyrılır."
+msgid "Çarpma alanı %10 küçük, masum bakışlarla sıyrılır."
 msgstr "Hitbox %10 kichik, begunoh nigoh bilan qutulib ketadi."
 
 msgid "1.8 sn şaşkınlık kalkanı açar."

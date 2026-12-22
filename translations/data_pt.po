@@ -305,7 +305,7 @@ msgstr "Pão velho"
 msgid "Ekmek"
 msgstr "Pão"
 
-msgid "5 sn boyunca hitbox ayrıca %15 küçülür ve yakın kaçış puanı ikiye katlanır."
+msgid "5 sn boyunca çarpma alanı ayrıca %15 küçülür ve yakın kaçış puanı ikiye katlanır."
 msgstr "Por 5 s sua hitbox encolhe mais 15 por cento e os pontos de raspão dobram."
 
 msgid "Eski dost, eski ekmek."
@@ -1025,7 +1025,7 @@ msgstr "Barata clássica"
 msgid "Mutfağın eskisi"
 msgstr "Veterana da cozinha"
 
-msgid "Pasif: Çevik Kanatlar (Hitbox %20 küçük)"
+msgid "Pasif: Çevik Kanatlar (Çarpma alanı %20 küçük)"
 msgstr "Passiva: Asas ágeis (hitbox 20 por cento menor)"
 
 msgid "Ani Fren"
@@ -1061,7 +1061,7 @@ msgstr "Asas ágeis"
 msgid "PASİF"
 msgstr "PASSIVA"
 
-msgid "Hitbox %20 küçük, kanat çırpması biraz daha keskin."
+msgid "Çarpma alanı %20 küçük, kanat çırpması biraz daha keskin."
 msgstr "Hitbox 20 por cento menor e um bater de asas um pouco mais rápido."
 
 msgid "AKTİF"
@@ -1703,7 +1703,7 @@ msgstr "Barata tonta"
 msgid "İki dişli, şaşkın otobüs yolcusu"
 msgstr "Dois dentes, passageiro perdido do ônibus"
 
-msgid "Pasif: Şaşkın Bakış (Hitbox %10 küçük)"
+msgid "Pasif: Şaşkın Bakış (Çarpma alanı %10 küçük)"
 msgstr "Passiva: Olhar perdido (hitbox 10 por cento menor)"
 
 msgid "Otobüsü Kaçırdım!"
@@ -1733,7 +1733,7 @@ msgstr "Não cutuca, vou cair do banco!"
 msgid "Şaşkın Bakış"
 msgstr "Olhar perdido"
 
-msgid "Hitbox %10 küçük, masum bakışlarla sıyrılır."
+msgid "Çarpma alanı %10 küçük, masum bakışlarla sıyrılır."
 msgstr "Hitbox 10 por cento menor; escapa com cara de inocente."
 
 msgid "1.8 sn şaşkınlık kalkanı açar."

@@ -1456,13 +1456,13 @@ func _fit_page_content(page: Control) -> void:
 func _page_shell(page: Control, title_text: String) -> VBoxContainer:
 	var m: Dictionary = ComicUiHelper.build_modal(page, title_text, GameConfig.COLOR_CREAM)
 	(m["root"] as Control).name = "PageRoot"
+	(m["body"] as VBoxContainer).set_meta("footer", m["footer"])
 	return m["body"] as VBoxContainer
 
 
 func _build_bugs_page(page: Control) -> void:
 	var body: VBoxContainer = _page_shell(page, "BÖCEKLERİN")
-	_hint_label(body, "Kime dokunursan o uçar. Yeteneklerine aşağıdan bakabilirsin.")
-	_hint_label(body, "Oyuncu Sv. senin genel seviyen, hangi böceği seçersen seç aynı kalır. Böcek Sv. (1-6) ise yalnız o böcekle uçtukça yükselir.").name = "LevelExplain"
+	_hint_label(body, "Dokunduğun böcek uçar. Kilitliye dokunursan Pazar açılır.")
 	var grid: GridContainer = GridContainer.new()
 	grid.name = "CharGrid"
 	var cols: int = maxi(2, int((page.size.x - 80.0) / (CARD_SIZE.x + GameConfig.SP_S)))
@@ -1473,27 +1473,32 @@ func _build_bugs_page(page: Control) -> void:
 	body.add_child(grid)
 	_cards.clear()
 	var owned: Array[String] = _owned_char_ids()
-	for cid: String in owned:
+	# 1.4.8: 13 böceğin tamamı görünür; önce senin olanlar, sonra soluk ve fiyatlı kilitliler
+	var order: Array[String] = owned.duplicate()
+	for cid: String in CharacterData.ALL_ORDER:
+		if not order.has(cid):
+			order.append(cid)
+	for cid: String in order:
+		var locked: bool = not owned.has(cid)
 		var card: PanelContainer = CARD_SCENE.instantiate() as PanelContainer
+		card.name = ("Locked_%s" if locked else "Card_%s") % cid
 		grid.add_child(card)
 		card.setup(cid)
 		card.set_compact_wanted(true)
+		if locked:
+			card.card_selected.connect(func(_c: String) -> void: _switch_tab("shop"))
+			continue
 		card.card_selected.connect(_on_card_selected)
 		_cards[cid] = card
-	if owned.size() < CharacterData.ALL_ORDER.size():
-		var more: Button = _make_icon_button("plus", "Pazar'da daha\nfazla böcek", GameConfig.FS_TINY, true, 40.0)
-		more.name = "MoreBugsCard"
-		more.custom_minimum_size = CARD_SIZE
-		ComicUiHelper.style_bitten_button(more, GameConfig.COLOR_PEACH, AssetHelper.get_ui_font(), GameConfig.FS_TINY, 140)
-		more.pressed.connect(_switch_tab.bind("shop"))
-		grid.add_child(more)
-		ComicUiHelper.fit_text(more.get_node("Box/Label") as Label, GameConfig.FS_TINY, 2, GameConfig.FS_BASE_TINY)
 	_refresh_card_selection(NetworkManager.selected_char_id)
 
-	var skills_btn: Button = _modal_button("Yeteneklerine Bak", GameConfig.COLOR_GOLD, 72.0)
+	var skills_btn: Button = _modal_button("Yeteneklerine Bak", GameConfig.COLOR_BTN_SECONDARY, 72.0)
 	skills_btn.name = "SkillsButton"
 	skills_btn.pressed.connect(_open_skills)
-	body.add_child(skills_btn)
+	# Liste uzun: düğme kaydırılan listenin altında kaybolmasın, sayfanın altında sabit dursun
+	var foot: VBoxContainer = body.get_meta("footer") as VBoxContainer
+	foot.visible = true
+	foot.add_child(skills_btn)
 
 
 ## Çevrimiçi kapalıyken Arkadaşlar sekmesi: "yakında" yerine bugün çalışan arkadaş yolları
@@ -1501,32 +1506,20 @@ func _build_bugs_page(page: Control) -> void:
 func _build_online_soon_page(page: Control) -> void:
 	var body: VBoxContainer = _page_shell(page, "ARKADAŞLAR")
 	(page.get_node("PageRoot") as Control).name = "FriendsPage"
-	var icon: MenuIcon = MenuIcon.new("friends", 96.0, 4.0)
-	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	body.add_child(icon)
-	var title: Label = Label.new()
-	title.text = "Arkadaşına Meydan Oku"
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	ComicUiHelper.style_label(title, GameConfig.FS_H2, GameConfig.COLOR_INK, true)
-	body.add_child(title)
-	_hint_label(body, "Arkadaşının gönderdiği parkur kodunu yaz, aynı parkurda skorunu geç.")
-	var ch_btn: Button = _modal_button("Arkadaşına Meydan Oku", GameConfig.COLOR_GOLD, 64.0, GameConfig.FS_BUTTON)
-	ch_btn.name = "FriendsChallenge"
-	ch_btn.pressed.connect(_open_challenge_modal)
-	body.add_child(ch_btn)
-	var lan_btn: Button = _modal_button("Aynı Wi-Fi'de Oyna", GameConfig.COLOR_SAGE, 60.0, GameConfig.FS_BUTTON)
-	lan_btn.pressed.connect(_open_lan_sheet)
-	lan_btn.visible = Platform.lan_available()
-	body.add_child(lan_btn)
-	var bots_btn: Button = _modal_button("Botlarla Oyna", GameConfig.COLOR_GREEN_GO, 60.0, GameConfig.FS_BUTTON)
-	bots_btn.pressed.connect(_open_bots_modal)
-	body.add_child(bots_btn)
+	# 1.4.8: üç yol da açıklamalı kart; altında rakip karnesi (başlık/düğme tekrarı ve boş yarım ekran kalktı)
+	var ch: PanelContainer = _mode_card(null, "challenge", "Arkadaşına Meydan Oku", "Arkadaşının gönderdiği parkur kodunu yaz, aynı parkurda skorunu geç.", false, _open_challenge_modal)
+	ch.name = "FriendsChallenge"
+	body.add_child(ch)
+	if Platform.lan_available():
+		body.add_child(_mode_card(null, "lan", "Arkadaşlarla (Aynı Wi-Fi)", "Aynı modemdeyseniz biri oda kursun.", false, _open_lan_sheet))
+	body.add_child(_mode_card(null, "bots", "Botlarla Oyna", "İnternet yoksa mahallenin botlarıyla yarış.", false, _open_bots_modal))
+	_build_rival_card(body)
 
 
 func _build_quests_page(page: Control) -> void:
 	var body: VBoxContainer = _page_shell(page, "GÖREVLER")
 	# Seri takvimi artık Günlük Ödül penceresinde; burada kısa bağlantı
-	var dl: Button = _modal_button(tr("Günlük Ödül ve Seri: %d gün") % Monetization.get_streak() + ("  •" if Monetization.can_claim_streak_reward() else ""), GameConfig.COLOR_GOLD if Monetization.can_claim_streak_reward() else GameConfig.COLOR_DUST_BLUE, 56.0, GameConfig.FS_SMALL)
+	var dl: Button = _modal_button(tr("Günlük Ödül ve Seri: %d gün") % Monetization.get_streak() + ("  •" if Monetization.can_claim_streak_reward() else ""), GameConfig.COLOR_GOLD if Monetization.can_claim_streak_reward() else GameConfig.COLOR_BTN_SECONDARY, 56.0, GameConfig.FS_SMALL)
 	dl.name = "DailyRewardLink"
 	dl.pressed.connect(_open_daily_modal)
 	body.add_child(dl)
@@ -1788,7 +1781,7 @@ func _open_daily_modal() -> void:
 	info.text = tr("Ayrıca her gün oyunu ilk açışında %s otomatik cebine girer.") % GameConfig.crumbs_text("+%d Kırıntı", GameConfig.KIRINTI_DAILY_BONUS)
 	ComicUiHelper.style_label(info, GameConfig.FS_SMALL, GameConfig.COLOR_BROWN, false)
 	body.add_child(info)
-	var to_q: Button = _modal_button("Bugünün görevlerine git", GameConfig.COLOR_DUST_BLUE, 56.0, GameConfig.FS_SMALL)
+	var to_q: Button = _modal_button("Bugünün görevlerine git", GameConfig.COLOR_BTN_SECONDARY, 56.0, GameConfig.FS_SMALL)
 	to_q.pressed.connect(func() -> void:
 		ComicUiHelper.close_modal(m["root"] as Control)
 		_switch_tab("quests")
@@ -1913,7 +1906,7 @@ func _open_skin_effect_notice() -> void:
 		Monetization.skin_effect_notice_seen = true
 		Monetization.save_data()
 		call_deferred("_check_streak_celebration")
-	var reset_btn: Button = _modal_button("Varsayılan renge dön", GameConfig.COLOR_DUST_BLUE)
+	var reset_btn: Button = _modal_button("Varsayılan renge dön", GameConfig.COLOR_BTN_SECONDARY)
 	reset_btn.name = "SkinEffectReset"
 	reset_btn.pressed.connect(func() -> void:
 		for k2: String in Monetization.equipped_effect_skins():
@@ -1944,7 +1937,7 @@ func _open_resume_prompt() -> void:
 	var body: VBoxContainer = m["body"] as VBoxContainer
 	_hint_label(body, "Uygulama kapanmadan önce uçuyordun. Kaldığın yerden devam edebilirsin.")
 	_hint_label(body, _resume_desc(d))
-	var go: Button = _modal_button("Kaldığın yerden devam et", GameConfig.COLOR_GOLD, 72.0)
+	var go: Button = _modal_button("Kaldığın yerden devam et", GameConfig.COLOR_GREEN_GO, 72.0)
 	go.name = "ResumeGo"
 	go.pressed.connect(func() -> void:
 		ComicUiHelper.close_modal(root)
@@ -2155,7 +2148,7 @@ func _open_profile_sheet() -> void:
 	_id_share_btn.name = "IdShare"
 	_id_share_btn.text = "Paylaş"
 	_id_share_btn.custom_minimum_size = Vector2(ID_BTN_W, ID_BTN_H)
-	ComicUiHelper.style_bitten_button(_id_share_btn, GameConfig.COLOR_DUST_BLUE, font, GameConfig.FS_TINY, 132)
+	ComicUiHelper.style_bitten_button(_id_share_btn, GameConfig.COLOR_BTN_SECONDARY, font, GameConfig.FS_TINY, 132)
 	_id_share_btn.pressed.connect(func() -> void:
 		var msg: String = FriendsUi.share_identity()
 		if not msg.is_empty():
@@ -2357,7 +2350,7 @@ func _open_mode_sheet() -> void:
 		rc.name = "Mode_resume"
 		body.add_child(rc)
 	var solo_card: PanelContainer = _mode_card(root, "solo", "Tek Başına", "Mutfak senin, terlikler senin. Hemen uç.", last == "solo" or last == "daily", _on_solo_pressed)
-	var daily: Button = _modal_button(tr("Günün Mutfağı · bugün herkes aynı parkurda") + "\n" + Monetization.daily_medal_line(), GameConfig.COLOR_DUST_BLUE, 72.0, GameConfig.FS_SMALL)
+	var daily: Button = _modal_button(tr("Günün Mutfağı · bugün herkes aynı parkurda") + "\n" + Monetization.daily_medal_line(), GameConfig.COLOR_BTN_SECONDARY, 72.0, GameConfig.FS_SMALL)
 	daily.name = "Mode_daily"
 	daily.clip_text = true
 	ComicUiHelper.fit_text(daily, GameConfig.FS_SMALL, 2, GameConfig.FS_BASE_TINY)
@@ -2508,7 +2501,8 @@ func _mode_card(root: Control, mode: String, title: String, desc: String, is_las
 	tv.minimum_size_changed.connect(grow)
 	tv.resized.connect(grow)
 	btn.pressed.connect(func() -> void:
-		ComicUiHelper.close_modal(root)
+		if root != null:
+			ComicUiHelper.close_modal(root)
 		action.call()
 	)
 	return card
@@ -2552,7 +2546,7 @@ func _open_lan_sheet() -> void:
 	var lan_row: HBoxContainer = HBoxContainer.new()
 	lan_row.add_theme_constant_override("separation", GameConfig.SP_S)
 	body.add_child(lan_row)
-	var host_btn: Button = _modal_button("Oda Kur", GameConfig.COLOR_GOLD, 72.0)
+	var host_btn: Button = _modal_button("Oda Kur", GameConfig.COLOR_GREEN_GO, 72.0)
 	host_btn.name = "LanHost"
 	host_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	host_btn.pressed.connect(func() -> void:
@@ -2560,7 +2554,7 @@ func _open_lan_sheet() -> void:
 		_on_host_pressed()
 	)
 	lan_row.add_child(host_btn)
-	var join_btn: Button = _modal_button("Odaya Katıl", GameConfig.COLOR_PEACH, 72.0)
+	var join_btn: Button = _modal_button("Odaya Katıl", GameConfig.COLOR_BTN_SECONDARY, 72.0)
 	join_btn.name = "LanJoin"
 	join_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	join_btn.pressed.connect(func() -> void:
@@ -2636,7 +2630,7 @@ func _open_challenge_modal() -> void:
 	var err: Label = _hint_label(body, "")
 	err.name = "ChallengeError"
 	err.visible = false
-	var go: Button = _modal_button("Parkura gir", GameConfig.COLOR_GOLD, 72.0)
+	var go: Button = _modal_button("Parkura gir", GameConfig.COLOR_GREEN_GO, 72.0)
 	go.name = "ChallengeGo"
 	var submit: Callable = func(_t: String = "") -> void:
 		if not start_challenge(le.text):
@@ -2705,7 +2699,7 @@ func _modal_button(text: String, color: Color, height: float = 64.0, font_size: 
 
 
 func _add_close_button(m: Dictionary, text: String = "Kapat", on_close: Callable = Callable()) -> Button:
-	var close_btn: Button = _modal_button(text, GameConfig.COLOR_PEACH)
+	var close_btn: Button = _modal_button(text, GameConfig.COLOR_BTN_CLOSE)
 	var root: Control = m["root"] as Control
 	close_btn.pressed.connect(func() -> void:
 		if on_close.is_valid():
@@ -3029,7 +3023,7 @@ func _open_online_modal() -> void:
 	code_in.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_style_line_edit(code_in)
 	code_h.add_child(code_in)
-	var code_btn: Button = _modal_button("Katıl", GameConfig.COLOR_DUST_BLUE, 60.0, GameConfig.FS_BODY)
+	var code_btn: Button = _modal_button("Katıl", GameConfig.COLOR_BTN_SECONDARY, 60.0, GameConfig.FS_BODY)
 	code_btn.custom_minimum_size.x = 140.0
 	code_btn.pressed.connect(func() -> void:
 		status_lbl.text = "Oda aranıyor..."
@@ -3731,7 +3725,7 @@ func _build_quest_row(q: Dictionary) -> PanelContainer:
 		var rr: Button = Button.new()
 		rr.text = "Değiştir (reklam)"
 		rr.custom_minimum_size = Vector2(QUEST_BTN_W, 48.0)
-		ComicUiHelper.style_bitten_button(rr, GameConfig.COLOR_DUST_BLUE, AssetHelper.get_ui_font(), GameConfig.FS_TINY)
+		ComicUiHelper.style_bitten_button(rr, GameConfig.COLOR_BTN_SECONDARY, AssetHelper.get_ui_font(), GameConfig.FS_TINY)
 		rr.pressed.connect(func() -> void:
 			rr.disabled = true
 			Monetization.show_rewarded_ad(func(ok: bool) -> void:

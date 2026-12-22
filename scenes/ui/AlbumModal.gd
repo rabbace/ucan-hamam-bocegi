@@ -106,7 +106,7 @@ static func open(parent: Control) -> Control:
 	var close_btn: Button = Button.new()
 	close_btn.text = "Kapat"
 	close_btn.custom_minimum_size = Vector2(0.0, 64.0)
-	ComicUiHelper.style_bitten_button(close_btn, GameConfig.COLOR_PEACH, AssetHelper.get_ui_font(), GameConfig.FS_BUTTON)
+	ComicUiHelper.style_bitten_button(close_btn, GameConfig.COLOR_BTN_CLOSE, AssetHelper.get_ui_font(), GameConfig.FS_BUTTON)
 	close_btn.pressed.connect(root.queue_free)
 	(m["footer"] as VBoxContainer).add_child(close_btn)
 	return root
@@ -229,7 +229,7 @@ static func open_detail(parent: Control, type_id: String) -> Control:
 	var close_btn: Button = Button.new()
 	close_btn.text = "Kapat"
 	close_btn.custom_minimum_size = Vector2(0.0, 64.0)
-	ComicUiHelper.style_bitten_button(close_btn, GameConfig.COLOR_PEACH, AssetHelper.get_ui_font(), GameConfig.FS_BUTTON)
+	ComicUiHelper.style_bitten_button(close_btn, GameConfig.COLOR_BTN_CLOSE, AssetHelper.get_ui_font(), GameConfig.FS_BUTTON)
 	close_btn.pressed.connect(root.queue_free)
 	(m["footer"] as VBoxContainer).add_child(close_btn)
 	return root

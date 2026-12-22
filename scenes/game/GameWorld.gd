@@ -120,6 +120,10 @@ func _ready() -> void:
 	bg_b.texture = bg_tex
 	bg_a.flip_h = false
 	bg_b.flip_h = true
+	var bg_mirror: Texture2D = GameConfig.bg_mirror_texture(bg_theme)
+	if bg_mirror != null:
+		bg_b.texture = bg_mirror
+		bg_b.flip_h = false
 	bg_a.position = Vector2.ZERO
 	bg_b.position = Vector2(GameConfig.VIEWPORT_WIDTH, 0.0)
 

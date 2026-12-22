@@ -45,6 +45,11 @@ var _store: StoreService = null
 
 func _ready() -> void:
 	load_save()
+	# Bekleyen deneme artık satılmayan bir kostümse düşer; Sv. 6 böceklerin Ustalık kostümü verilir
+	for tc: Variant in skin_trial_pending.keys():
+		if is_mastery_skin(str(skin_trial_pending[tc])):
+			skin_trial_pending.erase(tc)
+	grant_mastery_skins()
 	claim_daily_bonus()
 	_ads = AdService.new()
 	_ads.name = "AdService"
@@ -341,10 +346,36 @@ func unlock_skin_with_kirinti(skin_key: String) -> bool:
 	return true
 
 
-## Kostümün sahibi böcek kalıcı olarak açık mı ve anahtar geçerli mi?
+## 1.4.8: Ustalık kostümü satılmaz; o böcekle Böcek Sv. 6 olunca kazanılır. Eski sahiplerinde kalır.
+static func is_mastery_skin(skin_key: String) -> bool:
+	return not CharacterData.skin_info(skin_key).is_empty() and not CharacterData.SKIN_ACTIVE1_MULT.has(skin_key)
+
+
+static func mastery_skin_of(cid: String) -> String:
+	for i: int in range(1, 3):
+		var k: String = "%s_kostum_%d" % [cid, i]
+		if is_mastery_skin(k):
+			return k
+	return ""
+
+
+## Sv. 6 olmuş böceklerin Ustalık kostümünü dolaba koyar. Yeni verilenleri döner.
+func grant_mastery_skins() -> Array[String]:
+	var out: Array[String] = []
+	for cid: String in CharacterData.ALL_ORDER:
+		var k: String = mastery_skin_of(cid)
+		if not k.is_empty() and not unlocked_skins.has(k) and bug_level(cid) >= GameConfig.BUG_MASTERY_XP.size():
+			unlocked_skins.append(k)
+			out.append(k)
+	if not out.is_empty():
+		save_data()
+	return out
+
+
+## Kostümün sahibi böcek kalıcı olarak açık mı, anahtar geçerli mi ve satılan bir kostüm mü?
 func can_buy_skin(skin_key: String) -> bool:
 	var parts: PackedStringArray = skin_key.rsplit("_kostum_", true, 1)
-	if parts.size() != 2 or CharacterData.skin_info(skin_key).is_empty():
+	if parts.size() != 2 or CharacterData.skin_info(skin_key).is_empty() or is_mastery_skin(skin_key):
 		return false
 	return unlocked_chars.has(parts[0])
 
@@ -618,7 +649,9 @@ func quest_event(event: String, amount: int = 1, char_id: String = "") -> void:
 		t["progress"] = after
 		changed = true
 		var hud_txt: String = tr(str(d.get("hud", "{p}/{n}"))).replace("{p}", str(after)).replace("{n}", str(goal))
-		quest_progressed.emit(tr("Görev: ") + hud_txt, after >= goal)
+		# 1.4.8: her adımda değil, çeyreklerde ve bitince haber ver (ekran sakin kalsın)
+		if after >= goal or before * 4 / goal != after * 4 / goal:
+			quest_progressed.emit(tr("Görev: ") + hud_txt, after >= goal)
 	if changed:
 		if _in_match:
 			_quest_dirty = true
@@ -838,7 +871,7 @@ func _next_locked_skin() -> String:
 	for cid: String in CharacterData.ALL_ORDER:
 		for sk_idx: int in range(1, 3):
 			var key: String = "%s_kostum_%d" % [cid, sk_idx]
-			if not unlocked_skins.has(key):
+			if not unlocked_skins.has(key) and not is_mastery_skin(key):
 				return key
 	return ""
 
@@ -1221,6 +1254,8 @@ func add_bug_xp(cid: String, amount: int) -> void:
 	var after: int = bug_level(cid)
 	if after > before:
 		last_bug_level_up = {"char": cid, "level": after}
+		if not grant_mastery_skins().is_empty():
+			last_bug_level_up["skin"] = true
 
 
 ## Yetenekler ekranı / lobi için kısa açıklama.

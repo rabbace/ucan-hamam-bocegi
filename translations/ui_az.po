@@ -2830,3 +2830,15 @@ msgstr "Kostyumlar indi bacarığın müddətini və gözləməsini dəyişir: b
 
 msgid "Kostümle: %s"
 msgstr "Kostyumla: %s"
+
+msgid "Dokunduğun böcek uçar. Kilitliye dokunursan Pazar açılır."
+msgstr "Toxunduğun böcək uçur. Kilidliyə toxunsan Bazar açılır."
+
+msgid "Ustalık kostümü dolapta!"
+msgstr "Ustalıq kostyumu şkafda!"
+
+msgid "Ustalık kostümü: ustalığını gösterir, satılmaz."
+msgstr "Ustalıq kostyumu: ustalığını göstərir, satılmır."
+
+msgid "Ustalık kostümü: bu böcekle Böcek Sv. 6 olunca senin (şimdi %d)."
+msgstr "Ustalıq kostyumu: bu böcəklə Səv. 6 olanda sənindir (indi %d)."

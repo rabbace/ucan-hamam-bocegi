@@ -2846,3 +2846,15 @@ msgstr "Los disfraces ahora cambian la duración y la recarga de la habilidad: u
 
 msgid "Kostümle: %s"
 msgstr "Con disfraz: %s"
+
+msgid "Dokunduğun böcek uçar. Kilitliye dokunursan Pazar açılır."
+msgstr "Toca un bicho para volar con él. Si está bloqueado, se abre el Mercado."
+
+msgid "Ustalık kostümü dolapta!"
+msgstr "¡Disfraz de maestría conseguido!"
+
+msgid "Ustalık kostümü: ustalığını gösterir, satılmaz."
+msgstr "Disfraz de maestría: muestra tu nivel, no se vende."
+
+msgid "Ustalık kostümü: bu böcekle Böcek Sv. 6 olunca senin (şimdi %d)."
+msgstr "Disfraz de maestría: tuyo al llegar al nivel 6 con este bicho (ahora %d)."

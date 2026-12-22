@@ -305,7 +305,7 @@ msgstr "خبز يابس"
 msgid "Ekmek"
 msgstr "خبز"
 
-msgid "5 sn boyunca hitbox ayrıca %15 küçülür ve yakın kaçış puanı ikiye katlanır."
+msgid "5 sn boyunca çarpma alanı ayrıca %15 küçülür ve yakın kaçış puanı ikiye katlanır."
 msgstr "لمدة 5 ث يتقلّص صندوق الإصابة 15% إضافية وتتضاعف نقاط النجاة القريبة."
 
 msgid "Eski dost, eski ekmek."
@@ -1025,7 +1025,7 @@ msgstr "الصرصور الكلاسيكي"
 msgid "Mutfağın eskisi"
 msgstr "قديم المطبخ"
 
-msgid "Pasif: Çevik Kanatlar (Hitbox %20 küçük)"
+msgid "Pasif: Çevik Kanatlar (Çarpma alanı %20 küçük)"
 msgstr "سلبية: أجنحة رشيقة (صندوق الإصابة أصغر 20%)"
 
 msgid "Ani Fren"
@@ -1061,7 +1061,7 @@ msgstr "أجنحة رشيقة"
 msgid "PASİF"
 msgstr "سلبية"
 
-msgid "Hitbox %20 küçük, kanat çırpması biraz daha keskin."
+msgid "Çarpma alanı %20 küçük, kanat çırpması biraz daha keskin."
 msgstr "صندوق الإصابة أصغر 20% ورفرفة أحدّ قليلًا."
 
 msgid "AKTİF"
@@ -1703,7 +1703,7 @@ msgstr "الصرصور الدرويش"
 msgid "İki dişli, şaşkın otobüs yolcusu"
 msgstr "بسنّين، راكب باص تايه"
 
-msgid "Pasif: Şaşkın Bakış (Hitbox %10 küçük)"
+msgid "Pasif: Şaşkın Bakış (Çarpma alanı %10 küçük)"
 msgstr "سلبية: النظرة الحائرة (صندوق الإصابة أصغر 10%)"
 
 msgid "Otobüsü Kaçırdım!"
@@ -1733,7 +1733,7 @@ msgstr "لا تنكزني، راح أطيح من الكرسي!"
 msgid "Şaşkın Bakış"
 msgstr "النظرة الحائرة"
 
-msgid "Hitbox %10 küçük, masum bakışlarla sıyrılır."
+msgid "Çarpma alanı %10 küçük, masum bakışlarla sıyrılır."
 msgstr "صندوق الإصابة أصغر 10%؛ ينجو بنظرة بريئة."
 
 msgid "1.8 sn şaşkınlık kalkanı açar."

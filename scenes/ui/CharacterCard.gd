@@ -60,6 +60,15 @@ func _refresh_bug_badge(show: bool) -> void:
 	badge.text = tr("Böcek Sv. %d") % lv
 	badge.tooltip_text = Monetization.bug_mastery_text(char_id)
 	badge.visible = show
+	if not show:
+		# Kilitli böcek: seviye yerine fiyat; portre soluk
+		badge.text = ShopModal.price_text(int(CharacterData.get_character(char_id).get("price", 0)))
+		badge.tooltip_text = ""
+		badge.visible = true
+		var lock_sb: StyleBoxFlat = badge.get_theme_stylebox("normal") as StyleBoxFlat
+		lock_sb.bg_color = Color("#8A6A3E")
+		icon_rect.modulate.a = 0.45
+		name_label.modulate.a = 0.8
 	_place_bug_badge()
 
 
@@ -71,7 +80,7 @@ func _bug_badge() -> Label:
 
 
 ## Kompakt kartta (Böcekler sayfası) rozet portre ile ad arasında kendi satırındadır: karakterin
-## yüzünü ve ARANIYOR/SEÇİLİ damgasını kapatmaz. Geniş kartta sağ üst köşede durur.
+## yüzünü ve SEÇİLİ damgasını kapatmaz. Geniş kartta sağ üst köşede durur.
 func _place_bug_badge() -> void:
 	var badge: Label = _bug_badge()
 	if badge == null:
@@ -104,7 +113,8 @@ func _ensure_stamp() -> void:
 
 	_stamp_label = Label.new()
 	_stamp_label.name = "WantedStamp"
-	_stamp_label.text = "ARANIYOR"
+	_stamp_label.text = "SEÇİLİ!"
+	_stamp_label.visible = false
 	_stamp_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ComicUiHelper.style_label(_stamp_label, GameConfig.FS_TINY, Color("#C93B32"), true)
 	# Lastik damga görünümü: krem zemin + renkli çerçeve, her kart renginde okunur
@@ -222,11 +232,11 @@ func _apply_style() -> void:
 	var bg: Color = Color("#C4E2BA") if _is_selected else GameConfig.COLOR_CREAM
 	ComicUiHelper.style_bitten_panel(self, bg, char_id.hash() % 97 + 40, GameConfig.SP_S)
 	if _stamp_label != null:
-		_stamp_label.text = "SEÇİLİ!" if _is_selected else "ARANIYOR"
-		var stamp_col: Color = Color("#2B7A3D") if _is_selected else Color("#C93B32")
+		_stamp_label.text = "SEÇİLİ!"
+		var stamp_col: Color = Color("#2B7A3D")
 		_stamp_label.add_theme_color_override("font_color", stamp_col)
 		var sb: StyleBoxFlat = _stamp_label.get_theme_stylebox("normal") as StyleBoxFlat
 		if sb != null:
 			sb.border_color = stamp_col
-		# Lobide (kompakt olmayan) damga yalnızca seçili oyuncuda görünür; yazıyı kapatmasın
-		_stamp_label.visible = _compact_mode or _is_selected
+		# 1.4.8: damga yalnız seçili böcekte ("ARANIYOR" sahip olunanı kilitli sandırıyordu)
+		_stamp_label.visible = _is_selected

@@ -5,7 +5,7 @@ extends Control
 
 const CARD_SCENE: PackedScene = preload("res://scenes/ui/CharacterCard.tscn")
 
-const CHIP_SIZE: Vector2 = Vector2(140.0, 164.0)
+const CHIP_SIZE: Vector2 = Vector2(140.0, 176.0)
 const CHIP_ICON: float = 92.0
 const CHIP_LOCKED_ALPHA: float = 0.5
 const CHIP_STRIP_PAD: float = 8.0
@@ -15,7 +15,6 @@ const SECONDARY_BTN_HEIGHT: float = 64.0
 const COLOR_CHIP: Color = Color("#FBF6EE")
 const COLOR_CHIP_SELECTED: Color = Color("#5A4436")
 const COLOR_START: Color = Color("#9CD48C")
-const COLOR_LEAVE: Color = Color("#F09A7E")
 ## Kısa adlar: şeritte yer kaplamasın diye (çevirileri PO'da msgctxt "short_name").
 const SHORT_NAMES: Dictionary = {
 	"klasik": "Klasik",
@@ -175,7 +174,7 @@ func _build_char_buttons() -> void:
 		var v: VBoxContainer = VBoxContainer.new()
 		v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		v.offset_top = CHIP_STRIP_PAD
-		v.offset_bottom = -CHIP_STRIP_PAD - 4.0
+		v.offset_bottom = -CHIP_STRIP_PAD - 14.0
 		v.alignment = BoxContainer.ALIGNMENT_CENTER
 		v.add_theme_constant_override("separation", 0)
 		v.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -512,9 +511,9 @@ func _build_bot_row() -> void:
 		b.custom_minimum_size = Vector2(0.0, SECONDARY_BTN_HEIGHT)
 		b.clip_text = true
 		_bot_row.add_child(b)
-	ComicUiHelper.style_bitten_button(_bot_remove_btn, GameConfig.COLOR_DUST_PINK, font, GameConfig.FS_SMALL, 330)
-	ComicUiHelper.style_bitten_button(_bot_add_btn, GameConfig.COLOR_SAGE, font, GameConfig.FS_SMALL, 331)
-	ComicUiHelper.style_bitten_button(_bot_skill_btn, GameConfig.COLOR_GOLD, font, GameConfig.FS_SMALL, 332)
+	ComicUiHelper.style_bitten_button(_bot_remove_btn, GameConfig.COLOR_BTN_SECONDARY, font, GameConfig.FS_SMALL, 330)
+	ComicUiHelper.style_bitten_button(_bot_add_btn, GameConfig.COLOR_BTN_SECONDARY, font, GameConfig.FS_SMALL, 331)
+	ComicUiHelper.style_bitten_button(_bot_skill_btn, GameConfig.COLOR_BTN_SECONDARY, font, GameConfig.FS_SMALL, 332)
 	# Uzun dillerde / büyük yazıda küçülür, gerekirse iki satır
 	for b: Button in [_bot_remove_btn, _bot_add_btn, _bot_skill_btn]:
 		ComicUiHelper.fit_text(b, GameConfig.FS_SMALL, 2)
@@ -557,7 +556,7 @@ func _apply_styles() -> void:
 	start_button.custom_minimum_size.y = START_BTN_HEIGHT
 	leave_button.custom_minimum_size.y = SECONDARY_BTN_HEIGHT
 	_style_button(start_button, COLOR_START, font, GameConfig.FS_H2 - 4)
-	_style_button(leave_button, COLOR_LEAVE, font, GameConfig.FS_BODY)
+	_style_button(leave_button, GameConfig.COLOR_BTN_CLOSE, font, GameConfig.FS_BODY)
 
 	if secondary_row.get_node_or_null("InviteButton") == null:
 		var inv_btn: Button = Button.new()
@@ -565,7 +564,7 @@ func _apply_styles() -> void:
 		inv_btn.text = "Kodu Paylaş" if NetworkManager.is_dedicated_mode else "Davet Et"
 		inv_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		inv_btn.custom_minimum_size = Vector2(0.0, SECONDARY_BTN_HEIGHT)
-		_style_button(inv_btn, GameConfig.COLOR_DUST_BLUE, font, GameConfig.FS_BODY)
+		_style_button(inv_btn, GameConfig.COLOR_BTN_SECONDARY, font, GameConfig.FS_BODY)
 		inv_btn.pressed.connect(_on_invite_pressed)
 		secondary_row.add_child(inv_btn)
 

@@ -2846,3 +2846,15 @@ msgstr "As fantasias agora mudam a duração e a recarga da habilidade: algumas 
 
 msgid "Kostümle: %s"
 msgstr "Com fantasia: %s"
+
+msgid "Dokunduğun böcek uçar. Kilitliye dokunursan Pazar açılır."
+msgstr "Toque num inseto para voar com ele. Se estiver bloqueado, abre o Mercado."
+
+msgid "Ustalık kostümü dolapta!"
+msgstr "Fantasia de maestria desbloqueada!"
+
+msgid "Ustalık kostümü: ustalığını gösterir, satılmaz."
+msgstr "Fantasia de maestria: mostra sua habilidade, não é vendida."
+
+msgid "Ustalık kostümü: bu böcekle Böcek Sv. 6 olunca senin (şimdi %d)."
+msgstr "Fantasia de maestria: sua no nível 6 com este inseto (agora %d)."

@@ -77,7 +77,7 @@ static func open(parent: Node) -> Control:
 	var close_btn: Button = Button.new()
 	close_btn.text = "Kapat"
 	close_btn.custom_minimum_size = Vector2(0.0, 64.0)
-	ComicUiHelper.style_bitten_button(close_btn, GameConfig.COLOR_PEACH, AssetHelper.get_ui_font(), GameConfig.FS_BUTTON)
+	ComicUiHelper.style_bitten_button(close_btn, GameConfig.COLOR_BTN_CLOSE, AssetHelper.get_ui_font(), GameConfig.FS_BUTTON)
 	close_btn.pressed.connect(func() -> void: ComicUiHelper.close_modal(root))
 	(m["footer"] as VBoxContainer).add_child(close_btn)
 	return root

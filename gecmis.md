@@ -943,3 +943,14 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 - **Neden 1 (en olası):** Test APK'sı ile Play sürümü aynı paket adını (`com.aykut.ucanhamambocegi`) ama farklı imza anahtarını kullanıyordu; biri diğerinin üstüne kurulamaz, kaldırıp kurmak gerekir, kaldırınca kayıt silinir. Android yedeği de kapalıydı (`allowBackup=false`). → Test APK ayrı uygulama: `com.aykut.ucanhamambocegi.test`, adı "Böcek TEST". `user_data_backup/allow=true` (Google yedeği).
 - **Neden 2 (kesin hata):** Kayıt yerinde yazılıyordu; yazarken kapanırsa dosya yarım/boş kalıyor, oyun sıfırdan başlıyordu. → `core/SafeSave.gd`: önce `.yeni`, sonra tek adımda taşıma; açılışta `.yedek`; yarım/boş/silinmiş dosya yedekten döner. save, settings (rekorlar), istatistik, hesap dosyaları.
 - **CI:** `_safe_save_checks`.
+
+## #98 — 1.4.8: Arayüz düzeltmeleri (2026-12-22, tam değerlendirme bulguları)
+
+- **Karanlık duyurusu:** Ekranı kaplayan "İKİ GÖZÜM ŞURALARI…" yazısı küçüldü, bildirim yığınına alındı.
+- **HUD:** Skor altındaki "Temiz seri" ve "Hedef" satırlarına yer ayrıldı; görev bildirimi yalnız çeyreklerde ve bitişte çıkar.
+- **Böcekler:** 13 böceğin tamamı (kilitliler soluk + fiyatlı), "ARANIYOR" damgası kalktı, "Yeteneklerine Bak" sayfanın altında sabit.
+- **Düğme renkleri:** yeşil = ana eylem, altın = satın alma/ödül, krem = ikincil, gri-bej = kapat/geri.
+- **Ustalık kostümleri:** Satılmaz, denenmez, parçayla çıkmaz; o böcekle Böcek Sv. 6 olunca verilir. Eski sahiplerde kalır.
+- **Görsel:** Boss ve meydan okuma ikonları; mutfak ve kahvehane için yazıları ve bayrağı doğru okunan ters arka plan (`bg_*_ters.jpg`).
+- **Metin:** "Hitbox" → "Çarpma alanı"; telefonda klavye harfi yok. **Lobi:** seviye yazısı sığar. **Arkadaşlar:** üç kart + Rakip karnesi.
+- **CI:** `_v148_checks`. **Sürüm:** 1.4.8 (Android kod 17). Mağazaya gönderilmedi.
