@@ -953,4 +953,6 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 - **Ustalık kostümleri:** Satılmaz, denenmez, parçayla çıkmaz; o böcekle Böcek Sv. 6 olunca verilir. Eski sahiplerde kalır.
 - **Görsel:** Boss ve meydan okuma ikonları; mutfak ve kahvehane için yazıları ve bayrağı doğru okunan ters arka plan (`bg_*_ters.jpg`).
 - **Metin:** "Hitbox" → "Çarpma alanı"; telefonda klavye harfi yok. **Lobi:** seviye yazısı sığar. **Arkadaşlar:** üç kart + Rakip karnesi.
-- **CI:** `_v148_checks`. **Sürüm:** 1.4.8 (Android kod 17). Mağazaya gönderilmedi.
+- **CI:** `_v148_checks`. **Sürüm:** 1.4.8 (Android kod 17). Yayın aşağıda.
+- **Yayın (2026-12-22):** Android 1.4.8 (kod 17, `ucan_hamam_bocegi_1.4.8.aab`, 120.692.446 bayt, sha256 36ba9963…) ayrı `hamam_bocegi_148` worktree'den derlendi, 11 dilde sürüm notuyla üretim incelemesine gönderildi. iOS 1.4.8 Codemagic #9 (commit 368d266) App Store Connect'te işlendi; incelemeye gönderim için Apple oturumu bekleniyor. Codemagic'teki "post-processing failed" yalnız harici TestFlight iletişim bilgisi eksikliğinden.
+- **Firebase (1.4.9 sıralaması için):** Proje `ucan-hamam-bocegi`, ücretsiz Spark planı; Firestore (default) eur3, üretim kuralları (dışarıya kapalı); Anonim giriş açık, otomatik temizlik kapalı; Analytics ve Gemini kapalı. Oyuna henüz bağlı değil. İlk sürüm kapsamı (ChatGPT P7): anonim kimlik + filtreli takma ad, tek Normal rekor tablosu (ilk 50 + kendi sıran), ilk ölüm skoru + sunucu tutarlılık kuralları, çevrimdışı skoru sonra tek sefer gönderme.
