@@ -3749,12 +3749,12 @@ func _style_quest_button(btn: Button, done: bool, claimed: bool) -> void:
 	elif done:
 		btn.text = "Al!"
 		btn.disabled = false
-		ComicUiHelper.style_bitten_button(btn, GameConfig.COLOR_GREEN_GO, font, GameConfig.FS_BUTTON)
+		ComicUiHelper.style_bitten_button(btn, GameConfig.COLOR_GOLD, font, GameConfig.FS_BUTTON)
 	else:
 		# 1.4.6: bitmemiş görev "Git" ile ilgili ekrana götürür (görevi ilerletmez)
 		btn.text = "Git"
 		btn.disabled = false
-		ComicUiHelper.style_bitten_button(btn, GameConfig.COLOR_SAGE, font, GameConfig.FS_BUTTON)
+		ComicUiHelper.style_bitten_button(btn, GameConfig.COLOR_BTN_SECONDARY, font, GameConfig.FS_BUTTON)
 
 
 ## Görevin yapılacağı yere götürür: Günün Mutfağı'na, böcek görevinde Böcekler sayfasına

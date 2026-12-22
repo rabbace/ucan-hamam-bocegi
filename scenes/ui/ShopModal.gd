@@ -482,7 +482,7 @@ func _build_skin_rows() -> void:
 						_refresh_list()
 					)
 				elif Monetization.can_trial_skin(sk_key):
-					var tb: Button = _add_row_button(box, "Bir maç dene", GameConfig.COLOR_SAGE)
+					var tb: Button = _add_row_button(box, "Bir maç dene", GameConfig.COLOR_BTN_SECONDARY)
 					tb.pressed.connect(func() -> void:
 						if Monetization.grant_skin_trial(sk_key):
 							NetworkManager.send_my_skin()
