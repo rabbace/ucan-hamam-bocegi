@@ -3020,3 +3020,27 @@ msgstr "Wolke"
 
 msgid "Kiraz"
 msgstr "Kirsche"
+
+msgid "DÜNYA SIRALAMASI"
+msgstr "WELTRANGLISTE"
+
+msgid "Mahalle meydanı senin! İlk rekoru sen bırak."
+msgstr "Der Platz gehört dir! Stell den ersten Rekord auf."
+
+msgid "Bir sıra yükselmene %d puan kaldı!"
+msgstr "Noch %d Punkte bis zum nächsten Platz!"
+
+msgid "İlk 50'ye girmene %d puan kaldı!"
+msgstr "Noch %d Punkte bis in die Top 50!"
+
+msgid "Zirve senin! Mahalle peşinde."
+msgstr "Du bist ganz oben! Alle jagen dich."
+
+msgid "İlk puanını al, sıralamaya gir!"
+msgstr "Hol deine ersten Punkte und komm in die Rangliste!"
+
+msgid "Puanın kayıtlı."
+msgstr "Deine Punkte sind gespeichert."
+
+msgid "%d puan"
+msgstr "%d Pkt."

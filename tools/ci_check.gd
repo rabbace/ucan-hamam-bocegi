@@ -2453,6 +2453,16 @@ func _v148_checks() -> void:
 
 ## 1.4.9: ortak sıralama kuralları, takma ad, kayıt ve pencere (ağsız).
 func _v149_checks() -> void:
+	# Kart hedefi: eşit puan aynı sıra; bir üstteki puana yetişmek sıra kazandırır
+	var g_rows: Array = [{"score": 20}, {"score": 15}, {"score": 15}, {"score": 9}]
+	if LeaderboardModal.goal_text(g_rows, 4, 9) != L10n.t("Bir sıra yükselmene %d puan kaldı!") % 6 \
+			or LeaderboardModal.goal_text(g_rows, 2, 15) != L10n.t("Bir sıra yükselmene %d puan kaldı!") % 5 \
+			or LeaderboardModal.goal_text(g_rows, 1, 20) != L10n.t("Zirve senin! Mahalle peşinde.") \
+			or LeaderboardModal.goal_text([], 0, 0) != L10n.t("İlk puanını al, sıralamaya gir!"):
+		_fail("Sıralama kartının hedef cümlesi hatalı")
+	for c_id: String in CharacterData.ALL_ORDER:
+		if not PodiumView.HEAD.has(c_id):
+			_fail("Kürsü tacının yeri yok: " + c_id)
 	var ok_run: Dictionary = {"difficulty": "normal", "warmup": GameConfig.WARMUP_PAIR_COUNT, "score": 30, "pairs": 20, "seconds": 40.0, "char": "klasik"}
 	if not BoardRules.ineligible_reason(ok_run).is_empty():
 		_fail("Sıralama: normal koşu sayılmadı")

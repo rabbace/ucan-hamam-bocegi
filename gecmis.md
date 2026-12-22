@@ -961,6 +961,7 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 
 - **Sıralama:** Android + iPhone tek tablo (Firebase, SDK yok, yalnız HTTPS). `core/BoardRules.gd` (kurallar, takma ad), `autoload/Siralama.gd` (ağ, bekleyen skor), `scenes/ui/LeaderboardModal.gd`, menüde kupa karosu, elenme notu. Yalnız Tek Başına Normal, ilk ölüm skoru. "Katıl" denmeden veri gitmez; "Ayrıl" sunucudaki kaydı siler.
 - **Açık (yalnız test dalında):** Firebase uygulama kaydı ve `server/firestore.rules` 2026-12-22 20:36 yayınlandı (kullanıcı onayı). Anahtar gizli değildir. `FIREBASE_API_KEY` boşaltılırsa özellik hiç görünmez.
+- **Görünüm (kullanıcı: "çok basit"; ChatGPT P9):** `scenes/ui/PodiumView.gd` mutfakta 2-1-3 kürsü, birincide süzgeç taç, 4-50 kart satırı, altta sabit altın kart ve "Bir sıra yükselmene X puan kaldı!". Boş basamak = siluet.
 - **Test:** `.github/workflows/siralama-testi.yml` öykünücüde 32 kontrol; `_v149_checks`.
 - **Silinenler:** Mahalle, FriendsUi, eşleştirici/oda sunucusu, giriş bileti, hesap silme ucu, 78 ayar (~6000 satır). Aynı Wi-Fi ve botlar duruyor; RPC listesi ve NET_VERSION 10 değişmedi, 1.4.8 ile aynı odada oynanabilir (cihazda denenmedi).
 - **Gizlilik:** Taslak `taslak/gizlilik_1.4.9.md`; yayımlanan sayfa değişmedi, sıralama açılmadan önce güncellenmeli.

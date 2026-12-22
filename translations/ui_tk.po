@@ -3004,3 +3004,27 @@ msgstr "Bulut"
 
 msgid "Kiraz"
 msgstr "Ülje"
+
+msgid "DÜNYA SIRALAMASI"
+msgstr "DÜNÝÄ SANAWY"
+
+msgid "Mahalle meydanı senin! İlk rekoru sen bırak."
+msgstr "Meýdança seniňki! Ilkinji rekordy sen goý."
+
+msgid "Bir sıra yükselmene %d puan kaldı!"
+msgstr "Bir orun ýokarlanmaga %d utuk galdy!"
+
+msgid "İlk 50'ye girmene %d puan kaldı!"
+msgstr "Ilkinji 50-lige girmäge %d utuk galdy!"
+
+msgid "Zirve senin! Mahalle peşinde."
+msgstr "Depe seniňki! Hemmeler yzyňdan kowýar."
+
+msgid "İlk puanını al, sıralamaya gir!"
+msgstr "Ilkinji utugyňy al, sanawa gir!"
+
+msgid "Puanın kayıtlı."
+msgstr "Utugyň ýatda saklandy."
+
+msgid "%d puan"
+msgstr "%d utuk"

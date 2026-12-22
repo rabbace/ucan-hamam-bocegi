@@ -3072,3 +3072,27 @@ msgstr "غيمة"
 
 msgid "Kiraz"
 msgstr "كرزة"
+
+msgid "DÜNYA SIRALAMASI"
+msgstr "الترتيب العالمي"
+
+msgid "Mahalle meydanı senin! İlk rekoru sen bırak."
+msgstr "الساحة لك! سجّل أول رقم قياسي."
+
+msgid "Bir sıra yükselmene %d puan kaldı!"
+msgstr "باقي %d نقطة لتتقدم مركزًا!"
+
+msgid "İlk 50'ye girmene %d puan kaldı!"
+msgstr "باقي %d نقطة لدخول أفضل 50!"
+
+msgid "Zirve senin! Mahalle peşinde."
+msgstr "القمة لك! الجميع يلاحقك."
+
+msgid "İlk puanını al, sıralamaya gir!"
+msgstr "سجّل أول نقاطك وادخل الترتيب!"
+
+msgid "Puanın kayıtlı."
+msgstr "تم حفظ نقاطك."
+
+msgid "%d puan"
+msgstr "%d نقطة"

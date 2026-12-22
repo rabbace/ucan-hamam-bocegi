@@ -3017,3 +3017,27 @@ msgstr "Облако"
 
 msgid "Kiraz"
 msgstr "Вишенка"
+
+msgid "DÜNYA SIRALAMASI"
+msgstr "МИРОВОЙ РЕЙТИНГ"
+
+msgid "Mahalle meydanı senin! İlk rekoru sen bırak."
+msgstr "Площадь твоя! Поставь первый рекорд."
+
+msgid "Bir sıra yükselmene %d puan kaldı!"
+msgstr "До следующего места: %d очк.!"
+
+msgid "İlk 50'ye girmene %d puan kaldı!"
+msgstr "До топ-50: %d очк.!"
+
+msgid "Zirve senin! Mahalle peşinde."
+msgstr "Ты на вершине! Все гонятся за тобой."
+
+msgid "İlk puanını al, sıralamaya gir!"
+msgstr "Набери первые очки и попади в рейтинг!"
+
+msgid "Puanın kayıtlı."
+msgstr "Твои очки сохранены."
+
+msgid "%d puan"
+msgstr "%d очк."

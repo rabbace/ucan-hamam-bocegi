@@ -3020,3 +3020,27 @@ msgstr "ابر"
 
 msgid "Kiraz"
 msgstr "گیلاس"
+
+msgid "DÜNYA SIRALAMASI"
+msgstr "رده‌بندی جهانی"
+
+msgid "Mahalle meydanı senin! İlk rekoru sen bırak."
+msgstr "میدان مال توست! اولین رکورد را ثبت کن."
+
+msgid "Bir sıra yükselmene %d puan kaldı!"
+msgstr "%d امتیاز تا یک پله بالاتر!"
+
+msgid "İlk 50'ye girmene %d puan kaldı!"
+msgstr "%d امتیاز تا جمع ۵۰ نفر برتر!"
+
+msgid "Zirve senin! Mahalle peşinde."
+msgstr "قله مال توست! همه دنبالت هستند."
+
+msgid "İlk puanını al, sıralamaya gir!"
+msgstr "اولین امتیازت را بگیر و وارد رده‌بندی شو!"
+
+msgid "Puanın kayıtlı."
+msgstr "امتیازت ثبت شده است."
+
+msgid "%d puan"
+msgstr "%d امتیاز"

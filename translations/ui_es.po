@@ -3020,3 +3020,27 @@ msgstr "Nube"
 
 msgid "Kiraz"
 msgstr "Cereza"
+
+msgid "DÜNYA SIRALAMASI"
+msgstr "RANKING MUNDIAL"
+
+msgid "Mahalle meydanı senin! İlk rekoru sen bırak."
+msgstr "¡La plaza es tuya! Marca el primer récord."
+
+msgid "Bir sıra yükselmene %d puan kaldı!"
+msgstr "¡Te faltan %d puntos para subir un puesto!"
+
+msgid "İlk 50'ye girmene %d puan kaldı!"
+msgstr "¡Te faltan %d puntos para el top 50!"
+
+msgid "Zirve senin! Mahalle peşinde."
+msgstr "¡La cima es tuya! Todos te persiguen."
+
+msgid "İlk puanını al, sıralamaya gir!"
+msgstr "¡Consigue tus primeros puntos y entra en el ranking!"
+
+msgid "Puanın kayıtlı."
+msgstr "Tu puntuación está guardada."
+
+msgid "%d puan"
+msgstr "%d pts"

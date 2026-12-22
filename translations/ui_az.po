@@ -3004,3 +3004,27 @@ msgstr "Bulud"
 
 msgid "Kiraz"
 msgstr "Gilas"
+
+msgid "DÜNYA SIRALAMASI"
+msgstr "DÜNYA SIRALAMASI"
+
+msgid "Mahalle meydanı senin! İlk rekoru sen bırak."
+msgstr "Məhəllə meydanı sənindir! İlk rekordu sən qoy."
+
+msgid "Bir sıra yükselmene %d puan kaldı!"
+msgstr "Bir pillə yüksəlməyə %d xal qaldı!"
+
+msgid "İlk 50'ye girmene %d puan kaldı!"
+msgstr "İlk 50-yə girməyə %d xal qaldı!"
+
+msgid "Zirve senin! Mahalle peşinde."
+msgstr "Zirvə sənindir! Hamı arxanca qaçır."
+
+msgid "İlk puanını al, sıralamaya gir!"
+msgstr "İlk xalını topla, sıralamaya gir!"
+
+msgid "Puanın kayıtlı."
+msgstr "Xalın yadda saxlanıb."
+
+msgid "%d puan"
+msgstr "%d xal"

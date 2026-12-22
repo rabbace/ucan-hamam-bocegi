@@ -3004,3 +3004,27 @@ msgstr "Бұлт"
 
 msgid "Kiraz"
 msgstr "Шие"
+
+msgid "DÜNYA SIRALAMASI"
+msgstr "ӘЛЕМДІК РЕЙТИНГ"
+
+msgid "Mahalle meydanı senin! İlk rekoru sen bırak."
+msgstr "Алаң сенікі! Алғашқы рекордты сен қой."
+
+msgid "Bir sıra yükselmene %d puan kaldı!"
+msgstr "Бір орын көтерілуге %d ұпай қалды!"
+
+msgid "İlk 50'ye girmene %d puan kaldı!"
+msgstr "Үздік 50-ге кіруге %d ұпай қалды!"
+
+msgid "Zirve senin! Mahalle peşinde."
+msgstr "Шың сенікі! Бәрі соңыңнан қуып келеді."
+
+msgid "İlk puanını al, sıralamaya gir!"
+msgstr "Алғашқы ұпайыңды жинап, рейтингке кір!"
+
+msgid "Puanın kayıtlı."
+msgstr "Ұпайың сақталды."
+
+msgid "%d puan"
+msgstr "%d ұпай"

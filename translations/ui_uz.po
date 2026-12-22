@@ -3004,3 +3004,27 @@ msgstr "Bulut"
 
 msgid "Kiraz"
 msgstr "Gilos"
+
+msgid "DÜNYA SIRALAMASI"
+msgstr "JAHON REYTINGI"
+
+msgid "Mahalle meydanı senin! İlk rekoru sen bırak."
+msgstr "Maydon seniki! Birinchi rekordni sen qoʻy."
+
+msgid "Bir sıra yükselmene %d puan kaldı!"
+msgstr "Bir oʻrin koʻtarilishga %d ochko qoldi!"
+
+msgid "İlk 50'ye girmene %d puan kaldı!"
+msgstr "Top 50 ga kirishga %d ochko qoldi!"
+
+msgid "Zirve senin! Mahalle peşinde."
+msgstr "Choʻqqi seniki! Hamma ortingdan quvyapti."
+
+msgid "İlk puanını al, sıralamaya gir!"
+msgstr "Birinchi ochkongni ol, reytingga kir!"
+
+msgid "Puanın kayıtlı."
+msgstr "Ochkong saqlangan."
+
+msgid "%d puan"
+msgstr "%d ochko"
