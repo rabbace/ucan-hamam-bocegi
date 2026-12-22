@@ -226,7 +226,7 @@ func save_server_host(new_host: String) -> void:
 	var cfg: ConfigFile = ConfigFile.new()
 	cfg.load(GameConfig.SETTINGS_PATH)
 	cfg.set_value("online", "server_host", server_host)
-	cfg.save(GameConfig.SETTINGS_PATH)
+	SafeSave.save(cfg, GameConfig.SETTINGS_PATH)
 
 
 func is_dedicated_server() -> bool:
@@ -262,7 +262,7 @@ func save_player_name(player_name: String) -> void:
 	var cfg: ConfigFile = ConfigFile.new()
 	cfg.load(GameConfig.SETTINGS_PATH)
 	cfg.set_value("player", "name", local_player_name)
-	cfg.save(GameConfig.SETTINGS_PATH)
+	SafeSave.save(cfg, GameConfig.SETTINGS_PATH)
 
 
 ## Seçilen karakter kimliğini config dosyasına kaydeder.
@@ -271,7 +271,7 @@ func save_selected_char(char_id: String) -> void:
 	var cfg: ConfigFile = ConfigFile.new()
 	cfg.load(GameConfig.SETTINGS_PATH)
 	cfg.set_value("player", "char_id", selected_char_id)
-	cfg.save(GameConfig.SETTINGS_PATH)
+	SafeSave.save(cfg, GameConfig.SETTINGS_PATH)
 
 
 ## Seçilen arka plan temasını config dosyasına kaydeder.
@@ -280,7 +280,7 @@ func save_selected_bg(bg_id: String) -> void:
 	var cfg: ConfigFile = ConfigFile.new()
 	cfg.load(GameConfig.SETTINGS_PATH)
 	cfg.set_value("player", "bg_id", selected_bg_id)
-	cfg.save(GameConfig.SETTINGS_PATH)
+	SafeSave.save(cfg, GameConfig.SETTINGS_PATH)
 
 
 ## Yeni tek oyunculu maç için seed belirler.
@@ -1947,7 +1947,7 @@ func record_local_match(level_reached: int) -> void:
 		recent.pop_front()
 	cfg.set_value("stats", "recent_levels", recent)
 	cfg.set_value("stats", "matches", int(cfg.get_value("stats", "matches", 0)) + 1)
-	cfg.save(GameConfig.SETTINGS_PATH)
+	SafeSave.save(cfg, GameConfig.SETTINGS_PATH)
 
 
 ## Yerel profil: x = son maçların seviye ortalaması, y = toplam maç.

@@ -167,7 +167,7 @@ func _build_ui() -> void:
 	restore_btn.text = "Alımları Geri Yükle"
 	restore_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	restore_btn.custom_minimum_size = Vector2(0.0, FOOTER_BTN_HEIGHT)
-	ComicUiHelper.style_bitten_button(restore_btn, GameConfig.COLOR_DUST_BLUE, font, GameConfig.FS_SMALL, 803)
+	ComicUiHelper.style_bitten_button(restore_btn, GameConfig.COLOR_BTN_SECONDARY, font, GameConfig.FS_SMALL, 803)
 	restore_btn.pressed.connect(func() -> void:
 		_show_status("Eski alımlarına bakıyorum, bir saniye...")
 		Monetization.restore_purchases()
@@ -178,7 +178,7 @@ func _build_ui() -> void:
 	var close_btn: Button = Button.new()
 	close_btn.text = "Kapat"
 	close_btn.custom_minimum_size = Vector2(CLOSE_BTN_WIDTH, FOOTER_BTN_HEIGHT)
-	ComicUiHelper.style_bitten_button(close_btn, GameConfig.COLOR_PEACH, font, GameConfig.FS_BUTTON, 804)
+	ComicUiHelper.style_bitten_button(close_btn, GameConfig.COLOR_BTN_CLOSE, font, GameConfig.FS_BUTTON, 804)
 	close_btn.pressed.connect(func() -> void:
 		queue_free()
 	)
@@ -207,7 +207,7 @@ func _relayout() -> void:
 	_panel.custom_minimum_size = Vector2(minf(GameConfig.MODAL_MAX_WIDTH, avail_w), minf(PANEL_PREF_HEIGHT, avail_h))
 
 
-func _kirinti_text(val: int) -> String:
+static func _kirinti_text(val: int) -> String:
 	return GameConfig.crumbs_text("%s Kırıntı", val, _fmt_num(val))
 
 
@@ -406,7 +406,7 @@ func _build_char_rows() -> void:
 				)
 		else:
 			# Ödüllü reklam bu platformda yoksa (Steam / eklentisiz yayın) deneme butonu gösterilmez.
-			var try_btn: Button = _add_row_button(box, "1 Maç Dene", GameConfig.COLOR_DUST_BLUE)
+			var try_btn: Button = _add_row_button(box, "1 Maç Dene", GameConfig.COLOR_BTN_SECONDARY)
 			try_btn.visible = Monetization.is_rewarded_ad_available()
 			try_btn.pressed.connect(func() -> void:
 				_show_status("Kısa bir reklam, sonra kanatlar senin...")
@@ -450,6 +450,9 @@ func _build_skin_rows() -> void:
 			var eff: String = CharacterData.skin_effect_text(cid, sk_key)
 			if not eff.is_empty():
 				sub = tr("Etki: %s") % eff
+			var mastery: bool = Monetization.is_mastery_skin(sk_key)
+			if mastery:
+				sub = tr("Ustalık kostümü: ustalığını gösterir, satılmaz.") if owned else tr("Ustalık kostümü: bu böcekle Böcek Sv. 6 olunca senin (şimdi %d).") % Monetization.bug_level(cid)
 			if pending:
 				sub += "\n" + tr("Sonraki maçında bir kez denenecek.")
 			var parts: Dictionary = _make_row(COLOR_ROW if owned else COLOR_ROW_LOCKED, tex,
@@ -457,27 +460,29 @@ func _build_skin_rows() -> void:
 			_apply_row_skin(parts, sk_key)
 			var box: HBoxContainer = parts["buttons"] as HBoxContainer
 			if owned:
-				var wb: Button = _add_row_button(box, "Çıkar" if worn else "Giy", GameConfig.COLOR_DUST_BLUE if worn else GameConfig.COLOR_SAGE)
+				var wb: Button = _add_row_button(box, "Çıkar" if worn else "Giy", GameConfig.COLOR_BTN_SECONDARY if worn else GameConfig.COLOR_SAGE)
 				wb.pressed.connect(func() -> void:
 					Monetization.set_equipped_skin(cid, "" if worn else sk_key)
 					NetworkManager.send_my_skin()
 					_show_status("Kostüm çıkarıldı." if worn else "Giydin, yakıştı valla!")
 					_refresh_list()
 				)
+			elif mastery and char_owned:
+				box.visible = false
 			elif not Monetization.can_buy_skin(sk_key):
 				# Böcek kalıcı olarak açık değil: kostüm satılmaz, önce böcek
-				var lb: Button = _add_row_button(box, "Böcekler", GameConfig.COLOR_DUST_BLUE)
+				var lb: Button = _add_row_button(box, "Böcekler", GameConfig.COLOR_BTN_SECONDARY)
 				lb.pressed.connect(_open_tab.bind("bocekler"))
 			else:
 				if pending:
-					var cb: Button = _add_row_button(box, "Vazgeç", GameConfig.COLOR_DUST_BLUE)
+					var cb: Button = _add_row_button(box, "Vazgeç", GameConfig.COLOR_BTN_SECONDARY)
 					cb.pressed.connect(func() -> void:
 						Monetization.cancel_skin_trial(cid)
 						NetworkManager.send_my_skin()
 						_refresh_list()
 					)
 				elif Monetization.can_trial_skin(sk_key):
-					var tb: Button = _add_row_button(box, "Bir maç dene", GameConfig.COLOR_SAGE)
+					var tb: Button = _add_row_button(box, "Bir maç dene", GameConfig.COLOR_BTN_SECONDARY)
 					tb.pressed.connect(func() -> void:
 						if Monetization.grant_skin_trial(sk_key):
 							NetworkManager.send_my_skin()
@@ -524,3 +529,8 @@ func _build_pack_rows() -> void:
 				_show_status("Kasaya gidiyoruz...")
 				Monetization.purchase_product(p_id)
 			)
+
+
+## "2.500 Kırıntı" (Böcekler sayfasındaki kilitli kartlar da kullanır).
+static func price_text(price: int) -> String:
+	return _kirinti_text(price)

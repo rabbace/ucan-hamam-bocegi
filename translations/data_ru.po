@@ -305,7 +305,7 @@ msgstr "Чёрствый хлеб"
 msgid "Ekmek"
 msgstr "Хлеб"
 
-msgid "5 sn boyunca hitbox ayrıca %15 küçülür ve yakın kaçış puanı ikiye katlanır."
+msgid "5 sn boyunca çarpma alanı ayrıca %15 küçülür ve yakın kaçış puanı ikiye katlanır."
 msgstr "На 5 с хитбокс уменьшается ещё на 15%, а очки за пролёт впритирку удваиваются."
 
 msgid "Eski dost, eski ekmek."
@@ -1025,7 +1025,7 @@ msgstr "Таракан-классик"
 msgid "Mutfağın eskisi"
 msgstr "Кухонный старожил"
 
-msgid "Pasif: Çevik Kanatlar (Hitbox %20 küçük)"
+msgid "Pasif: Çevik Kanatlar (Çarpma alanı %20 küçük)"
 msgstr "Пассивка: Ловкие крылья (хитбокс на 20% меньше)"
 
 msgid "Ani Fren"
@@ -1061,7 +1061,7 @@ msgstr "Ловкие крылья"
 msgid "PASİF"
 msgstr "ПАССИВКА"
 
-msgid "Hitbox %20 küçük, kanat çırpması biraz daha keskin."
+msgid "Çarpma alanı %20 küçük, kanat çırpması biraz daha keskin."
 msgstr "Хитбокс на 20% меньше, взмах чуть резче."
 
 msgid "AKTİF"
@@ -1703,7 +1703,7 @@ msgstr "Таракан-простачок"
 msgid "İki dişli, şaşkın otobüs yolcusu"
 msgstr "Два зуба, растерянный пассажир автобуса"
 
-msgid "Pasif: Şaşkın Bakış (Hitbox %10 küçük)"
+msgid "Pasif: Şaşkın Bakış (Çarpma alanı %10 küçük)"
 msgstr "Пассивка: Растерянный взгляд (хитбокс на 10% меньше)"
 
 msgid "Otobüsü Kaçırdım!"
@@ -1733,7 +1733,7 @@ msgstr "Не тыкай, я с сиденья упаду!"
 msgid "Şaşkın Bakış"
 msgstr "Растерянный взгляд"
 
-msgid "Hitbox %10 küçük, masum bakışlarla sıyrılır."
+msgid "Çarpma alanı %10 küçük, masum bakışlarla sıyrılır."
 msgstr "Хитбокс на 10% меньше; выкручивается невинным взглядом."
 
 msgid "1.8 sn şaşkınlık kalkanı açar."

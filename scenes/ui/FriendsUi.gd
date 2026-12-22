@@ -143,7 +143,7 @@ static func _fill_friends(root: Control, list: VBoxContainer) -> void:
 		var wl: Label = _hint("Maç bitince otomatik katılacaksın.")
 		wl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		wait_row.add_child(wl)
-		var cancel: Button = _small_button("Vazgeç", GameConfig.COLOR_PEACH, AssetHelper.get_ui_font(), 940)
+		var cancel: Button = _small_button("Vazgeç", GameConfig.COLOR_BTN_CLOSE, AssetHelper.get_ui_font(), 940)
 		cancel.pressed.connect(func() -> void: Mahalle.cancel_auto_join())
 		wait_row.add_child(cancel)
 		list.add_child(wait_row)
@@ -192,7 +192,7 @@ static func _fill_requests(root: Control, list: VBoxContainer) -> void:
 				_toast_result(root, res, "Artık arkadaşsınız!"))
 		)
 		box.add_child(acc)
-		var rej: Button = _small_button("Reddet", GameConfig.COLOR_PEACH, font, 912)
+		var rej: Button = _small_button("Reddet", GameConfig.COLOR_BTN_CLOSE, font, 912)
 		rej.name = "Reject_%s" % uid
 		rej.pressed.connect(func() -> void:
 			rej.disabled = true
@@ -326,7 +326,7 @@ static func _open_friend_menu(parent: Node, uid: String, p_name: String, p_char:
 	root.name = "ModalFriendMenu"
 	var body: VBoxContainer = m["body"] as VBoxContainer
 	var font: Font = AssetHelper.get_ui_font()
-	var prof: Button = _wide_button("Profil", GameConfig.COLOR_DUST_BLUE, font, 913)
+	var prof: Button = _wide_button("Profil", GameConfig.COLOR_BTN_SECONDARY, font, 913)
 	prof.pressed.connect(func() -> void:
 		root.queue_free()
 		open_profile(parent, uid, p_name, p_char)
@@ -340,7 +340,7 @@ static func _open_friend_menu(parent: Node, uid: String, p_name: String, p_char:
 			_send_invite(root, uid, p_name, inv)
 		)
 		body.add_child(inv)
-	var rem: Button = _wide_button("Arkadaşlıktan Çıkar", GameConfig.COLOR_PEACH, font, 914)
+	var rem: Button = _wide_button("Arkadaşlıktan Çıkar", GameConfig.COLOR_BTN_CLOSE, font, 914)
 	rem.name = "RemoveFriend"
 	rem.pressed.connect(func() -> void:
 		Mahalle.remove_friend(uid)
@@ -577,7 +577,7 @@ static func _relation_widget(root: Control, uid: String, font: Font, wide: bool 
 			btn.text = "Arkadaşlıktan Çıkar" if wide else "Arkadaş"
 			btn.disabled = not wide
 			if wide:
-				ComicUiHelper.style_bitten_button(btn, GameConfig.COLOR_PEACH, font, GameConfig.FS_BUTTON, 918)
+				ComicUiHelper.style_bitten_button(btn, GameConfig.COLOR_BTN_CLOSE, font, GameConfig.FS_BUTTON, 918)
 				btn.pressed.connect(func() -> void:
 					Mahalle.remove_friend(uid)
 					root.queue_free()
@@ -630,7 +630,7 @@ static func open_account(parent: Node) -> Control:
 	var get_btn: Button = _wide_button("Kimlik Al", GameConfig.COLOR_GREEN_GO, font, 920)
 	get_btn.pressed.connect(func() -> void: Mahalle.activate())
 	body.add_child(get_btn)
-	var reset_btn: Button = _wide_button("Bu cihaza yeni kimlik al", GameConfig.COLOR_PEACH, font, 921)
+	var reset_btn: Button = _wide_button("Bu cihaza yeni kimlik al", GameConfig.COLOR_BTN_CLOSE, font, 921)
 	reset_btn.pressed.connect(func() -> void: Mahalle.reset_identity())
 	body.add_child(reset_btn)
 	body.add_child(_hint("Şifre, e-posta ya da telefon istemiyoruz. Kimliğin sunucuda rastgele bir kod olarak durur."))
@@ -651,7 +651,7 @@ static func open_account(parent: Node) -> Control:
 	code_btn.name = "RecoveryButton"
 	code_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	code_row.add_child(code_btn)
-	var copy_btn: Button = _small_button("Kopyala", GameConfig.COLOR_DUST_BLUE, font, 923)
+	var copy_btn: Button = _small_button("Kopyala", GameConfig.COLOR_BTN_SECONDARY, font, 923)
 	copy_btn.custom_minimum_size = Vector2(ROW_BTN_W + 20.0, 64.0)
 	copy_btn.visible = false
 	code_row.add_child(copy_btn)
@@ -694,7 +694,7 @@ static func open_account(parent: Node) -> Control:
 	var restore_msg: Label = _hint("")
 	restore_msg.visible = false
 	body.add_child(restore_msg)
-	var restore_btn: Button = _wide_button("Kimliğimi Geri Yükle", GameConfig.COLOR_DUST_BLUE, font, 924)
+	var restore_btn: Button = _wide_button("Kimliğimi Geri Yükle", GameConfig.COLOR_BTN_SECONDARY, font, 924)
 	restore_btn.name = "RestoreButton"
 	restore_btn.pressed.connect(func() -> void:
 		restore_btn.disabled = true
@@ -715,7 +715,7 @@ static func open_account(parent: Node) -> Control:
 
 	# Faz 12.5: engellenenler ve hesap silme
 	body.add_child(_section("Güvenlik"))
-	var blocked_btn: Button = _wide_button("Engellenenler", GameConfig.COLOR_DUST_BLUE, font, 945)
+	var blocked_btn: Button = _wide_button("Engellenenler", GameConfig.COLOR_BTN_SECONDARY, font, 945)
 	blocked_btn.name = "BlockedButton"
 	blocked_btn.pressed.connect(func() -> void: open_blocked_list(root))
 	body.add_child(blocked_btn)
@@ -817,7 +817,7 @@ static func _fill_invites(root: Control, list: VBoxContainer) -> void:
 			)
 		)
 		box.add_child(join)
-		var del: Button = _small_button("Sil", GameConfig.COLOR_PEACH, font, 948)
+		var del: Button = _small_button("Sil", GameConfig.COLOR_BTN_CLOSE, font, 948)
 		del.custom_minimum_size.x = 72.0
 		del.pressed.connect(func() -> void: Mahalle.decline_invite(fid))
 		box.add_child(del)
@@ -1022,7 +1022,7 @@ static func open_report_profile(parent: Node, uid: String, p_name: String) -> Co
 		b.name = "Reason_%d" % i
 		b.text = GameConfig.PROFILE_REPORT_REASONS[i]
 		b.custom_minimum_size = Vector2(0.0, 56.0)
-		ComicUiHelper.style_bitten_button(b, GameConfig.COLOR_PEACH, font, GameConfig.FS_SMALL, 954 + i)
+		ComicUiHelper.style_bitten_button(b, GameConfig.COLOR_BTN_CLOSE, font, GameConfig.FS_SMALL, 954 + i)
 		var idx: int = i
 		b.pressed.connect(func() -> void:
 			for rb: Button in btns:
@@ -1220,6 +1220,6 @@ static func _add_close(m: Dictionary, text: String = "Kapat") -> void:
 	close_btn.name = "CloseButton"
 	close_btn.text = text
 	close_btn.custom_minimum_size = Vector2(0.0, 60.0)
-	ComicUiHelper.style_bitten_button(close_btn, GameConfig.COLOR_PEACH, AssetHelper.get_ui_font(), GameConfig.FS_BUTTON)
+	ComicUiHelper.style_bitten_button(close_btn, GameConfig.COLOR_BTN_CLOSE, AssetHelper.get_ui_font(), GameConfig.FS_BUTTON)
 	close_btn.pressed.connect(root.queue_free)
 	(m["footer"] as VBoxContainer).add_child(close_btn)

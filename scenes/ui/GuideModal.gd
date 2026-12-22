@@ -234,7 +234,7 @@ func _build_ui() -> void:
 	skip_btn.text = "Atla"
 	skip_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	skip_btn.custom_minimum_size = Vector2(0.0, FOOTER_BTN_HEIGHT)
-	ComicUiHelper.style_bitten_button(skip_btn, GameConfig.COLOR_PEACH, font, GameConfig.FS_BUTTON, 501)
+	ComicUiHelper.style_bitten_button(skip_btn, GameConfig.COLOR_BTN_CLOSE, font, GameConfig.FS_BUTTON, 501)
 	skip_btn.pressed.connect(_finish_guide)
 	btn_h.add_child(skip_btn)
 
@@ -258,7 +258,7 @@ func _build_ui() -> void:
 		tour_btn.name = "TourReplay"
 		tour_btn.text = "Tanıtım turunu tekrar oynat"
 		tour_btn.custom_minimum_size = Vector2(0.0, FOOTER_BTN_HEIGHT * 0.85)
-		ComicUiHelper.style_bitten_button(tour_btn, GameConfig.COLOR_DUST_BLUE, font, GameConfig.FS_SMALL, 504)
+		ComicUiHelper.style_bitten_button(tour_btn, GameConfig.COLOR_BTN_SECONDARY, font, GameConfig.FS_SMALL, 504)
 		tour_btn.pressed.connect(func() -> void:
 			tour_requested.emit()
 			_finish_guide()

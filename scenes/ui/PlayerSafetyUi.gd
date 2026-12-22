@@ -26,7 +26,7 @@ static func build_actions_row(host: Node, pid: int) -> HBoxContainer:
 	var refresh: Callable = func() -> void:
 		var muted: bool = NetworkManager.is_peer_muted(pid)
 		mute_btn.text = "Susturuldu (aç)" if muted else "Bu oyuncuyu sustur"
-		ComicUiHelper.style_bitten_button(mute_btn, GameConfig.COLOR_DUST_BLUE if muted else GameConfig.COLOR_CREAM.darkened(0.05), font, GameConfig.FS_TINY, 840)
+		ComicUiHelper.style_bitten_button(mute_btn, GameConfig.COLOR_BTN_SECONDARY if muted else GameConfig.COLOR_CREAM.darkened(0.05), font, GameConfig.FS_TINY, 840)
 	refresh.call()
 	mute_btn.pressed.connect(func() -> void:
 		NetworkManager.toggle_mute_peer(pid)
@@ -102,7 +102,7 @@ static func open_report_modal(parent: Node, pid: int) -> Control:
 		var b: Button = Button.new()
 		b.text = GameConfig.REPORT_REASONS[i]
 		b.custom_minimum_size = Vector2(0.0, 56.0)
-		ComicUiHelper.style_bitten_button(b, GameConfig.COLOR_PEACH, font, GameConfig.FS_SMALL, 850 + i)
+		ComicUiHelper.style_bitten_button(b, GameConfig.COLOR_BTN_CLOSE, font, GameConfig.FS_SMALL, 850 + i)
 		var idx: int = i
 		b.pressed.connect(func() -> void:
 			var msg: String = NetworkManager.report_player(pid, idx)
@@ -131,6 +131,6 @@ static func _add_close(m: Dictionary) -> void:
 	var close_btn: Button = Button.new()
 	close_btn.text = "Kapat"
 	close_btn.custom_minimum_size = Vector2(0.0, 60.0)
-	ComicUiHelper.style_bitten_button(close_btn, GameConfig.COLOR_PEACH, AssetHelper.get_ui_font(), GameConfig.FS_BUTTON)
+	ComicUiHelper.style_bitten_button(close_btn, GameConfig.COLOR_BTN_CLOSE, AssetHelper.get_ui_font(), GameConfig.FS_BUTTON)
 	close_btn.pressed.connect(root.queue_free)
 	(m["footer"] as VBoxContainer).add_child(close_btn)

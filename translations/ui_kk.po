@@ -2830,3 +2830,15 @@ msgstr "Костюмдар енді қабілеттің ұзақтығы мен
 
 msgid "Kostümle: %s"
 msgstr "Костюммен: %s"
+
+msgid "Dokunduğun böcek uçar. Kilitliye dokunursan Pazar açılır."
+msgstr "Қоңызды түртсең, сонымен ұшасың. Құлыпталғанын түртсең, Базар ашылады."
+
+msgid "Ustalık kostümü dolapta!"
+msgstr "Шеберлік костюмі ашылды!"
+
+msgid "Ustalık kostümü: ustalığını gösterir, satılmaz."
+msgstr "Шеберлік костюмі: шеберлігіңді көрсетеді, сатылмайды."
+
+msgid "Ustalık kostümü: bu böcekle Böcek Sv. 6 olunca senin (şimdi %d)."
+msgstr "Шеберлік костюмі: осы қоңызбен 6-деңгейге жетсең, сенікі (қазір %d)."

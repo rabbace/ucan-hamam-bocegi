@@ -240,7 +240,7 @@ func save_control_settings(scheme: String, is_left: bool, btn_sc: float, assist:
 	cfg.set_value("controls", "left_handed", left_handed)
 	cfg.set_value("controls", "button_scale", button_scale)
 	cfg.set_value("controls", "assist_mode", assist_mode)
-	cfg.save(GameConfig.SETTINGS_PATH)
+	SafeSave.save(cfg, GameConfig.SETTINGS_PATH)
 
 
 func set_voice_volume(vol: float) -> void:
@@ -252,7 +252,7 @@ func set_voice_volume(vol: float) -> void:
 	var cfg: ConfigFile = ConfigFile.new()
 	cfg.load(GameConfig.SETTINGS_PATH)
 	cfg.set_value("audio", "voice_volume", voice_volume)
-	cfg.save(GameConfig.SETTINGS_PATH)
+	SafeSave.save(cfg, GameConfig.SETTINGS_PATH)
 
 
 ## Argo modunu açıp kapatır ve kaydeder (kapalıyken küfürler bip'lenir).
@@ -262,7 +262,7 @@ func set_argo_mode(enabled: bool) -> void:
 	var cfg: ConfigFile = ConfigFile.new()
 	cfg.load(GameConfig.SETTINGS_PATH)
 	cfg.set_value("audio", "argo_mode", argo_mode)
-	cfg.save(GameConfig.SETTINGS_PATH)
+	SafeSave.save(cfg, GameConfig.SETTINGS_PATH)
 
 
 ## Argo modu kapalıysa sesin bip'li sürümünü döner (yoksa kendisini).
@@ -278,7 +278,7 @@ func mark_guide_seen() -> void:
 	var cfg: ConfigFile = ConfigFile.new()
 	cfg.load(GameConfig.SETTINGS_PATH)
 	cfg.set_value("guide", "guide_seen", true)
-	cfg.save(GameConfig.SETTINGS_PATH)
+	SafeSave.save(cfg, GameConfig.SETTINGS_PATH)
 
 
 func has_seen_tip(key: String) -> bool:
@@ -290,7 +290,7 @@ func mark_tip_seen(key: String) -> void:
 	var cfg: ConfigFile = ConfigFile.new()
 	cfg.load(GameConfig.SETTINGS_PATH)
 	cfg.set_value("guide", "seen_tips", _seen_tips)
-	cfg.save(GameConfig.SETTINGS_PATH)
+	SafeSave.save(cfg, GameConfig.SETTINGS_PATH)
 
 
 ## Verilen ipucu anahtarlarını "görülmedi" yapar (tanıtım turunu yeniden oynatmak için).
@@ -300,7 +300,7 @@ func reset_tips(keys: Array[String]) -> void:
 	var cfg: ConfigFile = ConfigFile.new()
 	cfg.load(GameConfig.SETTINGS_PATH)
 	cfg.set_value("guide", "seen_tips", _seen_tips)
-	cfg.save(GameConfig.SETTINGS_PATH)
+	SafeSave.save(cfg, GameConfig.SETTINGS_PATH)
 
 
 ## Sesi açıp kapatır ve ayarlara kaydeder.
@@ -310,7 +310,7 @@ func set_muted(muted: bool) -> void:
 	var cfg: ConfigFile = ConfigFile.new()
 	cfg.load(GameConfig.SETTINGS_PATH)
 	cfg.set_value("audio", "muted", is_muted)
-	cfg.save(GameConfig.SETTINGS_PATH)
+	SafeSave.save(cfg, GameConfig.SETTINGS_PATH)
 
 
 ## Titreşimi açıp kapatır ve ayarlara kaydeder.
@@ -319,7 +319,7 @@ func set_vibration_enabled(enabled: bool) -> void:
 	var cfg: ConfigFile = ConfigFile.new()
 	cfg.load(GameConfig.SETTINGS_PATH)
 	cfg.set_value("audio", "vibration", is_vibration_enabled)
-	cfg.save(GameConfig.SETTINGS_PATH)
+	SafeSave.save(cfg, GameConfig.SETTINGS_PATH)
 
 
 ## Ölüm Karesi yakalamayı açıp kapatır ve kaydeder.
@@ -335,7 +335,7 @@ func set_death_card_enabled(enabled: bool) -> void:
 	var cfg: ConfigFile = ConfigFile.new()
 	cfg.load(GameConfig.SETTINGS_PATH)
 	cfg.set_value("game", "death_card", death_card_enabled)
-	cfg.save(GameConfig.SETTINGS_PATH)
+	SafeSave.save(cfg, GameConfig.SETTINGS_PATH)
 
 
 ## Faz 11.7: arkadaşların özel seslerini çalma ayarı.
@@ -344,7 +344,7 @@ func set_friend_voices_enabled(enabled: bool) -> void:
 	var cfg: ConfigFile = ConfigFile.new()
 	cfg.load(GameConfig.SETTINGS_PATH)
 	cfg.set_value("audio", "friend_voices", friend_voices_enabled)
-	cfg.save(GameConfig.SETTINGS_PATH)
+	SafeSave.save(cfg, GameConfig.SETTINGS_PATH)
 
 
 ## Faz 13B: tek bir ayarı settings.cfg'ye yazar (diğer bölümler korunur).
@@ -352,7 +352,7 @@ func _save_setting(section: String, key: String, value: Variant) -> void:
 	var cfg: ConfigFile = ConfigFile.new()
 	cfg.load(GameConfig.SETTINGS_PATH)
 	cfg.set_value(section, key, value)
-	cfg.save(GameConfig.SETTINGS_PATH)
+	SafeSave.save(cfg, GameConfig.SETTINGS_PATH)
 
 
 func set_ui_feedback_enabled(enabled: bool) -> void:
@@ -440,7 +440,7 @@ func save_voice_chat_settings() -> void:
 	cfg.set_value("voice_chat", "volume", vc_volume)
 	cfg.set_value("voice_chat", "echo_gate", vc_echo_gate)
 	cfg.set_value("voice_chat", "bug_listen", vc_bug_listen)
-	cfg.save(GameConfig.SETTINGS_PATH)
+	SafeSave.save(cfg, GameConfig.SETTINGS_PATH)
 
 
 func set_vc_choice(choice: String) -> void:

@@ -170,7 +170,7 @@ func _build(m: Dictionary) -> void:
 	grid.add_theme_constant_override("h_separation", GameConfig.SP_S)
 	grid.add_theme_constant_override("v_separation", GameConfig.SP_S)
 	body.add_child(grid)
-	_play_btn = _action_button(grid, "Dinle", GameConfig.COLOR_DUST_BLUE, 871)
+	_play_btn = _action_button(grid, "Dinle", GameConfig.COLOR_BTN_SECONDARY, 871)
 	_bug_btn = _action_button(grid, "Böcek Sesiyle Dinle", GameConfig.COLOR_GOLD, 872)
 	_save_btn = _action_button(grid, "Kaydet", GameConfig.COLOR_GREEN_GO, 873)
 	_del_btn = _action_button(grid, "Sil", GameConfig.COLOR_DUST_PINK, 874)
@@ -189,7 +189,7 @@ func _build(m: Dictionary) -> void:
 	var close_btn: Button = Button.new()
 	close_btn.text = "Kapat"
 	close_btn.custom_minimum_size = Vector2(0.0, 60.0)
-	ComicUiHelper.style_bitten_button(close_btn, GameConfig.COLOR_PEACH, font, GameConfig.FS_BUTTON, 875)
+	ComicUiHelper.style_bitten_button(close_btn, GameConfig.COLOR_BTN_CLOSE, font, GameConfig.FS_BUTTON, 875)
 	var root: Control = m["root"] as Control
 	close_btn.pressed.connect(root.queue_free)
 	(m["footer"] as VBoxContainer).add_child(close_btn)

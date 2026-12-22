@@ -2830,3 +2830,15 @@ msgstr "Kostyumlar endi qobiliyat davomiyligi va kutishini o‘zgartiradi: ba’
 
 msgid "Kostümle: %s"
 msgstr "Kostyum bilan: %s"
+
+msgid "Dokunduğun böcek uçar. Kilitliye dokunursan Pazar açılır."
+msgstr "Qaysi hasharotga tegsang, o‘sha uchadi. Qulflanganiga tegsang, Bozor ochiladi."
+
+msgid "Ustalık kostümü dolapta!"
+msgstr "Ustalik kostyumi ochildi!"
+
+msgid "Ustalık kostümü: ustalığını gösterir, satılmaz."
+msgstr "Ustalik kostyumi: mahoratingni ko‘rsatadi, sotilmaydi."
+
+msgid "Ustalık kostümü: bu böcekle Böcek Sv. 6 olunca senin (şimdi %d)."
+msgstr "Ustalik kostyumi: shu hasharot bilan 6-darajaga yetsang, seniki (hozir %d)."

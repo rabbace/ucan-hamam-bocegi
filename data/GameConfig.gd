@@ -97,6 +97,10 @@ const MODAL_SIDE_MARGIN: float = 24.0
 const COLOR_INK: Color = Color("#24160E")
 const COLOR_GOLD: Color = Color("#F2C96B")
 const COLOR_GREEN_GO: Color = Color("#8FD17C")
+## 1.4.8 düğme dili: yeşil = başla/onayla (ekranda tek ana eylem), altın = satın al/ödül,
+## krem = ikincil, gri-bej = kapat/vazgeç, pembe = dikkat (sil, engelle, bildir).
+const COLOR_BTN_SECONDARY: Color = Color("#F3E3C8")
+const COLOR_BTN_CLOSE: Color = Color("#D6CCC0")
 const COLOR_BADGE_RED: Color = Color("#D9483F")
 const BUTTON_PRESS_SCALE: float = 0.95
 const BUTTON_PRESS_DURATION: float = 0.08
@@ -243,6 +247,13 @@ const BG_THEMES: Array[Dictionary] = [
 const BG_SCRIM_ALPHA: float = 0.36
 
 
+## Ayna döngüsünün ikinci parçası: yazı ya da bayrak içeren mekânlarda bunların düzgün durduğu hazır
+## ters görsel (bg_<ad>_ters.jpg) varsa o kullanılır; yoksa aynı görsel aynalanır (null döner).
+static func bg_mirror_texture(theme: Dictionary) -> Texture2D:
+	var p: String = str(theme.get("path", "")).get_basename() + "_ters.jpg"
+	return load(p) as Texture2D if ResourceLoader.exists(p) else null
+
+
 static func get_bg_theme(bg_id: String) -> Dictionary:
 	for theme: Dictionary in BG_THEMES:
 		if str(theme["id"]) == bg_id:
@@ -279,7 +290,7 @@ const DARK_SLIPPER_PAD_SEC: float = 1.0
 const DARK_TWEEN_SEC: float = 0.8
 const DARK_MODULATE_COLOR: Color = Color(0.16, 0.16, 0.24, 1.0)
 const DARK_BANNER_TEXT: String = "İKİ GÖZÜM ŞURALARI BİR AYDINLAT HELE!"
-const DARK_BANNER_DURATION: float = 1.5
+const DARK_BANNER_DURATION: float = 1.2
 const MISSILE_SPEED: float = 650.0
 const MISSILE_WARN_LEAD_SEC: float = 0.9
 const MISSILE_MIN_GAP_SEC: float = 0.55
@@ -993,7 +1004,7 @@ const SIG_BALLOON_DURATION: float = 3.0
 const SIG_BALLOON_GRAVITY_MULT: float = 0.4
 
 const SIGNATURE_DEFS: Dictionary = {
-	"bayat_ekmek": {"id": "bayat_ekmek", "name": "Bayat Ekmek", "short_name": "Ekmek", "color": Color("#D9A066"), "icon_path": "res://assets/sprites/items/bayat_ekmek.png", "duration": 5.0, "is_signature": true, "owner": "klasik", "desc": "5 sn boyunca hitbox ayrıca %15 küçülür ve yakın kaçış puanı ikiye katlanır.", "quote": "Eski dost, eski ekmek."},
+	"bayat_ekmek": {"id": "bayat_ekmek", "name": "Bayat Ekmek", "short_name": "Ekmek", "color": Color("#D9A066"), "icon_path": "res://assets/sprites/items/bayat_ekmek.png", "duration": 5.0, "is_signature": true, "owner": "klasik", "desc": "5 sn boyunca çarpma alanı ayrıca %15 küçülür ve yakın kaçış puanı ikiye katlanır.", "quote": "Eski dost, eski ekmek."},
 	"ruj_tazeleme": {"id": "ruj_tazeleme", "name": "Ruj Tazeleme", "short_name": "Ruj", "color": Color("#E8B4BC"), "icon_path": "res://assets/sprites/items/ruj_tazeleme.png", "duration": 0.0, "is_signature": true, "owner": "diva", "desc": "Kalkan bekleme süresini anında sıfırlar; bir sonraki kalkan 1 sn uzun sürer.", "quote": "Önce makyaj, sonra kaçış."},
 	"asi": {"id": "asi", "name": "Aşı", "short_name": "Aşı", "color": Color("#A9D8EE"), "icon_path": "res://assets/sprites/items/asi.png", "duration": 8.0, "is_signature": true, "owner": "duktur", "desc": "8 sn boyunca tüm sataşmalara ve böcek ilacı bulutuna bağışıklık.", "quote": "Aşını oldun mu?"},
 	"davul": {"id": "davul", "name": "Davul", "short_name": "Davul", "color": Color("#D9605A"), "icon_path": "res://assets/sprites/items/davul.png", "duration": 4.0, "is_signature": true, "owner": "halaybasi", "desc": "4 sn boyunca insan engelleri aynı ritimde, yavaş ve öngörülebilir sallanır. Rakiplere kısa konfeti.", "quote": "Davulcu geldi, halay başlasın!"},

@@ -1303,8 +1303,11 @@ func _faz13b_checks() -> void:
 		if menu.find_child(str(expect_tab[t]), true, false) == null:
 			push_error("Sekme içeriği eksik: %s/%s" % [t, str(expect_tab[t])])
 	var owned_n: int = (menu.call("_owned_char_ids") as Array).size()
-	if menu.find_child("MoreBugsCard", true, false) == null and owned_n < CharacterData.ALL_ORDER.size():
-		push_error("Böcekler sekmesinde Pazar kartı yok")
+	menu.call("_switch_tab", "bugs")
+	await get_tree().process_frame
+	var bug_grid: Node = menu.find_child("CharGrid", true, false)
+	if bug_grid == null or bug_grid.get_child_count() != CharacterData.ALL_ORDER.size() or bug_grid.find_children("Locked_*", "", false, false).size() != CharacterData.ALL_ORDER.size() - owned_n:
+		_fail("Böcekler sekmesi 13 böceği (kilitliler dahil) göstermiyor")
 	# Günlük Ödül ayrı pencere (Görevler'den farklı)
 	menu.call("_open_daily_modal")
 	await get_tree().process_frame
@@ -2013,6 +2016,8 @@ func _v145_checks() -> void:
 	await _surprise_reveal_checks()
 	_v146_checks()
 	_v147_checks()
+	_safe_save_checks()
+	_v148_checks()
 	print("1.4.5 kontrolleri bitti.")
 
 
@@ -2204,6 +2209,8 @@ func _level_label_checks() -> void:
 		var b_rect: Rect2 = badge.get_global_rect()
 		if badge.get_parent().name != "CompactVBox" or b_rect.position.y < icon.get_global_rect().end.y - 1.0:
 			_fail("Böcek Sv. rozeti karakter portresinin üstüne biniyor")
+		if stamp != null and stamp.visible != sel:
+			_fail("Damga yalnız seçili böcekte görünmeli")
 		if stamp != null and stamp.visible and b_rect.intersects(stamp.get_global_rect().grow(4.0)):
 			_fail("Böcek Sv. rozeti ARANIYOR/SEÇİLİ damgasıyla çakışıyor")
 		if not Rect2(Vector2.ZERO, card.size).grow(1.0).encloses(Rect2(b_rect.position - card.global_position, b_rect.size)):
@@ -2582,8 +2589,10 @@ func _v146_checks() -> void:
 	Monetization.trial_char = "deli"
 	if Monetization.can_buy_skin("deli_kostum_1"):
 		_fail("Deneme böceğine kostüm satılabiliyor")
-	if not Monetization.can_buy_skin("klasik_kostum_1"):
+	if not Monetization.can_buy_skin("klasik_kostum_2"):
 		_fail("Açık böceğe kostüm satılamıyor")
+	if Monetization.can_buy_skin("klasik_kostum_1"):
+		_fail("Ustalık kostümü satılıyor")
 	if Monetization.can_buy_skin("klasik_kostum_9") or Monetization.can_buy_skin("yok"):
 		_fail("Geçersiz kostüm anahtarı kabul edildi")
 	Monetization.unlocked_chars = saved_chars
@@ -2727,3 +2736,79 @@ func _v147_checks() -> void:
 	Monetization.skin_trials_used = s_used
 	Monetization.end_match_character()
 	print("1.4.7 kontrolleri bitti.")
+
+
+# 1.4.8: kayıt yarım yazılsa, boşalsa ya da silinse bile ilerleme yedekten döner.
+func _safe_save_checks() -> void:
+	var path: String = "user://ci_guvenli.cfg"
+	var pw: String = GameConfig.SAVE_PASS
+	for suf: String in ["", SafeSave.NEW_EXT, SafeSave.BACKUP_EXT]:
+		if FileAccess.file_exists(path + suf):
+			DirAccess.remove_absolute(path + suf)
+	if SafeSave.protect(path, pw) != "yok":
+		_fail("Yeni oyuncu 'yok' sayılmadı")
+	var cfg: ConfigFile = ConfigFile.new()
+	cfg.set_value("eco", "kirinti", 4321)
+	SafeSave.save(cfg, path, pw)
+	if FileAccess.file_exists(path + SafeSave.NEW_EXT):
+		_fail("Geçici kayıt dosyası kaldı")
+	if SafeSave.protect(path, pw) != "saglam" or not FileAccess.file_exists(path + SafeSave.BACKUP_EXT):
+		_fail("Sağlam kaydın yedeği alınmadı")
+	var full: PackedByteArray = FileAccess.get_file_as_bytes(path)
+	for kind: String in ["kesik", "bos", "silinmis"]:
+		if kind == "silinmis":
+			DirAccess.remove_absolute(path)
+		else:
+			var f: FileAccess = FileAccess.open(path, FileAccess.WRITE)
+			if kind == "kesik":
+				f.store_buffer(full.slice(0, full.size() / 2))
+			f.close()
+		if SafeSave.protect(path, pw) != "geri_yuklendi":
+			_fail("Kayıt yedekten dönmedi: " + kind)
+		var r: ConfigFile = ConfigFile.new()
+		if r.load_encrypted_pass(path, pw) != OK or int(r.get_value("eco", "kirinti", 0)) != 4321:
+			_fail("Yedekten dönen kayıt yanlış: " + kind)
+	var d: DirAccess = DirAccess.open("user://")
+	for fn: String in d.get_files():
+		if fn.begins_with("ci_guvenli"):
+			d.remove(fn)
+	# İlerleme yazan hiçbir yer doğrudan (yarım kalabilen) yazmaya dönmesin
+	for src: String in ["res://autoload/Monetization.gd", "res://autoload/AudioManager.gd", "res://autoload/NetworkManager.gd", "res://core/LocalStats.gd", "res://core/SupportHelper.gd", "res://scenes/ui/Hud.gd", "res://scenes/ui/MainMenu.gd"]:
+		var code: String = FileAccess.get_file_as_string(src)
+		if code.contains("cfg.save(GameConfig.SETTINGS_PATH)") or code.contains("cfg.save_encrypted_pass(") or code.contains("cfg.save(PATH)"):
+			_fail("Güvensiz kayıt yazımı: " + src)
+	print("1.4.8 kayıt güvenliği kontrolleri bitti.")
+
+
+# 1.4.8: Ustalık kostümü kazanımı, görev bildirimi seyrekliği, metin dili, ters arka plan.
+func _v148_checks() -> void:
+	var s_skins: Array[String] = Monetization.unlocked_skins.duplicate()
+	var s_xp: int = Monetization.bug_xp("plaza")
+	for cid: String in CharacterData.ALL_ORDER:
+		var mk: String = Monetization.mastery_skin_of(cid)
+		if mk.is_empty() or Monetization.can_buy_skin(mk) or Monetization.can_trial_skin(mk):
+			_fail("Ustalık kostümü tanımı/satışı hatalı: " + cid)
+	Monetization.unlocked_skins.erase(Monetization.mastery_skin_of("plaza"))
+	var top: int = GameConfig.BUG_MASTERY_XP[GameConfig.BUG_MASTERY_XP.size() - 1]
+	Monetization._bug_xp["plaza"] = 0
+	Monetization.add_bug_xp("plaza", top - 1)
+	if Monetization.unlocked_skins.has(Monetization.mastery_skin_of("plaza")):
+		_fail("Ustalık kostümü Sv. 6'dan önce verildi")
+	Monetization.add_bug_xp("plaza", 1)
+	if not Monetization.unlocked_skins.has(Monetization.mastery_skin_of("plaza")):
+		_fail("Sv. 6'da Ustalık kostümü verilmedi")
+	Monetization._bug_xp["plaza"] = s_xp
+	Monetization.unlocked_skins = s_skins
+	Monetization.last_bug_level_up = {}
+	Monetization._save_xp()
+	Monetization.save_data()
+	for cid: String in CharacterData.ALL_ORDER:
+		var txt: String = str(CharacterData.get_character(cid)["passive_text"])
+		for sk_v: Variant in (CharacterData.get_character(cid).get("skills", []) as Array):
+			txt += str((sk_v as Dictionary).get("desc", ""))
+		if txt.to_lower().contains("hitbox"):
+			_fail("Oyuncu metninde 'hitbox' geçiyor: " + cid)
+	for bg: String in ["mutfak", "kahvehane"]:
+		if GameConfig.bg_mirror_texture(GameConfig.get_bg_theme(bg)) == null:
+			_fail("Ters arka plan yok: " + bg)
+	print("1.4.8 arayüz kontrolleri bitti.")

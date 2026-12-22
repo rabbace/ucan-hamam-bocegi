@@ -15,7 +15,7 @@ const CHARACTERS: Dictionary = {
 		"angry_path": "res://assets/sprites/char_klasik_angry.png",
 		"fallback_kind": "char_klasik",
 		"tagline": "Mutfağın eskisi",
-		"passive_text": "Pasif: Çevik Kanatlar (Hitbox %20 küçük)",
+		"passive_text": "Pasif: Çevik Kanatlar (Çarpma alanı %20 küçük)",
 		"ability_name": "Ani Fren",
 		"ability_text": "Düşüşü durdurur, 0.5 sn havada asılı kalır.",
 		"cooldown": 8.0,
@@ -30,7 +30,7 @@ const CHARACTERS: Dictionary = {
 		"poke_line": "Dürtme beni, hıyar!",
 		"flee_line": "Tamam, ben kaçtım!",
 		"skills": [
-			{"slot": "pasif", "id": "cevik_kanatlar", "name": "Çevik Kanatlar", "type_label": "PASİF", "desc": "Hitbox %20 küçük, kanat çırpması biraz daha keskin.", "cooldown": 0.0, "duration": 0.0, "line": ""},
+			{"slot": "pasif", "id": "cevik_kanatlar", "name": "Çevik Kanatlar", "type_label": "PASİF", "desc": "Çarpma alanı %20 küçük, kanat çırpması biraz daha keskin.", "cooldown": 0.0, "duration": 0.0, "line": ""},
 			{"slot": "aktif1", "id": "ani_fren", "name": "Ani Fren", "type_label": "AKTİF", "desc": "Düşüşü anında durdurur, 0.5 sn havada asılı kalır.", "cooldown": 8.0, "duration": 0.5, "line": "Kaç, kaç, kaç!"},
 			{"slot": "aktif2", "id": "kanat_toplama", "name": "Kanat Toplama", "type_label": "KÜÇÜLME", "desc": "Hafif (%70 boyut) ama sık kullanılabilen küçülme.", "cooldown": 10.0, "duration": 2.0, "scale": 0.7, "gravity_mult": 1.0, "line": "Kendimi topluyorum."},
 		],
@@ -256,12 +256,12 @@ const CHARACTERS: Dictionary = {
 	"saftirik": {
 		"id": "saftirik", "display_name": "Saftirik Böcek", "price": 2000, "tagline": "İki dişli, şaşkın otobüs yolcusu",
 		"sprite_path": "res://assets/sprites/char_saftirik.png", "front_path": "", "angry_path": "", "fallback_kind": "char_klasik",
-		"passive_text": "Pasif: Şaşkın Bakış (Hitbox %10 küçük)", "ability_name": "Otobüsü Kaçırdım!", "ability_text": "1.8 sn şaşkınlık kalkanı; çarptığı engeli savurur.",
+		"passive_text": "Pasif: Şaşkın Bakış (Çarpma alanı %10 küçük)", "ability_name": "Otobüsü Kaçırdım!", "ability_text": "1.8 sn şaşkınlık kalkanı; çarptığı engeli savurur.",
 		"cooldown": 13.0, "duration": 1.8, "hitbox_scale": 0.9, "gravity_mult": 1.0, "flap_mult": 1.0,
 		"ability_line": "Abi durak burası mı?!", "taunt_line": "Akbil basmadı galiba.",
 		"voice_pitch": 1.24, "tap_lines": ["Abi bu otobüs Taksim'e gider mi?", "Akbilim bitmiş ya...", "Bana mı baktın abi?"], "poke_line": "Dürtme, koltuktan düşecem!", "flee_line": "Tamam, ben kaçtım!",
 		"skills": [
-			{"slot": "pasif", "id": "saskin_bakis", "name": "Şaşkın Bakış", "type_label": "PASİF", "desc": "Hitbox %10 küçük, masum bakışlarla sıyrılır.", "cooldown": 0.0, "duration": 0.0, "line": ""},
+			{"slot": "pasif", "id": "saskin_bakis", "name": "Şaşkın Bakış", "type_label": "PASİF", "desc": "Çarpma alanı %10 küçük, masum bakışlarla sıyrılır.", "cooldown": 0.0, "duration": 0.0, "line": ""},
 			{"slot": "aktif1", "id": "otobus_kacirdim", "name": "Otobüsü Kaçırdım!", "type_label": "AKTİF", "desc": "1.8 sn şaşkınlık kalkanı; çarptığı engeli savurur.", "cooldown": 13.0, "duration": 1.8, "line": "Abi durak burası mı?!"},
 			{"slot": "aktif2", "id": "koltuk_arasi", "name": "Koltuk Arası", "type_label": "KÜÇÜLME", "desc": "%60 boyuta küçülür.", "cooldown": 12.0, "duration": 2.5, "scale": 0.6, "gravity_mult": 1.0, "line": "Ben şuraya sıkışırım."},
 		],

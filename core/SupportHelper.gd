@@ -84,7 +84,7 @@ static func mark_rate_prompt_shown(total_matches: int) -> void:
 	cfg.set_value(CFG_SECTION, "rate_shows", int(cfg.get_value(CFG_SECTION, "rate_shows", 0)) + 1)
 	cfg.set_value(CFG_SECTION, "rate_last_match", total_matches)
 	cfg.set_value(CFG_SECTION, "record_pending", false)
-	cfg.save(GameConfig.SETTINGS_PATH)
+	SafeSave.save(cfg, GameConfig.SETTINGS_PATH)
 
 
 ## Oyuncu "Evet" ya da "Pek değil" dedi: kart bir daha çıkmaz.
@@ -97,7 +97,7 @@ static func clear_record_pending() -> void:
 	var cfg: ConfigFile = _load()
 	if bool(cfg.get_value(CFG_SECTION, "record_pending", false)):
 		cfg.set_value(CFG_SECTION, "record_pending", false)
-		cfg.save(GameConfig.SETTINGS_PATH)
+		SafeSave.save(cfg, GameConfig.SETTINGS_PATH)
 
 
 static func _load() -> ConfigFile:
@@ -109,4 +109,4 @@ static func _load() -> ConfigFile:
 static func _set_value(key: String, value: Variant) -> void:
 	var cfg: ConfigFile = _load()
 	cfg.set_value(CFG_SECTION, key, value)
-	cfg.save(GameConfig.SETTINGS_PATH)
+	SafeSave.save(cfg, GameConfig.SETTINGS_PATH)

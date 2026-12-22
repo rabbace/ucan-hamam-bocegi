@@ -305,7 +305,7 @@ msgstr "Қатқан нан"
 msgid "Ekmek"
 msgstr "Нан"
 
-msgid "5 sn boyunca hitbox ayrıca %15 küçülür ve yakın kaçış puanı ikiye katlanır."
+msgid "5 sn boyunca çarpma alanı ayrıca %15 küçülür ve yakın kaçış puanı ikiye katlanır."
 msgstr "5 с бойы хитбокс тағы 15% кішірейеді, ал қауіпті өту ұпайы екі есе артады."
 
 msgid "Eski dost, eski ekmek."
@@ -1025,7 +1025,7 @@ msgstr "Классик тарақан"
 msgid "Mutfağın eskisi"
 msgstr "Ас үйдің ескі тұрғыны"
 
-msgid "Pasif: Çevik Kanatlar (Hitbox %20 küçük)"
+msgid "Pasif: Çevik Kanatlar (Çarpma alanı %20 küçük)"
 msgstr "Пассив: Епті қанаттар (хитбокс 20% кіші)"
 
 msgid "Ani Fren"
@@ -1061,7 +1061,7 @@ msgstr "Епті қанаттар"
 msgid "PASİF"
 msgstr "ПАССИВ"
 
-msgid "Hitbox %20 küçük, kanat çırpması biraz daha keskin."
+msgid "Çarpma alanı %20 küçük, kanat çırpması biraz daha keskin."
 msgstr "Хитбокс 20% кіші, қанат қағуы сәл өткір."
 
 msgid "AKTİF"
@@ -1703,7 +1703,7 @@ msgstr "Аңқау тарақан"
 msgid "İki dişli, şaşkın otobüs yolcusu"
 msgstr "Екі тісті, абдыраған автобус жолаушысы"
 
-msgid "Pasif: Şaşkın Bakış (Hitbox %10 küçük)"
+msgid "Pasif: Şaşkın Bakış (Çarpma alanı %10 küçük)"
 msgstr "Пассив: Абдыраған көзқарас (хитбокс 10% кіші)"
 
 msgid "Otobüsü Kaçırdım!"
@@ -1733,7 +1733,7 @@ msgstr "Түртпе, орындықтан құлаймын!"
 msgid "Şaşkın Bakış"
 msgstr "Абдыраған көзқарас"
 
-msgid "Hitbox %10 küçük, masum bakışlarla sıyrılır."
+msgid "Çarpma alanı %10 küçük, masum bakışlarla sıyrılır."
 msgstr "Хитбокс 10% кіші; пәк көзқараспен құтылып кетеді."
 
 msgid "1.8 sn şaşkınlık kalkanı açar."

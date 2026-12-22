@@ -936,3 +936,21 @@ Dal: `faz14-oynanis-cilasi` (main'e birleştirilmedi). Önce mevcut durum incele
 - **ChatGPT P5 denetimi (koşullu onay) düzeltmeleri:** Bot maçında oyuncu kostümü maça aktarılmıyordu (deneme hakkı boşa gidiyordu) → `start_offline_bot_match` "skin" alanı. Wi‑Fi/bot rövanşında eski deneme rengi kalmasın diye maç sonunda `send_my_skin`. Yetenekler ekranı maçla aynı bekleme hesabı (Siber ×0.85 + böcek seviyesi, `active1_cooldown_solo`) ve "Kostümle: …" satırı. Devam kaydı kostümü taşır (yalnız alınmış ya da o koşuda denenmiş). CI sınırı ±%25. "Toplam güç aynı" iddiası metinden kaldırıldı.
 - **Yayın (2026-12-21/22):** Android 1.4.7 (kod 16, `ucan_hamam_bocegi_1.4.7.aab`, 118.238.058 bayt, sha256 df922f78…) yerel çalışma kopyası satır sonu farkları yüzünden ayrı `hamam_bocegi_147` worktree'den derlendi (fark: yalnız Android'de kullanılmayan iOS ikon PNG'leri yok), üretime yüklendi, 11 dilde sürüm notuyla incelemeye gönderildi. iOS 1.4.7 Codemagic #8 (commit 7978ae8) App Store Connect'e gönderildi; kullanıcı kararıyla 1.4.6 onaylanınca incelemeye gönderilecek.
 - **Yayın sonucu (2026-12-22 gece):** Android 1.4.7 (16) üretimde yayında, 178 ülke. iOS 1.4.6 onaylandı (Ready for Distribution); ardından iOS 1.4.7 (build 12, Codemagic #8) oluşturuldu, Türkçe "What's New" girildi, "Waiting for Review" (otomatik yayın açık).
+
+## #97 — 1.4.8 (hazırlık): Kayıt güvenliği (2026-12-22, kullanıcı: "her güncellemede kazanılanlar sıfırlanıyor")
+
+- **İnceleme:** Gerçek 1.4.4 → 1.4.5 → 1.4.6 → 1.4.7 sürümleri aynı kayıtla sırayla çalıştırıldı, ilerleme korunuyor. Güncelleme kodu suçsuz.
+- **Neden 1 (en olası):** Test APK'sı ile Play sürümü aynı paket adını (`com.aykut.ucanhamambocegi`) ama farklı imza anahtarını kullanıyordu; biri diğerinin üstüne kurulamaz, kaldırıp kurmak gerekir, kaldırınca kayıt silinir. Android yedeği de kapalıydı (`allowBackup=false`). → Test APK ayrı uygulama: `com.aykut.ucanhamambocegi.test`, adı "Böcek TEST". `user_data_backup/allow=true` (Google yedeği).
+- **Neden 2 (kesin hata):** Kayıt yerinde yazılıyordu; yazarken kapanırsa dosya yarım/boş kalıyor, oyun sıfırdan başlıyordu. → `core/SafeSave.gd`: önce `.yeni`, sonra tek adımda taşıma; açılışta `.yedek`; yarım/boş/silinmiş dosya yedekten döner. save, settings (rekorlar), istatistik, hesap dosyaları.
+- **CI:** `_safe_save_checks`.
+
+## #98 — 1.4.8: Arayüz düzeltmeleri (2026-12-22, tam değerlendirme bulguları)
+
+- **Karanlık duyurusu:** Ekranı kaplayan "İKİ GÖZÜM ŞURALARI…" yazısı küçüldü, bildirim yığınına alındı.
+- **HUD:** Skor altındaki "Temiz seri" ve "Hedef" satırlarına yer ayrıldı; görev bildirimi yalnız çeyreklerde ve bitişte çıkar.
+- **Böcekler:** 13 böceğin tamamı (kilitliler soluk + fiyatlı), "ARANIYOR" damgası kalktı, "Yeteneklerine Bak" sayfanın altında sabit.
+- **Düğme renkleri:** yeşil = ana eylem, altın = satın alma/ödül, krem = ikincil, gri-bej = kapat/geri.
+- **Ustalık kostümleri:** Satılmaz, denenmez, parçayla çıkmaz; o böcekle Böcek Sv. 6 olunca verilir. Eski sahiplerde kalır.
+- **Görsel:** Boss ve meydan okuma ikonları; mutfak ve kahvehane için yazıları ve bayrağı doğru okunan ters arka plan (`bg_*_ters.jpg`).
+- **Metin:** "Hitbox" → "Çarpma alanı"; telefonda klavye harfi yok. **Lobi:** seviye yazısı sığar. **Arkadaşlar:** üç kart + Rakip karnesi.
+- **CI:** `_v148_checks`. **Sürüm:** 1.4.8 (Android kod 17). Mağazaya gönderilmedi.

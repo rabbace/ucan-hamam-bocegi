@@ -124,7 +124,7 @@ func _save_account() -> void:
 	cfg.set_value("hesap", "muhtar", muhtar_count)
 	cfg.set_value("hesap", "recent", recent_players)
 	cfg.set_value("hesap", "queue", _offline_queue)
-	cfg.save_encrypted_pass(_account_path, GameConfig.ACCOUNT_SAVE_PASS)
+	SafeSave.save(cfg, _account_path, GameConfig.ACCOUNT_SAVE_PASS)
 
 
 func has_account() -> bool:
@@ -1044,6 +1044,9 @@ func _wipe_local_account() -> void:
 	var path: String = ProjectSettings.globalize_path(_account_path) if _account_path.begins_with("user://") else _account_path
 	if FileAccess.file_exists(path):
 		DirAccess.remove_absolute(path)
+	# Silinen hesap yedekten geri gelmesin
+	if FileAccess.file_exists(path + SafeSave.BACKUP_EXT):
+		DirAccess.remove_absolute(path + SafeSave.BACKUP_EXT)
 	_close_link(Link.OFF)
 	last_error = "Hesabın silindi."
 	reachable = true

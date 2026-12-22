@@ -305,7 +305,7 @@ msgstr "Gaty çörek"
 msgid "Ekmek"
 msgstr "Çörek"
 
-msgid "5 sn boyunca hitbox ayrıca %15 küçülür ve yakın kaçış puanı ikiye katlanır."
+msgid "5 sn boyunca çarpma alanı ayrıca %15 küçülür ve yakın kaçış puanı ikiye katlanır."
 msgstr "5 sek dowamynda hitbox ýene %15 kiçelýär we ýakyn gaçyş utugy iki esse artýar."
 
 msgid "Eski dost, eski ekmek."
@@ -1025,7 +1025,7 @@ msgstr "Klassyk Tarakan"
 msgid "Mutfağın eskisi"
 msgstr "Aşhananyň köne ýaşaýjysy"
 
-msgid "Pasif: Çevik Kanatlar (Hitbox %20 küçük)"
+msgid "Pasif: Çevik Kanatlar (Çarpma alanı %20 küçük)"
 msgstr "Passiw: Çalasyn ganatlar (Hitbox %20 kiçi)"
 
 msgid "Ani Fren"
@@ -1061,7 +1061,7 @@ msgstr "Çalasyn ganatlar"
 msgid "PASİF"
 msgstr "PASSIW"
 
-msgid "Hitbox %20 küçük, kanat çırpması biraz daha keskin."
+msgid "Çarpma alanı %20 küçük, kanat çırpması biraz daha keskin."
 msgstr "Hitbox %20 kiçi, ganat kakyşy azajyk has ýiti."
 
 msgid "AKTİF"
@@ -1703,7 +1703,7 @@ msgstr "Sada Tarakan"
 msgid "İki dişli, şaşkın otobüs yolcusu"
 msgstr "Iki dişli, aljyraňňy awtobus ýolagçysy"
 
-msgid "Pasif: Şaşkın Bakış (Hitbox %10 küçük)"
+msgid "Pasif: Şaşkın Bakış (Çarpma alanı %10 küçük)"
 msgstr "Passiw: Aljyraňňy bakyş (Hitbox %10 kiçi)"
 
 msgid "Otobüsü Kaçırdım!"
@@ -1733,7 +1733,7 @@ msgstr "Dürtme, oturgyçdan ýykylaryn!"
 msgid "Şaşkın Bakış"
 msgstr "Aljyraňňy bakyş"
 
-msgid "Hitbox %10 küçük, masum bakışlarla sıyrılır."
+msgid "Çarpma alanı %10 küçük, masum bakışlarla sıyrılır."
 msgstr "Hitbox %10 kiçi, bigünä bakyş bilen sypýar."
 
 msgid "1.8 sn şaşkınlık kalkanı açar."

@@ -238,6 +238,9 @@ func _fill_from_state(parent: Control, state: Dictionary, focus: Vector2) -> voi
 	sp_b.texture = bg_tex
 	sp_b.centered = false
 	sp_b.flip_h = bool(state.get("bg_b_flip", true))
+	var bg_mirror: Texture2D = GameConfig.bg_mirror_texture(theme)
+	if bg_mirror != null and not sp_b.flip_h:
+		sp_b.texture = bg_mirror
 	sp_b.position = Vector2(float(state.get("bg_b_x", float(GameConfig.BG_SIZE.x) * bg_sc)), 0.0)
 	sp_b.scale = Vector2(bg_sc, bg_sc)
 	sp_b.modulate = bg_mod

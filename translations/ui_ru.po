@@ -2843,3 +2843,15 @@ msgstr "Костюмы теперь меняют длительность и п�
 
 msgid "Kostümle: %s"
 msgstr "В костюме: %s"
+
+msgid "Dokunduğun böcek uçar. Kilitliye dokunursan Pazar açılır."
+msgstr "Нажми на жука, чтобы лететь им. Нажмёшь на закрытого — откроется Рынок."
+
+msgid "Ustalık kostümü dolapta!"
+msgstr "Костюм мастера получен!"
+
+msgid "Ustalık kostümü: ustalığını gösterir, satılmaz."
+msgstr "Костюм мастера: показывает твоё умение, не продаётся."
+
+msgid "Ustalık kostümü: bu böcekle Böcek Sv. 6 olunca senin (şimdi %d)."
+msgstr "Костюм мастера: твой на 6-м уровне этого жука (сейчас %d)."

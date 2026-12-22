@@ -305,7 +305,7 @@ msgstr "Altes Brot"
 msgid "Ekmek"
 msgstr "Brot"
 
-msgid "5 sn boyunca hitbox ayrıca %15 küçülür ve yakın kaçış puanı ikiye katlanır."
+msgid "5 sn boyunca çarpma alanı ayrıca %15 küçülür ve yakın kaçış puanı ikiye katlanır."
 msgstr "5 s lang schrumpft deine Hitbox um weitere 15 Prozent und knappe Ausweichpunkte verdoppeln sich."
 
 msgid "Eski dost, eski ekmek."
@@ -1025,7 +1025,7 @@ msgstr "Klassischer Käfer"
 msgid "Mutfağın eskisi"
 msgstr "Küchenveteran"
 
-msgid "Pasif: Çevik Kanatlar (Hitbox %20 küçük)"
+msgid "Pasif: Çevik Kanatlar (Çarpma alanı %20 küçük)"
 msgstr "Passiv: Flinke Flügel (Hitbox 20 Prozent kleiner)"
 
 msgid "Ani Fren"
@@ -1061,7 +1061,7 @@ msgstr "Flinke Flügel"
 msgid "PASİF"
 msgstr "PASSIV"
 
-msgid "Hitbox %20 küçük, kanat çırpması biraz daha keskin."
+msgid "Çarpma alanı %20 küçük, kanat çırpması biraz daha keskin."
 msgstr "Hitbox 20 Prozent kleiner und ein etwas knackigerer Flügelschlag."
 
 msgid "AKTİF"
@@ -1703,7 +1703,7 @@ msgstr "Dussel-Käfer"
 msgid "İki dişli, şaşkın otobüs yolcusu"
 msgstr "Zwei Zähne, verirrter Busfahrgast"
 
-msgid "Pasif: Şaşkın Bakış (Hitbox %10 küçük)"
+msgid "Pasif: Şaşkın Bakış (Çarpma alanı %10 küçük)"
 msgstr "Passiv: Verdutzter Blick (Hitbox 10 Prozent kleiner)"
 
 msgid "Otobüsü Kaçırdım!"
@@ -1733,7 +1733,7 @@ msgstr "Nicht stupsen, ich fall vom Sitz!"
 msgid "Şaşkın Bakış"
 msgstr "Verdutzter Blick"
 
-msgid "Hitbox %10 küçük, masum bakışlarla sıyrılır."
+msgid "Çarpma alanı %10 küçük, masum bakışlarla sıyrılır."
 msgstr "Hitbox 10 Prozent kleiner; kommt mit Unschuldsblick davon."
 
 msgid "1.8 sn şaşkınlık kalkanı açar."

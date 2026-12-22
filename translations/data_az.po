@@ -305,7 +305,7 @@ msgstr "Bayat Çörək"
 msgid "Ekmek"
 msgstr "Çörək"
 
-msgid "5 sn boyunca hitbox ayrıca %15 küçülür ve yakın kaçış puanı ikiye katlanır."
+msgid "5 sn boyunca çarpma alanı ayrıca %15 küçülür ve yakın kaçış puanı ikiye katlanır."
 msgstr "5 san ərzində hitbox əlavə %15 kiçilir və yaxın qaçış xalı iki qat artır."
 
 msgid "Eski dost, eski ekmek."
@@ -1025,7 +1025,7 @@ msgstr "Klassik Böcək"
 msgid "Mutfağın eskisi"
 msgstr "Mətbəxin köhnə sakini"
 
-msgid "Pasif: Çevik Kanatlar (Hitbox %20 küçük)"
+msgid "Pasif: Çevik Kanatlar (Çarpma alanı %20 küçük)"
 msgstr "Passiv: Çevik Qanadlar (Hitbox %20 kiçik)"
 
 msgid "Ani Fren"
@@ -1061,7 +1061,7 @@ msgstr "Çevik Qanadlar"
 msgid "PASİF"
 msgstr "PASSİV"
 
-msgid "Hitbox %20 küçük, kanat çırpması biraz daha keskin."
+msgid "Çarpma alanı %20 küçük, kanat çırpması biraz daha keskin."
 msgstr "Hitbox %20 kiçik, qanad çalması bir az daha kəskin."
 
 msgid "AKTİF"
@@ -1703,7 +1703,7 @@ msgstr "Sadəlövh Böcək"
 msgid "İki dişli, şaşkın otobüs yolcusu"
 msgstr "İki dişli, çaşqın avtobus sərnişini"
 
-msgid "Pasif: Şaşkın Bakış (Hitbox %10 küçük)"
+msgid "Pasif: Şaşkın Bakış (Çarpma alanı %10 küçük)"
 msgstr "Passiv: Çaşqın Baxış (Hitbox %10 kiçik)"
 
 msgid "Otobüsü Kaçırdım!"
@@ -1733,7 +1733,7 @@ msgstr "Dürtmə, oturacaqdan düşəcəm!"
 msgid "Şaşkın Bakış"
 msgstr "Çaşqın Baxış"
 
-msgid "Hitbox %10 küçük, masum bakışlarla sıyrılır."
+msgid "Çarpma alanı %10 küçük, masum bakışlarla sıyrılır."
 msgstr "Hitbox %10 kiçik, məsum baxışlarla sıyrılır."
 
 msgid "1.8 sn şaşkınlık kalkanı açar."

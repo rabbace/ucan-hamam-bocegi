@@ -19,7 +19,7 @@ static func note_open() -> void:
 		cfg.set_value(SECTION, "last_day", today)
 		cfg.set_value(SECTION, "days", int(cfg.get_value(SECTION, "days", 0)) + 1)
 	cfg.set_value(SECTION, "opens", int(cfg.get_value(SECTION, "opens", 0)) + 1)
-	cfg.save(PATH)
+	SafeSave.save(cfg, PATH)
 
 
 ## Sayaç artır (ör. "retry", "unlock", "tut_flap").
@@ -28,7 +28,7 @@ static func bump(key: String, amount: int = 1) -> void:
 		return
 	var cfg: ConfigFile = _load()
 	cfg.set_value(SECTION, key, int(cfg.get_value(SECTION, key, 0)) + amount)
-	cfg.save(PATH)
+	SafeSave.save(cfg, PATH)
 
 
 ## Tek başına maç bitti: maç sayısı, skor toplamı ve ilk gün maç sayısı.
@@ -38,7 +38,7 @@ static func note_solo_match(score: int) -> void:
 	cfg.set_value(SECTION, "score_sum", int(cfg.get_value(SECTION, "score_sum", 0)) + maxi(score, 0))
 	if str(cfg.get_value(SECTION, "first_day", "")) == Time.get_date_string_from_system():
 		cfg.set_value(SECTION, "solo_day1", int(cfg.get_value(SECTION, "solo_day1", 0)) + 1)
-	cfg.save(PATH)
+	SafeSave.save(cfg, PATH)
 
 
 static func get_value(key: String) -> Variant:

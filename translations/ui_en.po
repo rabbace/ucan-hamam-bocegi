@@ -2831,3 +2831,15 @@ msgstr "Costumes now change your ability's duration and cooldown: some longer bu
 
 msgid "Kostümle: %s"
 msgstr "With costume: %s"
+
+msgid "Dokunduğun böcek uçar. Kilitliye dokunursan Pazar açılır."
+msgstr "Tap a bug to fly it. Tap a locked one to open the Market."
+
+msgid "Ustalık kostümü dolapta!"
+msgstr "Mastery costume unlocked!"
+
+msgid "Ustalık kostümü: ustalığını gösterir, satılmaz."
+msgstr "Mastery costume: shows your skill, not for sale."
+
+msgid "Ustalık kostümü: bu böcekle Böcek Sv. 6 olunca senin (şimdi %d)."
+msgstr "Mastery costume: yours at Bug Lv. 6 with this bug (now %d)."

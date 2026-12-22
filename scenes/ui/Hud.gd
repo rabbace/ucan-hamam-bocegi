@@ -50,6 +50,7 @@ var _challenge_score: int = 0
 var _death_card_busy: bool = false
 # Faz 11.4: maç içi görev bildirimi
 var _quest_notice: Label = null
+var _phase_tween: Tween = null
 var _quest_notice_tween: Tween = null
 var _quest_notice_last_ms: int = -100000
 
@@ -59,6 +60,7 @@ const LEVEL_BAR_W: float = 150.0          # seviye ilerleme çubuğu genişliği
 const LEVEL_BAR_H: float = 16.0           # seviye ilerleme çubuğu yüksekliği
 const SCORE_BOX_W: float = 200.0          # skor etiketi kutusu
 const SCORE_BOX_H: float = 80.0
+const SCORE_CHIPS_H: float = 64.0           # skorun altındaki seri + hedef satırları
 const SCORE_OUTLINE: int = 10
 const PAUSE_BTN_SIZE: float = GameConfig.TOUCH_MIN_SIZE   # duraklat dokunma alanı (iOS 44 pt)
 const PAUSE_BAR_W: float = 9.0            # duraklat ikonundaki çubuklar
@@ -334,6 +336,8 @@ func _refresh_xp_line() -> void:
 		var bcid: String = str(Monetization.last_bug_level_up["char"])
 		var bname: String = tr(str(CharacterData.get_character(bcid)["display_name"]))
 		line += "\n" + (tr("%s güçlendi! Böcek Sv. %d") % [bname, int(Monetization.last_bug_level_up["level"])])
+		if bool(Monetization.last_bug_level_up.get("skin", false)):
+			line += "\n" + tr("Ustalık kostümü dolapta!")
 	if not _bonus_text.is_empty():
 		line += "\n" + _bonus_text
 	_xp_label.text = line
@@ -407,15 +411,7 @@ func show_phase_banner(text: String) -> void:
 	phase_label.text = text
 	phase_label.visible = true
 	phase_label.modulate.a = 1.0
-	phase_label.pivot_offset = phase_label.size * 0.5
-	phase_label.scale = Vector2(0.5, 0.5)
-	var tw: Tween = create_tween()
-	tw.tween_property(phase_label, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tw.tween_interval(GameConfig.DARK_BANNER_DURATION)
-	tw.tween_property(phase_label, "modulate:a", 0.0, 0.3)
-	tw.tween_callback(func() -> void:
-		phase_label.visible = false
-	)
+	_play_phase_label(GameConfig.DARK_BANNER_DURATION)
 
 
 ## Böcek ilacı uyarısını ortada kısa süre gösterir.
@@ -423,13 +419,19 @@ func show_spray_warning() -> void:
 	phase_label.text = "ÖHÖ ÖHÖ! BÖCEK İLACI!"
 	phase_label.visible = true
 	phase_label.modulate.a = 1.0
-	phase_label.pivot_offset = phase_label.size * 0.5
-	phase_label.scale = Vector2(0.8, 0.8)
-	var tw: Tween = create_tween()
-	tw.tween_property(phase_label, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tw.tween_interval(0.75)
-	tw.tween_property(phase_label, "modulate:a", 0.0, 0.25)
-	tw.tween_callback(func() -> void:
+	_play_phase_label(0.75)
+
+
+## 1.4.8: duyuru yazısı böceğin ve aralığın üstünde değil, üst bildirim yığınında belirir ve söner.
+func _play_phase_label(hold_sec: float) -> void:
+	if _phase_tween != null and _phase_tween.is_valid():
+		_phase_tween.kill()
+	phase_label.modulate.a = 0.0
+	_phase_tween = create_tween()
+	_phase_tween.tween_property(phase_label, "modulate:a", 1.0, 0.12)
+	_phase_tween.tween_interval(hold_sec)
+	_phase_tween.tween_property(phase_label, "modulate:a", 0.0, 0.25)
+	_phase_tween.tween_callback(func() -> void:
 		phase_label.visible = false
 	)
 
@@ -779,7 +781,8 @@ func _apply_styles() -> void:
 	char_badge_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	phase_label.add_theme_font_override("font", title_font)
-	phase_label.add_theme_font_size_override("font_size", GameConfig.FS_H1)
+	phase_label.add_theme_font_size_override("font_size", GameConfig.FS_H2)
+	phase_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	phase_label.add_theme_color_override("font_color", GameConfig.COLOR_PEACH)
 	phase_label.add_theme_color_override("font_outline_color", GameConfig.COLOR_INK)
 	phase_label.add_theme_constant_override("outline_size", 10)
@@ -801,9 +804,9 @@ func _apply_styles() -> void:
 	menu_button.custom_minimum_size = Vector2(0.0, GameConfig.TOUCH_MIN_SIZE)
 	menu_button.text = "Ana Menü"
 	ComicUiHelper.style_bitten_button(retry_button, GameConfig.COLOR_GREEN_GO, title_font, GameConfig.FS_H2, 31)
-	ComicUiHelper.style_bitten_button(menu_button, GameConfig.COLOR_CREAM.darkened(0.04), font, GameConfig.FS_BUTTON, 32)
+	ComicUiHelper.style_bitten_button(menu_button, GameConfig.COLOR_BTN_CLOSE, font, GameConfig.FS_BUTTON, 32)
 	ComicUiHelper.style_bitten_button(replay_button, GameConfig.COLOR_GREEN_GO, font, GameConfig.FS_BUTTON, 33)
-	ComicUiHelper.style_bitten_button(lobby_button, GameConfig.COLOR_PEACH, font, GameConfig.FS_BUTTON, 34)
+	ComicUiHelper.style_bitten_button(lobby_button, GameConfig.COLOR_BTN_CLOSE, font, GameConfig.FS_BUTTON, 34)
 
 	ComicUiHelper.style_bitten_panel(winner_panel, GameConfig.COLOR_CREAM, 22, GameConfig.SP_L)
 	winner_title.add_theme_font_override("font", title_font)
@@ -1096,6 +1099,10 @@ func _build_notice_stack() -> void:
 	_quest_notice.add_theme_stylebox_override("normal", _pill_style(Color(GameConfig.COLOR_GOLD, 0.92), GameConfig.COLOR_INK))
 	_notice_stack.add_child(_quest_notice)
 
+	# 9) 1.4.8: evre duyurusu (karanlık, ilaç, ani olay) yığının en üstünde
+	phase_label.reparent(_notice_stack, false)
+	_notice_stack.move_child(phase_label, 0)
+
 
 ## Alt kontrol şeridi: güçlendirme tepsisi + iki yetenek butonu.
 func _build_bottom_strip() -> void:
@@ -1336,7 +1343,7 @@ func _build_same_course_button() -> void:
 	_same_course_btn.text = "Aynı Parkur"
 	_same_course_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_same_course_btn.custom_minimum_size = Vector2(0.0, GameConfig.TOUCH_MIN_SIZE)
-	ComicUiHelper.style_bitten_button(_same_course_btn, GameConfig.COLOR_GOLD, AssetHelper.get_ui_font(), GameConfig.FS_BUTTON, 645)
+	ComicUiHelper.style_bitten_button(_same_course_btn, GameConfig.COLOR_BTN_SECONDARY, AssetHelper.get_ui_font(), GameConfig.FS_BUTTON, 645)
 	_same_course_btn.pressed.connect(func() -> void: same_course_requested.emit())
 	_connect_button_tween(_same_course_btn)
 	second.add_child(_same_course_btn)
@@ -1494,6 +1501,9 @@ func _relayout_hud() -> void:
 	_vc_anchor["row_y"] = below_y
 
 	# --- Bildirim yığını (üst çubuğun altından aşağı) ---
+	# 1.4.8: skorun altındaki "Temiz seri" ve "Hedef" satırlarının yeri ayrılır, bildirim üstlerine binmez
+	if not NetworkManager.is_multiplayer_match:
+		bar_bottom = maxf(bar_bottom, score_label.position.y + maxf(SCORE_BOX_H, score_label.size.y) + SCORE_CHIPS_H)
 	var stack_right: float = right_x
 	if _ghost_strip != null and _ghost_strip.visible:
 		stack_right = right_x - GHOST_STRIP_W - GameConfig.SP_XS
@@ -1966,7 +1976,7 @@ func _save_best_score(val: int) -> void:
 	var cfg: ConfigFile = ConfigFile.new()
 	cfg.load(GameConfig.SETTINGS_PATH)
 	cfg.set_value("records", _best_score_key(), val)
-	cfg.save(GameConfig.SETTINGS_PATH)
+	SafeSave.save(cfg, GameConfig.SETTINGS_PATH)
 
 
 # ---------------------------------------------------------------------------
@@ -2276,7 +2286,7 @@ func _open_pause_menu() -> void:
 	var sk_btn: Button = Button.new()
 	sk_btn.text = "Yetenekler"
 	sk_btn.custom_minimum_size = Vector2(0.0, 60.0)
-	ComicUiHelper.style_bitten_button(sk_btn, GameConfig.COLOR_DUST_PINK, font, GameConfig.FS_BUTTON, 612)
+	ComicUiHelper.style_bitten_button(sk_btn, GameConfig.COLOR_BTN_SECONDARY, font, GameConfig.FS_BUTTON, 612)
 	sk_btn.pressed.connect(func() -> void:
 		var sm: SkillsModal = SkillsModal.new()
 		sm.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -2627,7 +2637,7 @@ func show_victory_lap_banner(is_winner: bool, winner_name: String) -> void:
 		_finish_lap_btn.text = "Bitir"
 		_finish_lap_btn.custom_minimum_size = Vector2(200.0, 60.0)
 		_finish_lap_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		ComicUiHelper.style_bitten_button(_finish_lap_btn, GameConfig.COLOR_PEACH, AssetHelper.get_ui_font(), GameConfig.FS_BUTTON, 631)
+		ComicUiHelper.style_bitten_button(_finish_lap_btn, GameConfig.COLOR_BTN_CLOSE, AssetHelper.get_ui_font(), GameConfig.FS_BUTTON, 631)
 		_finish_lap_btn.pressed.connect(func() -> void:
 			finish_victory_lap_requested.emit()
 		)
@@ -2739,7 +2749,7 @@ func show_results_ranking(results: Array, local_pid: int, _is_host: bool) -> voi
 	var share_btn: Button = Button.new()
 	share_btn.text = "Paylaş"
 	share_btn.custom_minimum_size = Vector2(130.0, 60.0)
-	ComicUiHelper.style_bitten_button(share_btn, GameConfig.COLOR_DUST_BLUE, font, GameConfig.FS_BODY, 643)
+	ComicUiHelper.style_bitten_button(share_btn, GameConfig.COLOR_BTN_SECONDARY, font, GameConfig.FS_BODY, 643)
 	share_btn.pressed.connect(func() -> void:
 		var my_scare: int = int(my_row.get("score", 0))
 		var txt: String = tr(GameConfig.SHARE_TEXT_KING).replace("{n}", str(my_scare)).replace("{link}", Platform.share_url())
@@ -2758,7 +2768,7 @@ func show_results_ranking(results: Array, local_pid: int, _is_host: bool) -> voi
 	lob_btn.text = "Lobiye Dön"
 	lob_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	lob_btn.custom_minimum_size = Vector2(0.0, 60.0)
-	ComicUiHelper.style_bitten_button(lob_btn, GameConfig.COLOR_PEACH, font, GameConfig.FS_BODY, 642)
+	ComicUiHelper.style_bitten_button(lob_btn, GameConfig.COLOR_BTN_CLOSE, font, GameConfig.FS_BODY, 642)
 	lob_btn.pressed.connect(func() -> void:
 		return_lobby_requested.emit()
 	)
@@ -3042,7 +3052,7 @@ func _ensure_challenge_button(vbox: Node, font: Font) -> void:
 	_challenge_btn.name = "ChallengeSend"
 	_challenge_btn.text = "Kodu gönder: arkadaşına meydan oku"
 	_challenge_btn.custom_minimum_size = Vector2(0.0, GameConfig.TOUCH_MIN_SIZE)
-	ComicUiHelper.style_bitten_button(_challenge_btn, GameConfig.COLOR_PEACH, font, GameConfig.FS_SMALL, 733)
+	ComicUiHelper.style_bitten_button(_challenge_btn, GameConfig.COLOR_BTN_SECONDARY, font, GameConfig.FS_SMALL, 733)
 	_challenge_btn.clip_text = true
 	_challenge_btn.pressed.connect(_send_challenge_code)
 	vbox.add_child(_challenge_btn)
@@ -3062,7 +3072,7 @@ func _ensure_death_share_button() -> void:
 	_death_share_btn.text = "Paylaş"
 	_death_share_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_death_share_btn.custom_minimum_size = Vector2(0.0, GameConfig.TOUCH_MIN_SIZE)
-	ComicUiHelper.style_bitten_button(_death_share_btn, GameConfig.COLOR_DUST_BLUE, font, GameConfig.FS_BUTTON, 644)
+	ComicUiHelper.style_bitten_button(_death_share_btn, GameConfig.COLOR_BTN_SECONDARY, font, GameConfig.FS_BUTTON, 644)
 	_death_share_btn.pressed.connect(func() -> void:
 		var txt: String = tr(GameConfig.SHARE_TEXT_SOLO).replace("{skor}", str(_death_score)).replace("{link}", Platform.share_url())
 		share_portrait_card(_death_char_id, CharacterPortrait.EXPR_ANGRY, _death_line, tr("%d kişiyi sandalyeye çıkardım") % _death_score, txt, _death_share_btn)
@@ -3241,7 +3251,7 @@ func _make_death_card_button(font: Font) -> Button:
 	b.text = "Ölüm Karesi"
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.custom_minimum_size = Vector2(0.0, GameConfig.TOUCH_MIN_SIZE)
-	ComicUiHelper.style_bitten_button(b, GameConfig.COLOR_DUST_PINK, font, GameConfig.FS_BUTTON, 648)
+	ComicUiHelper.style_bitten_button(b, GameConfig.COLOR_BTN_SECONDARY, font, GameConfig.FS_BUTTON, 648)
 	b.pressed.connect(open_death_card_preview)
 	_connect_button_tween(b)
 	return b
@@ -3295,7 +3305,7 @@ func open_death_card_preview() -> void:
 	close_b.text = "Kapat"
 	close_b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	close_b.custom_minimum_size = Vector2(0.0, 64.0)
-	ComicUiHelper.style_bitten_button(close_b, GameConfig.COLOR_PEACH, font, GameConfig.FS_BUTTON, 650)
+	ComicUiHelper.style_bitten_button(close_b, GameConfig.COLOR_BTN_CLOSE, font, GameConfig.FS_BUTTON, 650)
 	close_b.pressed.connect(root.queue_free)
 	row.add_child(close_b)
 	share_b.pressed.connect(func() -> void:

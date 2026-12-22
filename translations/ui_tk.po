@@ -2830,3 +2830,15 @@ msgstr "Kostýumlar indi ukybyň dowamlylygyny we garaşmasyny üýtgedýär: k�
 
 msgid "Kostümle: %s"
 msgstr "Kostýum bilen: %s"
+
+msgid "Dokunduğun böcek uçar. Kilitliye dokunursan Pazar açılır."
+msgstr "Basan mör-möjegiň uçýar. Gulplysyna bassaň, Bazar açylýar."
+
+msgid "Ustalık kostümü dolapta!"
+msgstr "Ussatlyk kostýumy açyldy!"
+
+msgid "Ustalık kostümü: ustalığını gösterir, satılmaz."
+msgstr "Ussatlyk kostýumy: ussatlygyňy görkezýär, satylmaýar."
+
+msgid "Ustalık kostümü: bu böcekle Böcek Sv. 6 olunca senin (şimdi %d)."
+msgstr "Ussatlyk kostýumy: bu mör-möjek bilen 6-njy derejä ýetseň, seniňki (häzir %d)."

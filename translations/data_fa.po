@@ -305,7 +305,7 @@ msgstr "نان بیات"
 msgid "Ekmek"
 msgstr "نان"
 
-msgid "5 sn boyunca hitbox ayrıca %15 küçülür ve yakın kaçış puanı ikiye katlanır."
+msgid "5 sn boyunca çarpma alanı ayrıca %15 küçülür ve yakın kaçış puanı ikiye katlanır."
 msgstr "به مدت 5 ثانیه هیت‌باکس 15% دیگر کوچک می‌شود و امتیاز فرار نزدیک دو برابر می‌شود."
 
 msgid "Eski dost, eski ekmek."
@@ -1025,7 +1025,7 @@ msgstr "سوسک کلاسیک"
 msgid "Mutfağın eskisi"
 msgstr "پیشکسوت آشپزخانه"
 
-msgid "Pasif: Çevik Kanatlar (Hitbox %20 küçük)"
+msgid "Pasif: Çevik Kanatlar (Çarpma alanı %20 küçük)"
 msgstr "غیرفعال: بال‌های چابک (هیت‌باکس 20% کوچک‌تر)"
 
 msgid "Ani Fren"
@@ -1061,7 +1061,7 @@ msgstr "بال‌های چابک"
 msgid "PASİF"
 msgstr "غیرفعال"
 
-msgid "Hitbox %20 küçük, kanat çırpması biraz daha keskin."
+msgid "Çarpma alanı %20 küçük, kanat çırpması biraz daha keskin."
 msgstr "هیت‌باکس 20% کوچک‌تر و بال زدن کمی تیزتر."
 
 msgid "AKTİF"
@@ -1703,7 +1703,7 @@ msgstr "سوسک ساده‌لوح"
 msgid "İki dişli, şaşkın otobüs yolcusu"
 msgstr "دو دندان، مسافر گیج اتوبوس"
 
-msgid "Pasif: Şaşkın Bakış (Hitbox %10 küçük)"
+msgid "Pasif: Şaşkın Bakış (Çarpma alanı %10 küçük)"
 msgstr "غیرفعال: نگاه گیج (هیت‌باکس 10% کوچک‌تر)"
 
 msgid "Otobüsü Kaçırdım!"
@@ -1733,7 +1733,7 @@ msgstr "سیخونک نزن، از صندلی می‌افتم!"
 msgid "Şaşkın Bakış"
 msgstr "نگاه گیج"
 
-msgid "Hitbox %10 küçük, masum bakışlarla sıyrılır."
+msgid "Çarpma alanı %10 küçük, masum bakışlarla sıyrılır."
 msgstr "هیت‌باکس 10% کوچک‌تر؛ با نگاه معصوم قسر در می‌رود."
 
 msgid "1.8 sn şaşkınlık kalkanı açar."
